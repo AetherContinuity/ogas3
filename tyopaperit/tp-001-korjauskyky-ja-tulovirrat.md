@@ -282,6 +282,9 @@ Fingrid on rekisterin ylläpitäjä.
 3. Tuoton allokointi omana kirjauksenaan: PPA-, Mankala- ja CfD-volyymit sekä niiden osuus
    suomalaisesta perustuotannosta. Aineistolähde on vielä selvittämättä.
 4. Datakeskusten arvonlisä per TWh, kun TEM040-rekisteri antaa kulutuksen (Q-004 poikkeama 1).
+5. Q-008 (`ennakkorekisteroinnit/fortum-nakyvyys/`): mittaa, tekeekö CCM:n eriyttäminen
+   1.2.2027 pitkän myynnin näkyväksi raportoinnissa (volyymi, kesto, vastapuolet). Q-007 mittaa,
+   laajeneeko pitkä myynti. Yhdessä ne erottavat institutionalisoinnin ja näkyvyyden.
 
 ## Lähteet
 
