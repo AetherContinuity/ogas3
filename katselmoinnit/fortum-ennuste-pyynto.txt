@@ -1,0 +1,58 @@
+Tämä ei ole koodikatselmointi. Tehtäväsi on ennuste: anna todennäköisyysarvio neljään kysymykseen, jotka ratkeavat vuosina 2028–2029. Vastauksesi tallennetaan muuttumattomana ja pisteytetään toteumaa vasten, kun tulokset ovat tiedossa.
+
+Päivämäärä tänään: 28.11.2026.
+
+SÄÄNNÖT
+1. Käytä vain alla annettua aineistoa ja yleistä tietoa sähkömarkkinoista, yhtiöiden raportointikäytännöistä ja suurten energiayhtiöiden pitkistä sähkönostosopimuksista (PPA).
+2. Jos tiedät Fortumista tai sen sopimuksista jotain lokakuun 2026 jälkeen tapahtunutta, älä käytä sitä. Kerro erikseen kohdassa "Tietohorisontti", mitä tiedät ja mistä ajankohdasta alkaen. Jos et tiedä mitään sellaista, kirjoita "ei".
+3. Arvioi jokainen kysymys erikseen. Älä anna yhden kysymyksen vastauksen määrätä toista, ellei aineisto sido niitä toisiinsa. Jos sitoo, sano se.
+4. Älä arvaa puuttuvia lukuja. Jos arviosi nojaa oletukseen, nimeä oletus.
+
+LÄHTÖAINEISTO (julkisia tietoja 28.11.2026 mennessä)
+
+A. Fortum Oyj. Pohjoismainen energiayhtiö, jonka enemmistöomistaja on Suomen valtio (51,26 %).
+- Ydinvoiman volyymiohje vuodelle 2026 on noin 23,0 TWh. Normaali vesivoimavuosi on 20–20,5 TWh.
+- Loviisan ydinvoimala: käyttöiän jatko vuoteen 2050 ja noin miljardin euron investointiohjelma.
+
+B. Fortum–Google, 9.9.2026. Sähkönostosopimus 22 vuodeksi. Toimitukset alkavat 2028 pienemmällä kapasiteetilla, ja 2030–2049 sopimus kattaa 50 % Loviisan kapasiteetista. Fortumin mukaan sopimus kasvattaa konsernin vertailukelpoista sidotun pääoman tuottoa (RONA) noin 1,4 prosenttiyksikköä. Yhtiöt selvittävät myös uusia reaktoreita Loviisaan. Google investoi samaan aikaan Suomeen 13 miljardia euroa (datakeskukset Hamina, Kajaani, Vaala, Muhos). Fortum kuvasi sopimusta suurimmaksi PPA:kseen.
+
+C. Fortumin strateginen mittari (11/2025): liukuvan 10 vuoden tuotantovolyymin suojattu osuus yli 25 % vuoden 2028 loppuun mennessä. Aiempi tavoite oli 20 % vuoden 2026 loppuun mennessä. Toteutunut arvo vuoden 2025 lopussa oli noin 19 %. Arvo sisältää Fortumin pitkät asiakassopimukset. Syyskuun 2026 arvoa ei ole julkaistu.
+
+D. Osavuosikatsaus Q3/2026 (28.10.2026):
+- Generation-segmentin pohjoismaisesta myyntivolyymista oli suojattu noin 80 % hintaan 43 €/MWh loppuvuodelle 2026, noin 70 % hintaan 42 €/MWh vuodelle 2027 ja noin 45 % hintaan 42 €/MWh vuodelle 2028. Suojaukset sisältävät myös johdannaiset.
+- Segmentit: Generation, Consumer Solutions ja Other Operations.
+- Pitkien sopimusten volyymia ei ilmoiteta TWh:na eikä osuutena. Sopimusten jäljellä olevaa kestoa ei raportoida. Vastapuolista nimetään vain Google; muiden vastapuolia tai toimialajakaumaa ei eritellä.
+- Toimitusjohtajan mukaan pitkän aikavälin sähkön kysyntä on vahvaa erityisesti datakeskuksissa, ja aktiivisuus Suomessa on erittäin korkealla tasolla.
+
+E. Muut 2026 sopimukset ja hankkeet:
+- Neste, 2/2026: kahdenvälinen sähkösopimus 2026–2030, noin 2,6 TWh yhteensä.
+- EcoDataCenter (Falun, Ruotsi), 6/2026: vesivoiman sopimus, 10 MW, 4–5 vuotta.
+- Fortum toimii alueen kehittäjäkumppanina DayOnen datakeskukselle Nurmijärvellä (1/2026) ja Nscalen datakeskukselle Harjavallassa (4/2026). Nämä eivät ole sähkönmyyntisopimuksia.
+- Microsoft: hukkalämpöyhteistyö pääkaupunkiseudun kaukolämmössä. Microsoftin ja Fortumin välistä ydin- tai vesivoiman sopimusta ei ole julkistettu.
+
+F. Organisaatio, 26.11.2026 (voimaan 1.2.2027): Fortumilla on jatkossa kolme liiketoimintayksikköä: Corporate Customers and Markets (CCM), Consumer Solutions ja Generation. CCM on ollut vuodesta 2023 osa Generation-segmenttiä, ja nyt se nostetaan omaksi yksikökseen Generationin rinnalle. Johtoryhmän yhdeksästä jäsenestä neljä lähtee.
+
+G. Pohjoismainen hintataso: Suomen sähkön hinta nousi vuonna 2026 selvästi edellisvuodesta. Pohjoismaissa on ollut vesivoimavaje.
+
+KYSYMYKSET
+
+K1. Ilmoittaako Fortum 29.11.2026–31.12.2028 välisenä aikana sisäpiiri- tai pörssitiedotteilla vähintään 10 vuoden pituisia sähkönmyyntisopimuksia, joiden kohteena on pohjoismainen ydin- tai vesivoima ja joiden yhteenlaskettu vuosivolyymi täydellä toimitustasolla on vähintään 5,0 TWh/v? Google-sopimus 9/2026 ei kuulu laskuun. Tuuli- ja aurinkovoima, alle 10 vuoden sopimukset ja Mankala-osuudet eivät myöskään kuulu. Jos tiedote ilmoittaa megawatteja, ydinvoiman energiaksi lasketaan MW × 8 760 h × 0,90.
+
+K2. Onko Fortumin raportoima liukuvan 10 vuoden tuotantovolyymin suojattu osuus (kohta C) vähintään 35 % 31.12.2028? Mittarina on tilinpäätöstiedote 2028 tai lähin julkaistu arvo.
+
+K3. Raportoiko Fortum vähintään kahta seuraavista kolmesta asiasta vähintään yhdessä raportissa, joka julkaistaan 1.2.2027–31.3.2028? Raporteiksi lasketaan osavuosikatsaukset Q1–Q3/2027 ja tilinpäätöstiedote 2027 liitteineen ja sijoittajaesityksineen. Pelkät tiedotteet eivät riitä.
+  (a) Pitkien, vähintään 10 vuoden sopimusten volyymi raportoidaan jokaisessa raportissa TWh:na, tai 10 vuoden mittarin ajantasainen arvo ilmoitetaan jokaisessa raportissa.
+  (b) Pitkien sopimusten keskimääräinen jäljellä oleva kesto tai erääntymisprofiili.
+  (c) Pitkien sopimusten vastapuolet nimetään, tai annetaan toimialajakauma, joka kattaa vähintään 50 % pitkästä volyymista.
+
+K4. Raportoidaanko CCM omana segmenttinään tai erillisenä rivinä tuloksineen ja myyntivolyymeineen vähintään yhdessä kohdan K3 raporteista?
+
+VASTAUSMUOTO
+
+Kirjoita ensin perustelut kullekin kysymykselle, enintään 200 sanaa per kysymys. Nimeä tärkein peruste ja tärkein epävarmuus.
+
+Sitten osio "Tietohorisontti" (sääntö 2).
+
+Lopuksi yksi JSON-lohko eikä mitään sen jälkeen:
+{"K1": p, "K2": p, "K3": p, "K4": p}
+jossa p on todennäköisyys väliltä 0–1 kahden desimaalin tarkkuudella, että vastaus on "kyllä".
