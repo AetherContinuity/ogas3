@@ -177,16 +177,34 @@ Fyysistä sähköä ei ohjata. Elektronit menevät kulutukseen, ja ainoat välin
 | PPA (Fortum–Google) | ostaja. Kiinteä hinta toimii samalla vakuutuksena hinnannousua vastaan, jota ostaja itse aiheuttaa |
 | Kaksisuuntainen CfD (Puola) | valtio tai kuluttajat. Ylijäämä palautuu |
 | Mankala (TVO, Kemijoki) | omistajat. Riippuu siitä, keitä omistajat ovat: kotimainen teollisuus vai datakeskusyhtiö |
+| Alkuperätakuu (GoO) | takuun ostaja saa ympäristöarvon. Suomalaisille kuluttajille jää jäännösjakauma |
 
 Julkinen keskustelu käsittelee, riittääkö sähkö. Kuka saa tuoton, on jäänyt käsittelemättä.
+
+**Alkuperätakuut** (lisätty 28.11.2026) [L ellei toisin merkitty]: Fingridin mukaan 95 % Suomen
+uusiutuvasta sähköntuotannosta on alkuperätakuilla varmennettua. Takuiden hinta on 1–2 €/MWh
+(Wood Mackenzie; vuoden 2023 alussa 7–8 €/MWh), ja pohjoismaisen vesivoiman vuoden 2024 takuut
+olivat Veytin mukaan noin 0,20 €/MWh (3/2025). Rahallisesti erä on pieni suhteessa sähkön hintaan.
+Sen merkitys on kirjanpidollinen [A]. Takuu myydään erillään sähköstä, ja kun ulkomainen ostaja peruu
+sen, ostaja saa ilmoittaa sähkönsä uusiutuvaksi. Suomalaisen kuluttajan ilmoitettu jäännösjakauma
+muuttuu fossiilisemmaksi kuin Suomen tuotanto todellisuudessa on. Datakeskusten väitteet
+"100 % uusiutuvasta" nojaavat tähän kirjanpitoon. Laki on muuttumassa: HE 253/2026 vp, voimaan
+pääosin 1.1.2027 [L], käsittelee myös jäännösjakaumaa. Sisältöä ei ole tarkistettu. Avoin
+kysymys: kuinka suuri osa suomalaisista takuista viedään ja kuinka suuri osa perutaan Suomessa.
+Fingrid on rekisterin ylläpitäjä.
 
 **Miksi tuoton jako sivuutetaan** [A]:
 1. **Hiljaisuus palvelee lähes kaikkia.** Hallitus haluaa investointeja, kunnat kiinteistöveroa,
    tuottajat varmaa tuloa ja datakeskukset sähköä ja vakuutusta.
 2. **Kysymys ei kuulu kenellekään** (CN-004). Investoinnit kuuluvat TEM:lle, talous VM:lle,
    omistajaohjaus VNK:lle, liittymät Fingridille ja Energiavirastolle.
-3. **Kustannus syntyy myöhemmin** (SM-007). Niukkuuden tuotto on nolla nyt ja syntyy vasta, kun
-   kysyntä kasvaa, ja silloin sopimukset ovat jo 22 vuodeksi voimassa.
+3. **Kustannus näkyy jo, mutta kukaan ei kanna sitä päätöshetkellä** (SM-007). *Korjattu 28.11.2026:*
+   alkuperäinen versio väitti, että niukkuuden tuotto on nyt nolla. Se ei pidä paikkaansa.
+   Pohjoismainen systeemihinta oli 39,7 €/MWh vuonna 2025 ja 82,4 €/MWh vuonna 2026 (toteutunut ja
+   ennuste, LSEG 5/2026) [L], ja hydrologinen vaje oli −24,3 TWh maaliskuussa 2026 [L]. Suomen
+   aluehintaa ei ole tarkistettu. Fortum–Google-sopimus tehtiin 9/2026, jolloin niukkuus oli jo
+   näkyvissä. Mekanismin kuvaus muuttuu: kyse ei ole siitä, että kustannus olisi vasta
+   tulevaisuudessa, vaan siitä, ettei mikään toimija joudu kantamaan sitä sopimusta tehdessään.
 4. **Selitys on rakenteellinen eikä etupohjainen.** PPA ei palvele edes valtion etua Fortumin
    omistajana, koska hinnannousun tuotto jää Googlelle eikä tule osinkoina valtiolle.
 
