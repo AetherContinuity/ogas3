@@ -151,6 +151,44 @@ aseman heikkeneminen murentaa myös heitä edustavia järjestelmiä.
   linja on hitaampi kuin julkisuuskuva, mutta se on teollisuuspolitiikkaa. Suomen linja on
   salkunhoitoa.
 
+### 6.1b Fortumin ketju ja ohjausmekanismi (lisätty 28.11.2026)
+
+| Vuosi | Tapahtuma [L] |
+|---|---|
+| 2007–08 | Venäjä-päätös. TE:n saaman muistion mukaan yritysostot suuntautuivat Venäjälle, koska strateginen liikkumatila oli rajallinen. Venäjä lupasi sijoitetulle pääomalle 14 %:n tuoton ja velvoitti korjaamaan voimalaitokset. Hallitus oli yksimielinen. TGC-10: ensin 29 % 0,8 mrd €:lla, myöhemmin yli 90 %. |
+| 2013 | Suomen ja Ruotsin sähkönsiirtoverkot myytiin Carunalle, mikä toi yli 9 mrd € (Yle). |
+| 2017–20 | Uniperin osakkeisiin käytettiin noin 7 mrd € Caruna-kaupan rahoista (Yle). |
+| 2022 | Uniper myytiin Saksan valtiolle 0,5 mrd €:lla. Rauramon mukaan sijoitus oli 7,5 mrd €, osingot noin 0,9 mrd € ja nettokustannus vajaat 6 mrd €. Venäjän toiminnot otettiin haltuun. Omistajaohjausministeri Tuppurainen: Uniper-ostos on jälkikäteen vakava virhe. |
+| 9/2026 | PPA Googlen kanssa tukee 14 %:n RONA-tavoitetta. |
+| 11/2025 | Strateginen mittari: liukuvan 10 vuoden tuotantovolyymin suojattu osuus > 25 % vuoden 2028 loppuun mennessä. |
+| 26.11.2026 | Johtoryhmä uudistetaan 1.2.2027 alkaen. Kolme liiketoimintayksikköä: Corporate Customers and Markets (johtajana Kati Levoranta, lakiasiainjohtaja vuodesta 2025), Consumer Solutions ja Generation (Mikael Lemström). Ryhmästä lähtevät Lundström, Strannegård, Ollus ja Albayrak. CCM on ollut olemassa vuodesta 2023 Generation-segmentin osana; uutta on, että se on nyt tuotannon rinnalla omana yksikkönään. |
+
+**Tulkinta** [A]: kotimainen luonnollinen monopoli eli jakeluverkko myytiin, ja tuotto käytettiin
+ulkomaiseen laajentumiseen, joka menetettiin. Kansalaiset maksavat siirtomaksuja verkosta, jonka he
+ennen omistivat valtion kautta. Ohjausmekanismi on pysynyt samana: pääomalle vaaditaan tuottoa, ja
+sitä haetaan sieltä, missä sitä luvataan (Venäjä 2008, Saksan kaasu 2017, datakeskusten pitkät
+sopimukset 2026). Luku 14 % toistuu vuosien 2008 ja 2026 tuottotavoitteissa, mutta yhteistä lähdettä
+ei väitetä. Uniperin jälkeen vaihtuivat johto ja strategia, mutta tuottovaatimus jäi. Kustannus on
+kuitattu, mutta syy ei ole korjautunut.
+
+**Hallitus ja omistaja** [L]: yhtiökokous 31.3.2026 valitsi uusiksi jäseniksi Mika Anttosen
+(St1:n perustaja, 1 540 761 osaketta Keele Oy:n kautta) ja Emmanuelle Verger-Chabotin.
+Puheenjohtaja Mikael Silvennoinen jatkaa. Hän perusteli 26.11.: "today's emerging opportunities can
+become the core of Fortum's future." [A]: Hallitus toimii omistajan raameissa. Jos valtion
+omistajaohjaus asettaa vain tuottotavoitteen, hallitus myy tuotantoa sille, joka maksaa varmimmin.
+Kotimaiseen jalostukseen, CfD:hen tai Mankala-osuuksiin tähtäävä allokaatio vaatisi omistajan
+ohjausta.
+
+**Microsoft** [L]: yhteishanke vuodesta 2022 koskee hukkalämpöä. Kun alue on valmis, se kattaa noin
+40 % Espoon, Kauniaisten ja Kirkkonummen noin 250 000 kaukolämmön käyttäjän tarpeesta. Microsoft
+kertoo tehneensä Suomessa yli 200 MW:n sähkön PPA:t, mutta vastapuolta ei kerrota. Microsoftin ja
+Fortumin välistä ydin- tai vesivoiman PPA:ta ei löytynyt. [A]: hukkalämpö on ainoa havaittu kohta,
+jossa datakeskuksen sitoma sähkö tuottaa paikallista hyötyä kiinteistöveron ja rakennusvaiheen
+lisäksi. Samalla perushyödyke sidotaan ulkomaisen yhtiön palvelinsalien käyttöön, eikä
+riskinjako ole julkinen.
+
+**Seuranta:** Q-007 (`ennakkorekisteroinnit/fortum-allokointi/`).
+
 ### 6.2 Puola ja Suomi
 
 - **Kehitys** [L]: Puolan BKT/as (PPS) oli 44 % EU:n keskiarvosta 1995 ja 81 % 2025. Suomi on yksi
