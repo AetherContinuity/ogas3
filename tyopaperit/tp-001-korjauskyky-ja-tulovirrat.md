@@ -1,0 +1,239 @@
+# TP-001 — Korjauskyky, tulovirrat ja niukkuuden tuoton allokointi
+
+**Työpaperi, sisäinen.** Ei julkaisu eikä ennakkorekisteröinti. Kokoaa 28.11.2026 käsittelyn:
+mitatut tulokset, avoimet mittaukset sekä tulkinnat, joita ei ole testattu. Merkinnät:
+**[M]** mitattu ennakkokirjauksella, **[L]** lähteestä tarkistettu luku, **[A]** arvio, tulkinta tai
+muistin varassa oleva tieto, jota ei ole tarkistettu tässä käsittelyssä.
+
+Kirjoittanut Claude (Opus 5.5) Marko Ruotsalaisen kanssa käydyn keskustelun pohjalta. Mukana on
+ulkoisten mallien (ChatGPT) arvioita. Niiden luvut on tarkistettu ennen käyttöä, ja virheet on
+merkitty (§ 7).
+
+---
+
+## § 1 Lähtökysymys
+
+Puuttuuko Suomesta korjauskykyyn tarvittava aineellinen ja institutionaalinen kapasiteetti, vai
+puuttuuko toimija, jolla olisi yhtä aikaa valta, kannustin ja kyky käynnistää muutos?
+
+Korpuksessa vastaus on jo olemassa, ja tämä käsittely päätyi siihen uudelleen:
+
+- **CN-004** (*Distributed Optimisation Without a Common Function*): toimijat optimoivat omia
+  mittareitaan, eikä kenelläkään ole yhteistä tavoitefunktiota. Kierteestä palautuminen vaatii
+  politiikan korjauksen lisäksi institutionaalisen kapasiteetin palauttamista.
+- **SM-007** (konvergenssilöydös): rakenteellinen epäonnistuminen ei synny resurssipulasta vaan siitä,
+  ettei mikään mekanismi muuta tulevaa epäonnistumisriskiä yhdenkään toimijan nykyhetken
+  päätöskustannukseksi.
+- **CN-005:** mitä alemmalle kapasiteetti ehtii pudota ennen tunnistamista, sitä rajumpi pakottava
+  tapahtuma korjaukseen tarvitaan.
+- **DRD-06:** hystereesi ja *critical slowing down*. Palautumisaika pitenee ennen kriittistä
+  kynnystä, ja se on mitattava varoitusmerkki.
+
+Tämän käsittelyn tulkinta [A]: kapasiteettia on, mutta se ei yhdisty toiminnaksi. Toimijavaje
+kuitenkin kuluttaa kapasiteettia ajan myötä, joten jälkimmäinen tilanne muuttuu vähitellen
+ensimmäiseksi.
+
+## § 2 Mitatut tulokset
+
+| Kirjaus | Hypoteesi | Tulos | Arvo |
+|---|---|---|---|
+| Q-002 H1 [M] | NKT/as:n lasku on suomalainen, ei pohjoismainen | **tuettu** (poikkeama 1) | 2008→2025: FI −4,9 %, SE +11,2 %, DK +19,2 %; ero −20,1 pp |
+| Q-002 H2 [M] | tuotannollinen nettoinvestointi (pl. asunnot, aseet) on pudonnut ≥ 1 pp | **kumoutui** | ka 2005–08 3,00 % → ka 2022–25 2,26 % BKT |
+| Q-002 H3 [M] | Venäjän FDI-tuotto ≥ 25 % ensitulojen pudotuksesta | **kumoutui** | 13,5 % |
+| Q-003 H1–H3 [M] | tuontikiellon kustannus siirtyi maidontuottajille | **tuettu** | hinta FI/EU −8,8 %, tilojen väheneminen kiihtyi 1,3 pp/v, määrä +5,2 % |
+| Q-006 H1 [M] | ulkomaisten tytäryhtiöiden henkilöstöpaino kasvoi ≥ 10 % | **kumoutui** | +1,6 % (2010→2024) |
+| Q-006 H2 [M] | ulkomaisen omistuksen osuus Suomen yritysten henkilöstöstä +2 pp | **tuettu** | 14,9 % → 22,5 % |
+
+**Kumoutuneet tulokset kuuluvat kuvaan.** Kolme kuudesta puhuu yksinkertaista
+rapautumiskertomusta vastaan. Tuotannollinen investointi ei romahtanut, vaan pudotus on valtaosin
+asuntoja. Venäjän FDI-kanava on pieni. Tuotannon painopiste ei ole siirtynyt ulkomaille.
+
+**Q-003:n paino on pieni.** Maito valittiin, koska siitä sai helposti mitattavan aineiston, ei
+koska sillä on kansantaloudellista painoa. Ruotsin hinta laski 13 %, Suomen 17 %, ja kiintiöiden
+päättyminen 2015 sekoittaa tulosta. Ruotsi-vertailu jätetään pois.
+
+**Jälkikäteinen kuvaus Q-002:n sarjasta (ei testi)** [L, laskettu tulostiedostosta]:
+
+| NKT/as | 2008→2015 | 2015→2019 | 2019→2025 |
+|---|---|---|---|
+| FI | −9,3 % | +7,8 % | −2,6 % |
+| SE | +6,0 % | +3,0 % | +1,9 % |
+| DK | +0,8 % | +7,0 % | +10,5 % |
+
+Jäämä syntyi pääosin vuosina 2008–2015. Vuodet 2015–2019 osoittavat, että suunta kääntyi.
+Väite, ettei Suomi pysty muuttamaan kehityskulkuaan, on siksi testaamaton (Q-005). Pysyvä
+tasomenetys on havaittu.
+
+## § 3 Avoimet mittaukset
+
+| Kirjaus | Kysymys | Mittaushetki |
+|---|---|---|
+| Q-002 H4 | mikä erä joustaa, kun puolustusmenot kasvavat (kuvaileva) | ~2/2029 |
+| Q-004 (+ poikkeama 1) | kasvattavatko datakeskusinvestoinnit BKT:ta enemmän kuin kansantuloa; H2:n kumoutuminen ei todista arvon jäämistä (cost-plus, laskutus pääkonttorimaan kautta) | ~12/2030 |
+| Q-005 | palautuuko Suomi shokista B (2020–26) huonommin kuin shokista A (R_A ≈ 0,20) | syksy 2029–2031 |
+
+**Mitattavissa nyt, ei kirjattu:** suorien sijoitusten tuotot ulkomaisille omistajille
+(`ssij 12gu`, NII, 2013–) suhteessa Q-006:n omistusosuuden kasvuun. Tämä erottaa, onko omistuksen
+kasvu tulovuotoa vai uutta pääomaa.
+
+## § 4 Vuotokanavat
+
+Kaksi erillistä kanavaa, joita mitataan eri mittarilla:
+
+1. **Tuotanto ulos** (näkyy NKT:ssa). Salcomp: Nokian omistuksessa 1983–1999, myyty ruotsalaisilta
+   omistajilta Lingyi iTechille 2019 hintaan 88 M€. Liikevaihto 2023 noin 1,25 mrd €, henkilöstö
+   noin 25 000 [L]. Nokian Renkaat: 80 % henkilöautonrenkaista valmistettiin Venäjällä, ja
+   korvaava tehdas rakennettiin Romaniaan (650 M€, 500 työpaikkaa) [L]. **Q-006 H1:** kanava ei ole
+   kasvanut henkilöstöllä mitattuna vuoden 2010 jälkeen.
+2. **Omistus sisään** (näkyy nettokansantulossa). Oura: suurimmat omistajat yhdysvaltalaisia,
+   emoyhtiö Delawaressa 2/2026, listautumishakemus Yhdysvaltoihin. Noin puolet tuhannesta
+   työntekijästä Suomessa, ja Ouluun jäävät Euroopan pääkonttori ja T&K [L]. HE 125/2025
+   mahdollistaa veroneutraalin flip-järjestelyn myös ETA-alueen ulkopuolelle [L]. Supercell
+   (Tencent) ja Rovio (Sega) [A]. **Q-006 H2:** kanava on kasvanut.
+
+Irlanti on vertailukohta [L]: GNI* oli 55,4 % BKT:sta vuonna 2025, ja ero selittyy pääosin
+T&K-tuonnin ja aineettoman omaisuuden poistoilla. Datakeskukset käyttävät 23 % Irlannin sähköstä,
+ja niissä työskentelee suoraan noin 3 300 ihmistä (Bresnihan, HS 28.11.2026). Irlannissa
+pääkonttorit laskuttavat Euroopan asiakkaat. Suomessa datakeskus on tyypillisesti konsernin
+sisäinen palveluntuottaja (cost-plus, ks. SM-023). Irlannissa BKT paisuu, Suomessa resurssit
+sitoutuvat ilman vastaavaa tilinpidon jälkeä.
+
+## § 5 Venäjä-kanavat
+
+Kirjaamatta jäi, mitä vientiosuus ei näytä [L ellei toisin merkitty]:
+
+- **Energia:** maakaasusta 92 % oli venäläistä (2021), ja Venäjän osuus sähkön nettotuonnista
+  oli 51 %. Venäjältä tuodun energian osuus kokonaiskulutuksesta laski 34 %:sta 7 %:iin kahdessa
+  vuodessa. Suomen Pankin mukaan sähköntuonnin loppuminen oli suurin yksittäinen syy talven
+  2022–23 hintapiikkiin.
+- **Raaka-aineet:** puuta ja haketta tuotiin yli 8 milj. m³, josta Stora Enson osuus oli noin
+  2 milj. m³ kuitupuuta. Raakapuun tuonti laski 2022 yli 60 %. Tuontihakkeesta yli 80 % oli
+  venäläistä (2020).
+- **Varallisuus:** Fortumin Venäjä-investoinnit olivat noin 6 mrd € vuodesta 2008, nettokassatappio
+  noin 2 mrd € ja alaskirjaus 1,7 mrd €. Fortumin kokonaisvahinko oli 5,3 mrd €. Hanhikiveen
+  suomalaiset omistajat pääomittivat noin 470 M€, joista Lahti Energia ~17, Imatran Seudun Sähkö ~9
+  ja Haminan Energia ~9 M€. Pörssin laskelman mukaan suomalaisyhtiöiden tappiot olivat yli 4 mrd €.
+- **Elintarvikkeet 2014:** Valion Venäjän-liikevaihto oli noin 400 M€ eli viidennes, ja Venäjä oli
+  49 % Valion viennistä vuonna 2013.
+- **Hyötyjät:** vaneri (ennen sotaa ~80 % maailman koivuvanerista tuli Venäjältä, Valko-Venäjältä
+  ja Ukrainasta) ja metsänomistajat (puun hinta). Pakotteet vuotavat: venäläistä vaneria on tuotu
+  Kiinan kautta EU:hun yli 1,5 mrd € edestä.
+- **Q-002 H3:** FDI-tuottojen kanava on pieni. Vaikutus kulkee hintojen, raaka-aineiden,
+  varallisuuden ja vaihtoehtoiskustannusten kautta, eivätkä ne näy kansantalouden tilinpidon
+  tulovirroissa.
+
+**Suomalainen erityispiirre** [A]: tappiot kulkivat omistusrakenteen kautta suoraan kansalaisille
+ja paikallisille rakenteille. Reittejä on neljä: valtionyhtiö (Fortum → osingot), kuntien
+energiayhtiöt Mankala-rakenteessa (Hanhikivi → kuntatalous), osuuskunnat (Valio →
+tuottajahinnat) ja metsänomistajat. Tämä on konkreettinen muoto väitteelle, että kansalaisten
+aseman heikkeneminen murentaa myös heitä edustavia järjestelmiä.
+
+## § 6 Valtionyhtiöt ja valtio: kaksi vertailuparia
+
+### 6.1 Fortum ja LKAB
+
+- **Fortum–Google PPA** [L]: 22 vuotta, vuodesta 2028, 50 % Loviisan kapasiteetista 2030–2049.
+  Loviisa tuottaa 10 % Suomen sähköstä. Fortumin mukaan laitos ei voisi jatkaa vuoden 2030 jälkeen
+  ilman investointeja, joiden arvo on noin 1 mrd € vuoteen 2050 mennessä. Vuonna 2025 Fortum
+  investoi Loviisaan noin 70 M€. Sopimus tukee 14 %:n RONA-tavoitetta (11,0 % LTM).
+- **Tulkinta** [A]: miljardi 25 vuodessa on Fortumille hoidettavissa. Sopimus on hintariskin
+  siirto, ei kyvyn puutetta. Tuottotavoitteella ohjattu valtionyhtiö, jonka tase kärsi Venäjä- ja
+  Uniper-tappioista, myy perusvoimaa ulkomaiselle ostajalle. Suoraa näyttöä siitä, että se olisi
+  ilman tappioita tehnyt toisin, ei ole.
+- **Uusi ydinvoima** [L]: Fortumin mukaan ei mahdollinen ilman kumppaneita ja valtion tukea. VM:n
+  mukaan itsenäiset sähkömarkkinat ovat tuottaneet hyviä tuloksia.
+- **LKAB** [L]: 400 mrd kr 20 vuodessa (2020) ja alkuperäinen sähköntarve 70 TWh vuonna 2050.
+  Kiirunan rautasieni on siirretty 2040-luvulle infrastruktuurin rajoitteiden takia, ja Gällivaren
+  demonstraatiolaitoksen investointipäätös on lykätty. Riksrevisionen: valtio kantaa
+  taloudelliset seuraukset.
+- **Ero** [A]: LKAB käyttää sähköä kotimaisen malmin jalostamiseen kotimaassa, ja Ruotsin valtio
+  ottaa riskin tietoisesti. Fortum myy puolet Loviisasta ulkomaiselle datakeskukselle. Ruotsin
+  linja on hitaampi kuin julkisuuskuva, mutta se on teollisuuspolitiikkaa. Suomen linja on
+  salkunhoitoa.
+
+### 6.2 Puola ja Suomi
+
+- **Kehitys** [L]: Puolan BKT/as (PPS) oli 44 % EU:n keskiarvosta 1995 ja 81 % 2025. Suomi on yksi
+  viidestä EU-maasta, joissa BKT/as 2025 on alle vuoden 2019 tason, ja Suomen yksilöllinen kulutus
+  laski 2 pp suhteessa EU:hun.
+- **Ydinvoima** [L]: valtion omistama PEJ, kolme AP1000-reaktoria (3,75 GW, noin 42 mrd €). Valtio
+  kattaa noin 30 % pääomana, takaa koko velan ja tarjoaa 40 vuoden kaksisuuntaisen CfD:n. EU
+  hyväksyi tuen ennätysajassa. EU:n sääntely ei siis estä valtion tukea, vaan ero on kotimainen
+  valinta.
+- **Puolustus** [L]: 4,8 % BKT:sta 2026 (2,2 % 2022). Alijäämä 6,5 % BKT:sta 2026.
+- **2014** [A, muistin varassa]: Puola rakensi Świnoujścien LNG-terminaalin (2016) ja Baltic Pipen
+  (2022) irtautuakseen venäläisestä kaasusta. Suomi teki samaan aikaan Hanhikiven
+  Rosatom-sopimuksen, ja Fortum kasvatti Venäjä-panostustaan.
+- **Rajoitukset:** kuroutuva talous kasvaa luonnostaan nopeammin, Puolalla on oma valuutta, ja
+  Puola on EU:n suurin nettosaaja. Tasoja ei voi verrata, vain päätöksiä.
+
+## § 7 Niukkuuden tuoton allokointi
+
+Fyysistä sähköä ei ohjata. Elektronit menevät kulutukseen, ja ainoat välineet ovat liittymäjärjestys
+(TEM043:n etusijamenettely) ja verkon mitoitus. **Tuotto ja hintariski ohjautuvat sopimuksilla:**
+
+| Malli | Kuka saa niukkuuden tuoton, kun hinta nousee |
+|---|---|
+| PPA (Fortum–Google) | ostaja. Kiinteä hinta toimii samalla vakuutuksena hinnannousua vastaan, jota ostaja itse aiheuttaa |
+| Kaksisuuntainen CfD (Puola) | valtio tai kuluttajat. Ylijäämä palautuu |
+| Mankala (TVO, Kemijoki) | omistajat. Riippuu siitä, keitä omistajat ovat: kotimainen teollisuus vai datakeskusyhtiö |
+
+Julkinen keskustelu käsittelee, riittääkö sähkö. Kuka saa tuoton, on jäänyt käsittelemättä.
+
+**Miksi tuoton jako sivuutetaan** [A]:
+1. **Hiljaisuus palvelee lähes kaikkia.** Hallitus haluaa investointeja, kunnat kiinteistöveroa,
+   tuottajat varmaa tuloa ja datakeskukset sähköä ja vakuutusta.
+2. **Kysymys ei kuulu kenellekään** (CN-004). Investoinnit kuuluvat TEM:lle, talous VM:lle,
+   omistajaohjaus VNK:lle, liittymät Fingridille ja Energiavirastolle.
+3. **Kustannus syntyy myöhemmin** (SM-007). Niukkuuden tuotto on nolla nyt ja syntyy vasta, kun
+   kysyntä kasvaa, ja silloin sopimukset ovat jo 22 vuodeksi voimassa.
+4. **Selitys on rakenteellinen eikä etupohjainen.** PPA ei palvele edes valtion etua Fortumin
+   omistajana, koska hinnannousun tuotto jää Googlelle eikä tule osinkoina valtiolle.
+
+## § 8 Muuta käsittelyssä noussutta
+
+- **Euro ja pakottava mekanismi** [A]: markka-aikana valuutta ja korot pakottivat korjaukseen,
+  eikä euroalueella ole vastaavaa pakkoa. Suomessa korkoshokki oli 2022 euroalueen suurin,
+  koska uusien asuntolainojen korot nousivat 3,91 pp marraskuusta 2021 [L]. Suomen Pankissa
+  näyttö kulutusvaikutuksen voimistumisesta on rajallinen [L].
+- **Irlannin korjaus tuli fyysisestä verkkorajasta, ei poliittisesta päätöksestä:** Dublinin
+  seudun uudet datakeskukset keskeytettiin, kun verkko ei kestänyt [L, HS]. Suomessa vastaava
+  kohta on liittymäjono.
+- **Telakat** [L]: Meyer Turku työllistää noin 2 000 työntekijää ja alihankkijoineen noin 13 000.
+  Liikevaihto oli 2,1 mrd € vuonna 2025 ja oikaistu liikevoittomarginaali 5,0 %. Ala on syklinen ja
+  ulkomaisessa omistuksessa, ja osa riskistä on Finnveran kautta valtiolla.
+- **Siirtohinnat** [L]: Energiaviraston mukaan siirtohinnat ovat reaalisesti vuoden 2020 tasoa
+  alempana. Itä-Suomessa ne voivat nousta 50 % säävarmuusvelvoitteen takia, joka on kotimainen
+  päätös.
+- **Futuurit** (WEM): vain systeemihinnan sopimus (NSBY) on markkinan odotus. EPAD-sopimuksissa ei
+  ole rahoitusosapuolia. PPA-volyymit eivät näy pörssihinnassa, joten indikaattori kuvaa
+  jäännösmarkkinaa.
+
+## § 9 Ulkoisten mallien virheet (tarkistettu)
+
+- ChatGPT: kotitalouksien oikaistu tulo 2015–2023 "+12,6 %". Oikea luku on +7,1 %.
+- ChatGPT: alijäämä 2025 "9,6 mrd €". Oikea luku on 10,7 mrd € (3,8 % BKT:sta).
+- ChatGPT: tuottajamäärä väheni "yli puolella" H3-jaksolla. Puolittuminen koskee jaksoa 2008–2019,
+  ei H3-jaksoa.
+- ChatGPT:n Q-006-katselmointi löysi kaksi aitoa virhettä: saumalippu ei muuttanut tulosta, ja
+  hypoteesi oli muotoiltu kausaalisesti. Molemmat korjattiin ennen lukitusta.
+
+## § 10 Seuraavat askeleet
+
+1. Kirjaus: FDI-tuotot ulkomaisille omistajille vs Q-006:n omistusosuus (§ 3).
+2. Päätöksenteon riskiarvio (Fortum Krimin jälkeen, Hanhikivi 2014, vaihtuvakorkoinen velka)
+   aloitetaan vasta Q-005:n tuloksen jälkeen, jotta selitys ei muotoudu ennen mittausta.
+3. Tuoton allokointi omana kirjauksenaan: PPA-, Mankala- ja CfD-volyymit sekä niiden osuus
+   suomalaisesta perustuotannosta. Aineistolähde on vielä selvittämättä.
+4. Datakeskusten arvonlisä per TWh, kun TEM040-rekisteri antaa kulutuksen (Q-004 poikkeama 1).
+
+## Lähteet
+
+Ennakkokirjaukset ja tulokset: `ennakkorekisteroinnit/nkt/`, `venaja-ketju/`, `datakeskus-nkt/`,
+`palautuminen/`, `vuotokanavat/`. Tilastokeskus PxWeb (ntp 15a9, 15ae, 15af, 15ah; ssij 12gu; stu;
+ulkoy), Eurostat (nama_10_gdp, nasa_10_nf_tr, nama_10_pe, apri_ap_anouta), Luke (maitot, tuohin).
+Verkkolähteet on haettu 28.11.2026: Fortum (PPA-tiedote 9.9.2026, Loviisan investointiohjelma),
+World Nuclear News, Yle, Kaleva, Kauppalehti/Oura, CSO Ireland (ANA 2025), HS 28.11.2026
+(Irlanti), Riksrevisionen 2025 (LKAB), Notes from Poland, Polskie Radio, Euroopan komissio (SA.109707),
+Tilastokeskus (energia 2021–2023), Suomen Pankki, Finnvera, Luke, Metsäteollisuus, VM
+(EU-nettomaksu), Energiavirasto.
