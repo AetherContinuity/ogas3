@@ -187,6 +187,31 @@ jossa datakeskuksen sitoma sähkö tuottaa paikallista hyötyä kiinteistöveron
 lisäksi. Samalla perushyödyke sidotaan ulkomaisen yhtiön palvelinsalien käyttöön, eikä
 riskinjako ole julkinen.
 
+**Valtion kaksi roolia Google-hankkeessa** [L]:
+- Neuvottelut alkoivat huhtikuussa 2024 pääministeri Orpon puhelusta, kun Googlen ylin johto oli
+  ottanut yhteyttä pääministeriin. Neuvotteluja veti TEM:n alivaltiosihteeri Petri Peltonen.
+  Kesällä 2025 hallituksen ilmoittama datakeskusten sähköveron kiristys muutti neuvottelujen
+  tunnelmaa tilapäisesti. Peltosen mukaan 13 mrd € on ensimmäinen vaihe (HS 13.9.2026, ingressi).
+- Omistajaohjausministeri Strand kertoi kuulleensa investoinneista vasta valmistelun
+  loppuvaiheessa: VNK:n omistajaohjausosaston suunnalta asiaan ei liity poliittista valmistelua
+  (Demokraatti 9/2026).
+- Julkistuksessa Orpo sanoi, että sähkön riittävyydestä "on vakuutettu hyvin uskottavasti", ja
+  kertoi samalla hallituksen valmistelevan kotitalouksille sähkön hintakattoa kriisien varalle
+  (MTV 9/2026).
+- Eduskunnan tarkastusvaliokunta (TrVM 10/2026 vp) linjasi Uniper-kaupan opiksi, että valtion
+  enemmistöomisteisten yhtiöiden hallituksessa pitää aina olla valtion edustaja. Puheenjohtaja
+  Ojala-Niemelä (sd.) vetosi tähän Google-sopimuksen osalta (Uusi Suomi 9/2026). Fortumin
+  hallitukseen valittiin 2026 riippumattomia jäseniä.
+
+[A]: Valtio neuvotteli noin 2,5 vuotta investoinnin isäntänä, mutta omistajana se ei osallistunut
+valmisteluun. Juuri omistajana valtio olisi päättänyt Loviisan tuotannon kohdentamisesta.
+Sisäpiirisäännöt ovat erottelulle pätevä peruste. Seurauksena kuitenkin kukaan ei edustanut
+enemmistöomistajaa tuoton jaossa: PPA:sta päätti Fortumin hallitus tuottovaatimuksensa
+perusteella, ja valtio esiintyi julkistuksessa sopimuksen puolesta. Hintariski jää kotitalouksille
+ja valtiolle, siitä kertoo hintakatto, ja tuotto on sidottu ostajalle 22 vuodeksi.
+Avoinna: oliko Loviisa osa TEM:n neuvottelupakettia, ja kuka sen toi mukaan. Saatavilla on vain
+HS:n jutun ingressi.
+
 **Seuranta:** Q-007 (`ennakkorekisteroinnit/fortum-allokointi/`).
 
 ### 6.2 Puola ja Suomi
@@ -290,6 +315,7 @@ Ennakkokirjaukset ja tulokset: `ennakkorekisteroinnit/nkt/`, `venaja-ketju/`, `d
 ulkoy), Eurostat (nama_10_gdp, nasa_10_nf_tr, nama_10_pe, apri_ap_anouta), Luke (maitot, tuohin).
 Verkkolähteet on haettu 28.11.2026: Fortum (PPA-tiedote 9.9.2026, Loviisan investointiohjelma),
 World Nuclear News, Yle, Kaleva, Kauppalehti/Oura, CSO Ireland (ANA 2025), HS 28.11.2026
-(Irlanti), Riksrevisionen 2025 (LKAB), Notes from Poland, Polskie Radio, Euroopan komissio (SA.109707),
+(Irlanti), HS 13.9.2026 (Sajari, Google-neuvottelut), Demokraatti, MTV ja Uusi Suomi 9/2026,
+TrVM 10/2026 vp, Riksrevisionen 2025 (LKAB), Notes from Poland, Polskie Radio, Euroopan komissio (SA.109707),
 Tilastokeskus (energia 2021–2023), Suomen Pankki, Finnvera, Luke, Metsäteollisuus, VM
 (EU-nettomaksu), Energiavirasto.
