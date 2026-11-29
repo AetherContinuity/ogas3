@@ -1,0 +1,50 @@
+name: wem-tallenne
+
+# WEM:n mittarit vuorokausittain talvelta 2026–2027 (tools/wem_tallenne.py).
+# Fyysiset lopputulokset ovat erikseen: wem-lopputulos (WEM-L1, lukittu 27.11.2026).
+# Ajastus päivittäin klo 07.23 Suomen aikaa (eilinen vuorokausi). Käsiajossa
+# voi antaa välin (backfill), esim. 2026-11-01 – 2026-11-29.
+# Data: Fingrid Open Data (CC BY 4.0). Vain koosteet; raakadataa ei tulosteta.
+
+on:
+  schedule:
+    - cron: "23 5 * 10,11,12,1,2,3,4 *"
+  workflow_dispatch:
+    inputs:
+      alku:
+        description: "Ensimmäinen vuorokausi (YYYY-MM-DD), tyhjä = eilinen"
+        default: ""
+      loppu:
+        description: "Viimeinen vuorokausi (YYYY-MM-DD), tyhjä = eilinen"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  tallenna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Laske
+        env:
+          ALKU: ${{ inputs.alku }}
+          LOPPU: ${{ inputs.loppu }}
+        run: |
+          if [ -n "$ALKU" ] && [ -n "$LOPPU" ]; then
+            python3 tools/wem_tallenne.py "$ALKU" "$LOPPU"
+          else
+            python3 tools/wem_tallenne.py
+          fi
+      - name: Commit
+        run: |
+          git config user.name  "ogas3-wem-tallenne"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/wem-tallenne/talvi-2026-2027.json
+          git commit -m "wem-tallenne: $(date -u +%Y-%m-%d)" || { echo "ei muutoksia"; exit 0; }
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
