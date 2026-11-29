@@ -1,0 +1,99 @@
+{
+ "ajettu": "2026-11-29T15:29:22+00:00",
+ "tilat": {
+  "FG-244": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "FG-373": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "FG-342": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "FG-124": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "FG-75": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "FG-188": {
+   "tila": "AUKKO",
+   "syyt": [
+    "2 aukkoa ikkunassa"
+   ]
+  },
+  "FG-191": {
+   "tila": "AUKKO",
+   "syyt": [
+    "2 aukkoa ikkunassa"
+   ]
+  },
+  "FG-201": {
+   "tila": "AUKKO",
+   "syyt": [
+    "2 aukkoa ikkunassa"
+   ]
+  },
+  "FG-202": {
+   "tila": "AUKKO",
+   "syyt": [
+    "2 aukkoa ikkunassa"
+   ]
+  },
+  "FG-371": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "FG-398": {
+   "tila": "AUKKO",
+   "syyt": [
+    "2 aukkoa ikkunassa"
+   ]
+  },
+  "FG-399": {
+   "tila": "AUKKO",
+   "syyt": [
+    "2 aukkoa ikkunassa"
+   ]
+  },
+  "FG-RAJAPINTA": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "TM-2025-2026": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "WEM-L1-REK": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "WEM-L1-VERTAILU": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "T1-SPEC": {
+   "tila": "OK",
+   "syyt": []
+  },
+  "TM-2026-2027": {
+   "tila": "OK",
+   "syyt": [
+    "ei kaudella"
+   ]
+  },
+  "WEM-L1-DATA": {
+   "tila": "OK",
+   "syyt": []
+  }
+ },
+ "ei_viela": [
+  "Ristiintarkistus kahden lähteen välillä (esim. Fingrid DS 124 vs ENTSO-E toteutunut kuorma) puuttuu: ENTSO-E-proxyn kuormareittiä ei ole vielä tarkistettu.",
+  "Datakeskusten ja PtX-elektrolyysin kuormalle ei ole löydetty omaa julkista sarjaa; ne sisältyvät kokonaiskulutukseen (DS 124)."
+ ]
+}
