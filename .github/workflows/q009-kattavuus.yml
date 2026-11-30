@@ -1,6 +1,6 @@
 name: q009-kattavuus
 
-# Q-009 kattavuuskoe ennen lukitusta: eduskunnan avoimen datan taulut ja vuosikattavuus.
+# Q-009 kattavuuskoe ennen lukitusta: ParlamenttiSampo (SPARQL), puheiden vuosikattavuus.
 # Ei hae sisältöfraaseja. Ajetaan pushista luonnoshaaraan.
 on:
   workflow_dispatch:

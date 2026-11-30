@@ -1,96 +1,74 @@
 """Q-009 kattavuuskoe ENNEN ennakkokirjauksen lukitusta.
 
-Selvittää eduskunnan avoimen datan rakenteen: mitkä taulut ovat olemassa, montako riviä
-niissä on ja miltä vuosilta täysistuntojen pöytäkirjoja ja puheenvuoroja on saatavilla.
-EI hae eikä laske mitään sisältöfraaseja (sokkous tulokselle säilyy).
+Lähde: ParlamenttiSampo (Aalto/SeCo), SPARQL https://ldf.fi/semparl/sparql.
+Selvittää vain rakenteen: puheluokan, sen ominaisuudet ja puheiden määrän vuosittain.
+EI hae eikä laske sisältöfraaseja (sokkous tulokselle säilyy).
 
 Vain vakiokirjasto. Tuotos: data/q009/kattavuus.json + kattavuus.txt
 """
 import json
 import os
-import re
 import sys
 import urllib.parse
 import urllib.request
-from collections import Counter
 
-API = "https://avoindata.eduskunta.fi/api/v1"
+EP = "https://ldf.fi/semparl/sparql"
 UA = "Mozilla/5.0 (ogas3 q009_kattavuus)"
 OUT = "data/q009"
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.loads(r.read().decode("utf-8"))
+def q(sparql, timeout=180):
+    data = urllib.parse.urlencode({"query": sparql}).encode()
+    req = urllib.request.Request(EP, data=data, headers={
+        "User-Agent": UA, "Accept": "application/sparql-results+json",
+        "Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        j = json.loads(r.read().decode("utf-8"))
+    return [{k: v["value"] for k, v in b.items()} for b in j["results"]["bindings"]]
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    tulos = {"api": API, "taulut": {}, "huomiot": []}
-    lines = []
+    res, lines = {}, []
+
+    def log(s):
+        lines.append(s)
+        print(s, flush=True)
+
     try:
-        taulut = get(f"{API}/tables/")
+        cls = q("SELECT ?c (COUNT(?s) AS ?n) WHERE { ?s a ?c } GROUP BY ?c ORDER BY DESC(?n) LIMIT 30")
+        res["luokat"] = cls
+        log("luokat: " + "; ".join(f"{r['c']}={r['n']}" for r in cls))
     except Exception as e:  # noqa: BLE001
-        lines.append(f"VIRHE taululistassa: {e}")
-        taulut = []
-    lines.append(f"taulut: {taulut}")
-    for t in taulut if isinstance(taulut, list) else []:
-        try:
-            c = get(f"{API}/tables/{t}/rows?page=0&perPage=1")
-            cols = c.get("columnNames")
-            n = c.get("rowCount")
-            tulos["taulut"][t] = {"sarakkeet": cols, "rivit": n}
-            lines.append(f"{t}: rivit={n} sarakkeet={cols}")
-        except Exception as e:  # noqa: BLE001
-            lines.append(f"{t}: VIRHE {e}")
+        log(f"VIRHE luokat: {e}")
+        cls = []
 
-    # Puheenvuoro- ja istuntotaulujen vuosijakauma (metatieto, ei sisältöä)
-    for t, meta in tulos["taulut"].items():
-        cols = meta.get("sarakkeet") or []
-        if not re.search(r"Puheenvuoro|Istunto|VaskiData", t):
-            continue
-        pvm_cols = [c for c in cols if re.search(r"(pvm|Pvm|Date|date|Aika|aika|Vuosi|vuosi|Created|Imported)", c)]
-        lines.append(f"\n{t}: aikasarakkeet {pvm_cols}")
-        if not pvm_cols or (meta.get("rivit") or 0) == 0:
-            continue
-        # otos: sivuja tasaisesti läpi rivimäärästä, 100 riviä/sivu, enintään 60 sivua
-        n = meta["rivit"]
-        per = 100
-        sivuja = max(1, n // per)
-        askel = max(1, sivuja // 60)
-        vuodet = Counter()
-        tyypit = Counter()
-        for p in range(0, sivuja + 1, askel):
-            try:
-                c = get(f"{API}/tables/{t}/rows?page={p}&perPage={per}")
-            except Exception as e:  # noqa: BLE001
-                lines.append(f"  sivu {p}: VIRHE {e}")
-                continue
-            cn = c.get("columnNames") or cols
-            for row in c.get("rowData", []):
-                d = dict(zip(cn, row))
-                for pc in pvm_cols:
-                    v = str(d.get(pc) or "")
-                    m = re.search(r"(19|20)\d\d", v)
-                    if m:
-                        vuodet[m.group(0)] += 1
-                        break
-                if t == "VaskiData":
-                    x = str(d.get("XmlData") or d.get("XmlDataFi") or "")[:3000]
-                    m = re.search(r'AsiakirjatyyppiNimi[^>]*>([^<]{2,60})<', x) or re.search(r'<(?:\w+:)?AsiakirjatyyppiKoodi[^>]*>([^<]{1,20})<', x)
-                    if m:
-                        tyypit[m.group(1).strip()] += 1
-        meta["vuosijakauma_otos"] = dict(sorted(vuodet.items()))
-        meta["otos_sivuaskel"] = askel
-        lines.append(f"  vuosijakauma (otos, joka {askel}. sivu): {dict(sorted(vuodet.items()))}")
-        if tyypit:
-            meta["asiakirjatyypit_otos"] = dict(tyypit.most_common(25))
-            lines.append(f"  asiakirjatyypit (otos): {dict(tyypit.most_common(25))}")
+    speech = next((r["c"] for r in cls if r["c"].lower().endswith("speech")), None)
+    res["puheluokka"] = speech
+    log(f"puheluokka: {speech}")
+    if not speech:
+        json.dump(res, open(f"{OUT}/kattavuus.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        open(f"{OUT}/kattavuus.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        return 1
 
-    json.dump(tulos, open(f"{OUT}/kattavuus.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # Ominaisuudet yhdestä esimerkkipuheesta (arvot katkaistu, sisältö ei tulostu)
+    props = q(f"SELECT ?p (SAMPLE(DATATYPE(?o)) AS ?dt) (SAMPLE(STRLEN(STR(?o))) AS ?len) WHERE {{ "
+              f"{{ SELECT ?s WHERE {{ ?s a <{speech}> }} LIMIT 1 }} ?s ?p ?o }} GROUP BY ?p")
+    res["ominaisuudet"] = props
+    log("ominaisuudet: " + "; ".join(f"{r['p']} [{r.get('dt','')}] len={r.get('len','')}" for r in props))
+
+    # Päivämääräominaisuus: xsd:date / dateTime
+    datep = next((r["p"] for r in props if r.get("dt", "").endswith(("#date", "#dateTime"))), None)
+    res["paivamaaraominaisuus"] = datep
+    log(f"päivämääräominaisuus: {datep}")
+    if datep:
+        per = q(f"SELECT ?y (COUNT(?s) AS ?n) WHERE {{ ?s a <{speech}> ; <{datep}> ?d . "
+                f"BIND(YEAR(?d) AS ?y) FILTER(?y >= 1995) }} GROUP BY ?y ORDER BY ?y", timeout=300)
+        res["puheet_vuosittain"] = {r["y"]: int(r["n"]) for r in per}
+        log("puheet vuosittain (1995–): " + json.dumps(res["puheet_vuosittain"]))
+
+    json.dump(res, open(f"{OUT}/kattavuus.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     open(f"{OUT}/kattavuus.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
-    print("\n".join(lines))
     return 0
 
 
