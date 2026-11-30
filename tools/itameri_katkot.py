@@ -12,7 +12,7 @@ Tuotos data/itameri/katkot-2025-2027.json:
   tuotanto_poissa_suunnittelematon_mw[alue]  sama vain A54-katkoista
   siirto_kaytettavissa_mw["A>B"]  pienin ilmoitettu jäljellä oleva kapasiteetti
                             suuntaan A→B; null = ei ilmoitettua rajoitusta
-  tapahtumat                tiivis lista katkoista (uusin revisio)
+  tapahtumat                tiivis lista katkoista (uusin revisio; ei PL-tuotantoa)
 
 Yksiköt >= 100 MW (A80). Ei analyysia. Inkrementaalisuus: koko jakso haetaan
 joka kerta uudelleen, koska katkojen revisiot muuttavat menneitäkin aikoja.
@@ -33,6 +33,9 @@ RAJAT = [("SE1", "FI"), ("FI", "SE3"), ("FI", "EE"), ("EE", "LV"), ("LV", "LT"),
          ("LT", "SE4"), ("LT", "PL"), ("SE2", "SE3"), ("SE3", "SE4"), ("SE4", "PL"),
          ("FI", "NO4")]
 UA = "Mozilla/5.0 (ogas3 itameri_katkot; research)"
+# Puolan A80-ilmoituksia on ~12 000 / 14 kk (päivittäiset ilmoitukset); ne ovat
+# tuntisarjassa mutta eivät tapahtumalistassa, jotta tiedosto pysyy kohtuullisena.
+TAPAHTUMAT_POIS = {"PL"}
 
 
 def hae(polku, params, yritykset=4):
@@ -170,19 +173,21 @@ def main():
 
     tapahtumat = []
     for z, o in tuotanto_l:
+        if z in TAPAHTUMAT_POIS:
+            continue
         u = o.get("production_unit") or {}
         tapahtumat.append({"laji": "tuotanto", "alue": z, "yksikko": u.get("unit_name"),
                            "laitos": u.get("name"), "tyyppi": u.get("psr_type"),
                            "nimellis_mw": u.get("nominal_mw"), "alku": o.get("start"),
                            "loppu": o.get("end"), "suunniteltu": o.get("planned"),
-                           "jaljella_mw": [s.get("available_mw") for s in o.get("available", [])][:12],
+                           "jaljella_mw": [s.get("available_mw") for s in o.get("available", [])][:3],
                            "revisio": o.get("revision"), "mrid": o.get("document_mrid")})
     for lab, o in siirto_l:
         tapahtumat.append({"laji": "siirto", "suunta": lab,
                            "kohteet": [x.get("name") for x in o.get("assets", [])][:6],
                            "alku": o.get("start"), "loppu": o.get("end"),
                            "suunniteltu": o.get("planned"),
-                           "jaljella_mw": [s.get("available_mw") for s in o.get("available", [])][:12],
+                           "jaljella_mw": [s.get("available_mw") for s in o.get("available", [])][:3],
                            "revisio": o.get("revision"), "mrid": o.get("document_mrid")})
     tapahtumat.sort(key=lambda e: (e["alku"] or "", e.get("alue") or e.get("suunta") or ""))
 
@@ -193,9 +198,9 @@ def main():
         "paivitetty": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "puutteet": puutteet,
         "tunnit": tunnit,
-        "tuotanto_poissa_mw": {z: [round(v, 1) for v in poissa[z]] for z in ALUEET},
-        "tuotanto_poissa_suunnittelematon_mw": {z: [round(v, 1) for v in poissa_a54[z]] for z in ALUEET},
-        "siirto_kaytettavissa_mw": dict(sorted(kap.items())),
+        "tuotanto_poissa_mw": {z: [round(v) for v in poissa[z]] for z in ALUEET},
+        "tuotanto_poissa_suunnittelematon_mw": {z: [round(v) for v in poissa_a54[z]] for z in ALUEET},
+        "siirto_kaytettavissa_mw": {k: [None if v is None else round(v) for v in vs] for k, vs in sorted(kap.items())},
         "tapahtumat": tapahtumat,
     }
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
