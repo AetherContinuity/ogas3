@@ -1,0 +1,33 @@
+name: vm-pilviselvitys
+
+# Kertahaku: VM:n pilvipalveluselvitys (11/2026) julkaisuarkistosta, CN-004 v0.4 [—]-lukujen tarkistus.
+# Ajetaan pushista omaan haaraan; ei vaadi yhdistämistä. Committaa vain metatiedot ja otteet.
+on:
+  workflow_dispatch:
+  push:
+    branches: [vm-pilviselvitys]
+    paths: [tools/vm_pilviselvitys.py, .github/workflows/vm-pilviselvitys.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
+      - run: python3 tools/vm_pilviselvitys.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "ogas3-vm-pilviselvitys"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/vm-pilviselvitys/
+          git commit -m "vm-pilviselvitys: poiminta" || echo "ei muutoksia"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
