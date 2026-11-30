@@ -1,0 +1,581 @@
+TEHTÄVÄ: toinen katselmointikierros ACI:n ennakkorekisteröinnin luonnokselle Q-010 v2.
+
+Tausta: katselmoit v1:n 30.11.2026 (sinä, Kimi K3.1 Pro). Löydöksesi 1–12 käsiteltiin, ja v2 on kirjoitettu niiden ja ChatGPT:n kommenttien perusteella. Keskeiset muutokset: väite kavennettu välimittarien luokitteluun; CN-004 vain tulkintakehys; ei yhteistä onnistumisluokkaa; kaikki säännöt yksipuolisia (tuettu / ei tuettu / ei arvioitavissa); mittausvuodet 2027–2030 kaikille; M4-energian ankkuri Venäjän 2021 osuus ilman kerrointa; Venäjä-paluu järjestyssääntönä; M3 ja M4-aseet kuvailevia; Eurostat-rakenteen validointi, osittaiset kuukaudet, None ≠ 0 ≠ False; _korjaukset; syötteiden SHA-256; 29 testiä. WDI:n EUU tarkistettiin 27 jäsenmaan summaksi (2015–2025 täsmää). SIPRI 58 % tarkistettiin primaarilähteestä (sama osuus 2016–20).
+
+Sinulla ei ole verkkoa eikä repoa. Alla: ennakkorekisteröinti [Q n], koodi [P n], käsisyötteet [K n], testiajon tuloste [T]. Saat ehdottaa muutoksia, koska luonnos ei ole lukittu, mutta perustele ne muuten kuin sillä, mihin suuntaan ne kääntäisivät tuloksen.
+
+ARVIOI vakavuusjärjestyksessä, numeroituina löydöksinä, viitaten rivitunnisteisiin:
+1. Korjasiko v2 v1-löydöksesi 1, 2, 4, 9, 10 ja 12? Mitkä jäivät auki?
+2. Toteuttaako [P] täsmälleen [Q]:n päätössäännöt? Etsi jäljellä olevat ristiriidat ja reunatapaukset (esim. tasapelit max-valinnassa, Venäjä-paluun ja osittaisen datan järjestys, kasisyotteet()-funktion kopiointi, M1:n ja M2:n tyyppivirheet jos arvo on merkkijono).
+3. Onko jokin v2:n sääntö edelleen sellainen, että se on lähtötason perusteella käytännössä jo päätetty tai mahdoton täyttää?
+4. Ovatko testit [T] riittävät lukitukseen? Mitä puuttuu?
+5. Uudet ongelmat, joita v2 toi.
+
+Lopuksi: lukitsisitko v2:n? Kyllä / ei / kyllä tietyin korjauksin (luettele).
+
+=== [Q] q010.md (v2) ===
+[Q 1] # Q-010 — Strategisten energia- ja puolustusvirtojen välimittarien luokittelu 2027–2030
+[Q 2] 
+[Q 3] **Tila:** LUONNOS v2. Lukittuu, kun tiedosto yhdistetään `main`-haaraan. Lukitushetki on yhdistämiscommitin
+[Q 4] aikaleima. Lukituksen jälkeen tätä tiedostoa eikä `q010.py`:tä muuteta. Korjaukset tehdään tiedostoihin
+[Q 5] `poikkeama_N.md` (+ `q010_poikkeama_N.py`), ja ne kirjataan ennen tulosta, jota ne koskevat.
+[Q 6] 
+[Q 7] **Rekisteröijä:** Marko Ruotsalainen · **Luonnos:** 30.11.2026 · **Kuvaileva lähtötaso:**
+[Q 8] `data/rahavirrat/kirja.md` · **Katselmoinnit:** Kimi K3.1 Pro (`katselmoinnit/q010-vastaus-2026-11-30.md`)
+[Q 9] ja ChatGPT (30.11.2026, keskustelussa)
+[Q 10] 
+[Q 11] ## Mitä Q-010 mittaa — ja mitä ei
+[Q 12] 
+[Q 13] > Q-010 ei mittaa suoraan strategisen riippuvuuden palautumisaikaa, vaihtokustannusta eikä
+[Q 14] > exit-mahdollisuutta. Se luokittelee ennalta määriteltyjä kauppa-, hankinta- ja kapasiteettivirtoja.
+[Q 15] > Tuloksia ei tulkita osoitukseksi korjauskyvyn onnistumisesta tai epäonnistumisesta.
+[Q 16] 
+[Q 17] ACI:n CN-004 §10 (vapaa paikka, neljä lukkoa, H-CN004-V) on tulkintakehys. Q-010 ei testaa sitä. Kehikon
+[Q 18] hypoteesin testi vaatisi palautusajan mittaamisen lukkotyypeittäin, eikä tämä asetelma tee sitä.
+[Q 19] 
+[Q 20] Kysymys: mihin neljästä ennalta nimetystä mekanismista havainnot vuosina 2027–2030 sopivat?
+[Q 21] 
+[Q 22] - **M1 Jäsenmaiden hankinnat jäävät kansallisiksi.**
+[Q 23] - **M2 Menot kasvavat, EU pysyy suurten asejärjestelmien nettotuojana.**
+[Q 24] - **M3 Suunnitteluoikeus (design authority) jää kolmannen maan lupien alle.** Kuvaileva.
+[Q 25] - **M4 Energiariippuvuus siirtyy yhdeltä toimittajalta toiselle.** Aseiden osalta kuvaileva.
+[Q 26] 
+[Q 27] Mekanismit voivat esiintyä samanaikaisesti. Mekanismijako on ulkoisen katselmoinnin (ChatGPT) ehdotus.
+[Q 28] Mittarit ja säännöt ovat tämän kirjauksen.
+[Q 29] 
+[Q 30] ## Luokat
+[Q 31] 
+[Q 32] Kaikki päätössäännöt ovat **yksipuolisia**, ja niillä on kolme mahdollista tilaa:
+[Q 33] 
+[Q 34] - **tuettu:** ennalta määritelty ehto täyttyy;
+[Q 35] - **ei tuettu:** data on kattava, mutta ehto ei täyty. Tämä ei osoita vastakkaista väitettä;
+[Q 36] - **ei arvioitavissa:** jokin vaadittu vuosi tai mittarin osa puuttuu.
+[Q 37] 
+[Q 38] Puuttuva tieto ei ole nolla eikä "ei". Q-010 ei tuota yhteistä onnistumis- tai epäonnistumisluokkaa.
+[Q 39] 
+[Q 40] ## Mitä on jo nähty — kirjattava
+[Q 41] 
+[Q 42] Kerros 1 (`data/rahavirrat/`, 30.11.2026) kattaa lähtötason vuoteen 2025 ja energiatuonnin tammi–syyskuun
+[Q 43] 2026:
+[Q 44] 
+[Q 45] - **Energia (Eurostat SITC 3):** Venäjän osuus EU:n ulkopuolisesta energiatuonnista oli 26,6 % (2021) ja
+[Q 46]   4,2 % (2025). Suurin toimittaja vuodesta 2023 on USA: 15,7 / 16,4 / 17,0 % (2023–2025) ja 19,6 %
+[Q 47]   tammi–syyskuussa 2026.
+[Q 48] - **Aseet (SIPRI TIV, WDI):** EU27:n netto oli +3 846 … +5 674 vuosina 2015–2021, +1 759 vuonna 2024 ja
+[Q 49]   −621 vuonna 2025.
+[Q 50] - **Julkaistut luvut:** EDA:n yhteishankintaosuus 24 % (2025) ja vertailuarvo 35 % (asetettu 2007).
+[Q 51]   SIPRIn mukaan USA:n osuus eurooppalaisten Nato-maiden tuonnista oli 58 % jaksolla 2021–25, sama kuin 2016–20; USA:n toimitusten volyymi kasvoi 142 %.
+[Q 52] - **Luonnoksen v1 rajat** (kerroin 0,75, kumoamisrajat 15 % ja min(2015–2021)) poistettiin
+[Q 53]   katselmoinnissa, koska niille ei ollut ulkoista perustetta. Jäljelle jäivät vain rajat, jotka ovat
+[Q 54]   instituution oma luku (35 %) tai historiallinen havainto sellaisenaan (Venäjän 2021 osuus).
+[Q 55] 
+[Q 56] ## Mittausjakso ja aikataulu
+[Q 57] 
+[Q 58] - **Mittausvuodet 2027–2030 kaikille mekanismeille.** Vuodet 2026 ja aiemmat ovat lähtötasoa.
+[Q 59] - **Vuosiseuranta** (`q010.py seuranta`) maaliskuussa 2028, 2029 ja 2030. Se on kuvaileva eikä luokittele.
+[Q 60] - **Loppuarvio** (`q010.py arvio`) aikaisintaan 30.9.2031.
+[Q 61] - **Datavintage:** loppuarvio lasketaan arviohetken tiedostoista, myös ankkurivuosi 2021. Tulokseen
+[Q 62]   tallennetaan jokaisen syötetiedoston SHA-256-tiiviste. Käsisyötteet ovat kiinteitä julkaistuja lukuja;
+[Q 63]   niiden korjaukset kirjataan kenttään `_korjaukset`, jonka koodi soveltaa myöhäisin ensin. Alkuperäinen
+[Q 64]   arvo säilyy tulosteessa.
+[Q 65] 
+[Q 66] ## Päätössäännöt
+[Q 67] 
+[Q 68] | | Mittari | Lähde | Tuettu | Ei arvioitavissa |
+[Q 69] |---|---|---|---|---|
+[Q 70] | **M1** | EDA:n yhteishankintaosuus laitehankinnoista, 2027–2030 | EDA Defence Data (käsin) | < 35 % jokaisena neljänä vuonna | yksikin vuosi puuttuu |
+[Q 71] | **M2** | EU27:n TIV-netto (vienti − tuonti), keskiarvo 2027–2030; EDA:n kokonaismenot 2029 vs 2025, nimellisinä euroina | WDI MS.MIL.XPRT/MPRT.KD; EDA (käsin) | netto ≤ 0 **ja** menot 2029 > 2025 | TIV-vuosi tai EDA 2025/2029 puuttuu |
+[Q 72] | **M4 energia** | Suurimman muun kuin venäläisen toimittajan osuus EU:n ulkopuolisesta energiatuonnista, keskiarvo 2027–2030 | Eurostat ext_st_eu27_2020sitc, SITC 3, IMP, TRD_VAL; 36 yksittäistä maata (`MAAT`) | ≥ Venäjän osuus 2021 (lähtötasossa 26,6 %) | 2021 tai mittausvuosi vajaa, Venäjän 2021 osuus puuttuu tai jonkin maan kuukausidata osittainen |
+[Q 73] 
+[Q 74] Muissa tapauksissa tila on **ei tuettu**.
+[Q 75] 
+[Q 76] **Venäjä-paluu** (M4 energia): jos Venäjä on suurin yksittäinen toimittaja yhtenäkin mittausvuonna, tila
+[Q 77] on "Venäjä-paluu" ja se ohittaa muun luokittelun. Sääntö perustuu järjestykseen, ei uuteen
+[Q 78] prosenttirajaan.
+[Q 79] 
+[Q 80] **M3 (kuvaileva):** kirjataan EDIP-rahoituspäätökset, joissa design authority -ehto on täytetty art. 12(4)
+[Q 81] -sitoumuksella (täysi autonomia 31.12.2033 mennessä). Jokaisesta tallennetaan toimi, vuosi, ammus- tai
+[Q 82] ohjusluokka ja lähde. Jos päätöksiä ei julkaista, tila on "ei julkaistu".
+[Q 83] 
+[Q 84] **M4 aseet (kuvaileva):** SIPRIn julkaisema USA:n osuus eurooppalaisten Nato-maiden tuonnista (jakso
+[Q 85] 2026–30, julkaisu 3/2031) raportoidaan rinnakkain M2:n EU27-netton kanssa. Niitä ei yhdistetä, koska
+[Q 86] populaatiot eroavat.
+[Q 87] 
+[Q 88] Perustelut:
+[Q 89] 
+[Q 90] - **M1, 35 %:** EDA:n oma vertailuarvo. Mittari sisältää myös hankinnat kolmansien maiden kanssa.
+[Q 91]   Siksi tuki on konservatiivinen (EU:n sisäinen osuus on enintään yhtä suuri), mutta mittari ei pysty
+[Q 92]   osoittamaan mekanismin puuttumista, ja sääntö on tästä syystä yksipuolinen.
+[Q 93] - **M2:** TIV-netto on volyymi, ei kapasiteetti. "Tuettu" tarkoittaa vain, että EU pysyi
+[Q 94]   nettotuojana menojen kasvaessa. Syy voi olla myös tuotannon viive. EU27-aggregaatin netto on EU:n
+[Q 95]   ulkopuolinen netto: WDI:n `EUU` on nykyisten 27 jäsenmaan arvojen summa (tarkistettu 30.11.2026, vuodet
+[Q 96]   2015–2025 täsmäävät tarkasti tuonnissa ja viennissä), joten jäsenmaiden välinen kauppa kumoutuu.
+[Q 97]   Jäsenmaa ilman WDI-arvoa ei ole summassa; WDI ei erottele nollaa ja puuttuvaa [—].
+[Q 98] - **M4 energia:** suurimmaksi toimittajaksi lasketaan vain Eurostatin datasetin yksittäiset maat, ja sama
+[Q 99]   populaatio ja nimittäjä (`EXT_EU27_2020`) on käytössä kaikkina vuosina. Datasetistä puuttuvat
+[Q 100]   esimerkiksi Qatar, Irak ja Azerbaidžan. Niiden osuutta ei ole tarkistettu [—]. Ankkurina on Venäjän
+[Q 101]   vuoden 2021 osuus, ei kerrointa: tuki tarkoittaa, että uusi toimittaja on yhtä hallitseva kuin Venäjä oli.
+[Q 102] 
+[Q 103] ## Mitä tulos tarkoittaa — ja mitä ei
+[Q 104] 
+[Q 105] - **"Tuettu"** tarkoittaa, että havainnot sopivat mekanismiin. Se ei osoita syytä eikä pysyvyyttä.
+[Q 106] - **"Ei tuettu"** ei osoita, että mekanismi puuttuu.
+[Q 107] - **Q-010 ei tuota väitettä "korjaus onnistui" tai "korjaus epäonnistui".**
+[Q 108] - **Rahavirran maa ei ole hyödyn saaja.** Omistajuus (osingot, voitot, verot) on erillinen kuvaileva
+[Q 109]   kerros (työnimi Q-010-O), eikä sitä yhdistetä näihin mittareihin.
+[Q 110] - **Ukrainaa koskevat virrat** (Ukraina-laina, PURL) kirjataan käsisyötteisiin ja raportoidaan
+[Q 111]   seurannassa kuvailevasti.
+[Q 112] 
+[Q 113] ## Ajo ja testit
+[Q 114] 
+[Q 115] - `q010.py testi`: 29 testiä. Ne kattavat jokaisen säännön kaikki tilat sekä puutteelliset ja rikkinäiset
+[Q 116]   syötteet: vuoden 2021 puuttuminen, Venäjän 2021 tiedon puuttuminen, osittaiset kuukaudet, puuttuva
+[Q 117]   mittausvuosi, Eurostatin rakennevirhe, puuttuva EDA 2029 (ei tulkita "ei kasvanut"), Venäjä-paluu,
+[Q 118]   `_korjaukset`-kentän soveltaminen ja `laske()`-funktion toiminta tyhjällä datalla.
+[Q 119] - Data: `tools/rahavirrat.py` (workflow `rahavirrat`). Käsisyötteet ovat tiedostossa
+[Q 120]   `data/q010/kasisyotteet.json`, ja jokaisella arvolla on lähde ja kirjauspäivä.
+[Q 121] - Tulokset: `ennakkorekisteroinnit/korjauskyky/tulokset/`.
+
+=== [P] q010.py (v2) ===
+[P 1] """Q-010 mittauskoodi. Lukittuu yhdistettäessä yhdessä q010.md:n kanssa.
+[P 2] 
+[P 3] Käyttö:
+[P 4]   python3 ennakkorekisteroinnit/korjauskyky/q010.py arvio      # loppuarvio (aikaisintaan 30.9.2031)
+[P 5]   python3 ennakkorekisteroinnit/korjauskyky/q010.py seuranta   # kuvaileva vuosiseuranta, ei luokituksia
+[P 6]   python3 ennakkorekisteroinnit/korjauskyky/q010.py testi       # synteettiset ja puutteellisten syötteiden testit
+[P 7] 
+[P 8] Syötteet (dataa, eivät lukittuja):
+[P 9]   data/rahavirrat/eurostat_sitc3_kaikki.json   Eurostat ext_st_eu27_2020sitc, SITC3, IMP, TRD_VAL, kuukausittain
+[P 10]   data/rahavirrat/wdi_MS.MIL.MPRT.KD.json      SIPRI TIV tuonti (Maailmanpankki WDI)
+[P 11]   data/rahavirrat/wdi_MS.MIL.XPRT.KD.json      SIPRI TIV vienti (Maailmanpankki WDI)
+[P 12]   data/q010/kasisyotteet.json                  käsin kirjatut arvot lähteineen; korjaukset kentässä _korjaukset
+[P 13] 
+[P 14] Luokat: "tuettu" | "ei tuettu" | "ei arvioitavissa". Kaikki säännöt ovat yksipuolisia: "ei tuettu" ei
+[P 15] tarkoita vastakkaisen väitteen osoittamista. Puuttuva tieto on None, ei 0 eikä False.
+[P 16] 
+[P 17] Vain vakiokirjasto.
+[P 18] """
+[P 19] import hashlib
+[P 20] import json
+[P 21] import os
+[P 22] import sys
+[P 23] 
+[P 24] RAHA = "data/rahavirrat"
+[P 25] KASI = "data/q010/kasisyotteet.json"
+[P 26] OUT = "ennakkorekisteroinnit/korjauskyky/tulokset"
+[P 27] 
+[P 28] TUETTU, EI_TUETTU, EI_ARV = "tuettu", "ei tuettu", "ei arvioitavissa"
+[P 29] 
+[P 30] # Eurostat-datasetin yksittäiset maat (aggregaatit pois). Kiinteä populaatio kaikille vuosille.
+[P 31] MAAT = ["NO", "CH", "UK", "TR", "UA", "RU", "DZ", "EG", "LY", "MA", "TN", "ZA", "NG", "CA", "US", "MX", "AR",
+[P 32]         "BR", "CL", "KZ", "CN_X_HK", "HK", "JP", "KR", "TW", "IN", "IR", "ID", "MY", "SG", "TH", "VN", "IL",
+[P 33]         "SA", "AE", "AU"]
+[P 34] KOKO = "EXT_EU27_2020"
+[P 35] ODOTETUT = {"freq": "M", "stk_flow": "IMP", "indic_et": "TRD_VAL", "sitc06": "SITC3", "geo": "EU27_2020"}
+[P 36] MITTAUS = [2027, 2028, 2029, 2030]
+[P 37] ANKKURIVUOSI = 2021
+[P 38] 
+[P 39] 
+[P 40] # ---------- käsisyötteet ----------
+[P 41] 
+[P 42] def kasisyotteet(raaka):
+[P 43]     """Palauttaa käsisyötteet, joihin _korjaukset on sovellettu (myöhäisin kirjaus voittaa).
+[P 44] 
+[P 45]     Korjausrivi: {"kentta": ..., "avain": ..., "arvo": ..., "lahde": ..., "kirjattu": "YYYY-MM-DD"}.
+[P 46]     Alkuperäinen arvo säilyy tulosteessa kentässä "_alkuperainen".
+[P 47]     """
+[P 48]     k = {kk: (dict(v) if isinstance(v, dict) else v) for kk, v in raaka.items()}
+[P 49]     for kor in sorted(raaka.get("_korjaukset", []), key=lambda x: x.get("kirjattu", "")):
+[P 50]         kentta, avain = kor["kentta"], str(kor["avain"])
+[P 51]         vanha = k.setdefault(kentta, {}).get(avain)
+[P 52]         k[kentta][avain] = {"arvo": kor["arvo"], "lahde": kor.get("lahde"), "kirjattu": kor.get("kirjattu"),
+[P 53]                             "_alkuperainen": vanha}
+[P 54]     return k
+[P 55] 
+[P 56] 
+[P 57] def arvo(k, kentta, avain):
+[P 58]     v = k.get(kentta, {}).get(str(avain))
+[P 59]     return None if v is None else v.get("arvo")
+[P 60] 
+[P 61] 
+[P 62] # ---------- Eurostat ----------
+[P 63] 
+[P 64] class Rakennevirhe(Exception):
+[P 65]     pass
+[P 66] 
+[P 67] 
+[P 68] def energia_osuudet(e):
+[P 69]     """Palauttaa {vuosi: {"osuus": {maa: % tai None}, "osittaiset": [maat]}} täysille vuosille (12 kk kokonaisuutta).
+[P 70] 
+[P 71]     Maa, jolta ei ole yhtään kuukautta, tulkitaan kaupattomaksi (0). Maa, jolta on 1-11 kuukautta, on
+[P 72]     osittainen: sen osuus on None ja maa listataan kenttään "osittaiset".
+[P 73]     """
+[P 74]     dims, size = e.get("id"), e.get("size")
+[P 75]     if not dims or not size or len(dims) != len(size):
+[P 76]         raise Rakennevirhe("id/size puuttuu tai ristiriitainen")
+[P 77]     idx = {d: e["dimension"][d]["category"]["index"] for d in dims}
+[P 78]     for d, odot in ODOTETUT.items():
+[P 79]         if d not in idx or list(idx[d].keys()) != [odot]:
+[P 80]             raise Rakennevirhe(f"dimensio {d}: odotettiin vain {odot}, saatiin {list(idx.get(d, {}).keys())}")
+[P 81]     if "partner" not in idx or "time" not in idx:
+[P 82]         raise Rakennevirhe("partner tai time puuttuu")
+[P 83] 
+[P 84]     def lue(p, t):
+[P 85]         if p not in idx["partner"]:
+[P 86]             return None
+[P 87]         pos = 0
+[P 88]         for d, s in zip(dims, size):
+[P 89]             k = {"partner": p, "time": t}.get(d) or ODOTETUT[d]
+[P 90]             pos = pos * s + idx[d][k]
+[P 91]         return e["value"].get(str(pos))
+[P 92] 
+[P 93]     kok, maa, kk = {}, {}, {}
+[P 94]     for t in idx["time"]:
+[P 95]         y = int(t[:4])
+[P 96]         v = lue(KOKO, t)
+[P 97]         if v is None:
+[P 98]             continue
+[P 99]         kk[y] = kk.get(y, 0) + 1
+[P 100]         kok[y] = kok.get(y, 0.0) + v
+[P 101]         for p in MAAT:
+[P 102]             w = lue(p, t)
+[P 103]             if w is not None:
+[P 104]                 s = maa.setdefault((y, p), [0.0, 0])
+[P 105]                 s[0] += w
+[P 106]                 s[1] += 1
+[P 107]     out = {}
+[P 108]     for y in kok:
+[P 109]         if kk[y] != 12 or kok[y] <= 0:
+[P 110]             continue
+[P 111]         osuus, osittaiset = {}, []
+[P 112]         for p in MAAT:
+[P 113]             s = maa.get((y, p))
+[P 114]             if s is None:
+[P 115]                 osuus[p] = 0.0
+[P 116]             elif s[1] == 12:
+[P 117]                 osuus[p] = 100 * s[0] / kok[y]
+[P 118]             else:
+[P 119]                 osuus[p] = None
+[P 120]                 osittaiset.append(p)
+[P 121]         out[y] = {"osuus": osuus, "osittaiset": osittaiset}
+[P 122]     return out
+[P 123] 
+[P 124] 
+[P 125] # ---------- WDI ----------
+[P 126] 
+[P 127] def tiv_netto(tuonti, vienti, maa="EUU"):
+[P 128]     im = {x["vuosi"]: x["arvo"] for x in tuonti if x["maa"] == maa and x["arvo"] is not None}
+[P 129]     ex = {x["vuosi"]: x["arvo"] for x in vienti if x["maa"] == maa and x["arvo"] is not None}
+[P 130]     return {y: (ex[y] - im[y]) / 1e6 for y in im if y in ex}
+[P 131] 
+[P 132] 
+[P 133] def ka(xs):
+[P 134]     return sum(xs) / len(xs) if xs else None
+[P 135] 
+[P 136] 
+[P 137] # ---------- päätössäännöt (yksipuoliset) ----------
+[P 138] 
+[P 139] def m1(k):
+[P 140]     """Jäsenmaat estävät. Tuettu: EDA:n yhteishankintaosuus < 35 % jokaisena vuonna 2027-2030."""
+[P 141]     s = {y: arvo(k, "eda_yhteishankinta_pct", y) for y in MITTAUS}
+[P 142]     puuttuu = [y for y, v in s.items() if v is None]
+[P 143]     if puuttuu:
+[P 144]         return {"tila": EI_ARV, "puuttuu": puuttuu, "arvot": s}
+[P 145]     return {"tila": TUETTU if all(v < 35.0 for v in s.values()) else EI_TUETTU, "arvot": s}
+[P 146] 
+[P 147] 
+[P 148] def m2(netto, k):
+[P 149]     """Menot kasvavat, EU pysyy nettotuojana. Tuettu: TIV-netto ka 2027-2030 <= 0 ja EDA-menot 2029 > 2025
+[P 150]     (nimellisinä euroina)."""
+[P 151]     mitt = {y: netto.get(y) for y in MITTAUS}
+[P 152]     e25, e29 = arvo(k, "eda_menot_mrd_eur", 2025), arvo(k, "eda_menot_mrd_eur", 2029)
+[P 153]     puuttuu = [f"TIV {y}" for y, v in mitt.items() if v is None] + \
+[P 154]               [f"EDA {y}" for y, v in ((2025, e25), (2029, e29)) if v is None]
+[P 155]     if puuttuu:
+[P 156]         return {"tila": EI_ARV, "puuttuu": puuttuu}
+[P 157]     kn = ka(list(mitt.values()))
+[P 158]     return {"tila": TUETTU if (kn <= 0 and e29 > e25) else EI_TUETTU, "netto_ka_2027_2030": kn,
+[P 159]             "eda_2025": e25, "eda_2029": e29}
+[P 160] 
+[P 161] 
+[P 162] def m4_energia(osuudet):
+[P 163]     """Tuettu: suurimman muun kuin venäläisen toimittajan osuuden ka 2027-2030 >= Venäjän osuus 2021.
+[P 164]     Venäjä-paluu ohittaa: jos Venäjä on suurin toimittaja yhtenäkin mittausvuonna, tila on "Venäjä-paluu"."""
+[P 165]     if ANKKURIVUOSI not in osuudet or osuudet[ANKKURIVUOSI]["osuus"].get("RU") in (None, 0.0):
+[P 166]         return {"tila": EI_ARV, "syy": "Venäjän 2021 osuus puuttuu, osittainen tai nolla"}
+[P 167]     raja = osuudet[ANKKURIVUOSI]["osuus"]["RU"]
+[P 168]     puuttuu = [y for y in MITTAUS if y not in osuudet]
+[P 169]     osittain = {y: osuudet[y]["osittaiset"] for y in MITTAUS if y in osuudet and osuudet[y]["osittaiset"]}
+[P 170]     if puuttuu or osittain:
+[P 171]         return {"tila": EI_ARV, "puuttuu": puuttuu, "osittaiset": osittain, "raja": raja}
+[P 172]     suurin, muu_suurin, venaja = {}, {}, {}
+[P 173]     for y in MITTAUS:
+[P 174]         o = osuudet[y]["osuus"]
+[P 175]         suurin[y] = max(o, key=o.get)
+[P 176]         muut = {p: s for p, s in o.items() if p != "RU"}
+[P 177]         p = max(muut, key=muut.get)
+[P 178]         muu_suurin[y] = (p, muut[p])
+[P 179]         venaja[y] = o["RU"]
+[P 180]     if any(p == "RU" for p in suurin.values()):
+[P 181]         return {"tila": "Venäjä-paluu", "raja": raja, "suurin": suurin, "muu_suurin": muu_suurin,
+[P 182]                 "venaja": venaja}
+[P 183]     kn = ka([s for _, s in muu_suurin.values()])
+[P 184]     return {"tila": TUETTU if kn >= raja else EI_TUETTU, "ka": kn, "raja": raja, "muu_suurin": muu_suurin,
+[P 185]             "venaja": venaja}
+[P 186] 
+[P 187] 
+[P 188] def m4_aseet_kuvaileva(netto, k):
+[P 189]     return {"tila": "kuvaileva",
+[P 190]             "sipri_us_osuus_euro_nato": {w: arvo(k, "sipri_us_osuus_euro_nato_pct", w)
+[P 191]                                          for w in ("2021-2025", "2026-2030")},
+[P 192]             "tiv_netto": {y: netto.get(y) for y in [2025] + MITTAUS}}
+[P 193] 
+[P 194] 
+[P 195] def m3_kuvaileva(k):
+[P 196]     kirjaukset = k.get("edip_12_4_kaytto", {})
+[P 197]     return {"tila": "kuvaileva", "julkaistu": bool(kirjaukset), "kirjaukset": kirjaukset}
+[P 198] 
+[P 199] 
+[P 200] # ---------- ajot ----------
+[P 201] 
+[P 202] def tiiviste(polku):
+[P 203]     return hashlib.sha256(open(polku, "rb").read()).hexdigest()
+[P 204] 
+[P 205] 
+[P 206] def lataa():
+[P 207]     polut = {"eurostat": f"{RAHA}/eurostat_sitc3_kaikki.json", "tiv_tuonti": f"{RAHA}/wdi_MS.MIL.MPRT.KD.json",
+[P 208]              "tiv_vienti": f"{RAHA}/wdi_MS.MIL.XPRT.KD.json", "kasi": KASI}
+[P 209]     puuttuvat = [n for n, p in polut.items() if not os.path.exists(p)]
+[P 210]     if puuttuvat:
+[P 211]         raise FileNotFoundError(f"syötetiedostot puuttuvat: {puuttuvat}")
+[P 212]     d = {n: json.load(open(p, encoding="utf-8")) for n, p in polut.items()}
+[P 213]     vintage = {n: {"polku": p, "sha256": tiiviste(p)} for n, p in polut.items()}
+[P 214]     return d, vintage
+[P 215] 
+[P 216] 
+[P 217] def laske(d):
+[P 218]     k = kasisyotteet(d["kasi"])
+[P 219]     netto = tiv_netto(d["tiv_tuonti"], d["tiv_vienti"])
+[P 220]     try:
+[P 221]         m4e = m4_energia(energia_osuudet(d["eurostat"]))
+[P 222]     except Rakennevirhe as e:
+[P 223]         m4e = {"tila": EI_ARV, "syy": f"Eurostat-rakenne: {e}"}
+[P 224]     return {"M1": m1(k), "M2": m2(netto, k), "M3": m3_kuvaileva(k), "M4_energia": m4e,
+[P 225]             "M4_aseet": m4_aseet_kuvaileva(netto, k)}
+[P 226] 
+[P 227] 
+[P 228] def seuranta(d):
+[P 229]     k = kasisyotteet(d["kasi"])
+[P 230]     try:
+[P 231]         o, virhe = energia_osuudet(d["eurostat"]), None
+[P 232]     except Rakennevirhe as e:
+[P 233]         o, virhe = {}, str(e)
+[P 234]     return {"eurostat_virhe": virhe,
+[P 235]             "energia_suurin": {y: max(((p, round(s, 1)) for p, s in v["osuus"].items() if s is not None),
+[P 236]                                       key=lambda x: x[1]) for y, v in sorted(o.items())},
+[P 237]             "venaja": {y: (None if v["osuus"]["RU"] is None else round(v["osuus"]["RU"], 1))
+[P 238]                        for y, v in sorted(o.items())},
+[P 239]             "tiv_netto": {y: round(v) for y, v in sorted(tiv_netto(d["tiv_tuonti"], d["tiv_vienti"]).items())},
+[P 240]             "kasisyotteet": {kk: v for kk, v in k.items() if not kk.startswith("_")}}
+[P 241] 
+[P 242] 
+[P 243] # ---------- testit ----------
+[P 244] 
+[P 245] def _eurostat(osuudet_vuosittain, puuttuvat_kk=None, lisadim=None):
+[P 246]     """Synteettinen JSON-stat. osuudet_vuosittain {vuosi: {maa: %}}; kokonaisuus 100/kk.
+[P 247]     puuttuvat_kk {(vuosi, maa): [kk,...]} poistaa kuukausia; lisadim {dim: [kategoriat]} rikkoo rakenteen."""
+[P 248]     puuttuvat_kk = puuttuvat_kk or {}
+[P 249]     partners = [KOKO] + MAAT
+[P 250]     times = [f"{y}-{m:02d}" for y in sorted(osuudet_vuosittain) for m in range(1, 13)]
+[P 251]     dims = ["freq", "stk_flow", "indic_et", "partner", "sitc06", "geo", "time"]
+[P 252]     kat = {d: [v] for d, v in ODOTETUT.items()}
+[P 253]     kat.update(lisadim or {})
+[P 254]     kat["partner"], kat["time"] = partners, times
+[P 255]     size = [len(kat[d]) for d in dims]
+[P 256]     dim = {d: {"category": {"index": {c: i for i, c in enumerate(kat[d])}}} for d in dims}
+[P 257]     val = {}
+[P 258]     for p in partners:
+[P 259]         for t in times:
+[P 260]             y, m = int(t[:4]), int(t[5:7])
+[P 261]             if m in puuttuvat_kk.get((y, p), []):
+[P 262]                 continue
+[P 263]             v = 100.0 if p == KOKO else osuudet_vuosittain[y].get(p)
+[P 264]             if v is None:
+[P 265]                 continue
+[P 266]             pos = 0
+[P 267]             for d, s in zip(dims, size):
+[P 268]                 c = {"partner": p, "time": t}.get(d) or kat[d][0]
+[P 269]                 pos = pos * s + dim[d]["category"]["index"][c]
+[P 270]             val[str(pos)] = v / 12
+[P 271]     return {"id": dims, "size": size, "dimension": dim, "value": val}
+[P 272] 
+[P 273] 
+[P 274] def testi():
+[P 275]     vika = 0
+[P 276] 
+[P 277]     def t(nimi, saatu, odotus):
+[P 278]         nonlocal vika
+[P 279]         ok = saatu == odotus
+[P 280]         vika += not ok
+[P 281]         print(("OK   " if ok else "VIKA ") + f"{nimi}: {saatu!r}" + ("" if ok else f" (odotus {odotus!r})"))
+[P 282] 
+[P 283]     base = {2021: {"RU": 26.6, "US": 8.6, "NO": 7.7}}
+[P 284] 
+[P 285]     def mk(mitt):
+[P 286]         return {**base, **{y: mitt for y in MITTAUS}}
+[P 287] 
+[P 288]     # M4-energia
+[P 289]     o = energia_osuudet(_eurostat(mk({"RU": 3.0, "US": 27.0, "NO": 12.0})))
+[P 290]     t("osuus palautuu", round(o[2027]["osuus"]["US"], 6), 27.0)
+[P 291]     t("puuttuva maa = 0", o[2027]["osuus"]["DZ"], 0.0)
+[P 292]     t("M4e tuettu (27 >= 26,6)", m4_energia(o)["tila"], TUETTU)
+[P 293]     t("M4e ei tuettu (22 < 26,6)", m4_energia(energia_osuudet(_eurostat(mk({"RU": 3.0, "US": 22.0}))))["tila"],
+[P 294]       EI_TUETTU)
+[P 295]     t("M4e Venäjä-paluu 85 %", m4_energia(energia_osuudet(_eurostat(mk({"RU": 85.0, "US": 14.0}))))["tila"],
+[P 296]       "Venäjä-paluu")
+[P 297]     ilman21 = {y: {"RU": 3.0, "US": 27.0} for y in MITTAUS}
+[P 298]     t("M4e 2021 puuttuu, ei kaadu", m4_energia(energia_osuudet(_eurostat(ilman21)))["tila"], EI_ARV)
+[P 299]     ru21 = {2021: {"US": 8.6}, **{y: {"RU": 3.0, "US": 27.0} for y in MITTAUS}}
+[P 300]     t("M4e Venäjä 2021 puuttuu -> ei nollaa", m4_energia(energia_osuudet(_eurostat(ru21)))["tila"], EI_ARV)
+[P 301]     osit = _eurostat(mk({"RU": 3.0, "US": 27.0}), puuttuvat_kk={(2028, "US"): [5, 6]})
+[P 302]     r = m4_energia(energia_osuudet(osit))
+[P 303]     t("M4e osittainen kuukausidata", (r["tila"], r["osittaiset"]), (EI_ARV, {2028: ["US"]}))
+[P 304]     ilman30 = {k_: v for k_, v in mk({"RU": 3.0, "US": 27.0}).items() if k_ != 2030}
+[P 305]     t("M4e mittausvuosi puuttuu", m4_energia(energia_osuudet(_eurostat(ilman30)))["tila"], EI_ARV)
+[P 306]     try:
+[P 307]         energia_osuudet(_eurostat(mk({"US": 27.0}), lisadim={"stk_flow": ["IMP", "EXP"]}))
+[P 308]         t("rakennevirhe havaitaan", "ei havaittu", "Rakennevirhe")
+[P 309]     except Rakennevirhe:
+[P 310]         t("rakennevirhe havaitaan", "Rakennevirhe", "Rakennevirhe")
+[P 311] 
+[P 312]     # M1
+[P 313]     def kk(vals):
+[P 314]         return {"eda_yhteishankinta_pct": {str(y): {"arvo": v} for y, v in vals.items()}}
+[P 315]     t("M1 tuettu", m1(kk({2027: 25, 2028: 27, 2029: 30, 2030: 31}))["tila"], TUETTU)
+[P 316]     t("M1 ei tuettu", m1(kk({2027: 25, 2028: 36, 2029: 30, 2030: 31}))["tila"], EI_TUETTU)
+[P 317]     t("M1 yksi vuosi puuttuu", m1(kk({2027: 25, 2028: 27, 2029: 30}))["tila"], EI_ARV)
+[P 318]     t("M1 2026 ei mittausvuosi", m1(kk({2026: 20, 2027: 25, 2028: 27, 2029: 30}))["tila"], EI_ARV)
+[P 319] 
+[P 320]     # M2
+[P 321]     netto = {y: -500.0 for y in MITTAUS}
+[P 322] 
+[P 323]     def eda(a, b):
+[P 324]         return {"eda_menot_mrd_eur": {"2025": {"arvo": a}, "2029": {"arvo": b}}}
+[P 325]     t("M2 tuettu", m2(netto, eda(418, 520))["tila"], TUETTU)
+[P 326]     t("M2 netto positiivinen", m2({y: 500.0 for y in MITTAUS}, eda(418, 520))["tila"], EI_TUETTU)
+[P 327]     t("M2 menot eivät kasvaneet", m2(netto, eda(418, 400))["tila"], EI_TUETTU)
+[P 328]     t("M2 EDA 2029 puuttuu -> ei False", m2(netto, {"eda_menot_mrd_eur": {"2025": {"arvo": 418}}})["tila"], EI_ARV)
+[P 329]     t("M2 TIV-vuosi puuttuu", m2({2027: -1.0, 2028: -1.0, 2029: -1.0}, eda(418, 520))["tila"], EI_ARV)
+[P 330] 
+[P 331]     # käsisyötteiden korjaukset
+[P 332]     raaka = {"eda_menot_mrd_eur": {"2025": {"arvo": 418}, "2029": {"arvo": 400}},
+[P 333]              "_korjaukset": [{"kentta": "eda_menot_mrd_eur", "avain": "2029", "arvo": 520,
+[P 334]                               "kirjattu": "2030-08-01"}]}
+[P 335]     kor = kasisyotteet(raaka)
+[P 336]     t("_korjaukset sovelletaan", arvo(kor, "eda_menot_mrd_eur", 2029), 520)
+[P 337]     t("alkuperäinen säilyy", kor["eda_menot_mrd_eur"]["2029"]["_alkuperainen"]["arvo"], 400)
+[P 338]     t("raakasyöte ei muutu", raaka["eda_menot_mrd_eur"]["2029"]["arvo"], 400)
+[P 339]     t("korjaus muuttaa M2:n", m2(netto, kor)["tila"], TUETTU)
+[P 340] 
+[P 341]     # M3, M4-aseet
+[P 342]     t("M3 julkaisematon", m3_kuvaileva({})["julkaistu"], False)
+[P 343]     t("M3 julkaistu", m3_kuvaileva({"edip_12_4_kaytto": {"2028": {"arvo": 3}}})["julkaistu"], True)
+[P 344]     t("M4-aseet lukee SIPRI-kentän", m4_aseet_kuvaileva({}, {"sipri_us_osuus_euro_nato_pct": {
+[P 345]         "2026-2030": {"arvo": 51}}})["sipri_us_osuus_euro_nato"]["2026-2030"], 51)
+[P 346] 
+[P 347]     # kokonaisuus
+[P 348]     d = {"eurostat": _eurostat(ilman21), "tiv_tuonti": [], "tiv_vienti": [], "kasi": {}}
+[P 349]     r = laske(d)
+[P 350]     t("laske() puutteellisella datalla", sorted((k_, v["tila"]) for k_, v in r.items()),
+[P 351]       [("M1", EI_ARV), ("M2", EI_ARV), ("M3", "kuvaileva"), ("M4_aseet", "kuvaileva"), ("M4_energia", EI_ARV)])
+[P 352]     t("ei yhteistä onnistumisluokkaa", "korjaus_onnistui" in r, False)
+[P 353]     t("laske() rikkinäinen Eurostat", laske(dict(d, eurostat={"id": ["x"], "size": [1, 2]}))["M4_energia"]["tila"],
+[P 354]       EI_ARV)
+[P 355]     print("vikoja", vika)
+[P 356]     return 1 if vika else 0
+[P 357] 
+[P 358] 
+[P 359] def main():
+[P 360]     tila = sys.argv[1] if len(sys.argv) > 1 else ""
+[P 361]     if tila == "testi":
+[P 362]         return testi()
+[P 363]     if tila in ("arvio", "seuranta"):
+[P 364]         d, vintage = lataa()
+[P 365]         tulos = laske(d) if tila == "arvio" else seuranta(d)
+[P 366]         tulos["_vintage"] = vintage
+[P 367]         os.makedirs(OUT, exist_ok=True)
+[P 368]         json.dump(tulos, open(f"{OUT}/q010-{tila}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1,
+[P 369]                   default=str)
+[P 370]         print(json.dumps(tulos, ensure_ascii=False, default=str)[:3000])
+[P 371]         return 0
+[P 372]     print(__doc__)
+[P 373]     return 2
+[P 374] 
+[P 375] 
+[P 376] if __name__ == "__main__":
+[P 377]     sys.exit(main())
+
+=== [K] data/q010/kasisyotteet.json ===
+[K 1] {
+[K 2]  "_ohje": "Käsin kirjatut arvot Q-010:lle. Jokaisella arvolla lähde (URL) ja kirjauspäivä. Arvoja ei muuteta jälkikäteen; korjaus uutena rivinä kenttään _korjaukset muodossa {kentta, avain, arvo, lahde, kirjattu}. M3 (edip_12_4_kaytto): avain = toimen tunniste, arvo = {vuosi, luokka, lahde}. Ukraina-kentät ovat kuvailevia.",
+[K 3]  "eda_yhteishankinta_pct": {
+[K 4]   "2025": {
+[K 5]    "arvo": 24,
+[K 6]    "lahde": "https://eda.europa.eu/news-and-events/news/2026/07/16/eu-defence-spending---418-billion-in-2025--projected-to--454-billion-in-2026",
+[K 7]    "kirjattu": "2026-11-30",
+[K 8]    "huom": "lähtötaso, ei mittausjaksoa"
+[K 9]   }
+[K 10]  },
+[K 11]  "eda_menot_mrd_eur": {
+[K 12]   "2025": {
+[K 13]    "arvo": 418,
+[K 14]    "lahde": "https://eda.europa.eu/news-and-events/news/2026/07/16/eu-defence-spending---418-billion-in-2025--projected-to--454-billion-in-2026",
+[K 15]    "kirjattu": "2026-11-30"
+[K 16]   }
+[K 17]  },
+[K 18]  "sipri_us_osuus_euro_nato_pct": {
+[K 19]   "2021-2025": {
+[K 20]    "arvo": 58,
+[K 21]    "lahde": "https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf",
+[K 22]    "kirjattu": "2026-11-30",
+[K 23]    "huom": "SIPRI Trends in International Arms Transfers 2025: sama osuus kuin 2016–20 (58 %); USA:n toimitusten volyymi +142 %."
+[K 24]   }
+[K 25]  },
+[K 26]  "edip_12_4_kaytto": {},
+[K 27]  "ukraina_laina_maksatukset_mrd_eur": {},
+[K 28]  "purl_osuudet_mrd_usd": {},
+[K 29]  "_korjaukset": []
+[K 30] }
+
+=== [T] python3 q010.py testi ===
+OK   osuus palautuu: 27.0
+OK   puuttuva maa = 0: 0.0
+OK   M4e tuettu (27 >= 26,6): 'tuettu'
+OK   M4e ei tuettu (22 < 26,6): 'ei tuettu'
+OK   M4e Venäjä-paluu 85 %: 'Venäjä-paluu'
+OK   M4e 2021 puuttuu, ei kaadu: 'ei arvioitavissa'
+OK   M4e Venäjä 2021 puuttuu -> ei nollaa: 'ei arvioitavissa'
+OK   M4e osittainen kuukausidata: ('ei arvioitavissa', {2028: ['US']})
+OK   M4e mittausvuosi puuttuu: 'ei arvioitavissa'
+OK   rakennevirhe havaitaan: 'Rakennevirhe'
+OK   M1 tuettu: 'tuettu'
+OK   M1 ei tuettu: 'ei tuettu'
+OK   M1 yksi vuosi puuttuu: 'ei arvioitavissa'
+OK   M1 2026 ei mittausvuosi: 'ei arvioitavissa'
+OK   M2 tuettu: 'tuettu'
+OK   M2 netto positiivinen: 'ei tuettu'
+OK   M2 menot eivät kasvaneet: 'ei tuettu'
+OK   M2 EDA 2029 puuttuu -> ei False: 'ei arvioitavissa'
+OK   M2 TIV-vuosi puuttuu: 'ei arvioitavissa'
+OK   _korjaukset sovelletaan: 520
+OK   alkuperäinen säilyy: 400
+OK   raakasyöte ei muutu: 400
+OK   korjaus muuttaa M2:n: 'tuettu'
+OK   M3 julkaisematon: False
+OK   M3 julkaistu: True
+OK   M4-aseet lukee SIPRI-kentän: 51
+OK   laske() puutteellisella datalla: [('M1', 'ei arvioitavissa'), ('M2', 'ei arvioitavissa'), ('M3', 'kuvaileva'), ('M4_aseet', 'kuvaileva'), ('M4_energia', 'ei arvioitavissa')]
+OK   ei yhteistä onnistumisluokkaa: False
+OK   laske() rikkinäinen Eurostat: 'ei arvioitavissa'
+vikoja 0
+
