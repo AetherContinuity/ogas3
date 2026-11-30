@@ -1,5 +1,170 @@
 [
 {
+"maa": "AUT",
+"vuosi": 2025,
+"arvo": 1000000
+},
+{
+"maa": "AUT",
+"vuosi": 2024,
+"arvo": 23000000
+},
+{
+"maa": "AUT",
+"vuosi": 2023,
+"arvo": 4000000
+},
+{
+"maa": "AUT",
+"vuosi": 2022,
+"arvo": 3000000
+},
+{
+"maa": "AUT",
+"vuosi": 2021,
+"arvo": 3000000
+},
+{
+"maa": "AUT",
+"vuosi": 2020,
+"arvo": 10000000
+},
+{
+"maa": "AUT",
+"vuosi": 2019,
+"arvo": 3000000
+},
+{
+"maa": "AUT",
+"vuosi": 2018,
+"arvo": 8000000
+},
+{
+"maa": "AUT",
+"vuosi": 2017,
+"arvo": 22000000
+},
+{
+"maa": "AUT",
+"vuosi": 2016,
+"arvo": 17000000
+},
+{
+"maa": "AUT",
+"vuosi": 2015,
+"arvo": 10000000
+},
+{
+"maa": "BEL",
+"vuosi": 2025,
+"arvo": 86000000
+},
+{
+"maa": "BEL",
+"vuosi": 2024,
+"arvo": 69000000
+},
+{
+"maa": "BEL",
+"vuosi": 2023,
+"arvo": 41000000
+},
+{
+"maa": "BEL",
+"vuosi": 2022,
+"arvo": 129000000
+},
+{
+"maa": "BEL",
+"vuosi": 2021,
+"arvo": 99000000
+},
+{
+"maa": "BEL",
+"vuosi": 2020,
+"arvo": 19000000
+},
+{
+"maa": "BEL",
+"vuosi": 2019,
+"arvo": 50000000
+},
+{
+"maa": "BEL",
+"vuosi": 2018,
+"arvo": 21000000
+},
+{
+"maa": "BEL",
+"vuosi": 2017,
+"arvo": 17000000
+},
+{
+"maa": "BEL",
+"vuosi": 2016,
+"arvo": 7000000
+},
+{
+"maa": "BEL",
+"vuosi": 2015,
+"arvo": 12000000
+},
+{
+"maa": "BGR",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "BGR",
+"vuosi": 2024,
+"arvo": 33000000
+},
+{
+"maa": "BGR",
+"vuosi": 2023,
+"arvo": 19000000
+},
+{
+"maa": "BGR",
+"vuosi": 2022,
+"arvo": 34000000
+},
+{
+"maa": "BGR",
+"vuosi": 2021,
+"arvo": 7000000
+},
+{
+"maa": "BGR",
+"vuosi": 2020,
+"arvo": 3000000
+},
+{
+"maa": "BGR",
+"vuosi": 2019,
+"arvo": 11000000
+},
+{
+"maa": "BGR",
+"vuosi": 2018,
+"arvo": 14000000
+},
+{
+"maa": "BGR",
+"vuosi": 2017,
+"arvo": 33000000
+},
+{
+"maa": "BGR",
+"vuosi": 2016,
+"arvo": 83000000
+},
+{
+"maa": "BGR",
+"vuosi": 2015,
+"arvo": 81000000
+},
+{
 "maa": "CHN",
 "vuosi": 2025,
 "arvo": 880000000
@@ -55,6 +220,116 @@
 "arvo": 1841000000
 },
 {
+"maa": "CYP",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2024,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2023,
+"arvo": 40000000
+},
+{
+"maa": "CYP",
+"vuosi": 2022,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "CYP",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "CZE",
+"vuosi": 2025,
+"arvo": 137000000
+},
+{
+"maa": "CZE",
+"vuosi": 2024,
+"arvo": 189000000
+},
+{
+"maa": "CZE",
+"vuosi": 2023,
+"arvo": 113000000
+},
+{
+"maa": "CZE",
+"vuosi": 2022,
+"arvo": 168000000
+},
+{
+"maa": "CZE",
+"vuosi": 2021,
+"arvo": 6000000
+},
+{
+"maa": "CZE",
+"vuosi": 2020,
+"arvo": 26000000
+},
+{
+"maa": "CZE",
+"vuosi": 2019,
+"arvo": 19000000
+},
+{
+"maa": "CZE",
+"vuosi": 2018,
+"arvo": 92000000
+},
+{
+"maa": "CZE",
+"vuosi": 2017,
+"arvo": 89000000
+},
+{
+"maa": "CZE",
+"vuosi": 2016,
+"arvo": 153000000
+},
+{
+"maa": "CZE",
+"vuosi": 2015,
+"arvo": 151000000
+},
+{
 "maa": "DEU",
 "vuosi": 2025,
 "arvo": 1696000000
@@ -108,6 +383,171 @@
 "maa": "DEU",
 "vuosi": 2015,
 "arvo": 1823000000
+},
+{
+"maa": "DNK",
+"vuosi": 2025,
+"arvo": 165000000
+},
+{
+"maa": "DNK",
+"vuosi": 2024,
+"arvo": 189000000
+},
+{
+"maa": "DNK",
+"vuosi": 2023,
+"arvo": 46000000
+},
+{
+"maa": "DNK",
+"vuosi": 2022,
+"arvo": 83000000
+},
+{
+"maa": "DNK",
+"vuosi": 2021,
+"arvo": 29000000
+},
+{
+"maa": "DNK",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "DNK",
+"vuosi": 2019,
+"arvo": 2000000
+},
+{
+"maa": "DNK",
+"vuosi": 2018,
+"arvo": 25000000
+},
+{
+"maa": "DNK",
+"vuosi": 2017,
+"arvo": 13000000
+},
+{
+"maa": "DNK",
+"vuosi": 2016,
+"arvo": 21000000
+},
+{
+"maa": "DNK",
+"vuosi": 2015,
+"arvo": 22000000
+},
+{
+"maa": "ESP",
+"vuosi": 2025,
+"arvo": 341000000
+},
+{
+"maa": "ESP",
+"vuosi": 2024,
+"arvo": 606000000
+},
+{
+"maa": "ESP",
+"vuosi": 2023,
+"arvo": 912000000
+},
+{
+"maa": "ESP",
+"vuosi": 2022,
+"arvo": 1014000000
+},
+{
+"maa": "ESP",
+"vuosi": 2021,
+"arvo": 676000000
+},
+{
+"maa": "ESP",
+"vuosi": 2020,
+"arvo": 1005000000
+},
+{
+"maa": "ESP",
+"vuosi": 2019,
+"arvo": 318000000
+},
+{
+"maa": "ESP",
+"vuosi": 2018,
+"arvo": 705000000
+},
+{
+"maa": "ESP",
+"vuosi": 2017,
+"arvo": 820000000
+},
+{
+"maa": "ESP",
+"vuosi": 2016,
+"arvo": 481000000
+},
+{
+"maa": "ESP",
+"vuosi": 2015,
+"arvo": 982000000
+},
+{
+"maa": "EST",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2024,
+"arvo": 2000000
+},
+{
+"maa": "EST",
+"vuosi": 2023,
+"arvo": 13000000
+},
+{
+"maa": "EST",
+"vuosi": 2022,
+"arvo": 9000000
+},
+{
+"maa": "EST",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "EST",
+"vuosi": 2015,
+"arvo": 1000000
 },
 {
 "maa": "EUU",
@@ -275,6 +715,171 @@
 "arvo": 2229000000
 },
 {
+"maa": "GRC",
+"vuosi": 2025,
+"arvo": 2000000
+},
+{
+"maa": "GRC",
+"vuosi": 2024,
+"arvo": 20000000
+},
+{
+"maa": "GRC",
+"vuosi": 2023,
+"arvo": 7000000
+},
+{
+"maa": "GRC",
+"vuosi": 2022,
+"arvo": 7000000
+},
+{
+"maa": "GRC",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "GRC",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "GRC",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "GRC",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "GRC",
+"vuosi": 2017,
+"arvo": 30000000
+},
+{
+"maa": "GRC",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "GRC",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2024,
+"arvo": 53000000
+},
+{
+"maa": "HRV",
+"vuosi": 2023,
+"arvo": 39000000
+},
+{
+"maa": "HRV",
+"vuosi": 2022,
+"arvo": 4000000
+},
+{
+"maa": "HRV",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2017,
+"arvo": 3000000
+},
+{
+"maa": "HRV",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "HRV",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2024,
+"arvo": 11000000
+},
+{
+"maa": "HUN",
+"vuosi": 2023,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2022,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2021,
+"arvo": 2000000
+},
+{
+"maa": "HUN",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "HUN",
+"vuosi": 2015,
+"arvo": null
+},
+{
 "maa": "IND",
 "vuosi": 2025,
 "arvo": 81000000
@@ -328,6 +933,391 @@
 "maa": "IND",
 "vuosi": 2015,
 "arvo": 42000000
+},
+{
+"maa": "IRL",
+"vuosi": 2025,
+"arvo": 24000000
+},
+{
+"maa": "IRL",
+"vuosi": 2024,
+"arvo": 18000000
+},
+{
+"maa": "IRL",
+"vuosi": 2023,
+"arvo": null
+},
+{
+"maa": "IRL",
+"vuosi": 2022,
+"arvo": 46000000
+},
+{
+"maa": "IRL",
+"vuosi": 2021,
+"arvo": 13000000
+},
+{
+"maa": "IRL",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "IRL",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "IRL",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "IRL",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "IRL",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "IRL",
+"vuosi": 2015,
+"arvo": 10000000
+},
+{
+"maa": "ITA",
+"vuosi": 2025,
+"arvo": 1923000000
+},
+{
+"maa": "ITA",
+"vuosi": 2024,
+"arvo": 1208000000
+},
+{
+"maa": "ITA",
+"vuosi": 2023,
+"arvo": 1367000000
+},
+{
+"maa": "ITA",
+"vuosi": 2022,
+"arvo": 1713000000
+},
+{
+"maa": "ITA",
+"vuosi": 2021,
+"arvo": 1627000000
+},
+{
+"maa": "ITA",
+"vuosi": 2020,
+"arvo": 821000000
+},
+{
+"maa": "ITA",
+"vuosi": 2019,
+"arvo": 372000000
+},
+{
+"maa": "ITA",
+"vuosi": 2018,
+"arvo": 535000000
+},
+{
+"maa": "ITA",
+"vuosi": 2017,
+"arvo": 703000000
+},
+{
+"maa": "ITA",
+"vuosi": 2016,
+"arvo": 616000000
+},
+{
+"maa": "ITA",
+"vuosi": 2015,
+"arvo": 671000000
+},
+{
+"maa": "LTU",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "LTU",
+"vuosi": 2024,
+"arvo": 3000000
+},
+{
+"maa": "LTU",
+"vuosi": 2023,
+"arvo": 8000000
+},
+{
+"maa": "LTU",
+"vuosi": 2022,
+"arvo": 25000000
+},
+{
+"maa": "LTU",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "LTU",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "LTU",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "LTU",
+"vuosi": 2018,
+"arvo": 60000000
+},
+{
+"maa": "LTU",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "LTU",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "LTU",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2024,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2023,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2022,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "LUX",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2025,
+"arvo": 1000000
+},
+{
+"maa": "LVA",
+"vuosi": 2024,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2023,
+"arvo": 7000000
+},
+{
+"maa": "LVA",
+"vuosi": 2022,
+"arvo": 10000000
+},
+{
+"maa": "LVA",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "LVA",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2024,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2023,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2022,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "MLT",
+"vuosi": 2015,
+"arvo": 5000000
+},
+{
+"maa": "NLD",
+"vuosi": 2025,
+"arvo": 601000000
+},
+{
+"maa": "NLD",
+"vuosi": 2024,
+"arvo": 370000000
+},
+{
+"maa": "NLD",
+"vuosi": 2023,
+"arvo": 250000000
+},
+{
+"maa": "NLD",
+"vuosi": 2022,
+"arvo": 324000000
+},
+{
+"maa": "NLD",
+"vuosi": 2021,
+"arvo": 357000000
+},
+{
+"maa": "NLD",
+"vuosi": 2020,
+"arvo": 497000000
+},
+{
+"maa": "NLD",
+"vuosi": 2019,
+"arvo": 304000000
+},
+{
+"maa": "NLD",
+"vuosi": 2018,
+"arvo": 468000000
+},
+{
+"maa": "NLD",
+"vuosi": 2017,
+"arvo": 1140000000
+},
+{
+"maa": "NLD",
+"vuosi": 2016,
+"arvo": 487000000
+},
+{
+"maa": "NLD",
+"vuosi": 2015,
+"arvo": 469000000
 },
 {
 "maa": "POL",
@@ -385,6 +1375,116 @@
 "arvo": 2000000
 },
 {
+"maa": "PRT",
+"vuosi": 2025,
+"arvo": 1000000
+},
+{
+"maa": "PRT",
+"vuosi": 2024,
+"arvo": 37000000
+},
+{
+"maa": "PRT",
+"vuosi": 2023,
+"arvo": 8000000
+},
+{
+"maa": "PRT",
+"vuosi": 2022,
+"arvo": 2000000
+},
+{
+"maa": "PRT",
+"vuosi": 2021,
+"arvo": 11000000
+},
+{
+"maa": "PRT",
+"vuosi": 2020,
+"arvo": 46000000
+},
+{
+"maa": "PRT",
+"vuosi": 2019,
+"arvo": 3000000
+},
+{
+"maa": "PRT",
+"vuosi": 2018,
+"arvo": 3000000
+},
+{
+"maa": "PRT",
+"vuosi": 2017,
+"arvo": 56000000
+},
+{
+"maa": "PRT",
+"vuosi": 2016,
+"arvo": 172000000
+},
+{
+"maa": "PRT",
+"vuosi": 2015,
+"arvo": 7000000
+},
+{
+"maa": "ROU",
+"vuosi": 2025,
+"arvo": 132000000
+},
+{
+"maa": "ROU",
+"vuosi": 2024,
+"arvo": 123000000
+},
+{
+"maa": "ROU",
+"vuosi": 2023,
+"arvo": 1000000
+},
+{
+"maa": "ROU",
+"vuosi": 2022,
+"arvo": 1000000
+},
+{
+"maa": "ROU",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "ROU",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "ROU",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "ROU",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "ROU",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "ROU",
+"vuosi": 2016,
+"arvo": null
+},
+{
+"maa": "ROU",
+"vuosi": 2015,
+"arvo": null
+},
+{
 "maa": "RUS",
 "vuosi": 2025,
 "arvo": 1941000000
@@ -438,6 +1538,171 @@
 "maa": "RUS",
 "vuosi": 2015,
 "arvo": 5799000000
+},
+{
+"maa": "SVK",
+"vuosi": 2025,
+"arvo": 9000000
+},
+{
+"maa": "SVK",
+"vuosi": 2024,
+"arvo": null
+},
+{
+"maa": "SVK",
+"vuosi": 2023,
+"arvo": 154000000
+},
+{
+"maa": "SVK",
+"vuosi": 2022,
+"arvo": 71000000
+},
+{
+"maa": "SVK",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "SVK",
+"vuosi": 2020,
+"arvo": 11000000
+},
+{
+"maa": "SVK",
+"vuosi": 2019,
+"arvo": 8000000
+},
+{
+"maa": "SVK",
+"vuosi": 2018,
+"arvo": 12000000
+},
+{
+"maa": "SVK",
+"vuosi": 2017,
+"arvo": 22000000
+},
+{
+"maa": "SVK",
+"vuosi": 2016,
+"arvo": 20000000
+},
+{
+"maa": "SVK",
+"vuosi": 2015,
+"arvo": 3000000
+},
+{
+"maa": "SVN",
+"vuosi": 2025,
+"arvo": null
+},
+{
+"maa": "SVN",
+"vuosi": 2024,
+"arvo": 3000000
+},
+{
+"maa": "SVN",
+"vuosi": 2023,
+"arvo": 2000000
+},
+{
+"maa": "SVN",
+"vuosi": 2022,
+"arvo": 38000000
+},
+{
+"maa": "SVN",
+"vuosi": 2021,
+"arvo": null
+},
+{
+"maa": "SVN",
+"vuosi": 2020,
+"arvo": null
+},
+{
+"maa": "SVN",
+"vuosi": 2019,
+"arvo": null
+},
+{
+"maa": "SVN",
+"vuosi": 2018,
+"arvo": null
+},
+{
+"maa": "SVN",
+"vuosi": 2017,
+"arvo": null
+},
+{
+"maa": "SVN",
+"vuosi": 2016,
+"arvo": 10000000
+},
+{
+"maa": "SVN",
+"vuosi": 2015,
+"arvo": null
+},
+{
+"maa": "SWE",
+"vuosi": 2025,
+"arvo": 235000000
+},
+{
+"maa": "SWE",
+"vuosi": 2024,
+"arvo": 405000000
+},
+{
+"maa": "SWE",
+"vuosi": 2023,
+"arvo": 373000000
+},
+{
+"maa": "SWE",
+"vuosi": 2022,
+"arvo": 83000000
+},
+{
+"maa": "SWE",
+"vuosi": 2021,
+"arvo": 236000000
+},
+{
+"maa": "SWE",
+"vuosi": 2020,
+"arvo": 263000000
+},
+{
+"maa": "SWE",
+"vuosi": 2019,
+"arvo": 121000000
+},
+{
+"maa": "SWE",
+"vuosi": 2018,
+"arvo": 135000000
+},
+{
+"maa": "SWE",
+"vuosi": 2017,
+"arvo": 75000000
+},
+{
+"maa": "SWE",
+"vuosi": 2016,
+"arvo": 248000000
+},
+{
+"maa": "SWE",
+"vuosi": 2015,
+"arvo": 178000000
 },
 {
 "maa": "UKR",

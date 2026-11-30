@@ -12,17 +12,17 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2021&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 24886
+"tavuja": 24887
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2022&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 31121
+"tavuja": 31120
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2023&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 31135
+"tavuja": 31134
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2024&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
@@ -52,7 +52,7 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2022&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 34381
+"tavuja": 34382
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2023&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
@@ -67,7 +67,7 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27050
+"tavuja": 27051
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
@@ -97,7 +97,7 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2024&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27694
+"tavuja": 27695
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
@@ -120,23 +120,23 @@
 "tavuja": 332759
 },
 {
-"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/MS.MIL.MPRT.KD?format=json&date=2015:2025&per_page=2000",
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;UKR;AUT;BEL;BGR;HRV;CYP;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;IRL;ITA;LVA;LTU;LUX;MLT;NLD;POL;PRT;ROU;SVK;SVN;ESP;SWE/indicator/MS.MIL.MPRT.KD?format=json&date=2015:2025&per_page=2000",
 "ok": true,
-"tavuja": 27636
+"tavuja": 84534
 },
 {
-"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/MS.MIL.XPRT.KD?format=json&date=2015:2025&per_page=2000",
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;UKR;AUT;BEL;BGR;HRV;CYP;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;IRL;ITA;LVA;LTU;LUX;MLT;NLD;POL;PRT;ROU;SVK;SVN;ESP;SWE/indicator/MS.MIL.XPRT.KD?format=json&date=2015:2025&per_page=2000",
 "ok": true,
-"tavuja": 27666
+"tavuja": 84330
 },
 {
-"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/MS.MIL.XPND.CD?format=json&date=2015:2025&per_page=2000",
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;UKR;AUT;BEL;BGR;HRV;CYP;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;IRL;ITA;LVA;LTU;LUX;MLT;NLD;POL;PRT;ROU;SVK;SVN;ESP;SWE/indicator/MS.MIL.XPND.CD?format=json&date=2015:2025&per_page=2000",
 "ok": true,
-"tavuja": 27316
+"tavuja": 84070
 },
 {
-"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/EG.IMP.CONS.ZS?format=json&date=2015:2025&per_page=2000",
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;UKR;AUT;BEL;BGR;HRV;CYP;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;IRL;ITA;LVA;LTU;LUX;MLT;NLD;POL;PRT;ROU;SVK;SVN;ESP;SWE/indicator/EG.IMP.CONS.ZS?format=json&date=2015:2025&per_page=2000",
 "ok": true,
-"tavuja": 27597
+"tavuja": 84781
 }
 ]
