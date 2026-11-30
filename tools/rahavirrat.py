@@ -7,7 +7,7 @@ Lähteet:
   - UN Comtrade public preview API (ei avainta): HS 27 (mineraalipolttoaineet),
     854140/854142/854143 (aurinkokennot/-moduulit), 850760 (Li-ion), 870380 (sähköautot).
   - Eurostat ext_st_eu27_2020sitc: EU:n ulkokauppa SITC 3 (polttoaineet) kumppaneittain.
-  - Our World in Data -välitys SIPRIn sarjoille (sotilasmenot, asekaupan TIV).
+  - Our World in Data -välitys SIPRIn sotilasmenoille; Maailmanpankin WDI SIPRIn TIV-sarjoille.
 """
 import json
 import os
@@ -79,29 +79,32 @@ def main():
     # 1. USA, Kiina, Intia: energia ja puhdas teknologia, maailma kumppanina
     print("Comtrade: USA/CHN/IND x maailma", flush=True)
     a = []
-    for vv in (VUODET[:4], VUODET[4:]):
-        a += comtrade([842, 156, 699], 0, ["27"] + HS_PUHDAS, ["M", "X"], vv)
+    for v in VUODET:  # preview: yksi vuosi kyselyä kohden
+        a += comtrade([842, 156, 699], 0, ["27"] + HS_PUHDAS, ["M", "X"], [v])
     kirjoita("comtrade_suuret_maailma.json", a)
 
     # 2. Venäjän energiavienti peiliaineistona: tuojien raportoima tuonti Venäjältä
     print("Comtrade: tuonti Venäjältä (peili)", flush=True)
     b = []
-    for vv in (VUODET[:4], VUODET[4:]):
-        b += comtrade([842, 156, 699, 792, 392, 410] + list(EU27.values()), 643, ["27"], ["M"], vv)
+    for v in VUODET:
+        b += comtrade([842, 156, 699, 792, 392, 410] + list(EU27.values()), 643, ["27"], ["M"], [v])
     kirjoita("comtrade_tuonti_venajalta.json", b)
 
     # 3. EU-maiden puhtaan teknologian tuonti Kiinasta
     print("Comtrade: EU27 tuonti Kiinasta (puhdas teknologia)", flush=True)
-    c = []
-    for v in VUODET:
-        c += comtrade(list(EU27.values()), 156, HS_PUHDAS, ["M"], [v])
-    kirjoita("comtrade_eu_tuonti_kiinasta.json", c)
+    if os.path.exists(f"{OUT}/comtrade_eu_tuonti_kiinasta.json") and os.path.getsize(f"{OUT}/comtrade_eu_tuonti_kiinasta.json") > 100:
+        print("  olemassa, ohitetaan", flush=True)
+    else:
+        c = []
+        for v in VUODET:
+            c += comtrade(list(EU27.values()), 156, HS_PUHDAS, ["M"], [v])
+        kirjoita("comtrade_eu_tuonti_kiinasta.json", c)
 
     # 4. EU-maiden energiatuonti Yhdysvalloista ja maailmasta (HS 27)
     print("Comtrade: EU27 HS27 tuonti USA:sta", flush=True)
     d = []
-    for vv in (VUODET[:3], VUODET[3:5], VUODET[5:]):
-        d += comtrade(list(EU27.values()), 842, ["27"], ["M"], vv)
+    for v in VUODET:
+        d += comtrade(list(EU27.values()), 842, ["27"], ["M"], [v])
     kirjoita("comtrade_eu_tuonti_usasta.json", d)
 
     # 5. Eurostat: EU:n ulkokauppa SITC3 kumppaneittain
@@ -119,13 +122,23 @@ def main():
 
     # 6. SIPRI via OWID (CSV)
     print("OWID/SIPRI", flush=True)
-    for slug in ("military-spending-sipri", "military-expenditure-total", "arms-imports-sipri",
-                 "arms-exports-sipri", "arms-imports", "arms-exports"):
+    for slug in ("military-spending-sipri",):
         bb = hae(f"https://ourworldindata.org/grapher/{slug}.csv?v=1&csvType=full&useColumnShortNames=true")
         if bb:
             with open(f"{OUT}/owid_{slug}.csv", "wb") as f:
                 f.write(bb)
             print(f"  -> owid_{slug}.csv", flush=True)
+
+    # 7. Maailmanpankki WDI: SIPRI TIV (asetuonti/-vienti), sotilasmenot USD, energian nettotuonti % kulutuksesta
+    print("Maailmanpankki WDI", flush=True)
+    maat = "USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR"
+    for ind in ("MS.MIL.MPRT.KD", "MS.MIL.XPRT.KD", "MS.MIL.XPND.CD", "EG.IMP.CONS.ZS"):
+        bb = hae(f"https://api.worldbank.org/v2/country/{maat}/indicator/{ind}?format=json&date=2015:2025&per_page=2000")
+        if bb:
+            j = json.loads(bb)
+            rivit = j[1] if isinstance(j, list) and len(j) > 1 and j[1] else []
+            kirjoita(f"wdi_{ind}.json", [{"maa": x["countryiso3code"], "vuosi": int(x["date"]), "arvo": x["value"]}
+                                         for x in rivit])
 
     kirjoita("loki.json", loki)
     ok = sum(1 for x in loki if x.get("ok"))
