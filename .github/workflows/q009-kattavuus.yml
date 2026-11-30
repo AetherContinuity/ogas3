@@ -1,0 +1,32 @@
+name: q009-kattavuus
+
+# Q-009 kattavuuskoe ennen lukitusta: eduskunnan avoimen datan taulut ja vuosikattavuus.
+# Ei hae sisältöfraaseja. Ajetaan pushista luonnoshaaraan.
+on:
+  workflow_dispatch:
+  push:
+    branches: [q009-luonnos]
+    paths: [tools/q009_kattavuus.py, .github/workflows/q009-kattavuus.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  koe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/q009_kattavuus.py
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "ogas3-q009"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/q009/
+          git commit -m "q009: kattavuuskoe" || echo "ei muutoksia"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
