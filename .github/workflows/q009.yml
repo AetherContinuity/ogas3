@@ -1,0 +1,29 @@
+name: q009
+
+# Q-009 huippukerronta: ajo vain käsin lukituksen jälkeen. Lähde ParlamenttiSampo (SPARQL).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 ennakkorekisteroinnit/huippukerronta/q009.py testi
+      - run: python3 ennakkorekisteroinnit/huippukerronta/q009.py ajo
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "ogas3-q009"
+          git config user.email "actions@users.noreply.github.com"
+          git add ennakkorekisteroinnit/huippukerronta/tulokset/
+          git commit -m "q009: ajo $(date -u +%Y-%m-%d)" || echo "ei muutoksia"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

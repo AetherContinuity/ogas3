@@ -1,0 +1,278 @@
+{
+ "luokat": [
+  {
+   "c": "http://ldf.fi/schema/semparl/Speech",
+   "n": "1052782"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/linguistics/NamedEntity",
+   "n": "948149"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Interruption",
+   "n": "272734"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Subcorpus3",
+   "n": "248850"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Subcorpus2",
+   "n": "245112"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Subcorpus4",
+   "n": "209029"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Subcorpus5",
+   "n": "203192"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Subcorpus1",
+   "n": "146599"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Item",
+   "n": "129546"
+  },
+  {
+   "c": "http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement",
+   "n": "69914"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/CommitteeReport",
+   "n": "39818"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/FinancialMotion",
+   "n": "38467"
+  },
+  {
+   "c": "http://www.w3.org/2004/02/skos/core#Concept",
+   "n": "38319"
+  },
+  {
+   "c": "http://ldf.fi/schema/bioc/Actor_Role",
+   "n": "24506"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/GovernmentProposal",
+   "n": "20022"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Distance",
+   "n": "16021"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Career",
+   "n": "14936"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/PlenarySession",
+   "n": "14043"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Transcript",
+   "n": "14043"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/LegislativeMotion",
+   "n": "13609"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Timespan",
+   "n": "11337"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/PetitionaryMotion",
+   "n": "11263"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/PositionOfTrust",
+   "n": "10558"
+  },
+  {
+   "c": "http://ldf.fi/semparl/external/Wikidata",
+   "n": "9312"
+  },
+  {
+   "c": "http://ldf.fi/semparl/external/Wikipedia",
+   "n": "8597"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/CommitteeMembership",
+   "n": "7543"
+  },
+  {
+   "c": "http://ldf.fi/semparl/roles/r2",
+   "n": "6622"
+  },
+  {
+   "c": "http://ldf.fi/semparl/roles/r8",
+   "n": "6461"
+  },
+  {
+   "c": "http://www.w3.org/2008/05/skos-xl#Label",
+   "n": "5799"
+  },
+  {
+   "c": "http://ldf.fi/schema/semparl/Organization",
+   "n": "4776"
+  }
+ ],
+ "puheluokka": "http://ldf.fi/schema/semparl/Speech",
+ "ominaisuudet": [
+  {
+   "p": "http://ldf.fi/schema/semparl/speechType",
+   "len": "53"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_speech_type",
+   "len": "53"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/yearOfSpeech",
+   "dt": "http://www.w3.org/2001/XMLSchema#integer",
+   "len": "4"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/diary",
+   "len": "104"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_parliamentary_session",
+   "len": "64"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_party",
+   "len": "37"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_speaker",
+   "len": "36"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/groupOfSpeaker",
+   "len": "49"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/speaker",
+   "len": "36"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_language",
+   "len": "41"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_document_type",
+   "len": "50"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_gender",
+   "len": "22"
+  },
+  {
+   "p": "http://purl.org/dc/terms/date",
+   "dt": "http://www.w3.org/2001/XMLSchema#date",
+   "len": "10"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/page",
+   "dt": "http://www.w3.org/2001/XMLSchema#integer",
+   "len": "1"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_annif_subject",
+   "len": "50"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/hasInterruptionType",
+   "len": "55"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/content",
+   "dt": "http://www.w3.org/2001/XMLSchema#string",
+   "len": "1957"
+  },
+  {
+   "p": "http://www.w3.org/2004/02/skos/core#prefLabel",
+   "dt": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+   "len": "42"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/speakerAsInSource",
+   "dt": "http://www.w3.org/2001/XMLSchema#string",
+   "len": "18"
+  },
+  {
+   "p": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+   "len": "35"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/plenarySession",
+   "len": "54"
+  },
+  {
+   "p": "http://ldf.fi/schema/parliamentsampo-portal/facet_electoral_term",
+   "len": "67"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/party",
+   "len": "37"
+  },
+  {
+   "p": "http://purl.org/dc/terms/language",
+   "len": "41"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/roleGivenInSource",
+   "dt": "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString",
+   "len": "11"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/endDate",
+   "dt": "http://www.w3.org/2001/XMLSchema#date",
+   "len": "10"
+  },
+  {
+   "p": "http://ldf.fi/schema/semparl/orderNumber",
+   "dt": "http://www.w3.org/2001/XMLSchema#integer",
+   "len": "1"
+  }
+ ],
+ "paivamaaraominaisuus": "http://purl.org/dc/terms/date",
+ "puheet_vuosittain": {
+  "1995": 13504,
+  "1996": 14478,
+  "1997": 14151,
+  "1998": 15540,
+  "1999": 12414,
+  "2000": 12594,
+  "2001": 11929,
+  "2002": 14685,
+  "2003": 11431,
+  "2004": 13371,
+  "2005": 13020,
+  "2006": 13733,
+  "2007": 11877,
+  "2008": 13704,
+  "2009": 16178,
+  "2010": 15516,
+  "2011": 12482,
+  "2012": 13621,
+  "2013": 14523,
+  "2014": 16187,
+  "2015": 15248,
+  "2016": 17434,
+  "2017": 16826,
+  "2018": 15532,
+  "2019": 13017,
+  "2020": 15233,
+  "2021": 24664,
+  "2022": 21770,
+  "2023": 17750,
+  "2024": 25586,
+  "2025": 24310
+ }
+}
