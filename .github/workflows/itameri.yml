@@ -1,0 +1,34 @@
+name: itameri
+
+# Itämeren rengas: day-ahead-hinnat (SE1–4, FI, EE, LV, LT, PL) ja rajojen nettovirrat
+# tunneittain ENTSO-E:stä aci-entsoe-proxyn kautta → data/itameri/2026-2027.json.
+# Ei analyysia. Inkrementaalinen. Viikoittain marras–huhtikuussa.
+# UMM-viestejä ei kerätä tähän (Nord Poolin ehdot, CLAUDE.md 16.11.2026).
+
+on:
+  schedule:
+    - cron: "17 4 * 11,12,1,2,3,4 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keraa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kerää
+        run: python3 -u tools/itameri.py --alku 2026-10-01 --loppu 2027-05-01 --out data/itameri/2026-2027.json
+      - name: Commit
+        run: |
+          git config user.name  "ogas3-itameri"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/itameri/2026-2027.json
+          git commit -m "itameri: $(date -u +%Y-%m-%d)" || { echo "ei muutoksia"; exit 0; }
+          git pull --rebase
+          git push
