@@ -1,0 +1,117 @@
+TEHTÄVÄ: TOIMITUKSELLINEN KATSELMOINTI KOLUMNISTA
+
+Olet kokenut talous- ja politiikkatoimittaja, joka toimittaa kolumnin ennen julkaisua. Kolumni julkaistaan suomeksi aethercontinuity.org-sivustolla (Aether Continuity Institute, pieni riippumaton suomalainen tutkimushanke). Kirjoitus on journalistinen kolumni, ei tutkimusraportti. Sen pitää olla luettava ja viihdyttävä mutta asiassaan pitävä.
+
+Sinulla ei ole verkkoyhteyttä. Älä väitä tarkistaneesi lukuja lähteistä. Jos epäilet lukua, sano miksi (sisäinen ristiriita, epäuskottava suuruusluokka, väärin päin laskettu prosentti) ja merkitse se epävarmaksi. Älä keksi uusia lukuja korjaukseksi.
+
+Arvioi erityisesti:
+
+1. Kantaako kolumnin pääväite? Pääväite: Euroopan energia- ja puolustusrahat ovat vaihtaneet saajaa vuoden 2022 jälkeen, kukaan ei päättänyt kokonaisuudesta, ja kotitalouksien kaventunut liikkumatila näkyy politiikassa.
+2. Missä teksti väittää enemmän kuin sen omat luvut tukevat? Lainaa kohta.
+3. Kiina–Intia-osio ("Ostaja, jalostaja ja tehdas, jota ei tullut"): miltä se näyttää kiinalaisen tai intialaisen lukijan silmin? Onko kuvaus reilu vai eurooppakeskeinen? Mitä Pekingin tai New Delhin näkökulmasta puuttuu? Tämä on erityisen tärkeä kohta.
+4. Rakenne ja rytmi: onko jokin osio liian pitkä, toistava tai irrallinen? Toimivatko anekdootit (tankkausraha, hävittäjäavioliitto, datakeskusnäytelmä, kokouspöytäkirja) vai kaatuvatko ne?
+5. Loppu: toimiiko viimeinen luku ja loppulause?
+6. Kieli: kömpelöt tai epäselvät lauseet, kielivirheet.
+
+Vastaa suomeksi. Anna enintään 12 löydöstä tärkeysjärjestyksessä. Jokaisesta: lainaus tekstistä, ongelma, ehdotus. Lopuksi yhden kappaleen kokonaisarvio: julkaisukelpoinen sellaisenaan / pienin korjauksin / vaatii työtä.
+
+Älä kirjoita kolumnia uudelleen. Älä ehdota uusia aiheita, joita ei voi tukea tekstin omilla luvuilla.
+
+=== KOLUMNI ALKAA ===
+
+# Lasku, joka vaihtoi osoitetta
+
+[Kansikuva: väsynyt ihminen sähkölaskun ääressä; taustalla tankkausasema, konttialuksia, hävittäjä, voimala sekä Yhdysvaltain, Norjan, Venäjän, Intian ja Kiinan liput.]
+*Pumppuhinnat: Tilastokeskuksen keskiarvo, lokakuu 2026. Lasku on suomalaisen, liput kuuluvat saajille.*
+
+Tankkausasemalla sen huomaa ensin. Dieselin litrahinta lähti keväällä nousuun, kun Hormuzinsalmen häiriöt katkoivat maailman öljyreittejä. Lokakuussa diesel maksoi Suomessa keskimäärin 2,49 euroa litralta, yli puolet enemmän kuin vuotta aiemmin. Mittari ei kuitenkaan kerro, minne raha menee, ja juuri se on tämän kirjoituksen aihe.
+
+Kauempaa katsottuna kuva on yllättävän selvä. Euroopan rahavirrat ovat kääntyneet vuoden 2022 jälkeen kuin rautatien vaihde. Energiaraha, joka ennen meni itään, menee nyt länteen ja pohjoiseen. Puolustusraha, jonka piti rakentaa Euroopan omaa kykyä, menee yhä useammin Atlantin yli.
+
+Samaan aikaan monen eurooppalaisen arki on käynyt ahtaammaksi. Ne kaksi asiaa liittyvät toisiinsa tiiviimmin kuin päätöksentekijät mielellään myöntävät.
+
+## Sama lasku, uusi osoite
+
+Vuonna 2021 EU maksoi energiasta (öljy, kaasu, hiili ja sähkö) EU:n ulkopuolelle 391 miljardia euroa. Vuonna 2025 summa oli 418 miljardia, nimellisinä euroina lähes sama. Kriisivuosi 2022 oli poikkeus: 831 miljardia, kun hinnat räjähtivät.
+
+Euromäärä pysyi, saaja vaihtui. Venäjä sai vuonna 2021 neljänneksen kaikesta Euroopan energiarahasta, öljy, kaasu ja hiili yhteensä. Pelkässä kaasussa osuus oli suurempi. Vuonna 2025 Venäjän osuus oli neljä prosenttia, ja suurin yksittäinen saaja oli Yhdysvallat.
+
+[Kuvaaja: Eurostat ext_st_eu27_2020sitc, SITC 3, tuonti EU:n ulkopuolelta, kuukausisummat 2019–2025, saajamaittain.]
+
+Tänä vuonna kasvaa myös summa. Kun Hormuzinsalmen häiriöt alkoivat maaliskuussa, tuontienergian yksikköhinta oli toukokuussa 55 prosenttia vuodentakaista korkeampi (Eurostatin yksikköarvoindeksi). Tammi–syyskuussa EU maksoi energiasta 383 miljardia euroa, 18 prosenttia enemmän kuin vuotta aiemmin.
+
+Lisälasku ei jakaudu tasan. Yhdysvalloille maksettiin 38 prosenttia ja Norjalle 50 prosenttia enemmän kuin vuotta aiemmin. Venäjälle meni yhdeksässä kuukaudessa sama noin 14 miljardia kuin vuotta aiemmin. Kriisi, joka nosti dieselin hintaa Suomessa, kasvatti amerikkalaisten energiayhtiöiden ja Norjan energiasektorin tuloja.
+
+Dieselautoilijan kannalta on hieman lohdutonta ajatella, että hänen tankkausrahansa on kansainvälinen matkailija. Se lähtee Kuopiosta huoltoaseman kassalta, kiertää öljymarkkinoiden kautta ja päätyy jonnekin Atlantin taakse tai Pohjanmerelle. Autoilija itse pääsee korkeintaan Siilinjärvelle.
+
+Seuraava testi on jo kalenterissa. EU kielsi tammikuussa venäläisen LNG:n ja putkikaasun tuonnin siirtymäajoin, ja vuoden 2027 loppuun mennessä kaikki venäläinen kaasu on kielletty. Silloin nähdään, korvaako puuttuvan osuuden oma kapasiteetti vai taas uusi toimittaja.
+
+## Hävittäjä, joka elää kauemmin kuin hallitus
+
+Puolustuksessa kuvio toistuu, mutta pidemmällä aikavälillä. EU-maiden puolustusmenot lähes kaksinkertaistuivat nimellisesti vuoden 2021 214 miljardista ja olivat viime vuonna 418 miljardia euroa, sattumalta täsmälleen yhtä paljon kuin energialasku. Silti EU osti vuonna 2025 suuria asejärjestelmiä enemmän kuin myi, ensimmäistä kertaa vuosikymmeneen.
+
+Euroopan Nato-maiden asetuonnista 58 prosenttia on amerikkalaista, SIPRIn volyymimittarilla laskettuna. Osuus on pysynyt samana, mutta Yhdysvaltain toimitusten volyymi on yli kaksinkertaistunut. Kolmetoista Euroopan maata suunnittelee hankkivansa F-35-hävittäjiä, yhteensä noin 670 konetta.
+
+Hävittäjäkauppa ei pääty kuittiin. Hävittäjän kanssa mennään naimisiin ennen kuin tiedetään, kuka seuraavaksi hallitsee taloa. Kone ei välitä vaalituloksista. Se tarvitsee varaosia, ohjelmistopäivityksiä ja huoltoa vuosikymmenten ajan, ja ne tulevat valmistajalta myös silloin, kun hallitus on vaihtunut kolme kertaa ja puolustusministeri ehtinyt eläkkeelle. Avioero on mahdollinen, mutta kallis.
+
+EU on yrittänyt vastata. Puolustusteollisuusohjelma EDIP (1,5 miljardia euroa) ja lainaväline SAFE (150 miljardia euroa) sallivat EU:n ulkopuolisille komponenteille enintään 35 prosentin osuuden. Mittakaavaero kertoo, kumpi ratkaisee. Jos SAFEn 150 miljardin lainavirta ei ohjaudu eurooppalaiseen tuotantoon, 1,5 miljardin EDIP ei pelasta mitään.
+
+Ukrainan tuki kulkee osin samaa reittiä. EU lainaa Ukrainalle 90 miljardia euroa, josta 60 miljardia puolustukseen. Naton PURL-järjestelyssä eurooppalaiset maat taas maksavat amerikkalaisia aseita Ukrainalle, tähän mennessä 6,7 miljardilla dollarilla. Sota käydään Euroopassa, mutta osa sen rahasta kiertää Atlantin kautta.
+
+## Ostaja, jalostaja ja tehdas, jota ei tullut
+
+Kiina pelaa kahdella laudalla. Itässä se ostaa Venäjän energiaa, jonka Eurooppa jätti. Kiinan tuonti Venäjältä kasvoi 54 miljardista dollarista 78 miljardiin, ja Intian viidestä miljardista 54 miljardiin.
+
+Kiina ei tullut Moskovan avuksi hyväntekeväisyydestä vaan ostajana. Venäläinen öljy kulkee Kiinaan alennuksella: venäläisen Gaidar-instituutin arvion mukaan Kiina säästi neljässä vuodessa lähes 12 miljardia dollaria. Kaasussa asetelma on vielä selvempi. Venäjä tarvitsee ostajan Euroopan tilalle, ja Kiina päättää, millä hinnalla se suostuu sellaiseksi. Siksi uusi Siperian kaasuputki on yhä paperilla.
+
+Alennus näkyy Moskovan kassassa. Venäjän budjetti sai öljystä ja kaasusta tammi–lokakuussa arviolta 14 prosenttia vähemmän kuin vuotta aiemmin, vaikka öljy kallistui. Raha virtaa yhä, mutta ostaja määrää hinnan.
+
+Intia tekee toisenlaisen tempun. Se ostaa venäläistä raakaöljyä, jalostaa siitä dieseliä ja lentopolttoainetta ja myy ne eteenpäin, myös Eurooppaan. EU kielsi tammikuussa venäläisestä öljystä jalostettujen tuotteiden tuonnin, ja tuonti näiltä jalostamoilta romahtikin. Silti lokakuussa EU:n satamiin purettiin tutkimuslaitos CREA:n mukaan kaksitoista lastia jalostamoista, jotka käyttävät venäläistä raakaöljyä. Mikään laboratoriokoe ei kerro, mistä öljystä diesel on tehty. Venäläinen raakaöljy voi lähteä Itämereltä, kiertää Gujaratin jalostamon kautta ja palata Eurooppaan dieselinä, jonka alkuperä on paperilla intialainen.
+
+Länteen päin suunta kääntyy. EU osti viime vuonna Kiinasta tavaroita 559 miljardilla eurolla ja myi sinne 200 miljardilla. Pelkästään akkuja, aurinkopaneeleita ja sähköautoja tuli yli 50 miljardilla dollarilla, ja niistä kaksi kolmasosaa oli akkuja.
+
+Eurooppalainen kuluttaja saa halvemman auton. Eurooppalainen tehdas saa kilpailijan, jonka hinnan määrää Kiinan ylikapasiteetti. Euroopan oma vastaus oli ruotsalainen Northvolt, joka keräsi sijoittajilta ja valtioilta noin 15 miljardia dollaria ja meni konkurssiin maaliskuussa 2025. Euroopassa ilmoitetusta akkutehdaskapasiteetista noin 600 gigawattituntia on viivästynyt tai peruttu. Saksa tuntee tämän nahoissaan: autoteollisuus on ollut sille työpaikkojen, viennin ja itsetunnon lähde.
+
+## Kun liikkumatila käy ahtaaksi
+
+Sähkölasku kasvaa, vuokra vie suuremman osan palkasta ja koulun tilalle tulee kuljetus naapurikuntaan. Yksi muutos on siedettävissä. Kun niitä kertyy useita, elämä kapenee: valinnanvaraa on vähemmän, yllätyksiin ei ole varaa ja tulevaisuutta on vaikea suunnitella.
+
+Tämä ei ole sama asia kuin köyhyys. Työssäkäyväkin voi kokea elinmahdollisuuksiensa kaventuvan, vaikka tilastot sanoisivat tulojen olevan kunnossa. Ratkaisevaa on, mitä tuloilla saa ja paljonko liikkumavaraa jää.
+
+Saksasta on tästä harvinaisen tarkkaa näyttöä. Kotitaloudet, joiden sähkölasku nousi energiakriisissä keskimääräistä enemmän, tukivat AfD:tä 7,5 prosenttiyksikköä todennäköisemmin kuin muut. Vaikutus syntyi oloissa, joiden olisi pitänyt estää se: shokki ei johtunut ilmastopolitiikasta, kukaan ei voinut ennakoida sitä ja valtio maksoi anteliaat korvaukset.
+
+Korvaus ei poistanut vaikutusta. Laskun nousu ei ollut pelkkä menoerä, jonka valtio pystyi hyvittämään rahalla. AfD on nyt kyselyissä Saksan suurin puolue, 29 prosentin kannatuksella.
+
+Ranskassa ja Espanjassa sama paine löysi muita kanavia. Ranskan lokakuun mellakat alkoivat esikaupunkien lukioista ja laajenivat polttoaineen hintaan, Espanjan marraskuun yleislakko vuokriin. Espanjassa paine näkyy myös vaaleissa: pääministeri Sánchezin sosialistit saivat toukokuussa Andalusian aluevaaleissa kaikkien aikojen huonoimman tuloksensa, ja Aragoniassa äärioikeistolainen Vox kaksinkertaisti paikkansa. Energia ei selitä kaikkea, mutta yhteinen nimittäjä on sama: kun tila on valmiiksi ahdas, yksi shokki riittää. Saksassa tyytymättömyys menee vaaliuurnaan, Ranskassa kadulle ja Espanjassa molempiin.
+
+## Suomi ja väärä numero
+
+Suomen datakeskuskeskustelu on näytelmä kolmessa näytöksessä. Ensimmäisessä hallitus poistaa konesalien alemman sähköveron, mikä tuo valtiolle arviolta 47 miljoonaa euroa vuodessa. Toisessa tilalle suunnitellaan enintään 30 miljoonan euron tukea, jonka saisi vain datakeskus, joka hyödyntää hukkalämpönsä tai on energiatehokas. Kolmannessa, syyskuun budjettiriihessä, koko tuesta luovutaan. Esirippu laskee ennen kuin kukaan ehti kysyä, mitä datakeskukset tekevät Suomen sähköjärjestelmälle. Ehdoista sen sijaan keskusteltiin tarkkaan.
+
+Samassa kuussa tehtiin päätös, joka on kokonaan toista kokoluokkaa. Valtion enemmistöomistama Fortum ja Google tekivät sähkönostosopimuksen (PPA), jolla Google ostaa vuodesta 2028 kasvavan osuuden Loviisan ydinvoimalan tuotannosta, vuosina 2030–2049 enimmillään puolet. Voimala pysyy Fortumin, ja sähkö menee samaan verkkoon kuin ennenkin; Google ostaa pitkän sopimuksen ja oikeuden kirjata sähkö omakseen. Loviisa tuottaa kymmenesosan Suomen sähköstä, joten noin viisi prosenttia koko maan sähköstä sidottiin yhteen ostajaan kahdeksi vuosikymmeneksi. Samalla Google kertoi investoivansa Suomeen 13 miljardia euroa.
+
+Sopimuksessa on hyvääkin. Fortum tietää paremmin kuin moni, mitä väärä riippuvuus maksaa: se osti saksalaisen kaasuyhtiö Uniperin 7,2 miljardilla eurolla ja myi sen kaasukriisissä Saksan valtiolle puolella miljardilla, ja Venäjä otti vuonna 2023 haltuunsa Fortumin venäläiset voimalat. Nyt yhtiö sitoo voimalansa kahden vuosikymmenen kassavirtaan. Fortumin mukaan Loviisa ei voisi jatkaa vuoden 2030 jälkeen ilman mittavia investointeja, ja sopimus antaa niille rahoituksen varmuuden. Voimala ja sen 580 työpaikkaa säilyvät.
+
+Uutta puhdasta sähköä syntyy kuitenkin vähän. Loviisan noin tuhannesta megawatista uutta on 48 megawattia tehonkorotusta, kaikki muu on vanhaa voimalaa. Google kirjaa silti sopimuksen perusteella koko osuutensa omaksi päästöttömäksi energiakseen. Olemassa oleva puhdas sähkö vaihtaa kirjanpidollista omistajaa, ja se on viherpesun hienostunut muunnelma.
+
+Sopimushintaa ei ole julkaistu, eikä eduskunta käsitellyt asiaa, koska kyse on pörssiyhtiön kaupasta. Miljardiluokan investoija ei tarvitse lobbareita samalla tavalla kuin etujärjestö. Sen sähkö, maa-alueet ja verkkoliittymät suunnitellaan jo valmiiksi samassa pöydässä, jossa kunnat, energiayhtiöt ja valtio päättävät omasta tulevaisuudestaan.
+
+## Kukaan ei päättänyt kokonaisuudesta
+
+Mikään tästä ei ole salaliitto. Kuvitellaan kokous, jossa päätetään Euroopan tulevaisuudesta. Yksi osallistuja hankkii kaasua, toinen hävittäjiä, kolmas akkuja ja neljäs sähköä datakeskukselle. Jokainen tekee perustellun päätöksen: LNG korvasi venäläisen kaasun, amerikkalainen ohjus oli saatavilla heti, kiinalainen akku oli halvin ja Loviisa tarvitsi rahoittajan. Kun kokous päättyy, tulevaisuus on päätetty, vaikka kukaan ei sitä päättänyt. Pöytäkirjaan merkitään yksimielisyys.
+
+Kun päätökset tehdään yksi kerrallaan, suunnan määrää se, jolla on valmis vaihtoehto tarjottavana. Eurooppa maksaa, ja vaihtoehdot omistaa joku muu.
+
+Eurooppa mittaa mielellään sitä, mitä se hallitsee: budjetteja, ohjelmia ja prosenttitavoitteita. Vaalikausi on lyhyempi kuin teollinen sykli, ja poliitikko vastaa panoksesta, ei kymmenen vuoden päästä valmistuvasta kapasiteetista. Siksi on vaikea tietää, onnistuuko Eurooppa.
+
+Oikea mittari ei ole se, paljonko rahaa on liikkeellä, vaan mitä sillä on rakennettu ja kuka sen omistaa. Jääkö maahan tuotantokykyä, osaamista ja päätösvaltaa? Vai jääkö infrastruktuuri, jonka käyttöehdot päätetään muualla?
+
+Jos hallinto ei pysty osoittamaan, että päätösten kokonaisuus jättää ihmisille tilaa rakentaa omaa elämäänsä, tyytymättömyys ei katoa uudella nimellä tai kertakorvauksella. Se löytää uuden kanavan. Taloudellinen kapasiteetti ei vielä takaa yhteiskunnan jatkuvuutta.
+
+---
+
+*Tämä kirjoitus avaa kysymyksiä, se ei sulje niitä. Se pohjautuu Aether Continuity Instituten työhön: rahavirtojen tilastokoosteeseen 2019–2026, ennakkoon kirjattuun seurantaan Euroopan riippuvuuksista 2027–2030 ja analyysiin siitä, miten hajautetut päätökset siirtävät ohjausvaltaa. Luvut on tarkistettu lähteistä; tulkinnat ovat kirjoittajan, ja niitä kuuluu kyseenalaistaa.*
+
+[Lähdeluettelo: Eurostat, UN Comtrade, EDA, SIPRI, Maailmanpankki WDI, Aerospace Global News, CMS, Brussels Times, Konc ym. 2026 (CESifo), YouGov, Reuters, Euronews, Ara, VM, Kaleva, Energiateollisuus, Tilastokeskus, Fortum, World Nuclear News, DCD, IEEFA, Gaidar-instituutti/Moscow Times, CREA, KSE, Argus, Eurofound, CEPA, New AutoMotive, EIA, EU:n neuvosto.]
+
+=== KOLUMNI PÄÄTTYY ===
