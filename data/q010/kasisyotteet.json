@@ -18,9 +18,9 @@
  "sipri_us_osuus_euro_nato_pct": {
   "2021-2025": {
    "arvo": 58,
-   "lahde": "https://www.militarytimes.com/global/europe/2026/03/09/european-nato-nations-reduce-reliance-on-us-arms-imports-sipri-data/",
+   "lahde": "https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf",
    "kirjattu": "2026-11-30",
-   "huom": "lähtötaso; toissijainen lähde. Primaarilähde SIPRI Trends in International Arms Transfers 2025 (https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf); lukua ei ole tarkistettu primaarilähteestä."
+   "huom": "SIPRI Trends in International Arms Transfers 2025: sama osuus kuin 2016–20 (58 %); USA:n toimitusten volyymi +142 %."
   }
  },
  "edip_12_4_kaytto": {},
