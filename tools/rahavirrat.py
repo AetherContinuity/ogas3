@@ -137,7 +137,7 @@ def main():
     print("Maailmanpankki WDI", flush=True)
     maat = "USA;CHN;IND;RUS;EUU;WLD;UKR;AUT;BEL;BGR;HRV;CYP;CZE;DNK;EST;FIN;FRA;DEU;GRC;HUN;IRL;ITA;LVA;LTU;LUX;MLT;NLD;POL;PRT;ROU;SVK;SVN;ESP;SWE"
     for ind in ("MS.MIL.MPRT.KD", "MS.MIL.XPRT.KD", "MS.MIL.XPND.CD", "EG.IMP.CONS.ZS"):
-        bb = hae(f"https://api.worldbank.org/v2/country/{maat}/indicator/{ind}?format=json&date=2015:2025&per_page=2000")
+        bb = hae(f"https://api.worldbank.org/v2/country/{maat}/indicator/{ind}?format=json&date=2015:2031&per_page=2000")
         if bb:
             j = json.loads(bb)
             rivit = j[1] if isinstance(j, list) and len(j) > 1 and j[1] else []
