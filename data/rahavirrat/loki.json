@@ -7,12 +7,12 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2020&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 24883
+"tavuja": 24884
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2021&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 24887
+"tavuja": 24886
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2022&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
@@ -67,7 +67,7 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27051
+"tavuja": 27050
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
@@ -77,17 +77,17 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2020&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27638
+"tavuja": 27639
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2021&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27651
+"tavuja": 27652
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2022&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27691
+"tavuja": 27692
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2023&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
@@ -97,7 +97,7 @@
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2024&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
 "ok": true,
-"tavuja": 27695
+"tavuja": 27694
 },
 {
 "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
@@ -108,6 +108,11 @@
 "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?sitc06=SITC3&geo=EU27_2020&partner=EXT_EU27_2020&partner=US&partner=RU&partner=NO&partner=CN&partner=IN&partner=QA&partner=DZ&partner=GB&partner=AE&partner=SA&partner=KZ&sinceTimePeriod=2019",
 "ok": true,
 "tavuja": 303931
+},
+{
+"url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?sitc06=SITC3&geo=EU27_2020&stk_flow=IMP&indic_et=TRD_VAL&sinceTimePeriod=2019",
+"ok": true,
+"tavuja": 74976
 },
 {
 "url": "https://ourworldindata.org/grapher/military-spending-sipri.csv?v=1&csvType=full&useColumnShortNames=true",
