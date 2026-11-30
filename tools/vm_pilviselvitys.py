@@ -15,13 +15,15 @@ import urllib.request
 BASE = "https://julkaisut.valtioneuvosto.fi/server/api"
 UA = "Mozilla/5.0 (ogas3 vm_pilviselvitys; +https://github.com/AetherContinuity/ogas3)"
 OUT = "data/vm-pilviselvitys"
+TIEDOSTO = "poiminta-2.txt"
 HAUT = [
     "Pilvipalveluiden käyttöönotto julkishallinnossa",
     "pilvipalveluiden käyttöönotto julkishallinnossa digisuvereniteetti",
     "pilvipalvelut julkishallinto kitkakohdat",
 ]
-AVAINSANAT = ["94,9", "79,7", "39,8", "46,0", "256", "Microsoft 365", "Azure",
-              "kotimai", "eurooppala", "vähintään kaksi", "monitoimittaja", "sivutuote"]
+AVAINSANAT = ["Taulukko 6", "vaihdon syy", "vaihtaneet", "vaihtanut", "irtautum", "exit",
+              "siirrettäv", "lukittu", "lukkiutu", "toimittajaloukku", "vendor lock", "poistumis",
+              "toimittajariippuvuu", "Taulukko 4", "Taulukko 5"]
 
 
 def get(url, binary=False):
@@ -73,7 +75,7 @@ def main():
     rivit = []
     if not item:
         rivit.append("TULOS: raporttia ei löytynyt hakusanoilla.")
-        open(f"{OUT}/poiminta.txt", "w", encoding="utf-8").write("\n".join(rivit) + "\n")
+        open(f"{OUT}/{TIEDOSTO}", "w", encoding="utf-8").write("\n".join(rivit) + "\n")
         print(rivit[0])
         return 1
     for k in ("dc.title", "dc.date.issued", "dc.identifier.isbn", "dc.relation.ispartofseries",
@@ -90,10 +92,10 @@ def main():
         rivit.append(f"sivuja_teksti_merkkeja: {len(txt)}")
         txt_s = re.sub(r"[ \t]+", " ", txt)
         for a in AVAINSANAT:
-            for m in list(re.finditer(re.escape(a), txt_s))[:4]:
-                ote = txt_s[max(0, m.start() - 220): m.end() + 220].replace("\n", " ")
+            for m in list(re.finditer(re.escape(a), txt_s, re.IGNORECASE))[:3]:
+                ote = txt_s[max(0, m.start() - 300): m.end() + 500].replace("\n", " ")
                 rivit.append(f"\n[{a}] …{ote}…")
-    open(f"{OUT}/poiminta.txt", "w", encoding="utf-8").write("\n".join(rivit) + "\n")
+    open(f"{OUT}/{TIEDOSTO}", "w", encoding="utf-8").write("\n".join(rivit) + "\n")
     print("\n".join(rivit[:12]))
     return 0
 
