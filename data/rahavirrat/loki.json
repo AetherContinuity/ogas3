@@ -1,73 +1,108 @@
 [
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2019,2020,2021,2022&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
-},
-{
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2023,2024,2025&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
-},
-{
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019,2020,2021,2022&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
-},
-{
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2023,2024,2025&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
-},
-{
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2019&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 81922
+"tavuja": 24868
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2020&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2020&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 83927
+"tavuja": 24884
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2021&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2021&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 84081
+"tavuja": 24887
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2022&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2022&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 111870
+"tavuja": 31121
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2023&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2023&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 112086
+"tavuja": 31135
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2024&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2024&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 112029
+"tavuja": 31131
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=156&cmdCode=854140,854142,854143,850760,870380&flowCode=M&includeDesc=true",
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699&period=2025&partnerCode=0&cmdCode=27,854140,854142,854143,850760,870380&flowCode=M,X&includeDesc=true",
 "ok": true,
-"tavuja": 112054
+"tavuja": 31117
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019,2020,2021&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 34368
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2022,2023&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2020&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 34333
 },
 {
-"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2024,2025&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
-"ok": false,
-"virhe": "HTTP 400"
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2021&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 34355
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2022&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 34382
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2023&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 30202
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2024&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 29122
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=842,156,699,792,392,410,40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=643&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27051
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2019&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27654
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2020&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27639
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2021&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27652
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2022&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27692
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2023&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27712
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2024&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27695
+},
+{
+"url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=40,56,100,191,196,203,208,233,246,251,276,300,348,372,380,428,440,442,470,528,616,620,642,703,705,724,752&period=2025&partnerCode=842&cmdCode=27&flowCode=M&includeDesc=true",
+"ok": true,
+"tavuja": 27702
 },
 {
 "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc?sitc06=SITC3&geo=EU27_2020&indic_et=MIO_IMP_VAL&indic_et=MIO_EXP_VAL&partner=EXT_EU27_2020&partner=US&partner=RU&partner=NO&partner=CN&partner=IN&partner=QA&partner=DZ&sinceTimePeriod=2019",
@@ -80,28 +115,23 @@
 "tavuja": 332759
 },
 {
-"url": "https://ourworldindata.org/grapher/military-expenditure-total.csv?v=1&csvType=full&useColumnShortNames=true",
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/MS.MIL.MPRT.KD?format=json&date=2015:2025&per_page=2000",
 "ok": true,
-"tavuja": 332759
+"tavuja": 27636
 },
 {
-"url": "https://ourworldindata.org/grapher/arms-imports-sipri.csv?v=1&csvType=full&useColumnShortNames=true",
-"ok": false,
-"virhe": "HTTP 404"
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/MS.MIL.XPRT.KD?format=json&date=2015:2025&per_page=2000",
+"ok": true,
+"tavuja": 27666
 },
 {
-"url": "https://ourworldindata.org/grapher/arms-exports-sipri.csv?v=1&csvType=full&useColumnShortNames=true",
-"ok": false,
-"virhe": "HTTP 404"
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/MS.MIL.XPND.CD?format=json&date=2015:2025&per_page=2000",
+"ok": true,
+"tavuja": 27316
 },
 {
-"url": "https://ourworldindata.org/grapher/arms-imports.csv?v=1&csvType=full&useColumnShortNames=true",
-"ok": false,
-"virhe": "HTTP 404"
-},
-{
-"url": "https://ourworldindata.org/grapher/arms-exports.csv?v=1&csvType=full&useColumnShortNames=true",
-"ok": false,
-"virhe": "HTTP 404"
+"url": "https://api.worldbank.org/v2/country/USA;CHN;IND;RUS;EUU;WLD;FIN;DEU;POL;FRA;UKR/indicator/EG.IMP.CONS.ZS?format=json&date=2015:2025&per_page=2000",
+"ok": true,
+"tavuja": 27597
 }
 ]
