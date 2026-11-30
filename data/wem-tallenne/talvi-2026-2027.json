@@ -2073,6 +2073,41 @@
     "chp_teollisuus_ka": 930
    },
    "haettu": "2026-11-29T22:04:09Z"
+  },
+  "2026-11-29": {
+   "vrk": {
+    "n_h": 24,
+    "kulutus_ka": 11269,
+    "tuotanto_ka": 11083,
+    "gap_ka": 186,
+    "sp": 0.0833,
+    "sp_depth": 0.0196,
+    "pisin_stressi_h": 1,
+    "fs": 0.3955,
+    "n_h_fs": 24,
+    "ydinvoima_ka": 2588,
+    "vesivoima_ka": 1868,
+    "tuulivoima_ka": 4702,
+    "chp_kaukolampo_ka": 685,
+    "chp_teollisuus_ka": 1064
+   },
+   "w168": {
+    "n_h": 168,
+    "kulutus_ka": 11716,
+    "tuotanto_ka": 11690,
+    "gap_ka": 26,
+    "sp": 0.1905,
+    "sp_depth": 0.0318,
+    "pisin_stressi_h": 21,
+    "fs": 0.4414,
+    "n_h_fs": 168,
+    "ydinvoima_ka": 3354,
+    "vesivoima_ka": 1817,
+    "tuulivoima_ka": 4383,
+    "chp_kaukolampo_ka": 939,
+    "chp_teollisuus_ka": 977
+   },
+   "haettu": "2026-11-30T17:08:55Z"
   }
  }
 }
