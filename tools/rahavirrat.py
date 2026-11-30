@@ -111,10 +111,9 @@ def main():
     print("Eurostat SITC3", flush=True)
     base = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ext_st_eu27_2020sitc"
     for nimi, params in {
-        "eurostat_sitc3.json": [("sitc06", "SITC3"), ("geo", "EU27_2020"), ("indic_et", "MIO_IMP_VAL"),
-                                ("indic_et", "MIO_EXP_VAL"), ("partner", "EXT_EU27_2020"), ("partner", "US"),
+        "eurostat_sitc3.json": [("sitc06", "SITC3"), ("geo", "EU27_2020"), ("partner", "EXT_EU27_2020"), ("partner", "US"),
                                 ("partner", "RU"), ("partner", "NO"), ("partner", "CN"), ("partner", "IN"),
-                                ("partner", "QA"), ("partner", "DZ"), ("sinceTimePeriod", "2019")],
+                                ("partner", "QA"), ("partner", "DZ"), ("partner", "GB"), ("partner", "AE"), ("partner", "SA"), ("partner", "KZ"), ("sinceTimePeriod", "2019")],
     }.items():
         bb = hae(base + "?" + urllib.parse.urlencode(params))
         if bb:
