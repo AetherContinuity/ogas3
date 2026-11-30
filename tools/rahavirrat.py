@@ -118,6 +118,11 @@ def main():
         bb = hae(base + "?" + urllib.parse.urlencode(params))
         if bb:
             kirjoita(nimi, json.loads(bb))
+    # Kaikki saatavilla olevat kumppanit (tuonti, arvo) suurimman toimittajan määrittämiseksi
+    bb = hae(base + "?" + urllib.parse.urlencode([("sitc06", "SITC3"), ("geo", "EU27_2020"), ("stk_flow", "IMP"),
+                                                  ("indic_et", "TRD_VAL"), ("sinceTimePeriod", "2019")]))
+    if bb:
+        kirjoita("eurostat_sitc3_kaikki.json", json.loads(bb))
 
     # 6. SIPRI via OWID (CSV)
     print("OWID/SIPRI", flush=True)
