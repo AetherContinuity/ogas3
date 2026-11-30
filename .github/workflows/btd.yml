@@ -1,0 +1,40 @@
+name: btd
+
+# Baltic Transparency Dashboard -> data/btd/ (raakavastaukset). Käsin ajettava.
+# Haku Actionsista, koska BTD estää Cloudflare-workerin (403, 30.11.2026).
+
+on:
+  workflow_dispatch:
+    inputs:
+      raportit:
+        description: "Raportti-id:t pilkuin"
+        default: "imbalance_prices,neutrality_component,balancing_energy_prices,imbalance_volumes_v2"
+      alku:
+        description: "Alku YYYY-MM-DD"
+        default: "2026-11-01"
+      loppu:
+        description: "Loppu YYYY-MM-DD (ei sisälly)"
+        default: "2026-12-01"
+
+permissions:
+  contents: write
+
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hae
+        run: python3 -u tools/btd.py --raportit "${{ inputs.raportit }}" --alku "${{ inputs.alku }}" --loppu "${{ inputs.loppu }}"
+      - name: Commit
+        run: |
+          git config user.name  "ogas3-btd"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/btd
+          git commit -m "btd: ${{ inputs.alku }}–${{ inputs.loppu }}" || { echo "ei muutoksia"; exit 0; }
+          git pull --rebase
+          git push
