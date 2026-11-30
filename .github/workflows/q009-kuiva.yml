@@ -1,0 +1,30 @@
+name: q009-kuiva
+
+# Väliaikainen: SPARQL-kyselyn kesto ennen lukitusta. Tulostaa vain keston ja onnistumisen,
+# ei lukumääriä eikä sisältöä. Poistetaan ennen yhdistämistä.
+on:
+  push:
+    branches: [q009-luonnos]
+    paths: [.github/workflows/q009-kuiva.yml]
+
+jobs:
+  kuiva:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python3 - <<'P'
+          import importlib.util, time
+          spec = importlib.util.spec_from_file_location("q", "ennakkorekisteroinnit/huippukerronta/q009.py")
+          q = importlib.util.module_from_spec(spec); spec.loader.exec_module(q)
+          for y in (2012, 2024):
+              t0 = time.time()
+              try:
+                  q.hae_vuosi(y); print(y, "ok", round(time.time() - t0), "s")
+              except Exception as e:
+                  print(y, "VIRHE", type(e).__name__, round(time.time() - t0), "s")
+          P

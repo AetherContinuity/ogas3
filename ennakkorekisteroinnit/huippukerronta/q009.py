@@ -3,6 +3,7 @@
 Käyttö:
   python3 ennakkorekisteroinnit/huippukerronta/q009.py ajo      # haku + laskenta (vain Actionsista)
   python3 ennakkorekisteroinnit/huippukerronta/q009.py testi    # synteettinen luokittelijatesti
+  python3 ennakkorekisteroinnit/huippukerronta/q009.py validointi  # osuvuus käsikoodauksen jälkeen
 
 Vain vakiokirjasto.
 """
@@ -36,10 +37,17 @@ S_RE = re.compile(
 E_RE = re.compile(
     r"\b(koulu\w*|koulutu\w*|peruskoul\w*|opetu\w*|opettaj\w*|oppimis\w*|pisa\w*|sivistys\w*)",
     re.IGNORECASE)
+# R: nimenomainen kielto, menneisyyteen sijoittava sana tai heikkenemistä ilmaiseva sana.
 N_RE = re.compile(
-    r"\b(ei|eivät|emme|enää|oli|olimme|olivat|ollut|olleet|aikoinaan|aiemmin|ennen"
-    r"|menettä\w*|pudo\w*|putos\w*|laske\w*|heikke\w*|heikenty\w*)\b",
+    r"\b(ei|eivät|emme|en|et|ette)\b(?!\s+(vain|ainoastaan|pelkästään)\b)"
+    r"|\b(enää|aikoinaan|aiemmin|joskus|takavuosina|entinen|entise\w*)\b"
+    r"|\bennen\b(?!\s+kaikkea\b)"
+    r"|\b(menettä\w*|menetti\w*|pudo\w*|putos\w*|pudonn\w*|laskenu\w*|laskenee\w*|laskusuun\w*"
+    r"|heikke\w*|heikent\w*|heikenty\w*|romahd\w*|romaht\w*)",
     re.IGNORECASE)
+# M: pelkkä mennyt aikamuoto ilman R-merkkiä. Monitulkintainen (tuore tulos vs. kaiho),
+# siksi H1 lasketaan rajoina M:n molemmilla tulkinnoilla.
+M_RE = re.compile(r"\b(oli|olivat|olimme|olitte|olin|olit|ollut|olleet|olleen)\b", re.IGNORECASE)
 VIRKE_RE = re.compile(r"[.!?\n]+")
 
 
@@ -48,10 +56,12 @@ def virkkeet(teksti):
 
 
 def luokittele(virke):
-    """Palauttaa None (ei C), 'A' (myönteinen) tai 'R' (takautuva/kielteinen)."""
+    """Palauttaa None (ei C), 'A' (myönteinen), 'R' (takautuva/kielteinen) tai 'M' (pelkkä mennyt aika)."""
     if not (S_RE.search(virke) and E_RE.search(virke)):
         return None
-    return "R" if N_RE.search(virke) else "A"
+    if N_RE.search(virke):
+        return "R"
+    return "M" if M_RE.search(virke) else "A"
 
 
 def sparql(query, timeout=300, yritykset=4):
@@ -96,59 +106,86 @@ def ajo():
     sarja, otosvarasto = {}, {"A": [], "B": []}
     for y in VUODET:
         t, ehd = hae_vuosi(y)
-        a_puheet = c_puheet = a_v = r_v = 0
+        a_puheet = am_puheet = c_puheet = a_v = r_v = m_v = 0
         for row in ehd:
-            luokat = [luokittele(v) for v in virkkeet(row["c"])]
-            luokat_c = [(v, k) for v, k in zip(virkkeet(row["c"]), luokat) if k]
+            vv = virkkeet(row["c"])
+            luokat_c = [(v, k) for v, k in ((v, luokittele(v)) for v in vv) if k]
             if luokat_c:
                 c_puheet += 1
-                if any(k == "A" for _, k in luokat_c):
-                    a_puheet += 1
+                kk = {k for _, k in luokat_c}
+                a_puheet += "A" in kk
+                am_puheet += bool(kk & {"A", "M"})
                 a_v += sum(1 for _, k in luokat_c if k == "A")
                 r_v += sum(1 for _, k in luokat_c if k == "R")
+                m_v += sum(1 for _, k in luokat_c if k == "M")
                 jakso = "A" if y in JAKSO_A else "B" if y in JAKSO_B else None
                 if jakso:
                     otosvarasto[jakso].extend(v for v, _ in luokat_c)
-        sarja[y] = {"T": t, "ehdokkaat": len(ehd), "A_puheet": a_puheet, "C_puheet": c_puheet,
-                    "A_virkkeet": a_v, "R_virkkeet": r_v,
-                    "s": a_puheet / t if t else None, "c": c_puheet / t if t else None,
-                    "r": r_v / (a_v + r_v) if (a_v + r_v) else None}
+        sarja[y] = {"T": t, "ehdokkaat": len(ehd), "A_puheet": a_puheet, "AM_puheet": am_puheet,
+                    "C_puheet": c_puheet, "A_virkkeet": a_v, "R_virkkeet": r_v, "M_virkkeet": m_v,
+                    "s": a_puheet / t if t else None, "s_laaja": am_puheet / t if t else None,
+                    "c": c_puheet / t if t else None,
+                    "r": r_v / (a_v + r_v + m_v) if (a_v + r_v + m_v) else None}
         print(y, json.dumps(sarja[y]), flush=True)
 
     s = {y: v["s"] for y, v in sarja.items()}
-    q = None
-    ka_a, ka_b = keskiarvo([s[y] for y in JAKSO_A]), keskiarvo([s[y] for y in JAKSO_B])
-    if ka_a:
-        q = ka_b / ka_a
-    liuku = {}
-    for y in VUODET:
-        ik = [s.get(y - 1), s.get(y), s.get(y + 1)]
-        if all(v is not None for v in ik):
-            liuku[y] = sum(ik) / 3
-    huippu = max(liuku, key=liuku.get) if liuku else None
-    lag = huippu - HUIPPU_KOVA if huippu else None
+    sl = {y: v["s_laaja"] for y, v in sarja.items()}
 
-    def h1(q):
-        if q is None:
-            return "ei laskettavissa"
-        return "tuettu" if q >= 1.0 else "kumoutui" if q < 0.5 else "ratkaisematon"
+    def ka(d, jakso):
+        return keskiarvo([d[y] for y in jakso])
 
-    def h2(lag):
-        if lag is None:
+    def suhde(b, a):
+        return b / a if (a and b is not None) else None
+
+    q = suhde(ka(s, JAKSO_B), ka(s, JAKSO_A))          # piste-estimaatti: M ei myönteinen
+    q_ala = suhde(ka(s, JAKSO_B), ka(sl, JAKSO_A))     # M myönteinen vain jaksossa A
+    q_yla = suhde(ka(sl, JAKSO_B), ka(s, JAKSO_A))     # M myönteinen vain jaksossa B
+
+    def huippuvuosi(d):
+        liuku = {}
+        for y in VUODET:
+            ik = [d.get(y - 1), d.get(y), d.get(y + 1)]
+            if all(v is not None for v in ik):
+                liuku[y] = sum(ik) / 3
+        return (max(liuku, key=liuku.get) if liuku else None), liuku
+
+    huippu, liuku = huippuvuosi(s)
+    huippu_l, liuku_l = huippuvuosi(sl)
+    lag = huippu - HUIPPU_KOVA if huippu is not None else None
+    lag_l = huippu_l - HUIPPU_KOVA if huippu_l is not None else None
+
+    def h1(q_ala, q_yla):
+        if q_ala is None or q_yla is None:
             return "ei laskettavissa"
-        return "tuettu" if lag >= 3 else "kumoutui" if lag <= 0 else "ratkaisematon"
+        return "tuettu" if q_ala >= 1.0 else "kumoutui" if q_yla < 0.7 else "ratkaisematon"
+
+    def h2(lag, lag_l):
+        if lag is None or lag_l is None:
+            return "ei laskettavissa"
+        if lag >= 3 and lag_l >= 3:
+            return "tuettu"
+        if lag <= 0 and lag_l <= 0:
+            return "kumoutui"
+        return "ratkaisematon"
 
     def jakso_osuus(jakso):
         a = sum(sarja[y]["A_virkkeet"] for y in jakso)
         r = sum(sarja[y]["R_virkkeet"] for y in jakso)
-        return {"A": a, "R": r, "A_osuus": a / (a + r) if (a + r) else None}
+        m = sum(sarja[y]["M_virkkeet"] for y in jakso)
+        n = a + r + m
+        return {"A": a, "R": r, "M": m, "A_osuus": a / n if n else None}
 
+    osuus_b = jakso_osuus(JAKSO_B)["A_osuus"]
     tulos = {
         "lahde": EP, "ajettu": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "sarja": sarja, "ka_s_A": ka_a, "ka_s_B": ka_b, "Q": q, "H1": h1(q),
-        "liukuva_s": liuku, "huippuvuosi": huippu, "L": lag, "H2": h2(lag),
+        "sarja": sarja, "ka_s_A": ka(s, JAKSO_A), "ka_s_B": ka(s, JAKSO_B),
+        "ka_s_laaja_A": ka(sl, JAKSO_A), "ka_s_laaja_B": ka(sl, JAKSO_B),
+        "Q": q, "Q_ala": q_ala, "Q_yla": q_yla, "H1": h1(q_ala, q_yla),
+        "liukuva_s": liuku, "liukuva_s_laaja": liuku_l,
+        "huippuvuosi": huippu, "huippuvuosi_laaja": huippu_l, "L": lag, "L_laaja": lag_l,
+        "H2": h2(lag, lag_l),
         "kontrolli_A": jakso_osuus(JAKSO_A), "kontrolli_B": jakso_osuus(JAKSO_B),
-        "kontrolli_valitus": (jakso_osuus(JAKSO_B)["A_osuus"] or 1) < 0.5,
+        "kontrolli_valitus": (osuus_b < 0.5) if osuus_b is not None else None,
     }
     pvm = time.strftime("%Y-%m-%d")
     json.dump(tulos, open(f"{OUT}/q009-{pvm}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -157,19 +194,56 @@ def ajo():
     otos = []
     for jakso in ("A", "B"):
         vara = otosvarasto[jakso]
-        otos += [{"virke": v} for v in rnd.sample(vara, min(30, len(vara)))]
+        otos += [{"virke": v, "_jakso": jakso} for v in rnd.sample(vara, min(30, len(vara)))]
     rnd.shuffle(otos)
+    avain = []
     for i, o in enumerate(otos):
         o["id"] = i + 1
-        o["kasikoodi"] = None
+        avain.append({"id": o["id"], "kone": luokittele(o["virke"]), "jakso": o.pop("_jakso")})
+        o["kasikoodi"] = None  # A tai R
     json.dump(otos, open(f"{OUT}/validointi_otos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    # Avain (vuosijakso ja koneluokka) erikseen; koodaaja ei avaa ennen käsikoodausta.
-    avain = []
-    for o in otos:
-        avain.append({"id": o["id"], "kone": luokittele(o["virke"]),
-                      "jakso": "A" if o["virke"] in otosvarasto["A"] else "B"})
+    # Avain (jakso ja koneluokka) erikseen; koodaaja ei avaa ennen käsikoodausta.
     json.dump(avain, open(f"{OUT}/validointi_avain.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({k: tulos[k] for k in ("Q", "H1", "huippuvuosi", "L", "H2", "kontrolli_valitus")}))
+    print(json.dumps({k: tulos[k] for k in ("Q", "Q_ala", "Q_yla", "H1", "L", "L_laaja", "H2", "kontrolli_valitus")}))
+    return 0
+
+
+def validointi():
+    """Laskee osuvuuden käsikoodatusta otoksesta. Käsikoodi A/R; kone-M verrataan erikseen."""
+    otos = {o["id"]: o for o in json.load(open(f"{OUT}/validointi_otos.json", encoding="utf-8"))}
+    avain = json.load(open(f"{OUT}/validointi_avain.json", encoding="utf-8"))
+    if any(otos[a["id"]]["kasikoodi"] not in ("A", "R") for a in avain):
+        print("käsikoodaus kesken")
+        return 1
+    ar = [a for a in avain if a["kone"] in ("A", "R")]
+    osu = sum(1 for a in ar if a["kone"] == otos[a["id"]]["kasikoodi"])
+    m = {}
+    for a in avain:
+        if a["kone"] == "M":
+            m.setdefault(a["jakso"], {"A": 0, "R": 0})[otos[a["id"]]["kasikoodi"]] += 1
+    luotettava = (osu / len(ar) >= 0.8) if ar else None
+    tulos = {"n_AR": len(ar), "osuvuus_AR": osu / len(ar) if ar else None,
+             "M_kasikoodattuna_jaksoittain": m, "H1_luotettava": luotettava}
+    # Toissijainen H1: M-puheiden myönteinen osuus jaksoittain käsikoodauksesta.
+    # Käytetään vain, jos rajat jättivät H1:n ratkaisemattomaksi, luokittelija on luotettava
+    # ja kummastakin jaksosta on >= 5 käsikoodattua M-virkettä.
+    ajot = sorted(f for f in os.listdir(OUT) if f.startswith("q009-") and f.endswith(".json"))
+    if ajot:
+        t = json.load(open(f"{OUT}/{ajot[-1]}", encoding="utf-8"))
+        p_a = {j: (v["A"] / (v["A"] + v["R"])) for j, v in m.items() if v["A"] + v["R"] >= 5}
+        q_val = None
+        if "A" in p_a and "B" in p_a:
+            def ka_kor(jakso, pj):
+                return keskiarvo([v["s"] + pj * (v["s_laaja"] - v["s"])
+                                  for y, v in t["sarja"].items() if int(y) in jakso and v["s"] is not None])
+            a_, b_ = ka_kor(JAKSO_A, p_a["A"]), ka_kor(JAKSO_B, p_a["B"])
+            q_val = b_ / a_ if a_ else None
+        tulos["M_myonteinen_osuus"] = p_a
+        tulos["Q_val"] = q_val
+        tulos["H1_val"] = (None if (t["H1"] != "ratkaisematon" or not luotettava or q_val is None)
+                           else "tuettu" if q_val >= 1.0 else "kumoutui" if q_val < 0.7 else "ratkaisematon")
+    json.dump(tulos, open(f"{OUT}/validointi_tulos.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(json.dumps(tulos, ensure_ascii=False))
     return 0
 
 
@@ -182,6 +256,12 @@ def testi():
         ("Maailman parhaat opettajat ovat Suomessa", "A"),
         ("Oppimistulokset ovat laskeneet, vaikka olimme maailman kärjessä", "R"),
         ("Suomella on maailman paras metsäteollisuus", None),
+        ("Suomi oli PISA-tutkimuksessa maailman paras", "M"),
+        ("Ennen kaikkea meillä on maailman paras koulutus", "A"),
+        ("Laskelmien mukaan maailman paras koulutus maksaa itsensä takaisin", "A"),
+        ("Ei ainoastaan maailman paras peruskoulu vaan myös hyvä ammattikoulutus", "A"),
+        ("Leikkaukset heikentävät maailman parasta koulutusta", "R"),
+        ("Entinen PISA-ihmemaa", "R"),
         ("Koulutukseen pitää panostaa", None),
     ]
     vika = 0
@@ -196,4 +276,4 @@ def testi():
 
 
 if __name__ == "__main__":
-    sys.exit({"ajo": ajo, "testi": testi}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: 2)())
+    sys.exit({"ajo": ajo, "testi": testi, "validointi": validointi}.get(sys.argv[1] if len(sys.argv) > 1 else "", lambda: 2)())
