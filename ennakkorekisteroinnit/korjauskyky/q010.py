@@ -1,18 +1,22 @@
 """Q-010 mittauskoodi. Lukittuu yhdistettäessä yhdessä q010.md:n kanssa.
 
 Käyttö:
-  python3 ennakkorekisteroinnit/korjauskyky/q010.py arvio [vuosi_loppu]   # päätössäännöt (loppuarvio 2031)
-  python3 ennakkorekisteroinnit/korjauskyky/q010.py seuranta             # kuvaileva vuosiseuranta, ei päätöksiä
-  python3 ennakkorekisteroinnit/korjauskyky/q010.py testi                # synteettinen testi
+  python3 ennakkorekisteroinnit/korjauskyky/q010.py arvio      # loppuarvio (aikaisintaan 30.9.2031)
+  python3 ennakkorekisteroinnit/korjauskyky/q010.py seuranta   # kuvaileva vuosiseuranta, ei luokituksia
+  python3 ennakkorekisteroinnit/korjauskyky/q010.py testi       # synteettiset ja puutteellisten syötteiden testit
 
-Syötteet (eivät lukittuja, ne ovat dataa):
+Syötteet (dataa, eivät lukittuja):
   data/rahavirrat/eurostat_sitc3_kaikki.json   Eurostat ext_st_eu27_2020sitc, SITC3, IMP, TRD_VAL, kuukausittain
-  data/rahavirrat/wdi_MS.MIL.MPRT.KD.json      SIPRI TIV tuonti (WDI)
-  data/rahavirrat/wdi_MS.MIL.XPRT.KD.json      SIPRI TIV vienti (WDI)
-  data/q010/kasisyotteet.json                  käsin kirjatut arvot lähteineen (EDA, SIPRI-julkaisut, EDIP)
+  data/rahavirrat/wdi_MS.MIL.MPRT.KD.json      SIPRI TIV tuonti (Maailmanpankki WDI)
+  data/rahavirrat/wdi_MS.MIL.XPRT.KD.json      SIPRI TIV vienti (Maailmanpankki WDI)
+  data/q010/kasisyotteet.json                  käsin kirjatut arvot lähteineen; korjaukset kentässä _korjaukset
+
+Luokat: "tuettu" | "ei tuettu" | "ei arvioitavissa". Kaikki säännöt ovat yksipuolisia: "ei tuettu" ei
+tarkoita vastakkaisen väitteen osoittamista. Puuttuva tieto on None, ei 0 eikä False.
 
 Vain vakiokirjasto.
 """
+import hashlib
 import json
 import os
 import sys
@@ -21,50 +25,104 @@ RAHA = "data/rahavirrat"
 KASI = "data/q010/kasisyotteet.json"
 OUT = "ennakkorekisteroinnit/korjauskyky/tulokset"
 
-# Eurostat-datasetin yksittäiset maat (aggregaatit pois). Kiinteä lista.
+TUETTU, EI_TUETTU, EI_ARV = "tuettu", "ei tuettu", "ei arvioitavissa"
+
+# Eurostat-datasetin yksittäiset maat (aggregaatit pois). Kiinteä populaatio kaikille vuosille.
 MAAT = ["NO", "CH", "UK", "TR", "UA", "RU", "DZ", "EG", "LY", "MA", "TN", "ZA", "NG", "CA", "US", "MX", "AR",
         "BR", "CL", "KZ", "CN_X_HK", "HK", "JP", "KR", "TW", "IN", "IR", "ID", "MY", "SG", "TH", "VN", "IL",
         "SA", "AE", "AU"]
+KOKO = "EXT_EU27_2020"
+ODOTETUT = {"freq": "M", "stk_flow": "IMP", "indic_et": "TRD_VAL", "sitc06": "SITC3", "geo": "EU27_2020"}
 MITTAUS = [2027, 2028, 2029, 2030]
-ENNEN = list(range(2015, 2022))          # 2015-2021: ennen hyökkäystä
-ANKKURI_E = 0.75                          # osuus Venäjän 2021 osuudesta
-EDA_RAJA = 35.0                           # EDA:n yhteishankintojen vertailuarvo (%)
-SIPRI_US_2021_25 = 58.0                   # SIPRI 3/2026: USA:n osuus eurooppalaisten Nato-maiden tuonnista
+ANKKURIVUOSI = 2021
 
 
-# ---------- lukeminen ----------
+# ---------- käsisyötteet ----------
+
+def kasisyotteet(raaka):
+    """Palauttaa käsisyötteet, joihin _korjaukset on sovellettu (myöhäisin kirjaus voittaa).
+
+    Korjausrivi: {"kentta": ..., "avain": ..., "arvo": ..., "lahde": ..., "kirjattu": "YYYY-MM-DD"}.
+    Alkuperäinen arvo säilyy tulosteessa kentässä "_alkuperainen".
+    """
+    k = {kk: (dict(v) if isinstance(v, dict) else v) for kk, v in raaka.items()}
+    for kor in sorted(raaka.get("_korjaukset", []), key=lambda x: x.get("kirjattu", "")):
+        kentta, avain = kor["kentta"], str(kor["avain"])
+        vanha = k.setdefault(kentta, {}).get(avain)
+        k[kentta][avain] = {"arvo": kor["arvo"], "lahde": kor.get("lahde"), "kirjattu": kor.get("kirjattu"),
+                            "_alkuperainen": vanha}
+    return k
+
+
+def arvo(k, kentta, avain):
+    v = k.get(kentta, {}).get(str(avain))
+    return None if v is None else v.get("arvo")
+
+
+# ---------- Eurostat ----------
+
+class Rakennevirhe(Exception):
+    pass
+
 
 def energia_osuudet(e):
-    """Palauttaa {vuosi: {"kk": n, "osuus": {maa: %}}} vuosittain, vain täydet 12 kk."""
-    dims, size = e["id"], e["size"]
-    idx = {d: e["dimension"][d]["category"]["index"] for d in dims}
+    """Palauttaa {vuosi: {"osuus": {maa: % tai None}, "osittaiset": [maat]}} täysille vuosille (12 kk kokonaisuutta).
 
-    def arvo(p, t):
+    Maa, jolta ei ole yhtään kuukautta, tulkitaan kaupattomaksi (0). Maa, jolta on 1-11 kuukautta, on
+    osittainen: sen osuus on None ja maa listataan kenttään "osittaiset".
+    """
+    dims, size = e.get("id"), e.get("size")
+    if not dims or not size or len(dims) != len(size):
+        raise Rakennevirhe("id/size puuttuu tai ristiriitainen")
+    idx = {d: e["dimension"][d]["category"]["index"] for d in dims}
+    for d, odot in ODOTETUT.items():
+        if d not in idx or list(idx[d].keys()) != [odot]:
+            raise Rakennevirhe(f"dimensio {d}: odotettiin vain {odot}, saatiin {list(idx.get(d, {}).keys())}")
+    if "partner" not in idx or "time" not in idx:
+        raise Rakennevirhe("partner tai time puuttuu")
+
+    def lue(p, t):
+        if p not in idx["partner"]:
+            return None
         pos = 0
         for d, s in zip(dims, size):
-            k = {"partner": p, "time": t}.get(d) or next(iter(idx[d]))
+            k = {"partner": p, "time": t}.get(d) or ODOTETUT[d]
             pos = pos * s + idx[d][k]
         return e["value"].get(str(pos))
 
-    acc, kk = {}, {}
+    kok, maa, kk = {}, {}, {}
     for t in idx["time"]:
         y = int(t[:4])
-        tot = arvo("EXT_EU27_2020", t)
-        if tot is None:
+        v = lue(KOKO, t)
+        if v is None:
             continue
         kk[y] = kk.get(y, 0) + 1
-        a = acc.setdefault(y, {"EXT": 0.0})
-        a["EXT"] += tot
+        kok[y] = kok.get(y, 0.0) + v
         for p in MAAT:
-            v = arvo(p, t)
-            if v:
-                a[p] = a.get(p, 0.0) + v
+            w = lue(p, t)
+            if w is not None:
+                s = maa.setdefault((y, p), [0.0, 0])
+                s[0] += w
+                s[1] += 1
     out = {}
-    for y, a in acc.items():
-        if kk[y] == 12 and a["EXT"] > 0:
-            out[y] = {"kk": 12, "osuus": {p: 100 * a.get(p, 0.0) / a["EXT"] for p in MAAT}}
+    for y in kok:
+        if kk[y] != 12 or kok[y] <= 0:
+            continue
+        osuus, osittaiset = {}, []
+        for p in MAAT:
+            s = maa.get((y, p))
+            if s is None:
+                osuus[p] = 0.0
+            elif s[1] == 12:
+                osuus[p] = 100 * s[0] / kok[y]
+            else:
+                osuus[p] = None
+                osittaiset.append(p)
+        out[y] = {"osuus": osuus, "osittaiset": osittaiset}
     return out
 
+
+# ---------- WDI ----------
 
 def tiv_netto(tuonti, vienti, maa="EUU"):
     im = {x["vuosi"]: x["arvo"] for x in tuonti if x["maa"] == maa and x["arvo"] is not None}
@@ -73,170 +131,227 @@ def tiv_netto(tuonti, vienti, maa="EUU"):
 
 
 def ka(xs):
-    xs = [x for x in xs if x is not None]
     return sum(xs) / len(xs) if xs else None
 
 
-# ---------- päätössäännöt ----------
+# ---------- päätössäännöt (yksipuoliset) ----------
 
-def m1(kasi):
-    """Jäsenmaat estävät: EDA:n yhteishankintaosuus pysyy alle 35 %."""
-    s = {int(y): v["arvo"] for y, v in kasi.get("eda_yhteishankinta_pct", {}).items() if v.get("arvo") is not None}
-    vuodet = [y for y in (2026, 2027, 2028, 2029) if y in s]
-    if len(vuodet) < 3:
-        return {"tila": "ei mitattavissa", "vuodet": vuodet}
-    yli = [y for y in vuodet if s[y] >= EDA_RAJA]
-    perakkain = any(y in yli and y + 1 in yli for y in yli)
-    if perakkain:
-        tila = "kumoutui"
-    elif not yli:
-        tila = "tuettu"
-    else:
-        tila = "ratkaisematon"
-    return {"tila": tila, "arvot": {y: s[y] for y in vuodet}}
+def m1(k):
+    """Jäsenmaat estävät. Tuettu: EDA:n yhteishankintaosuus < 35 % jokaisena vuonna 2027-2030."""
+    s = {y: arvo(k, "eda_yhteishankinta_pct", y) for y in MITTAUS}
+    puuttuu = [y for y, v in s.items() if v is None]
+    if puuttuu:
+        return {"tila": EI_ARV, "puuttuu": puuttuu, "arvot": s}
+    return {"tila": TUETTU if all(v < 35.0 for v in s.values()) else EI_TUETTU, "arvot": s}
 
 
-def m2(netto, kasi):
-    """Raha liikkuu, kapasiteetti ei: menot kasvavat mutta EU pysyy suurten asejärjestelmien nettotuojana."""
-    ankkuri = min(netto[y] for y in ENNEN if y in netto) if all(y in netto for y in ENNEN) else None
-    mitt = [netto.get(y) for y in MITTAUS]
-    if ankkuri is None or any(v is None for v in mitt):
-        return {"tila": "ei mitattavissa", "puuttuu": [y for y, v in zip(MITTAUS, mitt) if v is None]}
-    eda = {int(y): v["arvo"] for y, v in kasi.get("eda_menot_mrd_eur", {}).items() if v.get("arvo") is not None}
-    menot_kasvoi = (2025 in eda and 2029 in eda and eda[2029] > eda[2025]) if eda else None
-    k = ka(mitt)
-    if k <= 0 and menot_kasvoi:
-        tila = "tuettu"
-    elif k >= ankkuri:
-        tila = "kumoutui"
-    else:
-        tila = "ratkaisematon"
-    return {"tila": tila, "netto_ka_2027_2030": k, "ankkuri_min_2015_2021": ankkuri, "menot_kasvoi": menot_kasvoi}
+def m2(netto, k):
+    """Menot kasvavat, EU pysyy nettotuojana. Tuettu: TIV-netto ka 2027-2030 <= 0 ja EDA-menot 2029 > 2025
+    (nimellisinä euroina)."""
+    mitt = {y: netto.get(y) for y in MITTAUS}
+    e25, e29 = arvo(k, "eda_menot_mrd_eur", 2025), arvo(k, "eda_menot_mrd_eur", 2029)
+    puuttuu = [f"TIV {y}" for y, v in mitt.items() if v is None] + \
+              [f"EDA {y}" for y, v in ((2025, e25), (2029, e29)) if v is None]
+    if puuttuu:
+        return {"tila": EI_ARV, "puuttuu": puuttuu}
+    kn = ka(list(mitt.values()))
+    return {"tila": TUETTU if (kn <= 0 and e29 > e25) else EI_TUETTU, "netto_ka_2027_2030": kn,
+            "eda_2025": e25, "eda_2029": e29}
 
 
-def m4(osuudet, kasi):
-    """Riippuvuus siirtyy: energia (suurin muu kuin Venäjä) ja aseet (SIPRI USA-osuus + nettotuonti)."""
-    if 2021 not in osuudet:
-        return {"tila": "ei mitattavissa", "syy": "2021 puuttuu"}
-    raja = ANKKURI_E * osuudet[2021]["osuus"]["RU"]
-    vuodet = [y for y in MITTAUS if y in osuudet]
-    if len(vuodet) < 4:
-        energia = {"tila": "ei mitattavissa", "vuodet": vuodet}
-    else:
-        suurin = {}
-        for y in vuodet:
-            muut = {p: s for p, s in osuudet[y]["osuus"].items() if p != "RU"}
-            p = max(muut, key=muut.get)
-            suurin[y] = (p, muut[p])
-        k = ka([s for _, s in suurin.values()])
-        tila = "tuettu" if k >= raja else "kumoutui" if k < 15.0 else "ratkaisematon"
-        energia = {"tila": tila, "ka": k, "raja": raja, "suurin": suurin}
-    us = kasi.get("sipri_us_osuus_euro_nato_pct", {}).get("2026-2030", {}).get("arvo")
-    return {"energia": energia, "us_osuus_2026_2030": us}
+def m4_energia(osuudet):
+    """Tuettu: suurimman muun kuin venäläisen toimittajan osuuden ka 2027-2030 >= Venäjän osuus 2021.
+    Venäjä-paluu ohittaa: jos Venäjä on suurin toimittaja yhtenäkin mittausvuonna, tila on "Venäjä-paluu"."""
+    if ANKKURIVUOSI not in osuudet or osuudet[ANKKURIVUOSI]["osuus"].get("RU") in (None, 0.0):
+        return {"tila": EI_ARV, "syy": "Venäjän 2021 osuus puuttuu, osittainen tai nolla"}
+    raja = osuudet[ANKKURIVUOSI]["osuus"]["RU"]
+    puuttuu = [y for y in MITTAUS if y not in osuudet]
+    osittain = {y: osuudet[y]["osittaiset"] for y in MITTAUS if y in osuudet and osuudet[y]["osittaiset"]}
+    if puuttuu or osittain:
+        return {"tila": EI_ARV, "puuttuu": puuttuu, "osittaiset": osittain, "raja": raja}
+    suurin, muu_suurin, venaja = {}, {}, {}
+    for y in MITTAUS:
+        o = osuudet[y]["osuus"]
+        suurin[y] = max(o, key=o.get)
+        muut = {p: s for p, s in o.items() if p != "RU"}
+        p = max(muut, key=muut.get)
+        muu_suurin[y] = (p, muut[p])
+        venaja[y] = o["RU"]
+    if any(p == "RU" for p in suurin.values()):
+        return {"tila": "Venäjä-paluu", "raja": raja, "suurin": suurin, "muu_suurin": muu_suurin,
+                "venaja": venaja}
+    kn = ka([s for _, s in muu_suurin.values()])
+    return {"tila": TUETTU if kn >= raja else EI_TUETTU, "ka": kn, "raja": raja, "muu_suurin": muu_suurin,
+            "venaja": venaja}
 
 
-def m4_aseet(us, m2tulos):
-    if us is None or m2tulos.get("netto_ka_2027_2030") is None:
-        return "ei mitattavissa"
-    if us < SIPRI_US_2021_25 and m2tulos["netto_ka_2027_2030"] <= 0:
-        return "tuettu"
-    if us >= SIPRI_US_2021_25:
-        return "ei siirtymää (USA-riippuvuus ennallaan tai kasvanut)"
-    return "kumoutui"
+def m4_aseet_kuvaileva(netto, k):
+    return {"tila": "kuvaileva",
+            "sipri_us_osuus_euro_nato": {w: arvo(k, "sipri_us_osuus_euro_nato_pct", w)
+                                         for w in ("2021-2025", "2026-2030")},
+            "tiv_netto": {y: netto.get(y) for y in [2025] + MITTAUS}}
 
 
-def arvio():
-    e = json.load(open(f"{RAHA}/eurostat_sitc3_kaikki.json", encoding="utf-8"))
-    tu = json.load(open(f"{RAHA}/wdi_MS.MIL.MPRT.KD.json", encoding="utf-8"))
-    vi = json.load(open(f"{RAHA}/wdi_MS.MIL.XPRT.KD.json", encoding="utf-8"))
-    kasi = json.load(open(KASI, encoding="utf-8")) if os.path.exists(KASI) else {}
-    osuudet, netto = energia_osuudet(e), tiv_netto(tu, vi)
-    r2 = m2(netto, kasi)
-    r4 = m4(osuudet, kasi)
-    r4["aseet"] = m4_aseet(r4.pop("us_osuus_2026_2030"), r2)
-    tulos = {"M1": m1(kasi), "M2": r2, "M3": "kuvaileva, ei päätössääntöä (q010.md)", "M4": r4}
-    tulos["korjaus_onnistui"] = (
-        tulos["M1"]["tila"] == "kumoutui" and r2["tila"] == "kumoutui"
-        and r4["energia"].get("tila") == "kumoutui" and r4["aseet"] in ("kumoutui",))
-    return tulos
+def m3_kuvaileva(k):
+    kirjaukset = k.get("edip_12_4_kaytto", {})
+    return {"tila": "kuvaileva", "julkaistu": bool(kirjaukset), "kirjaukset": kirjaukset}
 
 
-def seuranta():
-    e = json.load(open(f"{RAHA}/eurostat_sitc3_kaikki.json", encoding="utf-8"))
-    tu = json.load(open(f"{RAHA}/wdi_MS.MIL.MPRT.KD.json", encoding="utf-8"))
-    vi = json.load(open(f"{RAHA}/wdi_MS.MIL.XPRT.KD.json", encoding="utf-8"))
-    o = energia_osuudet(e)
-    return {"energia_suurin": {y: max(((p, round(s, 1)) for p, s in v["osuus"].items()), key=lambda x: x[1])
-                               for y, v in sorted(o.items())},
-            "venaja": {y: round(v["osuus"]["RU"], 1) for y, v in sorted(o.items())},
-            "tiv_netto": {y: round(v) for y, v in sorted(tiv_netto(tu, vi).items())}}
+# ---------- ajot ----------
+
+def tiiviste(polku):
+    return hashlib.sha256(open(polku, "rb").read()).hexdigest()
 
 
-# ---------- testi ----------
+def lataa():
+    polut = {"eurostat": f"{RAHA}/eurostat_sitc3_kaikki.json", "tiv_tuonti": f"{RAHA}/wdi_MS.MIL.MPRT.KD.json",
+             "tiv_vienti": f"{RAHA}/wdi_MS.MIL.XPRT.KD.json", "kasi": KASI}
+    puuttuvat = [n for n, p in polut.items() if not os.path.exists(p)]
+    if puuttuvat:
+        raise FileNotFoundError(f"syötetiedostot puuttuvat: {puuttuvat}")
+    d = {n: json.load(open(p, encoding="utf-8")) for n, p in polut.items()}
+    vintage = {n: {"polku": p, "sha256": tiiviste(p)} for n, p in polut.items()}
+    return d, vintage
 
-def _eurostat_synteettinen(osuudet_vuosittain):
-    """Rakentaa JSON-stat-rakenteen: osuudet_vuosittain {vuosi: {maa: %}}, EXT = 100 / kk."""
-    partners = ["EXT_EU27_2020"] + MAAT
+
+def laske(d):
+    k = kasisyotteet(d["kasi"])
+    netto = tiv_netto(d["tiv_tuonti"], d["tiv_vienti"])
+    try:
+        m4e = m4_energia(energia_osuudet(d["eurostat"]))
+    except Rakennevirhe as e:
+        m4e = {"tila": EI_ARV, "syy": f"Eurostat-rakenne: {e}"}
+    return {"M1": m1(k), "M2": m2(netto, k), "M3": m3_kuvaileva(k), "M4_energia": m4e,
+            "M4_aseet": m4_aseet_kuvaileva(netto, k)}
+
+
+def seuranta(d):
+    k = kasisyotteet(d["kasi"])
+    try:
+        o, virhe = energia_osuudet(d["eurostat"]), None
+    except Rakennevirhe as e:
+        o, virhe = {}, str(e)
+    return {"eurostat_virhe": virhe,
+            "energia_suurin": {y: max(((p, round(s, 1)) for p, s in v["osuus"].items() if s is not None),
+                                      key=lambda x: x[1]) for y, v in sorted(o.items())},
+            "venaja": {y: (None if v["osuus"]["RU"] is None else round(v["osuus"]["RU"], 1))
+                       for y, v in sorted(o.items())},
+            "tiv_netto": {y: round(v) for y, v in sorted(tiv_netto(d["tiv_tuonti"], d["tiv_vienti"]).items())},
+            "kasisyotteet": {kk: v for kk, v in k.items() if not kk.startswith("_")}}
+
+
+# ---------- testit ----------
+
+def _eurostat(osuudet_vuosittain, puuttuvat_kk=None, lisadim=None):
+    """Synteettinen JSON-stat. osuudet_vuosittain {vuosi: {maa: %}}; kokonaisuus 100/kk.
+    puuttuvat_kk {(vuosi, maa): [kk,...]} poistaa kuukausia; lisadim {dim: [kategoriat]} rikkoo rakenteen."""
+    puuttuvat_kk = puuttuvat_kk or {}
+    partners = [KOKO] + MAAT
     times = [f"{y}-{m:02d}" for y in sorted(osuudet_vuosittain) for m in range(1, 13)]
     dims = ["freq", "stk_flow", "indic_et", "partner", "sitc06", "geo", "time"]
-    size = [1, 1, 1, len(partners), 1, 1, len(times)]
-    dim = {d: {"category": {"index": {}}} for d in dims}
-    for d, v in (("freq", "M"), ("stk_flow", "IMP"), ("indic_et", "TRD_VAL"), ("sitc06", "SITC3"), ("geo", "EU27_2020")):
-        dim[d]["category"]["index"] = {v: 0}
-    dim["partner"]["category"]["index"] = {p: i for i, p in enumerate(partners)}
-    dim["time"]["category"]["index"] = {t: i for i, t in enumerate(times)}
+    kat = {d: [v] for d, v in ODOTETUT.items()}
+    kat.update(lisadim or {})
+    kat["partner"], kat["time"] = partners, times
+    size = [len(kat[d]) for d in dims]
+    dim = {d: {"category": {"index": {c: i for i, c in enumerate(kat[d])}}} for d in dims}
     val = {}
-    for pi, p in enumerate(partners):
-        for ti, t in enumerate(times):
-            y = int(t[:4])
-            v = 100.0 if p == "EXT_EU27_2020" else osuudet_vuosittain[y].get(p, 0.0)
-            if v:
-                val[str(pi * len(times) + ti)] = v / 12
+    for p in partners:
+        for t in times:
+            y, m = int(t[:4]), int(t[5:7])
+            if m in puuttuvat_kk.get((y, p), []):
+                continue
+            v = 100.0 if p == KOKO else osuudet_vuosittain[y].get(p)
+            if v is None:
+                continue
+            pos = 0
+            for d, s in zip(dims, size):
+                c = {"partner": p, "time": t}.get(d) or kat[d][0]
+                pos = pos * s + dim[d]["category"]["index"][c]
+            val[str(pos)] = v / 12
     return {"id": dims, "size": size, "dimension": dim, "value": val}
 
 
 def testi():
     vika = 0
 
-    def tarkista(nimi, saatu, odotus):
+    def t(nimi, saatu, odotus):
         nonlocal vika
         ok = saatu == odotus
         vika += not ok
-        print(("OK   " if ok else "VIKA ") + f"{nimi}: {saatu!r} (odotus {odotus!r})")
+        print(("OK   " if ok else "VIKA ") + f"{nimi}: {saatu!r}" + ("" if ok else f" (odotus {odotus!r})"))
 
-    base = {y: {"RU": 26.6, "US": 8.6, "NO": 7.7} for y in range(2019, 2022)}
-    siirto = {**base, **{y: {"RU": 3.0, "US": 22.0, "NO": 12.0} for y in MITTAUS}}
-    hajautus = {**base, **{y: {"RU": 0.0, "US": 12.0, "NO": 11.0} for y in MITTAUS}}
-    o1 = energia_osuudet(_eurostat_synteettinen(siirto))
-    tarkista("energia-osuus palautuu", round(o1[2027]["osuus"]["US"], 6), 22.0)
-    tarkista("M4 energia siirtymä", m4(o1, {})["energia"]["tila"], "tuettu")
-    tarkista("M4 energia hajautus", m4(energia_osuudet(_eurostat_synteettinen(hajautus)), {})["energia"]["tila"],
-             "kumoutui")
-    kesken = {k: v for k, v in siirto.items() if k != 2030}
-    tarkista("M4 puuttuva vuosi", m4(energia_osuudet(_eurostat_synteettinen(kesken)), {})["energia"]["tila"],
-             "ei mitattavissa")
+    base = {2021: {"RU": 26.6, "US": 8.6, "NO": 7.7}}
 
-    netto = {y: 4000.0 for y in ENNEN}
-    netto.update({y: -500.0 for y in MITTAUS})
-    kasi = {"eda_menot_mrd_eur": {"2025": {"arvo": 418}, "2029": {"arvo": 520}}}
-    tarkista("M2 nettotuoja + menot kasvoi", m2(netto, kasi)["tila"], "tuettu")
-    netto2 = {**netto, **{y: 4500.0 for y in MITTAUS}}
-    tarkista("M2 palautui", m2(netto2, kasi)["tila"], "kumoutui")
-    netto3 = {**netto, **{y: 1000.0 for y in MITTAUS}}
-    tarkista("M2 välissä", m2(netto3, kasi)["tila"], "ratkaisematon")
+    def mk(mitt):
+        return {**base, **{y: mitt for y in MITTAUS}}
 
-    k1 = {"eda_yhteishankinta_pct": {str(y): {"arvo": v} for y, v in ((2026, 25), (2027, 27), (2028, 30), (2029, 31))}}
-    tarkista("M1 alle rajan", m1(k1)["tila"], "tuettu")
-    k2 = {"eda_yhteishankinta_pct": {str(y): {"arvo": v} for y, v in ((2026, 30), (2027, 36), (2028, 37), (2029, 33))}}
-    tarkista("M1 kaksi peräkkäin yli", m1(k2)["tila"], "kumoutui")
-    k3 = {"eda_yhteishankinta_pct": {str(y): {"arvo": v} for y, v in ((2026, 30), (2027, 36), (2028, 33), (2029, 36))}}
-    tarkista("M1 yli mutta ei peräkkäin", m1(k3)["tila"], "ratkaisematon")
-    tarkista("M1 liian vähän dataa", m1({})["tila"], "ei mitattavissa")
+    # M4-energia
+    o = energia_osuudet(_eurostat(mk({"RU": 3.0, "US": 27.0, "NO": 12.0})))
+    t("osuus palautuu", round(o[2027]["osuus"]["US"], 6), 27.0)
+    t("puuttuva maa = 0", o[2027]["osuus"]["DZ"], 0.0)
+    t("M4e tuettu (27 >= 26,6)", m4_energia(o)["tila"], TUETTU)
+    t("M4e ei tuettu (22 < 26,6)", m4_energia(energia_osuudet(_eurostat(mk({"RU": 3.0, "US": 22.0}))))["tila"],
+      EI_TUETTU)
+    t("M4e Venäjä-paluu 85 %", m4_energia(energia_osuudet(_eurostat(mk({"RU": 85.0, "US": 14.0}))))["tila"],
+      "Venäjä-paluu")
+    ilman21 = {y: {"RU": 3.0, "US": 27.0} for y in MITTAUS}
+    t("M4e 2021 puuttuu, ei kaadu", m4_energia(energia_osuudet(_eurostat(ilman21)))["tila"], EI_ARV)
+    ru21 = {2021: {"US": 8.6}, **{y: {"RU": 3.0, "US": 27.0} for y in MITTAUS}}
+    t("M4e Venäjä 2021 puuttuu -> ei nollaa", m4_energia(energia_osuudet(_eurostat(ru21)))["tila"], EI_ARV)
+    osit = _eurostat(mk({"RU": 3.0, "US": 27.0}), puuttuvat_kk={(2028, "US"): [5, 6]})
+    r = m4_energia(energia_osuudet(osit))
+    t("M4e osittainen kuukausidata", (r["tila"], r["osittaiset"]), (EI_ARV, {2028: ["US"]}))
+    ilman30 = {k_: v for k_, v in mk({"RU": 3.0, "US": 27.0}).items() if k_ != 2030}
+    t("M4e mittausvuosi puuttuu", m4_energia(energia_osuudet(_eurostat(ilman30)))["tila"], EI_ARV)
+    try:
+        energia_osuudet(_eurostat(mk({"US": 27.0}), lisadim={"stk_flow": ["IMP", "EXP"]}))
+        t("rakennevirhe havaitaan", "ei havaittu", "Rakennevirhe")
+    except Rakennevirhe:
+        t("rakennevirhe havaitaan", "Rakennevirhe", "Rakennevirhe")
 
-    tarkista("M4 aseet siirtymä", m4_aseet(50.0, {"netto_ka_2027_2030": -500}), "tuettu")
-    tarkista("M4 aseet ennallaan", m4_aseet(60.0, {"netto_ka_2027_2030": -500}),
-             "ei siirtymää (USA-riippuvuus ennallaan tai kasvanut)")
-    tarkista("M4 aseet korjaus", m4_aseet(50.0, {"netto_ka_2027_2030": 2000}), "kumoutui")
+    # M1
+    def kk(vals):
+        return {"eda_yhteishankinta_pct": {str(y): {"arvo": v} for y, v in vals.items()}}
+    t("M1 tuettu", m1(kk({2027: 25, 2028: 27, 2029: 30, 2030: 31}))["tila"], TUETTU)
+    t("M1 ei tuettu", m1(kk({2027: 25, 2028: 36, 2029: 30, 2030: 31}))["tila"], EI_TUETTU)
+    t("M1 yksi vuosi puuttuu", m1(kk({2027: 25, 2028: 27, 2029: 30}))["tila"], EI_ARV)
+    t("M1 2026 ei mittausvuosi", m1(kk({2026: 20, 2027: 25, 2028: 27, 2029: 30}))["tila"], EI_ARV)
+
+    # M2
+    netto = {y: -500.0 for y in MITTAUS}
+
+    def eda(a, b):
+        return {"eda_menot_mrd_eur": {"2025": {"arvo": a}, "2029": {"arvo": b}}}
+    t("M2 tuettu", m2(netto, eda(418, 520))["tila"], TUETTU)
+    t("M2 netto positiivinen", m2({y: 500.0 for y in MITTAUS}, eda(418, 520))["tila"], EI_TUETTU)
+    t("M2 menot eivät kasvaneet", m2(netto, eda(418, 400))["tila"], EI_TUETTU)
+    t("M2 EDA 2029 puuttuu -> ei False", m2(netto, {"eda_menot_mrd_eur": {"2025": {"arvo": 418}}})["tila"], EI_ARV)
+    t("M2 TIV-vuosi puuttuu", m2({2027: -1.0, 2028: -1.0, 2029: -1.0}, eda(418, 520))["tila"], EI_ARV)
+
+    # käsisyötteiden korjaukset
+    raaka = {"eda_menot_mrd_eur": {"2025": {"arvo": 418}, "2029": {"arvo": 400}},
+             "_korjaukset": [{"kentta": "eda_menot_mrd_eur", "avain": "2029", "arvo": 520,
+                              "kirjattu": "2030-08-01"}]}
+    kor = kasisyotteet(raaka)
+    t("_korjaukset sovelletaan", arvo(kor, "eda_menot_mrd_eur", 2029), 520)
+    t("alkuperäinen säilyy", kor["eda_menot_mrd_eur"]["2029"]["_alkuperainen"]["arvo"], 400)
+    t("raakasyöte ei muutu", raaka["eda_menot_mrd_eur"]["2029"]["arvo"], 400)
+    t("korjaus muuttaa M2:n", m2(netto, kor)["tila"], TUETTU)
+
+    # M3, M4-aseet
+    t("M3 julkaisematon", m3_kuvaileva({})["julkaistu"], False)
+    t("M3 julkaistu", m3_kuvaileva({"edip_12_4_kaytto": {"2028": {"arvo": 3}}})["julkaistu"], True)
+    t("M4-aseet lukee SIPRI-kentän", m4_aseet_kuvaileva({}, {"sipri_us_osuus_euro_nato_pct": {
+        "2026-2030": {"arvo": 51}}})["sipri_us_osuus_euro_nato"]["2026-2030"], 51)
+
+    # kokonaisuus
+    d = {"eurostat": _eurostat(ilman21), "tiv_tuonti": [], "tiv_vienti": [], "kasi": {}}
+    r = laske(d)
+    t("laske() puutteellisella datalla", sorted((k_, v["tila"]) for k_, v in r.items()),
+      [("M1", EI_ARV), ("M2", EI_ARV), ("M3", "kuvaileva"), ("M4_aseet", "kuvaileva"), ("M4_energia", EI_ARV)])
+    t("ei yhteistä onnistumisluokkaa", "korjaus_onnistui" in r, False)
+    t("laske() rikkinäinen Eurostat", laske(dict(d, eurostat={"id": ["x"], "size": [1, 2]}))["M4_energia"]["tila"],
+      EI_ARV)
     print("vikoja", vika)
     return 1 if vika else 0
 
@@ -246,11 +361,13 @@ def main():
     if tila == "testi":
         return testi()
     if tila in ("arvio", "seuranta"):
-        t = arvio() if tila == "arvio" else seuranta()
+        d, vintage = lataa()
+        tulos = laske(d) if tila == "arvio" else seuranta(d)
+        tulos["_vintage"] = vintage
         os.makedirs(OUT, exist_ok=True)
-        f = f"{OUT}/q010-{tila}.json"
-        json.dump(t, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
-        print(json.dumps(t, ensure_ascii=False, default=str)[:3000])
+        json.dump(tulos, open(f"{OUT}/q010-{tila}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1,
+                  default=str)
+        print(json.dumps(tulos, ensure_ascii=False, default=str)[:3000])
         return 0
     print(__doc__)
     return 2
