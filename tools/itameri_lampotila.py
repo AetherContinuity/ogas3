@@ -5,7 +5,10 @@ ei keskiarvoja asemien yli.
 
 Asemat ja lähteet:
   FI  Helsinki Kaisaniemi (fmisid 100971), Jyväskylä lentoasema (101339),
-      Oulu lentoasema (101786), Sodankylä Tähtelä (101932)
+      Oulu lentoasema (101786), Sodankylä Tähtelä (101932),
+      Kuopio Savilahti (101586), Rovaniemi rautatieasema (101928). Kaksi viimeistä lisätty
+      1.12.2026 WEM-tallenteen lämpötilasyötteen tarkistukseen: lähimmät FMI-asemat
+      Open-Meteon pisteille 62,89/27,68 ja 66,50/25,73.
       Ilmatieteen laitos avoin data, WFS fmi::observations::weather::hourly::simple,
       TA_PT1H_AVG (tunnin keskiarvo). CC BY 4.0.
   SE3 Stockholm-Observatoriekullen A (98230), SMHI metobs parametri 1
@@ -39,7 +42,8 @@ import xml.etree.ElementTree as ET
 
 UA = "ogas3-itameri-lampotila (github.com/AetherContinuity/ogas3)"
 
-FMI = {"Helsinki": 100971, "Jyvaskyla": 137208, "Oulu": 101786, "Sodankyla": 101932}
+FMI = {"Helsinki": 100971, "Jyvaskyla": 137208, "Oulu": 101786, "Sodankyla": 101932,
+       "Kuopio": 101586, "Rovaniemi": 101928}
 SMHI = {"Tukholma": 98230}
 OPENMETEO = {"Tallinna": (59.437, 24.754), "Riika": (56.949, 24.106), "Vilna": (54.687, 25.280)}
 
