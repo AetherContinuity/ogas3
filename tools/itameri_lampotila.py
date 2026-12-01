@@ -18,6 +18,9 @@ tunnin loppu, siirretään tunnin alkuun. Hetkelliset arvot (SMHI, Open-Meteo) p
 omalla tasatunnillaan. Ero on ≤ 1 h eikä vaikuta lämmityskuorman tarkasteluun, mutta
 se on kirjattu tiedoston `lahteet`-kenttään.
 
+Open-Meteon viimeiset ~5 päivää ovat malliarviota ennen ERA5T:tä; ne korvautuvat
+seuraavalla ajolla, koska Open-Meteo haetaan aina koko jaksolta. Tulevat tunnit pudotetaan.
+
 Inkrementaalinen: FMI ja SMHI haetaan 14 viimeistä päivää uudelleen, Open-Meteo koko jakso
 (yksi kutsu per asema). Ensimmäisellä ajolla SMHI:n vanhempi osa haetaan corrected-archive-
 CSV:stä. Vain vakiokirjasto. Ajetaan GitHub Actionsissa (työtilasta ei verkkoyhteyttä).
@@ -155,7 +158,25 @@ def hae_openmeteo(lat, lon, alku, loppu):
     if not x:
         return {}
     h = json.loads(x).get("hourly", {})
-    return {t[:13]: v for t, v in zip(h.get("time", []), h.get("temperature_2m", [])) if v is not None}
+    nyt = tunti(dt.datetime.now(dt.timezone.utc).replace(tzinfo=None))
+    # Archive palauttaa myös tulevia tunteja (ennuste); ne pois.
+    return {t[:13]: v for t, v in zip(h.get("time", []), h.get("temperature_2m", []))
+            if v is not None and t[:13] <= nyt}
+
+
+def asemat(hakusana):
+    """Tulostaa FMI:n sääasemat (networkid 121), joiden nimessä on hakusana."""
+    q = {"service": "WFS", "version": "2.0.0", "request": "getFeature",
+         "storedquery_id": "fmi::ef::stations", "networkid": "121"}
+    x = get("https://opendata.fmi.fi/wfs?" + urllib.parse.urlencode(q))
+    gml = "{http://www.opengis.net/gml/3.2}"
+    for el in ET.fromstring(x).iter():
+        if not el.tag.endswith("EnvironmentalMonitoringFacility"):
+            continue
+        fmisid = el.findtext(f"{gml}identifier")
+        nimet = [n.text for n in el.findall(f"{gml}name")]
+        if any(hakusana.lower() in (n or "").lower() for n in nimet):
+            print("ASEMA", fmisid, nimet, flush=True)
 
 
 def testi():
@@ -181,9 +202,12 @@ def main():
     ap.add_argument("--loppu", default=None, help="oletus: huominen")
     ap.add_argument("--out", default="data/itameri/lampotila-2025-2027.json")
     ap.add_argument("--testi", action="store_true")
+    ap.add_argument("--asemat", default=None, help="listaa FMI-asemat hakusanalla")
     a = ap.parse_args()
     if a.testi:
         return testi()
+    if a.asemat:
+        return asemat(a.asemat)
     alku = dt.date.fromisoformat(a.alku)
     loppu = dt.date.fromisoformat(a.loppu) if a.loppu else dt.date.today() + dt.timedelta(days=1)
 
@@ -231,9 +255,14 @@ def main():
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    tyhjat = []
     for k, r in out["lampotila_c"].items():
         arvot = [v for v in r if v is not None]
         print(f"{k}: {len(arvot)}/{len(r)} h, min {min(arvot, default=None)}", flush=True)
+        if not arvot:
+            tyhjat.append(k)
+    if tyhjat:
+        raise SystemExit(f"asemilta ei yhtään arvoa: {tyhjat}")
 
 
 if __name__ == "__main__":
