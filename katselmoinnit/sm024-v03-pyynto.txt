@@ -1,0 +1,221 @@
+TEHTÄVÄ: MENETELMÄKATSELMOINTI, SYNTEESIMUISTIO SM-024 v0.3 (Pohjoinen solmu)
+
+Olet logistiikan ja kuljetusjärjestelmien tutkija, joka katselmoi suomenkielisen synteesimuistion ennen julkaisua (aethercontinuity.org, Aether Continuity Institute, pieni riippumaton suomalainen tutkimushanke). Versio 0.2 julkaistiin 27.11.2026. Versio 0.3 lisää uuden osion § 06 "Kuka kokoaa kappaletavaran" (satamien lastirakenne, linjojen satamakäynnit, satamamaksut, Tullin raja- ja kuljetusmuototilastot, käytännön kokemus perävaunukierrosta, kilpailuhypoteesi), korjaa § 04:n kokoajaväitteen, lisää tiivistelmään kaksi lausetta ja § 07:ään kolme mittaria. Muu teksti on v0.2:n mukainen.
+
+Sinulla ei ole verkkoyhteyttä. Älä väitä tarkistaneesi lukuja lähteistä. Liitteessä A on ne aineiston luvut, joihin § 06 perustuu; vertaa tekstiä niihin. Jos epäilet lukua, sano miksi (sisäinen ristiriita, epäuskottava suuruusluokka, yksikkö- tai etumerkkivirhe, väärä vertailu) ja merkitse epävarmaksi. Älä keksi korvaavia lukuja.
+
+Merkinnät: [M] mitattu tai julkaistu, [L] laskettu, [A] arvio, [—] tuntematon.
+
+Arvioi erityisesti:
+1. Kantavatko § 06:n väitteet omilla luvuillaan? Erityisesti: (a) "toimijoiden määrä ei erota pohjoista etelästä, tiheys erottaa", (b) maantiekuljetus rajalla = pohjoinen maakäytävä, (c) arvovertailu 58 % ja läpikulkuhypoteesi, (d) satamamaksun suuruusluokka.
+2. Kilpailuhypoteesi ja neuvotteluvalttiansa: onko kumpikin muotoiltu niin, että ne voi todentaa tai kumota? Onko Kemin TEU-lasku esitetty oikein vahvuisena?
+3. Merkintäkuri: onko jokin [M] todellisuudessa [L] tai [A], tai jokin väite merkitsemättä? Erityisesti käytännön kokemukseen perustuvat väitteet ([M]?) ja omistussuhteet (Grimaldi, Spliethoff).
+4. Ristiriidat muun muistion kanssa: § 02:n taulukon Tornio–Haaparanta 305 raskasta ajoneuvoa/vrk vs § 06:n 470 kuormattua ylitystä/vrk; § 04:n korjattu kokoajakappale vs tiivistelmä; § 02:n "kokoaja"-pohdinta vs § 06.
+5. Rakenne: toimiiko § 06:n sijainti § 05:n (huoltovarmuus) jälkeen? Pykälänumerot ovat pysyviä tunnisteita (§ 05:een viitataan ennakkokirjauksessa T1), siksi uusi osio on § 06 ja vanhat § 06–07 siirtyivät numeroihin § 07–08.
+6. Puuttuuko jotain olennaista, jonka muistion OMA aineisto (liite A) jo kattaa? Älä ehdota uusia tutkimusaiheita.
+7. Kieli: epäselvät tai virheelliset lauseet.
+
+Vastaa suomeksi. Anna enintään 12 löydöstä tärkeysjärjestyksessä: lainaus tekstistä, ongelma, ehdotus. Lopuksi yhden kappaleen kokonaisarvio: julkaisukelpoinen sellaisenaan / pienin korjauksin / vaatii työtä.
+
+=== LIITE A: AINEISTON LUVUT (§ 06) ===
+
+Tilastokeskus uvliik, ulkomaan meriliikenne 2025, kt (ellei toisin): koko maa 90 185; kappaletavara (luokka 015) 15 344; metsä (002–005) 14 276; metallit+malmit (006–007) 10 906; TEU 1 441 502; perävaunut 397 780 kpl.
+Pohjoiset neljä satamaa 2025: yhteensä 12 119 kt; kappaletavara Oulu 184, Kemi 22, Tornio 46, Raahe 3 (=255); metsä Oulu 983, Kemi 1 057 (=2 040); metallit+malmit Oulu 21, Kemi 58, Tornio 2 152, Raahe 3 803 (=6 034); TEU Oulu 42 478, Kemi 5 947, Tornio 13 308, Raahe 189 (=61 922); perävaunut Oulu 290, Kemi 329, Raahe 6 (=625); kuorma-autot (kuljettajineen) Oulu 0 (taulussa tyhjä), Kemi 27, Tornio 16. Vertailu Hanko: perävaunut 188 451; Helsinki: perävaunut 177 500, kuorma-autot 461 116.
+Kemi TEU: 2019 19 100, 2025 5 947. Pohjoisten satamien TEU 2019 yhteensä 69 891.
+Väestö 31.12.2025: koko maa 5 652 881; Pohjois-Pohjanmaa 417 939, Kainuu 69 193, Lappi 176 215 (=11,7 %).
+Syyskuu 2026 (12is): koko maa kappaletavara 1 399 748 t; pohjoiset neljä 15 512 t.
+Digitraffic port-call, saapumiset ulkomailta 2025 (ATA 2025, varustamo roolissa 2): Oulu 318 (Wallenius SOL 107, Wagenborg 19), Kemi 268 (Wagenborg 79, Wallenius SOL 38), Tornio 362 (Langh 132, Wagenborg 76, Wallenius SOL 17), Raahe 694 (ESL 510, Wagenborg 68), Kokkola 518 (Wagenborg 163, Wallenius SOL 43); Hanko 1 156 (Transfennica 595, Finnlines 408); Helsinki 7 289 (Tallink 2 830, Eckerö 1 828, Viking 1 232, Finnlines 503, CMA CGM/Containerships 100). Finnlines, Transfennica ja Tallink: 0 saapumista pohjoisiin neljään satamaan.
+Satamamaksut 2026: Helsinki tavaramaksu kappaletavara 3,54 €/t, metsä- ja metallituotteet 2,09 €/t; alusmaksu 0,4447 €/NT, alennukset koon ja varustamon volyymin mukaan. Hanko yleismaksu 2,98 €/t, paperi/sellu 1,19 €/t, metallit 1,98 €/t, alusmaksu 0,40 €/NT. Pohjoisten satamien hinnastoja ei löytynyt; Oulun ahtaaja: ei yhtä hinnastoa, tarjous pyydettäessä. Röyttä–Helsinki 740 km (Outokumpu Port Handbook). Täyskuorman €/km Euroopassa 1,10–1,90 (toissijainen toimiala-arvio).
+Tulli ULJAS_KTAPA2, 2025, kt: vienti meri 41 372, rauta 21, maantie 1 520; tuonti meri 43 491, rauta 661, maantie 860. Ruotsi: vienti meri 5 229, maantie 912; tuonti meri 7 371, maantie 630. Norja: vienti meri 617, maantie 393; tuonti meri 10 244, maantie 149. Norjan vienti maanteitse ryhmittäin: valmistetut tavarat 168 kt (86 %), koneet 42 kt (96 %), erinäiset valmiit 10 kt (97 %); Norjasta tuonti elintarvikkeet maanteitse 50 kt (82 %). Kuljetusmuoto = muoto rajalla; lautalla kulkeva rekka on merikuljetus.
+Tulli ULJAS_RAJALIIKENNE, kuormatut kuorma-autot 11/2025–10/2026, molemmat suunnat: Helsinki 417 344, Hanko 5 696, Naantali 107 589, Turku 54 036, Vaasa 16 130, Tornio maa 171 445, Aavasaksa 37 866, Kilpisjärvi 32 243, Karesuvanto 24 672, Kolari 21 684, Pello 13 860. Kuormatut perävaunut: Helsinki 172 089, Hanko 178 500, Oulu 111, Kemi 51. "Rekisteröintimaa"-dimensio ei käyttäydy rekisteröintimaana (suomalaisia 0 kaikissa pisteissä).
+Tulli ULJAS_MAAKUNTA 2025, milj. €: vienti Pohjois-Pohjanmaa 2 179, Kainuu 674, Lappi 3 845 (=6 698); tuonti 2 218, 107, 1 954. KTAPA2 arvo 2025, maantie rajalla: vienti 3 871, tuonti 2 558 milj. €.
+Käytännön kokemus (muistion tekijä, logistiikka 1996–2006, CASE-05 § 8.12, § 10.7–10.8): Oulun perävaunut kulkevat ilman kuljettajaa; Baltian kuljettajalliset rekat ajavat pohjoiseen ja ottavat paluukuorman; etelässä kuljettajaton perävaunukierto jakautuu usealle alihankkijalle; kokoajia mm. DSV, DHL, Finnlines, Transfennica, Tallink, Wallenius SOL.
+ACI-Genon auditointi (OD-03-audit) rajasi: satamakäynnit eivät ole varattavia perävaunupaikkoja; satamamaksuvertailu kattaa vain tavaramaksun; läpikulku maarajalla on hypoteesi; Wallenius SOL on itse RoRo-operaattori.
+
+=== MUISTIO ALKAA ===
+
+
+    Statusv0.3 — tavaravirta-aineisto lisätty (§ 06)
+    LanguageFI
+    Date2026-12-01 (v0.2 2026-11-27, v0.1 2026-11-26)
+    AineistoTilastokeskus; Fingrid; Svenska kraftnät; Transportstyrelsen; Trafikverket; Digitraffic; New North (2025); Väylävirasto; VN:n selonteko VNS 10/2025; VTV 1/2026; Tulli (Uljas); Fintraffic (Portnet); satamien hinnastot
+    Relates toCN-030, WP-020, CN-008, CN-007, SM-015, CN-028, SM-021
+    MenetelmäLähteiden ristiinluenta + omat laskelmat tilastoista (§ 02, § 03)
+
+Pohjoinen solmu
+
+Tavaravirtoja käsittelevä yksikkö pohjoisessa: kaksi elävää perustetta ja yksi heikko
+
+Synteesimuistio. Pohjoiseen voi syntyä tavaravirtoja käsittelevä solmu osana Suomen, Ruotsin ja Norjan yhteistä liikennejärjestelmää. Korpus on jo kuvannut sen rakenteen: WP-020 ja CN-008 Perämeren logistiikan ja energian yhteyden, CN-030 länsikäytävän kaluston, valmiuden ja puuttuvan omistajan. Muistio lisää kolme asiaa. Ensimmäinen on inventaario: pohjoisessa on yhteyksiä (Maersk, ArcticRail), mutta ne ovat yhden varustamon tai yhden asiakkaan virtoja, ja Haaparanta–Göteborg-junan avannut Nurminen Logistics lopetti, koska Suomen markkinan kysyntä jäi odotettua pienemmäksi. Yhteys on olemassa; palvelun avoimuus ja järjestelmän jatkuvuus eivät ole. Toinen on pohjoismainen: Ruotsi rakentaa Norrbottenia teollisena järjestelmänä, Norja näkee itsensä liittolaisten kauttakulkumaana, ja kolmen maan liikennevirastot ovat sitoutuneet Platform North -yhteistyöhön. Kolmas on mittausvaje: julkinen aineisto ei kerro, kuinka suuri osa pitkän matkan maantierahdista (10,4 Mt yli 500 km:n kuljetuksina vuonna 2025) kulkee pohjoisen ja etelän välillä, ja Platform North luopui juuri tätä koskevasta tietoalustasta. Siksi muistio ei voi ratkaista, millainen kokoaja tekisi solmusta toimivan, ja WP-020:n ja CN-008:n taloudellinen peruste jää rautatielogistiikan osalta osoittamatta. Versio 0.3 lisää satama-, linja- ja raja-aineiston (§ 06). Pohjoisen kappaletavaralla on kokoajansa, huolitsijat, linjat ja Baltian kuljetusliikkeet, mutta niiden ketjut kulkevat etelän satamien ja pohjoisen maarajan kautta, eivät pohjoisten satamien. Ketjuja optimoidaan; pohjoisesta puuttuu tiheys, eikä kukaan päätä verkosta.
+
+§ 00
+
+Rajaus
+
+Synteesimuistio: se kokoaa korpuksen havainnot ja tämän kierroksen aineiston, ei johda niitä uudelleen. Merkinnät: [M] mitattu tai julkaistu, [L] laskettu, [A] arvio tai päätelmä, [—] tarkistettu mutta ei löytynyt tai ei julkinen; hakupäivä on mainittu, kun kohta on etsitty. Muistio ei ole hankesuositus.
+
+§ 01
+
+Mitä korpus jo sanoo
+
+WP-020 ja CN-008: Perämeren energia- ja logistiikkapolku tukevat toisiaan mutta etenevät erillään. Sitova rajoite on koordinaatio, ei tekniikka eikä raha, ja sama kolmen vajeen rakenne (mittaus-, sanktio- ja korjausvaje) estää kokonaisuuden. WP-020 esittää nelivaiheisen toimintamallin: ankkuriasiakkaiden sitoumukset, CEF-rahoitus, pilottiliikenne ja osuuskuntamainen solmun omistus.
+
+CN-030: länsikäytävän läpäisykyvylle ei ole mittaria, tavoitetta eikä omistajaa (§ 8). Valmiuden vähimmäissisältö erottaa sen, mikä vie vuosia (vaunutyypin hyväksyntä, rajan laitteet, ratakapasiteetista sopiminen Ruotsin kanssa), siitä, mikä saadaan viikoissa etukäteen tehdyllä sopimuksella (§ 9). Vertailukohta on Britannian merikuljetussopimus: valtio maksaa kapasiteetin olemassaolosta ja kutsuajasta, ja kaupallinen liikenne pitää kaluston käytössä. Johtopäätös: Tornion rajanylitys itsenäisenä virtana ei kanna vaihtuvatelistä kalustoa, ja kaikkia kaluston rooleja sitoo arkikäyttö, joka kantaa sen kriisien välillä (§ 10).
+
+CN-031: ratkaisulla on sulkeutumiskoko, pienin yksikkö, jossa se toimii.
+
+SM-007 ja CN-004: rakenteellinen vika syntyy, kun mikään mekanismi ei muunna tulevaa pettämistodennäköisyyttä nykyiseksi päätöskustannukseksi kenellekään tunnistettavalle toimijalle. CN-010 kuvaa saman energiassa puuttuvana vakuutusmarkkinana, TN-017 aggregaattorin puuttumisena ja CN-003 poolimenetelmänä vastauksena koordinaatiovikaan.
+
+§ 02
+
+Mitä uusi aineisto näyttää
+
+Havainto | Arvo | Merkintä |
+
+Raskaat ajoneuvot rajanylityspaikoilla, vuorokaudessa | Tornio–Haaparanta 305, Kilpisjärvi 72, Bjørnfjell 67, Kivilompolo 60 (Tromssan lääni 10/2024). Suuntaa, tavaralajia ja radalle soveltuvuutta ei eritellä | [M] |
+
+Rautatievaunut Tornion rajan yli | 12 vuonna 2025 (2007: 9 180). Ei mittaa kokonaisvirtaa: kontit nostetaan Haaparannassa junasta toiseen eivätkä näy vaunutilastossa (rtie/12m8) | [M] |
+
+Pohjois-Norjan meren antimet Suomeen tai Suomen kautta | Noin 5 %, alle 50 000 t; lohi ajetaan Helsinki-Vantaalle lentorahdiksi | [M] |
+
+Piteå ja Haaparanta, junakontit Göteborgiin | 13 412 TEU vuonna 2025 (+16 %); koko Pohjois-Ruotsi yli 72 000 TEU, 19 junaa viikossa | [M] |
+
+Nurminen Logistics, Haaparanta–Göteborg | 4/2024 alkaen; lopetettiin, "demand in the Finnish market remained more limited than anticipated", alaskirjaus 1,8 M€ | [M] |
+
+Maersk, Haaparanta–Göteborg | 5.11.2026 alkaen kaksi edestakaista vuoroa viikossa; varustamon oman ketjun syöttöosuus, Göteborgin terminaali samassa konsernissa, oma syöttölinja 498 lopetettu | [M] |
+
+ArcticRail, Vuosaari–Tornio | Yhden teollisuusasiakkaan (CMA CGM Finland) raaka-ainekontit, heinäkuusta 2026 | [M] |
+
+VR, yhdistetyt kuljetukset | Vaunut olemassa (Rbnqss-, Rbqss-tyypit); kynnys 20 yhdistelmää tai 30 perävaunua arkipäivässä suuntaansa; liikenne ei käynnistynyt (haettu 27.11.2026) | [M] |
+
+Luvat Ruotsissa | VR:llä vain matkustajaliikenteen luvat; tavaraliikenteen turvallisuustodistus ArcticRail Oy:llä ja YIT Infra Oy:llä, licens ja todistus VÄTE Rail AB:lla (haettu 27.11.2026) | [M] |
+
+Pitkän matkan maantierahti. Kotimaan kuorma-autoliikenne kuljetti vuonna 2025 yli 300 km:n matkoja 27,8 Mt ja yli 500 km:n matkoja 10,4 Mt; yli 300 km:n kuljetukset ovat 19 % tonneista mutta 52 % tonnikilometreistä (Tilastokeskus 15ew, ilman maa-aineksia) [M]. Jos keskikuorma on 20–25 t, yli 500 km:n kuljetuksia on noin 1 700–2 100 kuormaa arkipäivässä koko maassa kaikkiin suuntiin [L]. VR:n yhdistettyjen kuljetusten kynnys, 30 perävaunua arkipäivässä suuntaansa, on noin 1,4–1,8 % tästä kaikkien suuntien määrästä [L]. Julkisesta taulusta ei saa lähtö- ja määräalueita, joten pohjoisen ja etelän välistä osuutta ei tiedetä [—]. Sekalaisia yhdistettyjä tavaroita, eli kappaletavaraa, ajettiin 16,3 Mt keskimäärin 138 km:n matkoja ja elintarvikkeita 12,4 Mt keskimäärin 218 km:n matkoja (15ey) [M].
+
+Yhteys, avoimuus ja jatkuvuus ovat eri asioita. Yhteyden olemassaolo tarkoittaa, että liikenne kulkee; palvelun avoimuus, että useat rahdinantajat voivat käyttää sitä; järjestelmän jatkuvuus, että palvelu säilyy, vaikka yksi asiakas, operaattori tai reitti poistuu. Pohjoisessa on nyt yhteyksiä, mutta ei avointa palvelua eikä jatkuvuutta [A]. Pohjoisen rajan yli kulkevista virroista julkinen aineisto ei osoita yhtenäistä usean asiakkaan virtaa, joka yksinään ylläpitäisi avointa palvelua [A]. Se ei osoita sitäkään, ettei virtoja voisi koota laajemmasta suomalaisesta, ruotsalaisesta ja norjalaisesta kysyntäpohjasta.
+
+Paine on peruste, mutta ei virta. Tarve syntyy muutoksesta: itäsuunta loppui (rautateiden tavaramäärä −22 % vuonna 2022), Suomenlahden merireitti on haavoittuva, ja Nato-jäsenyys teki Narvik–Tornio-käytävästä puolustukselle tärkeän [A]. Paine ei itse tuota normaaliolojen liikennettä.
+
+Mitä tämä tarkoittaa korpukselle. WP-020:n Finding 3 toteaa, ettei kumpikaan polku ole pysähtynyt teknisistä tai taloudellisista syistä, ja CN-008 kuvaa mallin taloudellisesti kannattavaksi. Rautatie- ja maasiltalogistiikan osalta taloudellista perustetta ei ole osoitettu: markkinatoimija yritti ja lopetti kysynnän puutteessa, eikä VR:n palvelu ole käynnistynyt [M]. Se, onko este kysyntä vai koordinaatio, jää auki. Ne eivät sulje toisiaan pois: yksittäiselle operaattorille liian pieni kysyntä voi riittää, jos joku kokoaa sen usean maan, asiakkaan ja kuljetusmuodon yhteiseksi virraksi [A]. WP-020:n ro-ro-polkua Keski-Eurooppaan ja Laanilan energiapolkua tämä aineisto ei testaa.
+
+§ 03
+
+Pohjoismaiset kumppanit
+
+Ruotsi rakentaa Norrbottenia teollisena järjestelmänä. Kansallinen suunnitelma 2026–2037 sisältää Malmbananin kapasiteettipaketin; Malmbananilla kulkee noin 25 Mt rautamalmituotteita vuodessa, lähes puolet Ruotsin rautateiden tavarasta [M]. Norrbotniabanan Uumaja–Luulaja on rakenteilla, ja Uumaja–Dåva avataan tavaraliikenteelle vuoden 2026 lopussa [M]. Luulajan Malmporten mahdollistaa 14,7 metrin syväyksen [M]. Stegra arvioi kuljettavansa kahdeksan miljoonaa tonnia vuodessa rautateitse ja valitsi Luulajan logistiikkasolmukseen [M]. Ruotsi myös maksaa pohjoisen kuljetuksia: alueellinen kuljetustuki 455 milj. kr vuonna 2026 kuljetuksiin Ruotsin rajojen sisällä rautateitse, maanteitse ja meritse, ja miljökompensation rautatieyrityksille toteutuneesta kuljetustyöstä Ruotsin radalla [M]. Suomen alueellinen kuljetustuki on 3,7 M€ [M].
+
+Norja on kauttakulkumaa. Jernbanedirektoratetin tavaraliikennestrategian (26.3.2026) mukaan Ruotsin ja Suomen Nato-jäsenyys teki Norjasta kauttakulkumaan liittolaisten vastaanotolle, ja Narvik–Tornio on yksi kolmesta puolustukselle tärkeästä ratakäytävästä [M].
+
+Kolme maata yhdessä. Platform Northin painopisteet ovat yhteinen liikennesuunnitelma pohjoiselle Pohjolalle ja rahoitus, myös yhteiset hakemukset; johto siirtyi Norjalle 3/2026 [M]. Tietoalusta rajat ylittävästä kuljetuskysynnästä poistettiin painopisteistä 2026 [M]. Pohjoismaiden varautumisstrategia (24.2.2026) nimeää kolmanneksi ensisijaiseksi käytäväksi Göteborg–Hallsberg–Haaparanta/Tornio–Oulu/Rovaniemi, jatkeena Boden–Narvik [M].
+
+Mitä Suomen kannattaa ymmärtää. Ruotsi rakentaa pohjoista oman teollisuutensa kysynnästä, Norja kauttakulun turvallisuudesta. Kumppaneiden tarpeet Suomelta ovat hypoteeseja, eivät havaintoja: Norja tarvitsee toimivan käytävän, jonka yksi pää on Tornio, ja Ruotsin SE1:n ennustettu alijäämä (Svenska kraftnät KMA2025) voi tehdä Suomen sähköstä vastavuoroisen kysymyksen, mutta se ei yksin kerro siirroista Suomen suuntaan [A]. Suomen tavaravirta on kummallekin sivuasia, joten solmun on tuotettava arvoa myös kumppaneille [A].
+
+§ 04
+
+Ehdot toimivalle solmulle
+
+Käytävä, ei kansallinen hanke. Kehys on olemassa: varautumisstrategian käytävä 3 ja Platform Northin yhteinen liikennesuunnitelma [M]. Avoin on, onko solmu suunnitelmassa ja kuka sen sinne vie [—].
+
+Arkikäyttö kootaan. Ainekset ovat erilaisia: kotimainen runkorata Vuosaari–Oulu, varustamon oma länsiyhteys (Maersk), yhden teollisuusasiakkaan virta (ArcticRail) ja puolustuksen harjoitusliikenne, joka on valmiuden käyttömuoto eikä säännöllistä kysyntää. Niistä ei synny solmua itsestään; se syntyy vasta, jos joku kokoaa ne yhteisen palvelun alle [A]. VR:n kynnys (20 yhdistelmää tai 30 perävaunua arkipäivässä suuntaansa) on yhden palvelumallin kynnys, ei koko solmun sulkeutumiskoko (CN-031); harvemmat suuremmat lähdöt, usean operaattorin yhteinen kapasiteetti tai normaaliliikenteen ja ostetun valmiuden yhdistelmä voivat sulkeutua eri koossa [A].
+
+Toiminnot jaetaan. Siirtokuormaus Haaparannassa nyt ja Rail Nordican jälkeen Kemissä tai pidemmällä, konsolidointi ja energia Oulussa; Ruotsin puolella Luulaja on teollisuuden logistiikkasolmu [A].
+
+Valmius maksetaan. Infrastruktuurille on välineet (CEF-sotilasliikkuvuus, Rail Nordican rahoitus), liikenteelle vain Ruotsin osuudella [M]. Valmiuden malli on CN-030:n § 9:n merikuljetussopimus: valtio maksaa kapasiteetin olemassaolosta ja kutsuajasta. Suomessa samaa logiikkaa käyttää HVK:n sähköntuotantovaraus, jossa kumppani ylläpitää laitosten valmiutta [M]; kuljetuksille vastaavaa ei löytynyt (haettu 27.11.2026) [—]. Selonteon VNS 10/2025 mukaan sotilaallisen liikkuvuuden rahoitusta "ei ole huomioitu vuosien 2026–2029 kehyksissä" [M].
+
+Tieto kootaan. Virtojen yhdistämistä ei voi laskea ilman tavaravirtojen matriisia, ja Platform North luopui sitä koskevasta tietoalustasta [M]. VTV suosittaa varautumistoimien taloudellisen arvioinnin kehittämistä (1/2026) [M].
+
+Kokoaja on kaksi eri tehtävää. Rahdin kokoaja yhdistää rahdinantajien virrat kaupalliseksi volyymiksi; järjestelmän kokoaja sovittaa operaattorit, satamat, terminaalit, ratakapasiteetin ja valmiussopimukset myös häiriötä varten. Ne voivat olla sama toimija, mutta sitä ei pidä olettaa [A]. Virroista on lisäksi erotettava normaali kaupallinen virta, siirrettävissä oleva virta ja häiriössä todella uudelleenreititettävä virta [A]. Rahdin kokoajia on: huolitsijat, linjavarustamot ja Baltian kuljetusliikkeet kokoavat pohjoisenkin kappaletavaran, mutta niiden ketjut kulkevat etelän satamien tai maarajan kautta (§ 06) [M]. Järjestelmän kokoajaa ei ole, eikä tietoa, jolla sen tehtävän voisi mitoittaa, ole julkisesti saatavilla [—].
+
+Ehdot 1 ja 3 ovat sovittavissa olemassa olevilla foorumeilla. Ehdot 4 ja 5 vaativat Suomen päätöksen: joku maksaa valmiuden ja kokoaa tiedon. Tämä on SM-007:n havainto: tulevan häiriön todennäköisyys ei muutu kenellekään nykyiseksi kustannukseksi [A].
+
+§ 05
+
+Huoltovarmuus ja Ruotsin puolen riski
+
+Suomenlahden häiriössä runkoradan suunta kääntyy: Göteborgin ja pohjoisten satamien kautta tuleva tavara kulkee Oulusta etelään, ja maantiesilta kuluttaisi noin 13 % maan dieselistä (CN-030) [L]. Venäjän luoteisten satamien kapasiteetti kasvaa 2026 66,2 Mt, ja maaliskuussa 2026 droonit pysäyttivät toistuvasti Primorskin ja Ust-Lugan lastauksen, kun Suomenlahdella oli ainakin 50 alusta jonossa [M]. Vuosaaren ja Haminan tuonti kulkee samaa väylää [A].
+
+Ruotsin puolella sama teollisuus kuluttaa radan ja sähkön. Elområde 1:n keskimääräinen ylijäämä pienenee 14 TWh:sta (2026) −1 TWh:iin (2030) Svenska kraftnätin KMA2025:n perusskenaariossa, ja SvK on laskenut kulutusarviota "försämrade förutsättningar för flera industriprojekt" vuoksi [M]. Jos Pohjois-Ruotsin teollisuus käynnistyy, se vie Malmbananin kapasiteetin ja SE1:n ylijäämän; jos ei, kumpikin jää vapaaksi [A].
+
+§ 06
+
+Kuka kokoaa kappaletavaran
+
+Muistion kysymys, kuka omistaa kokonaisuuden, voidaan nyt osin testata julkisella aineistolla. Tausta-aineisto ja skriptit ovat ACI-Genon tutkimusohjelmassa (SM-024-RP, TP31-OD-01–03).
+
+Pohjoisten satamien (Oulu, Kemi, Tornio, Raahe) osuus Suomen ulkomaan meriliikenteestä 2025 | Osuus | Merkintä |
+
+Metallit, metallituotteet, malmit ja rikasteet | 55,3 % | [L] |
+
+Sahatavara, sellu, paperi ja levyt | 14,3 % | [L] |
+
+Kontit (TEU) | 4,3 % | [L] |
+
+Kappaletavara | 1,7 % | [L] |
+
+Perävaunut (kpl) | 0,16 % | [L] |
+
+Vertailu: Lapin, Pohjois-Pohjanmaan ja Kainuun osuus väestöstä | 11,7 % | [M] |
+
+Teollisuuden lasti kulkee pohjoisen satamien kautta, kappaletavara ei. Ero on suuri, mutta satamatilasto ei kerro, minne pohjoisen kappaletavara menee [A]. Syyskuun 2026 kuukausitilasto antaa saman kuvan: kappaletavarasta pohjoisen osuus oli 1,1 % [L].
+
+Linjat. Perävaunuja ja rekkoja kuljettavista linjoista Finnlines (Grimaldi-konserni), Transfennica (Spliethoff-konserni) ja Tallink eivät käyneet vuonna 2025 kertaakaan Oulussa, Kemissä, Torniossa tai Raahessa. Pohjoisen RoRo- ja LoLo-linja on Wallenius SOL, jolla oli Ouluun 107 saapumista ulkomailta, noin kaksi viikossa. Hankoon Finnlinesilla ja Transfennicalla oli yhteensä noin 19 saapumista viikossa [L]. Luvut ovat satamakäyntejä Portnetin ilmoituksista eivätkä varattavia perävaunupaikkoja tai kapasiteettia. Ilmoituksen varustamonimi voi olla omistaja, operaattori tai rahtaaja eikä aina linjan tuotenimi [M]. Containerships (CMA CGM) kävi Helsingissä 100 kertaa, pohjoisissa satamissa ei kertaakaan [M].
+
+Ketjut koordinoidaan, pohjoisesta puuttuu tiheys. Käytännön kokemuksen mukaan pohjoisen kappaletavaraa kokoavat samat toimijat kuin etelän [M]:
+
+huolitsijat, kuten DSV ja DHL;
+
+linjavarustamot;
+
+Baltian kuljetusliikkeet, joiden kuljettajalliset rekat ajavat Tallinnan ja Helsingin kautta pohjoiseen ja ottavat sieltä paluukuorman.
+
+Kuljettajattomassa perävaunukierrossa vetoauto ja kuljetusliike vaihtuvat myös etelässä. Esimerkiksi Saksasta Vuosaareen tuleva perävaunu kulkee alihankkijalla jakeluterminaaliin, tyhjä perävaunu toisella alihankkijalla uuteen lastauspaikkaan ja sieltä satamaan ja edelleen vaikkapa Englantiin. Oulun kautta kulki vuonna 2025 perävaunuja 290 eikä yhtään kuorma-autoa kuljettajineen [M]. Toimijoiden määrä ei siis erota pohjoista etelästä. Erottaa se, kuinka monta yhteensopivaa kuormaa ja lähtöä koordinoija löytää kustakin satamasta [A]. Muistion alkuperäinen muotoilu, että kukaan ei optimoi kokonaisuutta, on liian vahva: ketjuja optimoidaan asiakkaiden yli. Kukaan ei kuitenkaan päätä verkosta eli siitä, mihin satamiin säännöllisiä lähtöjä tulee. Pohjoisessa niistä päättää teollisuuden peruslasti [A].
+
+Satamamaksu ei selitä reitinvalintaa. Helsingin tavaramaksu yhdelle perävaunulle (32 t brutto, 3,54 €/t) on noin 113 € [L]. Tornion ja Helsingin välinen 740 km:n tieosuus maksaa toimialan eurooppalaisella 1,10–1,90 €/km arviolla 814–1 406 € [L]. Vertailu kattaa vain julkaistun tavaramaksun eikä ahtausta, terminaalikäsittelyä tai tyhjän palautusta. Pohjoisten satamien hinnastoja ei löytynyt julkisesti, ja Oulun ahtaaja hinnoittelee tarjouksittain [M]. Valtion väylämaksu on sama kaikissa satamissa ja jäänmurtoavustus maksuton, joten Perämeren pidempää talvea ei hinnoitella pohjoiselle reitille [M].
+
+Maaraja kantaa pohjoisen kappaletavaran. Tullin mukaan Suomen ulkomaankaupasta ylitti rajan maanteitse vuonna 2025 vientiä 1 520 kt ja tuontia 860 kt [M]. Maantiekuljetus on tilastossa mahdollinen vain maarajalla, ja Suomen maarajat Ruotsiin ja Norjaan ovat Lapissa [A]. Määrä on lähes kymmenkertainen pohjoisten satamien kappaletavaraan verrattuna [L].
+
+Norja: viennistä 39 % kulki maanteitse, valmistetuista tavaroista 86 % ja koneista 96 %; elintarvikkeiden tuonnista 82 % [M].
+
+Rajanylitykset: marraskuun 2025 ja lokakuun 2026 välillä kuudella pohjoisella maarajalla oli noin 302 000 kuormatun kuorma-auton ylitystä, Helsingissä 417 000 [L]. Pelkästään Tornion maarajalla ylityksiä oli 171 445, noin 470 vuorokaudessa [L]. Luku ei ole yhteismitallinen § 02:n Tromssan läänin lukuun (305 raskasta ajoneuvoa vuorokaudessa, 10/2024), koska lähde, vuosi ja laskentaperuste eroavat [—].
+
+Arvo: maanteitse rajan ylittävän viennin arvo, 3,87 mrd. €, on 58 % Lapin, Pohjois-Pohjanmaan ja Kainuun koko viennistä [L]. Pohjoisen suurimmat viejät käyttävät laivaa, joten tämä viittaa siihen, että merkittävä osa maarajan rekkavirrasta on etelän ja keskisen Suomen läpikulkua. Se on hypoteesi eikä mitattu tulos: taulukot eivät muodosta lähtö–määräpaikkamatriisia, ja Tulli kohdistaa kaupan yrityksen toimipaikan alueelle [A].
+
+Kilpailuhypoteesi ja sen ansa. Kilpailu ei välttämättä synny uudesta kuljetusmuodosta vaan siitä, että nykyisille virroille tarjotaan aito vaihtoehto. Säännöllinen yhteys pohjoisesta satamasta Keski-Eurooppaan voi pakottaa maantie- ja huolintaketjut tarkistamaan hinnoitteluaan jo ennen kuin volyymi siirtyy, pelkän tarjouksen voimalla [A]. Sama mekanismi voi kuitenkin tappaa vaihtoehdon. Lähettäjä voi käyttää pohjoisen tarjousta neuvotteluvalttina etelän suuntaan ja jättää tavaran vanhalle reitille, jolloin hinta laskee mutta pohjoinen yhteys jää ilman lastia [A]. Kemin konttiliikenteen lasku 19 100 TEU:sta (2019) 5 947 TEU:hun (2025) sopii tähän, mutta ei todista sitä [M]. Ennuste on, että uhka toimii vain, jos vaihtoehdolla on säännöllinen vuoroväli ja peruslasti, joka kantaa sen ilman kappaletavaraa, kuten Wallenius SOL:lla metsäteollisuuden lasti [A]. Julkisella aineistolla voi todentaa vain volyymin siirtymisen tai siirtymättömyyden yhteyksien alkaessa ja loppuessa, esimerkiksi ArcticRailin Vuosaari–Tornio-junan (7/2026) ympärillä. Hintavaikutus vaatii tarjouksia, sopimuksia ja toteutuneita reitinvalintoja [—].
+
+Mittausvaje on tiedon omistusta. Rautateiden lähtö–määräpaikkatietoa ei ole julkisesti, joten Traficomin satamaselvitys ei voinut määrittää ratojen takamaita, ja satamakohtaiset tulokset ovat vain viranomaiskäyttöön [M]. Tiekuljetustilastossa yhdistelmä pohjoisen alue × satamakunta × tavararyhmä on vain mikroaineistossa [M]. Lisäksi se kattaa vain suomalaiset ajoneuvot, eikä se näe juuri Baltian kuljetusliikkeiden ajamaa virtaa [A]. Traficomin rakenteilla oleva valtakunnallinen tavaraliikennemalli yhdistää Tullin, tiekuljetustilaston, Portnetin ja VR:n aineistot ja otetaan käyttöön 2028; sen tulosten julkisuudesta ei ole tietoa [—]. Ruotsi julkaisee alueittaiset tavaravirrat (Varuflödesundersökningen 2021) [M].
+
+§ 07
+
+Mittarit ja avoimet
+
+Käytävä: onko solmu Platform Northin yhteisessä liikennesuunnitelmassa; seuraava tarkistuskohta Platform North Forum Bodøssä 17.–18.3.2027.
+
+Arkikäyttö: Haaparannan ja Piteån TEU 2026 (lähtötaso 13 412) sekä säännöllisyys, asiakkaiden määrä ja riippuvuus yhdestä operaattorista; CN-030:n ennakkokirjaukset M1 ja M2 (30.6.2027).
+
+Valmius ja rahoitus: kirjataanko sotilaallisen liikkuvuuden rahoitus kehykseen, ja ostaako HVK, LVM tai Traficom kuljetus- tai terminaalivalmiutta; seuranta ogas3:n vahdilla (Haaparanta, yhdistetyt kuljetukset, julkisen talouden suunnitelma, LVM057:00/2025).
+
+Ennakkokirjaus T1, Suomenlahden talvimerenkulku (kirjattu 26.11.2026, tarkistus 30.6.2027). Väite: § 05:n jaettu väylä näkyy Suomen tuonnin jäänmurtaja-avustuksen odotuksina. Mittari: kauppa-alusten WAIT-odotukset Suomenlahden satamiin (Digitraffic winter-navigation v2 ja port-call v1; kohdistussääntö lukittu ogas3:n tools/talvimeri.py:ssä, koosteet data/talvimeri/). Vertailutaso talvi 2025–2026: ainoa kuukausi, jossa vähintään 30 odotusta, oli helmikuu, 43 odotusta, mediaani 1,25 h, p90 8,1 h; Suomenlahti oli tuolloin kokonaan jäässä ja jäätalvi laajuudeltaan keskimääräinen (Ilmatieteen laitos: suurin laajuus 181 000 km², 20.2.2026) [M]. Vahvistuu, jos talvella 2026–2027 jonkin Suomenlahden kuukauden (vähintään 30 odotusta) mediaani ylittää 2,5 h tai p90 12 h. Kumoutuu, jos kumpikaan ei ylity. Ratkeamaton, jos yhdessäkään kuukaudessa ei ole 30:tä odotusta tai jos Ilmatieteen laitos luokittelee jäätalven ankaraksi, koska silloin odotukset kertovat jäästä eivätkä väylän jakamisesta. Rajoite: vertailutaso on yksi talvi, ja venäläisiin satamiin menevät alukset jäävät kohdistamattomiksi; ne raportoidaan omana rivinään, mutta niitä ei voi erottaa Viron satamiin menevistä.
+
+Linjat pohjoisessa: Finnlinesin, Transfennican ja Tallinkin saapumiset ulkomailta Ouluun, Kemiin, Tornioon ja Raaheen vuonna 2026 (lähtötaso 2025: 0) sekä Wallenius SOL:n saapumiset Ouluun (lähtötaso 107); Digitraffic port-call, ACI-Geno data/od03/.
+
+Kappaletavaran reitti: ACI-Genon ennakkokirjaus TP31-OD-02 (lukittu 1.12.2026) vertaa pohjoisen ja satamakuntien välisiä tiekuljetuksia tavararyhmittäin. Aineisto on vain Tilastokeskuksen mikroaineistossa, eikä testiä voi ajaa julkisella datalla. Poikkeamat 1 ja 2 rajaavat tulkintaa: ulkomaiset ajoneuvot puuttuvat, eikä tavararyhmä kerro ketjun organisoinnista.
+
+Kilpailuhypoteesi (§ 06): siirtyykö volyymi, kun pohjoinen yhteys alkaa tai loppuu. Ensimmäinen tapaus on ArcticRailin Vuosaari–Tornio-juna (7/2026), vertailuna Vuosaaren konttiliikenne, Tornion rajanylitykset ja VT4:n raskas liikenne. Ennakkokirjaus tehdään ennen tulosta, ja siinä tulkitaan etukäteen sekä siirtymä että siirtymättömyys. Yksi juna viikossa voi hukkua kohinaan.
+
+Avoimet, tarkistettu ilman tulosta: vetääkö VÄTE Rail Maerskin junan ja onko sillä varakapasiteettia [—]; ajaako ArcticRail Haaparannasta länteen [—]; Haaparannan oma TEU-määrä ja suomalaisen rahdin osuus [—]; pohjoisen varastoinnin määrä ja omistus [—]; ratakapasiteetin jako maiden kesken häiriössä [—]; Platform Northin käytäväverkko (mainittu toissijaisessa lähteessä) [—].
+
+§ 08
+
+Muutoshistoria
+
+v0.3, 1.12.2026. Lisättiin § 06 tavaravirta-aineistosta: satamien lastirakenne (Tilastokeskus), linjojen satamakäynnit (Digitraffic, Portnet), satamamaksut, Tullin raja- ja kuljetusmuototilastot sekä käytännön kokemus perävaunukierrosta ja Baltian kuljetusliikkeistä. § 04:n väite, ettei rahdin kokoajaa ole, korjattiin: kokoajia on, mutta niiden ketjut kulkevat etelän satamien ja maarajan kautta. Lisättiin kilpailuhypoteesi ja sen neuvotteluvalttiansa. Muotoilut rajattiin ACI-Genon auditoinnin (TP31-OD-03-audit) mukaan: satamakäynnit eivät ole perävaunupaikkoja, satamamaksuvertailu kattaa vain tavaramaksun, ja läpikulku maarajalla on hypoteesi. Mittareihin lisättiin linjat, TP31-OD-02 ja kilpailuhypoteesin testi. § 07 ja § 08 olivat v0.2:ssa § 06 ja § 07.
+
+v0.2, 27.11.2026 (valmis). Muistio kirjoitettiin synteesiksi. Katselmoinnin jälkeen liian vahvat päätelmät rajattiin: rajavirtojen luvut eivät mittaa koottavissa olevaa virtaa, VR:n kynnys on yhden palvelumallin kynnys eikä solmun sulkeutumiskoko, kysyntä ja koordinaatio eivät sulje toisiaan pois, ja kumppaneiden tarpeet ovat hypoteeseja. Lisättiin pitkän matkan maantierahdin luvut (Tilastokeskus 15ew, 15ey), erottelu yhteyden, avoimuuden ja jatkuvuuden välillä sekä rahdin ja järjestelmän kokoajan erottelu. Seuraava versio vain, jos rahdinantajien virroista tulee aineistoa. Versio 0.1 kokosi reitit, runkoradan ja solmun yhdeksi kuvaksi ja kysyi, kuka omistaa kokonaisuuden; suuri osa siitä toisti CN-030:aa ja WP-020:tä. Versio 0.2 viittaa niihin, lisää mitatut rajavirrat ja pohjoismaiset kumppanit ja arvioi WP-020:n ja CN-008:n taloudellisen perusteen rautatie- ja maasiltalogistiikan osalta (§ 02). WP-020:een ja CN-008:aan lisättiin samalla rajaushuomio. Välivaiheessa kirjoitettu taloudellisen perusteen arvio ja viiden ehdon toteutettavuusmalli on tiivistetty § 02:een ja § 04:ään. Pois jäivät Baltian suunta, Rail Nordican kustannusyksityiskohdat, Etelä-Suomen BKT- ja tulotaulukot, Ylä-Savon toimialaerot ja vaihtokorin tekninen kuvaus; ne löytyvät git-historiasta ja osin CN-030:sta. Muistio poistettiin sivuston hakemistosta 27.11.2026 keskeneräisenä.
+
+Korjaus 26.11.2026. Muistion ensimmäinen versio kuvasi Maerskin yhteyttä länsikäytävän ensimmäiseksi kaupalliseksi arkikäytöksi. Se oli väärin: Nurminen Logistics aloitti huhtikuussa 2024 VÄTE Railin kanssa säännöllisen junaliikenteen Haaparannasta ja Uumajasta Göteborgiin [M].
+
+Toinen korjaus 26.11.2026. Saman päivän versio kuvasi Nurmisen ja Maerskin kahdeksi toisistaan riippumattomaksi operaattoriksi. Sekin oli väärin: Nurminen päätti lopettaa liikenteen (tilinpäätöstiedote 26.2.2026) [M]. Reitin olemassaolo ja reitin riippumattomuus ovat eri mitattavia ominaisuuksia [A].
+
+References
+
+=== MUISTIO PÄÄTTYY ===
