@@ -6,7 +6,8 @@
   "vuorokausi": "Helsingin kalenterivuorokausi",
   "stressitunti": "kulutus − tuotanto > 5 % kulutuksesta (WEM SP)",
   "fs": "(ydinvoima + vesivoima) / kulutus, tunneilta joilla kaikki kolme",
-  "w168": "liukuva 168 h ikkuna, päättyy vuorokauden loppuun"
+  "w168": "liukuva 168 h ikkuna, päättyy vuorokauden loppuun",
+  "epp_v3": "WEM v2.16.7 kaava ikkunan keskiarvoista (ks. docstring); lisätty 1.12.2026, Q-011 poikkeama 1"
  },
  "paivat": {
   "2026-10-01": {
@@ -2085,6 +2086,13 @@
     "pisin_stressi_h": 1,
     "fs": 0.3955,
     "n_h_fs": 24,
+    "n_h_lampotila": 24,
+    "lampotila_ka": -0.7812,
+    "dp_t": 0.0,
+    "dp_t_raw": -0.4576,
+    "fs_wem": 0.3955,
+    "wr": 0.4242,
+    "epp_v3": 0.2912,
     "ydinvoima_ka": 2588,
     "vesivoima_ka": 1868,
     "tuulivoima_ka": 4702,
@@ -2101,13 +2109,70 @@
     "pisin_stressi_h": 21,
     "fs": 0.4414,
     "n_h_fs": 168,
+    "n_h_lampotila": 168,
+    "lampotila_ka": -2.7096,
+    "dp_t": 0.0,
+    "dp_t_raw": -0.1572,
+    "fs_wem": 0.4414,
+    "wr": 0.3749,
+    "epp_v3": 0.3497,
     "ydinvoima_ka": 3354,
     "vesivoima_ka": 1817,
     "tuulivoima_ka": 4383,
     "chp_kaukolampo_ka": 939,
     "chp_teollisuus_ka": 977
    },
-   "haettu": "2026-11-30T17:08:55Z"
+   "haettu": "2026-12-01T07:07:51Z"
+  },
+  "2026-11-30": {
+   "vrk": {
+    "n_h": 24,
+    "kulutus_ka": 11718,
+    "tuotanto_ka": 11229,
+    "gap_ka": 489,
+    "sp": 0.25,
+    "sp_depth": 0.0426,
+    "pisin_stressi_h": 6,
+    "fs": 0.3501,
+    "n_h_fs": 24,
+    "n_h_lampotila": 24,
+    "lampotila_ka": 1.1413,
+    "dp_t": 0.4936,
+    "dp_t_raw": 0.4936,
+    "fs_wem": 0.3501,
+    "wr": 0.4566,
+    "epp_v3": 0.51,
+    "ydinvoima_ka": 2340,
+    "vesivoima_ka": 1762,
+    "tuulivoima_ka": 5127,
+    "chp_kaukolampo_ka": 719,
+    "chp_teollisuus_ka": 1135
+   },
+   "w168": {
+    "n_h": 168,
+    "kulutus_ka": 11593,
+    "tuotanto_ka": 11344,
+    "gap_ka": 249,
+    "sp": 0.2262,
+    "sp_depth": 0.0383,
+    "pisin_stressi_h": 21,
+    "fs": 0.4241,
+    "n_h_fs": 168,
+    "n_h_lampotila": 168,
+    "lampotila_ka": -2.4675,
+    "dp_t": 0.0,
+    "dp_t_raw": -0.2248,
+    "fs_wem": 0.4241,
+    "wr": 0.3674,
+    "epp_v3": 0.3641,
+    "ydinvoima_ka": 3085,
+    "vesivoima_ka": 1831,
+    "tuulivoima_ka": 4168,
+    "chp_kaukolampo_ka": 1013,
+    "chp_teollisuus_ka": 1033
+   },
+   "haettu": "2026-12-01T07:07:51Z"
   }
- }
+ },
+ "_source_lampotila": "Open-Meteo forecast API (CC BY 4.0), Helsinki/Kuopio/Rovaniemi 0,45/0,30/0,25"
 }
