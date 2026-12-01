@@ -27,7 +27,7 @@ jobs:
       - name: Testi
         run: python3 tools/itameri_lampotila.py --testi
       - name: Asemat (debug)
-        run: python3 tools/itameri_lampotila.py --asemat 101786 && python3 tools/itameri_lampotila.py --asemat 101932 && python3 tools/itameri_lampotila.py --asemat 137208
+        run: python3 tools/itameri_lampotila.py --asemat 101786
       - name: Kerää
         run: python3 -u tools/itameri_lampotila.py --alku 2025-10-01 --out data/itameri/lampotila-2025-2027.json
       - name: Commit

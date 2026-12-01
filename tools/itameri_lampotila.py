@@ -165,9 +165,9 @@ def hae_openmeteo(lat, lon, alku, loppu):
 
 
 def asemat(hakusana):
-    """Tulostaa FMI:n sääasemat (networkid 121), joiden nimessä on hakusana."""
+    """Tulostaa FMI:n asemat, joiden fmisid on hakusana tai joiden nimessä on hakusana."""
     q = {"service": "WFS", "version": "2.0.0", "request": "getFeature",
-         "storedquery_id": "fmi::ef::stations", "networkid": "121"}
+         "storedquery_id": "fmi::ef::stations"}
     x = get("https://opendata.fmi.fi/wfs?" + urllib.parse.urlencode(q))
     gml = "{http://www.opengis.net/gml/3.2}"
     for el in ET.fromstring(x).iter():
