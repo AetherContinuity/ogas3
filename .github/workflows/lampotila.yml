@@ -1,0 +1,35 @@
+name: lampotila
+
+# Itämeren rengas: tunnittainen lämpötila kulutuskeskuksissa 10/2025 alkaen
+# → data/itameri/lampotila-2025-2027.json. FMI, SMHI, Open-Meteo (ERA5). Ei analyysia.
+# Työtilasta ei pääse sääpalveluihin, siksi haku Actionsissa.
+
+on:
+  schedule:
+    - cron: "47 4 * 11,12,1,2,3,4 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keraa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testi
+        run: python3 tools/itameri_lampotila.py --testi
+      - name: Kerää
+        run: python3 -u tools/itameri_lampotila.py --alku 2025-10-01 --out data/itameri/lampotila-2025-2027.json
+      - name: Commit
+        run: |
+          git config user.name  "ogas3-itameri"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/itameri/lampotila-2025-2027.json
+          git commit -m "lampotila: $(date -u +%Y-%m-%d)" || { echo "ei muutoksia"; exit 0; }
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
