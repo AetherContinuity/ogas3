@@ -23,9 +23,13 @@ jobs:
           python-version: "3.12"
       - name: Testi
         run: python3 tools/itameri_lampotila.py --testi
+      - name: Asemat (debug)
+        run: python3 tools/itameri_lampotila.py --asemat Kuopio && python3 tools/itameri_lampotila.py --asemat Rovaniemi
       - name: Kerää
+        if: false
         run: python3 -u tools/itameri_lampotila.py --alku 2025-10-01 --out data/itameri/lampotila-2025-2027.json
       - name: Commit
+        if: false
         run: |
           git config user.name  "ogas3-itameri"
           git config user.email "actions@users.noreply.github.com"
