@@ -8,9 +8,6 @@ on:
   schedule:
     - cron: "47 4 * 11,12,1,2,3,4 1"
   workflow_dispatch:
-  push:
-    branches: [itameri-lampotila]   # testiajo haaralla; poistetaan ennen yhdistämistä
-    paths: [tools/itameri_lampotila.py, .github/workflows/lampotila.yml]
 
 permissions:
   contents: write
@@ -26,8 +23,6 @@ jobs:
           python-version: "3.12"
       - name: Testi
         run: python3 tools/itameri_lampotila.py --testi
-      - name: Asemat (debug)
-        run: python3 tools/itameri_lampotila.py --asemat 101786
       - name: Kerää
         run: python3 -u tools/itameri_lampotila.py --alku 2025-10-01 --out data/itameri/lampotila-2025-2027.json
       - name: Commit
