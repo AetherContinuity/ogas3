@@ -10,6 +10,10 @@ tämän tiedoston mittarit vs. WEM-L1:n lopputulokset, kirjataan erikseen ennen
 arviointia. DS 336 jätettiin WEM-L1:stä pois päätöksellä 27.11.2026; sitä ei
 lisätä tännekään. Data on Fingrid Open Data, CC BY 4.0. Vain koosteet tallennetaan.
 
+1.12.2026 (Q-011 poikkeama 2): lämpötilatunti vain, jos kaikki kolme asemaa
+ovat mukana (WEM normeeraa puuttuvan pois; tallenne ei). Vajaat tunnit lasketaan
+kenttään n_h_lampotila_asema_puuttui.
+
 1.12.2026 (Q-011 poikkeama 1): lisätty lämpötilat ja EPP v3 WEM:n kaavalla
 (tools/ACI-INSTRUMENT-v2.html v2.16.7: expectedConsumption, calcWindow). Lämpötilat
 Open-Meteon forecast-rajapinnasta (sama kuin WEM, past_days, GMT), kolme asemaa
@@ -93,6 +97,9 @@ def hae(ds: int, alku: datetime, loppu: datetime) -> list[tuple[datetime, float]
     return sorted(out.items())
 
 
+VAJAAT_TUNNIT: set[datetime] = set()   # tunnit, joilta puuttui 1–2 asemaa
+
+
 def hae_lampotilat(alku: datetime, loppu: datetime) -> dict[datetime, float]:
     """Painotettu tuntilämpötila. past_days = alusta tähän päivään (max 92)."""
     past = min(92, (datetime.now(timezone.utc) - alku).days + 2)
@@ -121,8 +128,13 @@ def hae_lampotilat(alku: datetime, loppu: datetime) -> dict[datetime, float]:
         if not (alku <= t < loppu):
             continue
         ws = [(asemat[n][t], w) for n, _, _, w in ASEMAT if n in asemat and t in asemat[n]]
-        if ws:
+        # Q-011 poikkeama 2 (1.12.2026): tunti vain, jos kaikki kolme asemaa ovat mukana.
+        # WEM normeeraa puuttuvan aseman painon pois; tallenteessa vajaa tunti jätetään
+        # tyhjäksi ja lasketaan, jotta S6:n hylkäyssääntö voi laueta.
+        if len(ws) == len(ASEMAT):
             out[t] = sum(v * w for v, w in ws) / sum(w for _, w in ws)
+        elif ws:
+            VAJAAT_TUNNIT.add(t)
     return out
 
 
@@ -209,6 +221,7 @@ def ikkuna(H, a: datetime, b: datetime) -> dict:
         "fs": r(sum(H["ydinvoima"][t] + H["vesivoima"][t] for t in firm) / sum(c[t] for t in firm)) if firm else None,
         "n_h_fs": len(firm),
         "n_h_lampotila": len(tt),
+        "n_h_lampotila_asema_puuttui": sum(t in VAJAAT_TUNNIT for t in tunnit),
         "lampotila_ka": r(temp),
         "dp_t": r(dpt), "dp_t_raw": r(dpt_raw),
         "fs_wem": r(fs_wem), "wr": r(wr),
