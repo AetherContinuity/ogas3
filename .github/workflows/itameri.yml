@@ -3,6 +3,8 @@ name: itameri
 # Itämeren rengas: day-ahead-hinnat (SE1–4, FI, EE, LV, LT, PL) ja rajojen nettovirrat
 # tunneittain ENTSO-E:stä aci-entsoe-proxyn kautta → data/itameri/2026-2027.json.
 # Lisäksi tuotanto- (A80) ja siirtokatkot (A78) 10/2025 alkaen → data/itameri/katkot-2025-2027.json.
+# Tuuli- ja aurinkotuotanto (A75 B16/B18/B19) tunneittain ja asennettu kapasiteetti (A68)
+# 10/2025 alkaen → data/itameri/tuotanto-2025-2027.json.
 # Ei analyysia. Viikoittain marras–huhtikuussa.
 # UMM-viestejä ei kerätä tähän (Nord Poolin ehdot, CLAUDE.md 16.11.2026).
 
@@ -27,11 +29,13 @@ jobs:
         run: python3 -u tools/itameri.py --alku 2026-10-01 --loppu 2027-05-01 --out data/itameri/2026-2027.json
       - name: Katkot
         run: python3 -u tools/itameri_katkot.py --alku 2025-10-01 --out data/itameri/katkot-2025-2027.json
+      - name: Tuotanto
+        run: python3 -u tools/itameri_tuotanto.py --alku 2025-10-01 --out data/itameri/tuotanto-2025-2027.json
       - name: Commit
         run: |
           git config user.name  "ogas3-itameri"
           git config user.email "actions@users.noreply.github.com"
-          git add data/itameri/2026-2027.json data/itameri/katkot-2025-2027.json
+          git add data/itameri/2026-2027.json data/itameri/katkot-2025-2027.json data/itameri/tuotanto-2025-2027.json
           git commit -m "itameri: $(date -u +%Y-%m-%d)" || { echo "ei muutoksia"; exit 0; }
           git pull --rebase
           git push
