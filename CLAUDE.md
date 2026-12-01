@@ -108,6 +108,23 @@ KONE-, IHMINEN- ja AVOIN-ehdot; KONE-läpäisy ei kerro sisällön oikeellisuude
   mekaaninen eikä koske suhteita); (2) toissijainen, merkitään kontaminoituneeksi: H1 vs ihmisen korjaama
   versio. Ero 1:n ja 2:n välillä mittaa tarkistajan siirtymää kohti H1:tä. Tulokset kirjataan sellaisinaan.
 
+## Rinnakkaiset Claude-istunnot
+
+Päätetty 1.12.2026. Samassa repossa voi työskennellä kaksi istuntoa samaan aikaan (esim. WEM ja Itämeri).
+
+- **Tunnukset:** uusi Q-numero luetaan mainin `ennakkorekisteroinnit/`-hakemistosta juuri ennen
+  käyttöä. Työtilassa käytetty numero ei varaa mitään.
+- **Löydökset toisen istunnon koodista** tarkistetaan koodia vasten ennen kirjausta, kuten Kimin
+  lausunnot. Lukittuun mittaukseen vaikuttava korjaus tehdään poikkeamana.
+- **Toisen istunnon data Q-mittauksessa:** syötetarkistus (yhteenvetoluvut, ei päiväkohtaisia
+  arvoja lopputuloksen rinnalla) on sallittu milloin tahansa. Selittävä analyysi on sallittu vasta
+  lukitun tuloksen jälkeen, merkittynä jälkikäteiseksi. Testin osaksi toisen istunnon data tulee
+  vain poikkeamana ennen tulosta.
+- **WEM-tallenne** (`tools/wem_tallenne.py`, `data/wem-tallenne/`) ja **Itämeri** (`tools/itameri*.py`,
+  `data/itameri/`) pidetään erillisinä tiedostoina. Lämpötila haetaan kummassakin omasta lähteestään
+  tarkoituksella: Open-Meteo vastaa WEM:iä, FMI havaintoja. Syötetarkistus 1.12.2026:
+  `ennakkorekisteroinnit/wem-vertailu/syotetarkistus_2026-12-01.md`.
+
 ## Tunnetut ansat
 
 - `stance.py`:n jäsennin ottaa `{`…`}` ahneesti (poikkeama 2): Sonnet kirjoitti 6/62
