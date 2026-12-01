@@ -39,7 +39,7 @@ import xml.etree.ElementTree as ET
 
 UA = "ogas3-itameri-lampotila (github.com/AetherContinuity/ogas3)"
 
-FMI = {"Helsinki": 100971, "Jyvaskyla": 101339, "Oulu": 101786, "Sodankyla": 101932}
+FMI = {"Helsinki": 100971, "Jyvaskyla": 137208, "Oulu": 101786, "Sodankyla": 101932}
 SMHI = {"Tukholma": 98230}
 OPENMETEO = {"Tallinna": (59.437, 24.754), "Riika": (56.949, 24.106), "Vilna": (54.687, 25.280)}
 
@@ -175,7 +175,7 @@ def asemat(hakusana):
             continue
         fmisid = el.findtext(f"{gml}identifier")
         nimet = [n.text for n in el.findall(f"{gml}name")]
-        if any(hakusana.lower() in (n or "").lower() for n in nimet):
+        if hakusana == fmisid or any(hakusana.lower() in (n or "").lower() for n in nimet):
             print("ASEMA", fmisid, nimet, flush=True)
 
 
