@@ -1,0 +1,327 @@
+TEHTÄVÄ: MENETELMÄKATSELMOINTI, SYNTEESIMUISTIO SM-021 v0.2
+
+Olet energiajärjestelmien ja sähkömarkkinoiden tutkija, joka katselmoi suomenkielisen synteesimuistion ennen julkaisua. Muistio julkaistaan aethercontinuity.org-sivustolla (Aether Continuity Institute, pieni riippumaton suomalainen tutkimushanke). Versio 0.1 julkaistiin 28.9.2026. Versio 0.2 lisää marraskuun 2026 tuntiaineiston (ENTSO-E A44, A11, A78, A80), Viron öljyliuskesähkön mekanismin, Inčukalnsin täyttökauden ja uuden osion § 08. Muutokset on lueteltu § 00:n huomautuksessa.
+
+Sinulla ei ole verkkoyhteyttä. Älä väitä tarkistaneesi lukuja lähteistä. Jos epäilet lukua, sano miksi (sisäinen ristiriita, epäuskottava suuruusluokka, yksikkö- tai etumerkkivirhe, väärä vertailu) ja merkitse epävarmaksi. Älä keksi korvaavia lukuja.
+
+Merkinnät: [M] mitattu tai julkaistu, [L] laskettu, [A] arvio, [—] tuntematon.
+
+Arvioi erityisesti:
+1. Kantavatko v0.2:n uudet väitteet omilla luvuillaan? Erityisesti § 02:n hintakytkentäpäätelmä (99,3 %), § 08:n "hintasaareke"-havainto ja § 03:n väite, että öljyn hinta ohjaa Viron säädettävää tuotantoa.
+2. Yleistääkö teksti yhdestä kuukaudesta (marraskuu 2026) enemmän kuin varaukset sallivat? Riittävätkö § 08:n kaksi varausta?
+3. Merkintäkuri: onko jokin [M] todellisuudessa [L] tai [A], tai jokin väite merkitsemättä?
+4. Sisäiset ristiriidat versioiden välillä: sopiiko v0.2:n aineisto v0.1:n väitteisiin (§ 01:n mallitulokset, § 02:n talven 2025–26 mittaus, § 03:n taulukko)?
+5. Rakenne: toimiiko § 08:n sijoitus avoimien kohtien (§ 07) jälkeen? Pykälänumerot on pidetty pysyvinä tunnisteina, joten uudelleennumerointia ei tehdä.
+6. Puuttuuko jotain olennaista, jonka muistion OMA aineisto jo kattaa? (Älä ehdota uusia tutkimusaiheita.)
+7. Kieli: epäselvät tai virheelliset lauseet.
+
+Vastaa suomeksi. Anna enintään 12 löydöstä tärkeysjärjestyksessä: lainaus tekstistä, ongelma, ehdotus. Lopuksi yhden kappaleen kokonaisarvio: julkaisukelpoinen sellaisenaan / pienin korjauksin / vaatii työtä.
+
+=== MUISTIO ALKAA ===
+
+Synthesis Memo · SM-021 · Domain D-1 · D-2 · Alueellinen synteesi
+
+ StatusWorking Draft v0.2
+ LanguageFI
+ Date2026-12-01 (v0.1 2026-09-28)
+ AineistoSvK KMA2025, ENTSO-E ERAA 2024, Elering, Conexus, Fingrid DS 180/194 (talvi 2025–26), ENTSO-E A44/A11/A78 (11/2026), ENTSOG, Eesti Energia
+ Relates toSM-020, TN-024, SM-017, WP-015, WEM § 12
+ MenetelmäLähteiden ristiinluenta + omat mittaukset (§ 02, § 08)
+
+# Ketjun keskimmäinen lenkki
+ 
+Suomi on SE1:n ylijäämän ja Baltian vajeen välissä — ja alueen talvivarmuus nojaa kahteen merenalaiseen yhteyteen ja yhteen Neuvostoliiton aikaiseen varastoon
+ 
+SM-020 purki Suomen tuontiriippuvuuden yhteyksittäin ja TN-024 kotimaisen tuotannon laitoksittain. Tämä muistio siirtää tarkastelun alueeseen. Suomi on ketjun SE1 → FI → EE → LV → LT keskimmäinen lenkki: se tuo pohjoisesta ja vie etelään samoina tunteina. Svenska kraftnätin mallissa SE1:n vienti Suomeen kattaa noin 87 % tunneista vuonna 2026 ja noin 43 % vuonna 2030, ja Suomen vienti Viroon kattaa noin 93 % ja noin 67 %. Talven 2025–26 mitatuista 2 904 tunnista niinä tunteina, joina Suomi toi pohjoisesta eniten, Suomi vei Viroon 92 % tunneista, keskimäärin 582 MW. Kaasussa alueen ainoa maanalainen varasto on Latvian Inčukalns, jonka Neuvostoliitto rakensi 1966–1968 tasaamaan Baltian ja Luoteis-Venäjän talvikulutusta. Molemmat merenalaiset yhteydet Suomeen, Estlink 2 ja Balticconnector, ovat vaurioituneet vuosina 2023–2024. Muistio päättyy vertailuun: Suomen tuonnin kehityksen tarkin julkinen kuvaus on Svenska kraftnätin, ei Fingridin. Versio 0.2 lisää marraskuun 2026 tuntiaineiston: Suomen ja Viron hinnat erosivat 79 % tunneista, ja virta kulki Viroon silloinkin, kun Suomesta puuttui yli 2 GW tuotantoa. Ketjun eteläpäässä Viro–Latvia-raja oli huollon vuoksi rajoitettu koko kuun.
+
+§ 00
+
+## Rajaus
+
+Muistio on synteesi. Se ei tee omaa riittävyysmallinnusta. Omat laskennat ovat § 02:n mittaus Estlinkin suunnasta Suomen suurimman tuonnin tunteina ja § 08:n marraskuun 2026 tuntiaineisto. Kaikki mallinnetut luvut ovat lähteidensä omia, ja ne on merkitty. Merkinnät: [M] mitattu tai julkaistu, [L] laskettu, [A] arvio, [—] tuntematon.
+
+Versio 0.2 (1.12.2026): § 02:een hintakytkentä marraskuulta 2026, § 03:een Viron öljyliuskesähkön uusi mekanismi, § 04:ään Inčukalnsin täyttökausi 2026, uusi § 08 ketjun eteläpäästä, § 07 päivitetty. Talvia ennen Baltian synkronointia (2.2025) ei ole lisätty vertailuun: järjestelmä oli silloin toinen.
+
+Muistio kuvaa, se ei arvioi. Se ei väitä, että jokin kantaverkkoyhtiö toimisi huonosti. Se kertoo, mitä kukin julkaisee, mitä luvut sanovat rinnakkain luettuina ja mihin kohtiin alueen talvivarmuus nojaa.
+
+§ 01
+
+## Ketju: pohjoisen ylijäämä kapenee, eteläinen veto säilyy
+
+Svenska kraftnätin KMA2025 (maaliskuu 2026) mallintaa pohjoismaiset ja Baltian kauppavirrat 35 sääaineistovuodelta. Suomen kaksi rajaa näyttävät samansuuntaisen kehityksen:
+
+| Vuosi | SE1→FI netto, TWh | Tunteja SE1→FI | Tunteja FI→EE | 
+
+| 2026 | +10 | ~87 % | ~93 % | 
+
+| 2027 | +8 | ~77 % | ~83 % | 
+
+| 2028 | +4 | ~61 % | ~79 % | 
+
+| 2029 | +1 | ~53 % | ~70 % | 
+
+| 2030 | −1 | ~43 % | ~67 % | 
+
+Nettovirta: KMA2025 s. 25 [M]. Tuntiosuudet luettu pysyvyyskäyrien nollakohdista, KMA2025 s. 60, tarkkuus noin ±3 prosenttiyksikköä [L].
+
+Suomi menettää ylijäämää pohjoisesta nopeammin kuin eteläinen veto heikkenee. Vuonna 2030 SE1 vie Suomeen alle puolet tunneista, mutta Suomi vie Viroon yhä noin kaksi kolmasosaa tunneista. Kapasiteetti ei ole mallissa rajoite, sillä SE1–FI-raja on ±2 000 MW koko jakson. Rajoite on se, että pohjoisella ei ole enää ylijäämää annettavaksi. SvK:n oma tiivistys: ”SE1 nettoimporterar från norra FI i 2030.”
+
+Etelässä veto on rakenteellinen. Viro toi vuoden 2026 ensimmäisellä neljänneksellä 41 % kulutuksestaan (1 064 / 2 568 GWh) [M]. Eleringin toimitusvarmuusraportin mukaan Viron säädettävää kapasiteettia on 851 MW vuonna 2028 tarpeen ollessa 1 200 MW, 751 MW vuonna 2030 tarpeen ollessa 1 300 MW ja 976 MW vuonna 2035 tarpeen ollessa 2 100 MW [M]. Liettua toi vuonna 2024 vajaan puolet kulutuksestaan, ja ENTSO-E:n ERAA 2024 antaa sille Baltian suurimman riskin vuosille 2026 ja 2028, noin 11 tuntia odotettua tehovajetta vuodessa [M]. Latviasta noin 60 % on jokivesivoimaa, jonka rajoite on virtaama.
+
+§ 02
+
+## Mittaus: Estlinkin suunta Suomen suurimman tuonnin tunteina
+
+Kansallisten riittävyysarvioiden otsikkoluvut nojaavat toisiinsa. Fingridin talviarviossa erittäin kylmän ja tyynen päivän noin 3,2 GW:n vaje katetaan ”Ruotsista ja Virosta tuotavalla sähköllä”. Viro puolestaan toi Q1/2026 yli 40 % kulutuksestaan, pääosin Suomesta ja Pohjoismaista. Mallit ovat johdonmukaisia, koska sekä Fingrid että ERAA ratkaisevat virran suunnan koko Euroopan tuntimallissa. Otsikkolukujen rinnakkainen luenta sen sijaan antaa ymmärtää, että samat megawatit riittävät kahteen suuntaan. Kysymys on mitattavissa: mihin suuntaan Estlink kulki niinä tunteina, joina Suomi toi eniten?
+
+Nettotuonti (DS 194) sisältää itse Estlinkin: kun Suomi vie Viroon, nettotuonti pienenee. Siksi tuontitunnit on valittu pohjoisen bruttotuonnin mukaan, eli nettotuonti + vienti Viroon = tuonti Ruotsista ja Norjasta. Nettotuonnin mukainen valinta on mukana vertailuna.
+
+| Tunnit | n | Tuonti pohjoisesta, MW | FI→EE, MW (ka) | Tunteja, jolloin FI vie Viroon | 
+
+| Kaikki, 1.12.2025–31.3.2026 | 2 904 | 1 759 | 797 | 95,8 % | 
+
+| Pohjoisen tuonnin ylin kymmenys (≥ 3 010 MW) | 291 | 3 086 | 582 | 91,8 % | 
+
+| Pohjoinen tuonti ≥ 3 200 MW | 15 | 3 232 | 531 | 86,7 % | 
+
+| Vertailu: nettotuonti ≥ 3 000 MW | 46 | (netto 3 133) | −71 | 21,7 % | 
+
+Fingrid DS 194 ja DS 180, 3 min → tuntikeskiarvot, 2 904 tuntia ilman aukkoja. Etumerkit: Fingridin konventio positiivinen vientiin, nettoluku käännetty tuonniksi. Tarkiste: SM-020:n 753 tunnin jaksolla sama aineisto antaa vienniksi Viroon 687 MW ja 93,8 % tunneista (SM-020: 681 MW, 94 %). [M] / [L]
+
+Havainto
+
+Kun Suomi toi pohjoisesta eniten, se vei Viroon 92 % tunneista, keskimäärin 582 MW, eli noin viidenneksen pohjoisesta tuonnistaan. Suomi ei siis ole ollut ketjun päätepiste vaan välittäjä myös syvimmän oman tarpeensa hetkellä. Estlink kääntyi vain nettotuonnin syvimmissä tunneissa (≥ 3 000 MW netto, 46 tuntia), joista 78 %:ssa Viro vei Suomeen. Tämä valinta on osin mekaaninen, koska nettotuonti on suurin juuri silloin, kun vienti Viroon on pienin. Talven suurin nettotuontitunti oli 30.1.2026 klo 19 Suomen aikaa: tuonti 3 420 MW, ja samalla tunnilla Viro vei Suomeen 211 MW.
+
+Havainto tarkentaa SM-020:n tulosta. SM-020 mittasi, että Suomi vei Viroon keskimäärin 681 MW ja 94 % tunneista koko 753 tunnin tuontijakson ajan (17.1.–17.2.2026). Tämä muistio osoittaa, että sama pätee myös jakson syvimpiin tunteihin. Suomi on toiminut Baltian puskurina samaan aikaan, kun se itse on ollut riippuvainen tuonnista. Kyse on hintakytkennästä, ei päätöksestä: kun Suomen hinta on alempi kuin Viron, virta kulkee etelään riippumatta siitä, paljonko Suomi itse tuo.
+
+### Hintakytkentä samoilta tunneilta: marraskuu 2026
+
+Versio 0.1 jätti avoimeksi, onko § 02:n suunta hintakytkentää. Marraskuun 2026 tuntiaineisto vastaa siihen. Niistä tunneista, joina Suomi vei Viroon, Suomen hinta oli Viron hintaa alempi tai yhtä suuri 99,3 %:ssa. [L]
+
+| 1.–30.11.2026, 718 tuntia | Arvo | 
+
+| Keskihinta FI / EE | 82 / 163 €/MWh | 
+
+| Tunteja, jolloin FI:n ja EE:n hinta eroaa yli 1 € | 79 % | 
+
+| Hintaero EE − FI, keskiarvo | 81 €/MWh | 
+
+| FI→EE nettovirta, keskiarvo / tunteja Viroon | 952 MW / 99 % | 
+
+ENTSO-E A44 (day-ahead) ja A11 (fyysiset virrat), aci-entsoe-proxy, tuntikeskiarvot. Aineisto: ogas3 data/itameri/2026-2027.json. [M] / [L]
+
+Estlink oli marraskuussa lähes jatkuvasti täynnä, ja Viron hinta irtosi Suomesta neljällä tunnilla viidestä. Suomen hinta seurasi pohjoista (SE1 49 €/MWh), Viron hinta etelää. Poikkeus vahvistaa säännön: 30.11. Olkiluodosta puuttui noin 2,4 GW (OL3 suunnittelemattomasti 26.11.–7.12., OL1 ja OL2 osittain), Suomen hinta nousi päivällä Viron tasolle ja hinnat olivat samat 13 tuntia vuorokaudesta. Virta kulki silti Viroon (ENTSO-E A80, A44, A11). [M]
+
+§ 03
+
+## Samanaikaiset päättymispäivät: 31.12.2026
+
+| Maa | Järjestely | Päättyy | Jatko | 
+
+| Suomi | Huoltovarmuuskeskuksen tuotantovaraus, Meri-Porin hiililauhde 565 MW, vakavien kriisi- ja häiriötilanteiden varalle | 31.12.2026 | Laitos palaa markkinalle väliaikaisesti alkuvuonna 2027 (Fingrid). Kivihiilen käyttö kielletään 2029. Markkinan ulkopuolinen reservi putoaa 1 533 → 968 MW (TN-024) | 
+
+| Viro | 1 000 MW:n säädettävän kapasiteetin valmiusvelvoite (öljyliuske), noin 35 M€/v | vuoden 2026 loppu | Kiistanalainen. Enefit Power: öljyliuskevoimalat ovat vuodesta 2027 ainoat reservien tarjoajat. Kapasiteettimekanismin kilpailutus noin 2030 | 
+
+| Liettua | Ei virallista kapasiteettimekanismia (IEA 2025). Kruonis 900 MW pumppuvoima, Elektrėnai 455 MW kaasu, akut 200 MW | — | Toinen Puolan-yhteys siirtynyt 2031:een, merituuli 2033:een (ERAA 2024) | 
+
+Suomen ja Viron varmuusjärjestelyt päättyvät samana päivänä. Lähteistä ei löydy mainintaa siitä, että järjestelyjä olisi koordinoitu keskenään. [—] Kruonis on energiarajoitteinen: se tasaa tunteja, ei viikkoja. Ketjun eteläpää nojaa siis samaan kylmään ja tyyneen jaksoon kuin pohjoispää.
+
+### Viron öljyliuskesähkö: uusi mekanismi
+
+Viron säädettävä tuotanto ei enää seuraa pelkästään sähkön hintaa. Eesti Energian uusi öljytehdas Enefit 280-2 tuottaa öljyn sivutuotteena uttegaasia, jota ei voi varastoida, joten se poltetaan heti sähköksi. Kolmannella neljänneksellä 2026 öljyä tuotettiin 132,6 tuhatta tonnia (+215 %) ja uusiutumatonta sähköä 199 GWh (+251 %), kun toisella neljänneksellä uusiutumaton sähkö oli vielä laskenut 49 % runsaan aurinkosähkön vuoksi (Eesti Energia Q2 ja Q3/2026). [M] Eleringin tuntiaineistossa Viron uusiutumaton tuotanto (kokonaistuotanto miinus uusiutuva) oli marraskuussa 2026 noin 440 GWh, kun se oli 281 GWh vuotta aiemmin ja 253 GWh kaksi vuotta aiemmin. [L] Kasvu on suurempi kuin uttegaasi yksin selittää, joten osa on öljyliuskeen suoraa polttoa. Jakoa ei ole eritelty. [—]
+
+Seuraus ketjulle: Hormuzin jälkeinen öljyn hinta nostaa Viron säädettävää tuotantoa riippumatta sähkön hinnasta. Vuonna 2027 1 000 MW:n velvoite päättyy, ja tämä tuotanto jää öljyn kannattavuuden varaan.
+
+§ 04
+
+## Kaasu: Neuvostoliiton panos alueen varastointiin
+
+Suomen ja Baltian yhteismarkkinalla on yksi maanalainen kaasuvarasto: Inčukalns Latviassa, noin 40 km Riiasta koilliseen. Tutkimukset aloitettiin 1962. Rakentaminen alkoi Neuvostoliiton ministerineuvoston määräyksestä 26.5.1966 ja valmistui 9.8.1968. Kesällä 1969 varastoon pumpattiin ensimmäiset 92 miljoonaa kuutiometriä kaasua, joka tuli tuolloin Ukrainasta. Varasto on huokoinen hiekkakivikerros 700–800 metrin syvyydessä kaasutiiviiden kerrosten välissä, eli akviferivarasto. Suurin kaasumäärä on 4,47 mrd m³, josta aktiivikaasua 2,32 mrd m³. Conexus arvioi teknisen kapasiteetin kaudelle 2026/27 olevan 24,4 TWh. [M]
+
+### Mitä varten se rakennettiin
+
+Varasto on osa Neuvostoliiton luoteista kaasujärjestelmää. Kaasu tuli putkea pitkin vain huhti–syyskuussa, jolloin se kattoi Latvian kulutuksen ja täytti varaston. Talvella koko Latvian ja Viron kulutus katettiin varastosta, ja varasto toimitti lisäksi kaasua Luoteis-Venäjälle, erityisesti Pietariin, joka ei saanut talvella riittävästi kaasua Venäjän omasta järjestelmästä (Cambridgen EPRG 2010, Latvijas Gāzen vuoden 2008 aineiston perusteella). [M] Vielä helmikuun pakkasjaksolla, todennäköisesti 2018, Conexus toimitti varastosta kaasua Latviaan, Liettuaan, Viroon ja Venäjälle. [M]
+
+### Mistä kaasu nyt tulee
+
+| Kausi | Varaston täyttö | 
+
+| 1969 | Ensimmäinen täyttö: 92 milj. m³ Ukrainasta | 
+
+| 1970–2021 | Neuvostoliiton ja sittemmin Venäjän putkikaasu | 
+
+| H1 2022 | Siirtymä: venäläistä 2,7 TWh (−71 %), Klaipėdan LNG:tä 6,5 TWh (13-kertainen) | 
+
+| 2023– | Latvia kielsi venäläisen kaasun 1.1.2023. Täyttö LNG:llä kolmea reittiä: Klaipėda (Liettua), Inkoo (Suomi) Balticconnectorin ja Viron kautta sekä GIPL Puolasta. H1 2023: Liettuasta 9,2 TWh, Virosta 2,2 TWh | 
+
+Rakenne on säilynyt, lähde on vaihtunut. Neuvostoliiton vuonna 1968 rakentama kausivarasto, jonka tehtävä oli tasata Leningradin ja Baltian talvea venäläisellä kaasulla, tasaa nyt Suomen ja Baltian talvea amerikkalaisella ja norjalaisella LNG:llä. Suomen noin 1 537 MW:n kaasulla toimiva lämpövoima (TN-024) nojaa talvella tähän varastoon, koska Suomella ei ole omaa maanalaista varastoa. Varaston fyysinen luonne tuo sen talvivarmuuteen oman rajoitteen: akviferin purkuteho laskee, kun varasto tyhjenee. Helmikuun pakkasjaksolla purkukyky laski 190 000 MWh:sta vuorokaudessa 165 000 MWh:iin, ja ilman huutokaupattua lisäkapasiteettia se olisi ollut 81 000 MWh, mikä ei olisi riittänyt edes Latvian omaan kulutukseen (Conexus). [M] Pitkä kylmä talvi osuu siihen kohtaan, jossa purkukyky on heikoin.
+
+### Täyttökausi 2026
+
+Varastossa oli 26.10.2026 noin 12 TWh, josta 1,8 TWh valtion turvavarastoa. Se oli 72 % kaudelle 2026/27 varatusta kapasiteetista (Latvian ilmasto- ja energiaministeriö). 15.11. täyttöaste oli 53 % (SPRK), varastossa hieman alle 13 TWh. [M] Luvut ovat LETA/LSM:n välittämiä, ja ne on tarkistettava AGSI+:sta. Lukujen suhteesta seuraa, että kauppiaat varasivat noin 70 % 24,4 TWh:n teknisestä kapasiteetista. [L]
+
+ENTSOGin Inčukalnsin virtojen mukaan nettoinjektio oli 1.3.–29.11.2026 noin 7,7 TWh, kun edellisenä talvena (1.11.2025–28.2.2026) varastosta purettiin 9,6 TWh, josta tammikuussa 4,6 TWh. [M] Jos talvi 2026–27 on yhtä kylmä, varastoon jää noin 2,8 TWh, vain vähän yli turvavaraston. [L] Conexuksen johto kuvaa varaston nykyään puskuriksi, koska LNG tulee suoraan Klaipėdaan ja Inkooseen. Siksi alueen kaasuvarmuus nojaa talvella yhä enemmän LNG-virtaan (ks. alla) eikä varastoon.
+
+### Suomen oma LNG-kapasiteetti
+
+Suomessa on neljä LNG-tuontiterminaalia. Vain kaksi niistä on liitetty kansalliseen siirtoverkkoon.
+
+| Terminaali | Varasto | ≈ energia | Siirtoverkkoon | Rooli | 
+
+| Inkoo, FSRU Exemplar (Gasgrid, vuokra 2022–, 10 v) | 68 000 t | ~1,05 TWh | kyllä, ~140 GWh/vrk | Pääsyöttö. Kapasiteetti jaetaan sloteina markkinaehtoisesti, pyyntöjen suhteessa. Huoltovarmuusperustetta tai talvivarausta ei ole. Pitkäaikaisessa jaossa vuodelle 2027 varattiin kaksi slottia (10/2025) | 
+
+| Hamina LNG (Alexela, Wärtsilä; 10/2022) | 30 000 m³ | ~0,19 TWh | kyllä, 4,8 GWh/vrk | Ainoa verkkoon liitetty maalla oleva terminaali | 
+
+| Manga LNG, Tornio (Outokumpu, SSAB, EPV Energia, Gasum) | 50 000 m³ | ~0,31 TWh | ei, paikallinen teollisuusverkko | Terästeollisuus, bunkkeri, rekat sekä EPV:n 43 MW:n kaasumoottorivoimala Röyttässä (1.4.2026) | 
+
+| Pori, Tahkoluoto (Gasum, 2016) | 28 500 m³ | ~0,18 TWh | ei, teollisuusalueen putki | Teollisuus, bunkkeri, rekat | 
+
+| Vertailu: Inčukalns | — | 24,4 TWh | Balticconnectorin takana | Kausivarasto | 
+
+Energia on laskettu karkeasti 1 m³ LNG ≈ 6,3 MWh [L]. Varastot ja liitännät: Gasum, Hamina LNG, Manga LNG, Gasgrid [M].
+
+Suomen koko LNG-varastointi on noin 1,7 TWh, eli noin 7 % Inčukalnsista. Siirtoverkkoon kytkettyä varastoa on noin 1,2 TWh. Suomen kaasuvarmuus on siksi virtausta, ei varastoa: se nojaa siihen, että lastit saapuvat Inkooseen ja Haminaan, ja Inčukalnsiin Balticconnectorin kautta. Tornion ja Porin terminaalit eivät ole siirtoverkossa, mutta Tornio ei palvele pelkkää teollisuutta. EPV Energian 43 MW:n kaasumoottorivoimala Röyttässä otettiin käyttöön 1.4.2026 nimenomaan sähköntuotannon joustoon kylminä ja vähätuulisina jaksoina, ja se saa kaasunsa Mangan paikallisverkosta. Laitos on siis kokonaan kansallisen kaasuverkon ulkopuolella, ja sen polttoainevarmuus on Perämeren LNG-lastien varassa. EPV teki heinäkuussa 2026 investointipäätöksen toisesta, 40–45 MW:n kaasumoottorivoimalasta Lappeenrannan Mertaniemeen, joka on siirtoverkon piirissä. Nämä ovat Suomen ensimmäiset nimenomaan joustavaan sähköntuotantoon rakennetut kaasuvoimalat. Muu 1 537 MW:n kaasukapasiteetti on pääosin CHP:tä (TN-024). Karkeasti laskien tuon kapasiteetin polttoainetarve täydellä teholla on noin 90 GWh/vrk [L]. Se mahtuu Inkoon päiväkapasiteettiin, mutta vain, jos slotit on varattu ja lastit ovat perillä.
+
+### Uusi joustava kaasuvoima: EPV Energian moottorivoimalat
+
+| Laitos | MW | Kaasun lähde | Tila | 
+
+| Tornio, Röyttä | 43 | Manga LNG, paikallisverkko | Käytössä 1.4.2026 | 
+
+| Lappeenranta, Mertaniemi | 40–45 | Siirtoverkko | Investointipäätös 1.7.2026 | 
+
+| Kotka, Mussalo | 40–45 | Siirtoverkko tontin vieressä. Hamina LNG noin 20 km | Esisopimus ja vuoden varaus kaupungin kanssa. Luvat ja suunnittelu noin 2 v, rakentaminen noin 2 v. Investointipäätös myöhemmin | 
+
+| Oripää | — | — | Suunnitteilla | 
+
+Kaikkiaan noin 130–175 MW nopeasti käynnistyvää kaasuvoimaa, josta 43 MW on käytössä ja loput aikaisintaan 2027–2030. [L] Mittakaavan hahmottamiseksi: Meri-Porin 565 MW poistuu viimeistään kivihiilikiellon myötä 2029, Fingridin lämpövoimaluku laskee 6 305 MW:sta 5 699 MW:iin vuoteen 2030 (TN-024), ja Viro tarvitsee Eleringin mukaan 800–1 000 MW uutta säädettävää kapasiteettia. Suunta on oikea, mutta mittakaava on murto-osa poistuvasta. Kaikki uudet laitokset nojaavat samaan LNG-ketjuun kuin § 04:n muu kaasu.
+
+LNG-lastien alkuperä (pääosin Yhdysvallat ja Norja) on tarkistettava terminaalitilastoista [A]. Qatarin LNG:tä ei juuri tule Itämerelle, mutta kaikki LNG hinnoitellaan samassa TTF-markkinassa. Hormuzinsalmen sulku 28.2.2026 nosti TTF:n 30 €/MWh:sta yli 60 €/MWh:iin, vaikka yksikään lasti ei ollut matkalla Klaipėdaan.
+
+§ 05
+
+## Kaksi merenalaista yhteyttä
+
+| Yhteys | Vika | Vaikutus | 
+
+| Balticconnector (kaasu, FI–EE) | Ankkurivaurio lokakuussa 2023, käytössä uudelleen huhtikuussa 2024 | Suomi oli yli puoli vuotta ilman yhteyttä Inčukalnsiin | 
+
+| Estlink 2 (sähkö, FI–EE, 650 MW) | Vaurio joulukuussa 2024, kaupallinen käyttö palasi 2025 | Hinnat nousivat Virossa ja Liettuassa. Suomen ja Viron välisen kaapelin vika näkyi kahden maan päässä | 
+
+Alueen talven energiavarmuus, niin sähkö kuin kaasu, kulkee Suomenlahden pohjan kautta. ERAA 2024:n Liettuan maakommentti nimeää merikaapelien vaurioriskin erikseen seikaksi, joka on otettava huomioon tulevissa arvioissa. [M]
+
+§ 06
+
+## Julkaisemisen epäsymmetria
+
+SM-020, TN-024 ja tämä muistio ovat joutuneet hakemaan Suomen tuontiriippuvuuden tulevan kehityksen Svenska kraftnätin raporteista. Syy näkyy siitä, mitä kumpikin kantaverkkoyhtiö julkaisee:
+
+| | Fingrid, talven riittävyysarvio 9/2026 | Svenska kraftnät, KMA2025 3/2026 | 
+
+| Aikajänne | Yksi talvi | Viisi vuotta, 2026–2030 | 
+
+| Tulos | Yksi piste: 15,2 GW kulutus, 12 GW tuotanto, 3,2 GW tuonti | Jakaumat 35 sääaineistovuodelta | 
+
+| Tuotantolajit stressitunnilla | Ei eritelty | Asennettu kapasiteetti lajeittain, Suomen osalta Fingridin luvuilla | 
+
+| Rajayhteydet | 3,2 GW yhteensä, ”Ruotsista ja Virosta” | Pysyvyyskäyrät yhteyksittäin, myös SE1–FI ja FI–EE. Rajoittavat verkkoelementit ja varjohinnat | 
+
+| Suomen tuonnin kehitys 2030 | ”Uhkaa heikentyä merkittävästi 2020-luvun lopulla” | Nettovirran käänne SE1:n tuonniksi Suomesta vuonna 2030 lukuina | 
+
+Suomen tuontiriippuvuuden tarkin julkinen ennuste tulee Ruotsista, ja se rakentuu osin Fingridin omista kapasiteettiluvuista. Viron Elering on kolmas vertailukohta: se julkaisee säädettävän kapasiteetin vajeen megawatteina ja vuosina (851 / 1 200 MW vuonna 2028). Suomessa vastaavaa julkista lukua ei ole. Tämä ei kerro Fingridin mallien laadusta, sillä ne ovat tuntitason eurooppalaisia malleja. Se kertoo siitä, mikä osa niiden tuloksista on julkista.
+
+§ 07
+
+## Avoimet kohdat
+
+- Estlinkin suunta talvi talvelta. Talvia ennen Baltian synkronointia (helmikuu 2025) ei verrata, koska järjestelmä oli toinen. Ogas3:n itameri-keruu kerää hinnat, rajavirrat sekä tuotanto- ja siirtokatkot viikoittain lokakuusta 2026 alkaen. Talvi 2026–27 on ensimmäinen, jonka voi verrata § 02:n talveen 2025–26.
+
+- ~~Hintaero samoilta tunneilta.~~ Suljettu v0.2:ssa (§ 02): virta kulkee hintaeron suuntaan.
+
+- Inčukalnsin täyttöaste: 15.11.2026 53 %, varausaste noin 70 % (§ 04). Luvut tarkistettava AGSI+:sta. Suomen markkinatoimijoiden osuus varauksista. [—]
+
+- Viron 1 000 MW:n velvoitteen jatko vuodelle 2027 ja öljyliuskesähkön jako uttegaasiin ja suoraan polttoon (§ 03). [—]
+
+- NordBaltin suunta. Hintojen erotessa NordBalt kulki marraskuussa 38 %:na tunneista hintaeron vastaiseen suuntaan (§ 08). Syy on selvittämättä. [—]
+
+- LNG-lastien alkuperä Klaipėdassa ja Inkoossa 2025–2026. [A]
+
+- Inkoon slottien varausaste talvelle 2026–27 Gasgridin palveluaikataulusta (syyskuu 2026). [—]
+
+§ 08
+
+## Lisäys v0.2: ketjun eteläpää marraskuussa 2026
+
+§ 01 kuvaa ketjun SE1 → FI → EE → LV → LT mallien kautta. Marraskuun 2026 tuntiaineisto näyttää, missä kohdin ketju katkeaa hinnaltaan. Keskihinnat nousevat portaittain pohjoisesta etelään:
+
+| Alue | SE1 | SE2 | FI | EE | SE3 | LV | LT | PL | SE4 | 
+
+| €/MWh | 49 | 48 | 82 | 163 | 167 | 214 | 230 | 237 | 238 | 
+
+| Raja | Hinnat erillään (yli 1 €) | Hintaero, ka | Nettovirta, ka | Ilmoitettu kapasiteetti (A78) | 
+
+| SE2→SE3 | 99 % | 119 € | 6 686 MW | 5 300–6 200 MW koko kuun | 
+
+| SE1→FI | 56 % | 34 € | 1 083 MW | ei rajoitusta | 
+
+| FI→SE3 | — | — | −218 MW | 0–200 MW koko kuun | 
+
+| FI→EE | 79 % | 81 € | 952 MW | ei rajoitusta | 
+
+| EE→LV | 62 % | 51 € | 730 MW | 800–850 MW koko kuun | 
+
+| LV→LT | 29 % | 16 € | 772 MW | ei rajoitusta | 
+
+| LT→SE4 (NordBalt) | 94 % | 8 € | 96 MW | osin 0–300 MW | 
+
+| LT→PL | 92 % | 6 € | 88 MW | osin 235–350 MW | 
+
+1.–30.11.2026, 718 tuntia. ENTSO-E A44, A11 ja A78 (siirtoverkon keskeytykset), aci-entsoe-proxy. Aineisto: ogas3 data/itameri/2026-2027.json ja katkot-2025-2027.json. Nettovirta positiivinen nuolen suuntaan. [M] / [L]
+
+Havainto
+
+Suomi oli marraskuussa hintasaareke kahden pullonkaulan välissä. Pohjoisesta tuli halpaa sähköä, mutta ulos pääsi vain Estlinkin kautta: länteen SE3:een vienti oli rajoitettu 0–200 MW:iin, ja Suomi toi SE3:sta keskimäärin 218 MW. Etelässä Viro–Latvia-raja oli huollon vuoksi rajoitettu koko kuun. Liettua kuului hinnaltaan Manner-Euroopan ryhmään (SE4, Puola), ei pohjoiseen.
+
+Kaksi varausta. Ensinnäkin marraskuu ei ole normaalitila. Ilmoitetut siirtorajoitukset (SE2→SE3, FI→SE3, EE–LV) ja Suomen tuotantokatkot (OL3 26.11. alkaen) jyrkensivät portaita. Kuukausi ei siksi kerro, paljonko portaista on rakenteellista. Toisaalta häiriöitä on aina jossain päin ketjua, joten häiriötön kuukausi ei ole hyvä vertailukohta. Vertailu tehdään häiriötason mukaan, kun itameri-keruuseen kertyy talvi. Toiseksi pohjoisen ylijäämän kierto Itämeren ympäri (SE1→FI→EE→LV→LT→SE4) toteutui vain osittain: koko ketju virtasi samaan suuntaan 52 % tunneista, mutta NordBaltin nettovirta jäi pieneksi ja vaihtoi suuntaa. [L]
+
+References
+
+## Aineisto ja lähteet
+
+- Svenska kraftnät — KMA2025: Aktuella tendenser i kraftsystemet, Kortsiktig marknadsanalys 2026–2030, maaliskuu 2026, s. 10, 25, 35, 60, 61 (pdf)
+
+- Fingrid Open Data — DS 194 (nettotuonti/-vienti), DS 180 (FI–EE), 3 min, 1.12.2025–31.3.2026, aci-fingrid-proxy. Tuntiaineisto: csv
+
+- Fingrid — Electricity is expected to be sufficient this winter, provided that domestic production and transmission lines operate reliably, 9/2026
+
+- ENTSO-E — ERAA 2024, Annex 5: Country Comments (Viro, Latvia, Liettua)
+
+- Elering — Eesti elektri varustuskindluse aruanne; ERR: ”Report: Estonia needs 1,000 megawatts worth of new power plants by 2035”
+
+- ERR — ”Estonia relies on imports for more than 40% of power in Q1” (18.5.2026); J. Aguraiuja, ”Soaring electricity bills symptom of regional power shortage” (12.2.2026); ”Major data center developments in Finland could hike electricity prices in Estonia”; ”Enefit Poweri juht: 2027. aastast on põlevkivijaamad ainsad reservide pakkujad”
+
+- Kliimaministeerium (EE) — saartalitluse võimekuse meede, 1.11.2024 (1 000 MW, ~35 M€/v)
+
+- IEA — Lithuania 2025: Energy Policy Review
+
+- Conexus Baltic Grid — Information about the storage; Inčukalns UGS Technical Capacity Forecast 2026/2027; H1 2022 ja H1 2023 -tiedotteet; ”Inčukalns underground gas storage works in maximum mode”
+
+- Cambridge EPRG — Working Paper 1008 (2010): Baltian kaasun toimitusvarmuus, Inčukalnsin rooli Luoteis-Venäjän talvihuollossa
+
+- Gasgrid — Inkoon LNG-terminaalin kapasiteetti ja jakomenettely; LNG Prime 20.10.2025 (kaksi slottia 2027); Hamina LNG; Manga LNG; Gasum — Porin LNG-terminaali; EPV Energia — investointipäätökset 7.10.2024 (Tornio) ja 1.7.2026 (Lappeenranta); Yle — Tornion kaasumoottorivoimala käyttöön 1.4.2026; Yle ja EPV — Kotkan Mussalon kaasumoottorivoimalan selvitys
+
+- Fortum — Meri-Porin voimalaitos, Huoltovarmuuskeskuksen tuotantovaraus 1.3.2024–31.12.2026
+
+- ENTSO-E Transparency Platform — A44 day-ahead-hinnat, A11 fyysiset rajavirrat, A78 siirtoverkon ja A80 tuotantoyksiköiden keskeytykset, 11/2026, aci-entsoe-proxy; aineisto ogas3 data/itameri/ (v0.2)
+
+- ENTSOG Transparency Platform — Inčukalns UGS, Physical Flow, 3/2024–11/2026, aci-baltic-proxy (v0.2)
+
+- Elering — dashboard API, /api/system (tuotanto, uusiutuva tuotanto), 11/2024–11/2026, aci-baltic-proxy (v0.2)
+
+- Eesti Energia — auditeerimata tulemused 2026 Q2 (31.7.2026) ja Q3 (5.11.2026) (v0.2)
+
+- LETA / LSM uutisaggregaattorin kautta — Inčukalns 72 % varatusta kapasiteetista 26.10.2026; 53 % (SPRK) 15.11.2026; Conexuksen johdon kommentit. Tarkistettava AGSI+:sta (v0.2)
+
+- SM-020 (753 tuntia, vienti Viroon 681 MW); TN-024 (lämpövoiman täsmäytys); WEM § 12
+
+=== MUISTIO PÄÄTTYY ===
