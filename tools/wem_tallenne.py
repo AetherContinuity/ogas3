@@ -10,6 +10,15 @@ tämän tiedoston mittarit vs. WEM-L1:n lopputulokset, kirjataan erikseen ennen
 arviointia. DS 336 jätettiin WEM-L1:stä pois päätöksellä 27.11.2026; sitä ei
 lisätä tännekään. Data on Fingrid Open Data, CC BY 4.0. Vain koosteet tallennetaan.
 
+1.12.2026 (Q-011 poikkeama 1): lisätty lämpötilat ja EPP v3 WEM:n kaavalla
+(tools/ACI-INSTRUMENT-v2.html v2.16.7: expectedConsumption, calcWindow). Lämpötilat
+Open-Meteon forecast-rajapinnasta (sama kuin WEM, past_days, GMT), kolme asemaa
+painoin 0,45 / 0,30 / 0,25, puuttuvan aseman paino normeerataan pois kuten WEM:ssä.
+Open-Meteo: CC BY 4.0. EPP v3 lasketaan WEM:n tavoin ikkunan keskiarvoista:
+FS = (ydin + vesi tunneilta, joilla molemmat) / kulutus (kaikki tunnit),
+WR = tuuli / tuotanto (tunnit, joilla ydin ja vesi), DP_t = (C − C_exp(T̄, vuosi, tuuli GW)) / 700
+rajattuna [0, 1], P(T₁₆₈) = 0,12 / 0,05 / 0. EPP v3 = (1−FS)·0,3 + SP·0,3 + DP_t·0,2 + WR·0,2 + P.
+
 Vuorokausi = Helsingin kalenterivuorokausi. Liukuvat 168 h -mittarit päättyvät
 vuorokauden loppuun.
 
@@ -34,6 +43,13 @@ PROXY = "https://aci-fingrid-proxy.ruotsalainen-marko.workers.dev/api"
 UA = "curl/8.5 (ACI wem-tallenne)"
 HKI = ZoneInfo("Europe/Helsinki")
 OUT = Path("data/wem-tallenne/talvi-2026-2027.json")
+METEO = "https://api.open-meteo.com/v1/forecast"
+ASEMAT = (("helsinki", 60.17, 24.94, 0.45), ("kuopio", 62.89, 27.68, 0.30), ("rovaniemi", 66.50, 25.73, 0.25))
+# WEM v2.16.7 C_exp-vakiot (ACI-INSTRUMENT-v2.html rivit 1749–1930)
+T_HEAT_BASE, T_SLOPE, T_SLOPE2 = 18, 153, 76
+T_COOL_BASE, T_COOL_SLOPE = 22, 60
+T_BASE_LOAD, T_BASE_YEAR, T_DRIFT, T_WIND = 7506, 2024, 177, 182
+T_CEIL, T_SIGMA = 13500, 700
 STRESS = 0.05          # sama kuin WEM: c − p > 5 % c
 
 # ds: (resoluutio min, kuvaus)
@@ -77,6 +93,51 @@ def hae(ds: int, alku: datetime, loppu: datetime) -> list[tuple[datetime, float]
     return sorted(out.items())
 
 
+def hae_lampotilat(alku: datetime, loppu: datetime) -> dict[datetime, float]:
+    """Painotettu tuntilämpötila. past_days = alusta tähän päivään (max 92)."""
+    past = min(92, (datetime.now(timezone.utc) - alku).days + 2)
+    asemat: dict[str, dict[datetime, float]] = {}
+    for nimi, lat, lon, _ in ASEMAT:
+        url = (f"{METEO}?latitude={lat}&longitude={lon}&hourly=temperature_2m"
+               f"&past_days={past}&forecast_days=1&timezone=GMT")
+        j = None
+        for yritys in range(4):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+                break
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+                print(f"Open-Meteo {nimi}: {e}", file=sys.stderr)
+                time.sleep(5 * 2 ** yritys)
+        if not j:
+            continue
+        h = j.get("hourly") or {}
+        asemat[nimi] = {datetime.fromisoformat(t + "+00:00"): v
+                        for t, v in zip(h.get("time", []), h.get("temperature_2m", [])) if v is not None}
+        time.sleep(1.0)
+    out: dict[datetime, float] = {}
+    for t in set().union(*[m.keys() for m in asemat.values()]) if asemat else ():
+        if not (alku <= t < loppu):
+            continue
+        ws = [(asemat[n][t], w) for n, _, _, w in ASEMAT if n in asemat and t in asemat[n]]
+        if ws:
+            out[t] = sum(v * w for v, w in ws) / sum(w for _, w in ws)
+    return out
+
+
+def c_exp(temp: float, vuosi: int, tuuli_gw: float | None) -> float:
+    if temp >= T_HEAT_BASE:
+        heat = 0.0
+    elif temp >= -5:
+        heat = (T_HEAT_BASE - temp) * T_SLOPE
+    else:
+        heat = (T_HEAT_BASE + 5) * T_SLOPE + (-5 - temp) * T_SLOPE2
+    cool = max(0.0, temp - T_COOL_BASE) * T_COOL_SLOPE
+    flex = tuuli_gw * T_WIND if tuuli_gw is not None else 0.0
+    return min(T_CEIL, T_BASE_LOAD + (vuosi - T_BASE_YEAR) * T_DRIFT + heat + cool + flex)
+
+
 def tunneiksi(rivit):
     h: dict[datetime, list[float]] = {}
     for ts, v in rivit:
@@ -112,6 +173,31 @@ def ikkuna(H, a: datetime, b: datetime) -> dict:
     sc = sum(c[t] for t in tunnit)
     firm = [t for t in tunnit if t in H["ydinvoima"] and t in H["vesivoima"]]
     r = lambda x: None if x is None else round(x, 4)
+    # EPP v3 WEM:n calcWindow-tavalla (ikkunan keskiarvot)
+    n = len(tunnit)
+    avg_c = sc / n
+    l = [t for t in tunnit if t in H["ydinvoima"] and t in H["vesivoima"]]
+    w_all = [H["tuulivoima"][t] for t in tunnit if t in H["tuulivoima"]]
+    avg_w = sum(w_all) / len(w_all) if w_all else None
+    fs_wem = wr = None
+    if len(l) >= min(12, max(1, n * 0.5)):
+        avg_nh = sum(H["ydinvoima"][t] + H["vesivoima"][t] for t in l) / len(l)
+        avg_pl = sum(p[t] for t in l) / len(l)
+        fs_wem = min(1.0, avg_nh / avg_c) if avg_c > 0 else None
+        wr = min(1.0, avg_w / avg_pl) if (avg_w is not None and avg_pl > 0) else None
+    tt = [H["lampotila"][t] for t in tunnit if t in H["lampotila"]]
+    temp = dpt = dpt_raw = None
+    if len(tt) >= min(6, n * 0.3):
+        temp = sum(tt) / len(tt)
+        vuosi = tunnit[n // 2].astimezone(HKI).year
+        ce = c_exp(temp, vuosi, avg_w / 1000 if avg_w is not None else None)
+        dpt_raw = (avg_c - ce) / T_SIGMA
+        dpt = min(1.0, max(0.0, dpt_raw))
+    sp_ = sum(st.values()) / n
+    t168 = pisin_jakso(tunnit, st)
+    prem = 0.12 if t168 >= 24 else 0.05 if t168 >= 6 else 0.0
+    epp = (min(1.0, max(0.0, (1 - fs_wem) * 0.3 + sp_ * 0.3 + dpt * 0.2 + wr * 0.2 + prem))
+           if None not in (fs_wem, wr, dpt) else None)
     return {
         "n_h": len(tunnit),
         "kulutus_ka": round(sc / len(tunnit)),
@@ -122,6 +208,11 @@ def ikkuna(H, a: datetime, b: datetime) -> dict:
         "pisin_stressi_h": pisin_jakso(tunnit, st),
         "fs": r(sum(H["ydinvoima"][t] + H["vesivoima"][t] for t in firm) / sum(c[t] for t in firm)) if firm else None,
         "n_h_fs": len(firm),
+        "n_h_lampotila": len(tt),
+        "lampotila_ka": r(temp),
+        "dp_t": r(dpt), "dp_t_raw": r(dpt_raw),
+        "fs_wem": r(fs_wem), "wr": r(wr),
+        "epp_v3": r(epp),
         **{f"{k}_ka": (round(sum(H[k][t] for t in tunnit if t in H[k]) / n) if (n := sum(t in H[k] for t in tunnit)) else None)
            for k in ("ydinvoima", "vesivoima", "tuulivoima", "chp_kaukolampo", "chp_teollisuus")},
     }
@@ -143,6 +234,8 @@ def main(argv: list[str]) -> int:
     raw = {nimi: hae(ds, alku, loppu) for ds, (_, nimi) in SARJAT.items()}
     H = {k: tunneiksi(raw[k]) for k in ("kulutus", "tuotanto", "ydinvoima", "vesivoima",
                                          "tuulivoima", "chp_kaukolampo", "chp_teollisuus")}
+    H["lampotila"] = hae_lampotilat(alku, loppu)
+    print(f"lämpötilatunteja {len(H['lampotila'])}", file=sys.stderr)
 
     data = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {
         "_schema": "aci/wem-tallenne/v1",
@@ -153,9 +246,13 @@ def main(argv: list[str]) -> int:
             "stressitunti": "kulutus − tuotanto > 5 % kulutuksesta (WEM SP)",
             "fs": "(ydinvoima + vesivoima) / kulutus, tunneilta joilla kaikki kolme",
             "w168": "liukuva 168 h ikkuna, päättyy vuorokauden loppuun",
+            "epp_v3": "WEM v2.16.7 kaava ikkunan keskiarvoista (ks. docstring); lisätty 1.12.2026, Q-011 poikkeama 1",
         },
         "paivat": {},
     }
+    data.setdefault("_definitions", {})["epp_v3"] = (
+        "WEM v2.16.7 kaava ikkunan keskiarvoista (ks. docstring); lisätty 1.12.2026, Q-011 poikkeama 1")
+    data["_source_lampotila"] = "Open-Meteo forecast API (CC BY 4.0), Helsinki/Kuopio/Rovaniemi 0,45/0,30/0,25"
     p = p0
     while p <= p1:
         a, b = vrk_rajat(p)
