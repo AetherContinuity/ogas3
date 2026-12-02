@@ -117,7 +117,15 @@ jobs:
             echo "ei muutoksia"
           else
             git commit -m "snapshot ${MONTH}: ${N} tapahtumaa, ${A} anomaliaa"
-            git push
+            # Kaappaus kestää ~20 min; sinä aikana mainiin voi tulla muita
+            # committeja. 2.12.2026 (ajo 46793524483) push hylättiin
+            # "fetch first" -virheellä ja koko kaappaus hävisi.
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              echo "::warning::push-yritys $i epäonnistui, uusi yritys"
+              sleep $((i * 15))
+              [ "$i" -eq 3 ] && { echo "::error::push epäonnistui kolmesti"; exit 1; }
+            done
           fi
 
       # Lähteen virhe ei estä kaappausta (muut lähteet tallentuvat), mutta
