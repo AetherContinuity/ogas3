@@ -10,21 +10,17 @@ def get(url, data=None, ct=None):
     with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=180) as x:
         return x.status, x.headers.get("Content-Type", ""), x.read()
 ek = urllib.parse.quote(F)
-for nimi, url, data in [
-    ("dl-get", f"https://download.fairdata.fi/download?dataset={ID}&file={ek}", None),
-    ("dl-api-v1-download", f"https://download.fairdata.fi/api/v1/download?dataset={ID}&file={ek}", None),
-    ("ida-download", f"https://ida.fairdata.fi/download?dataset={ID}&file={ek}", None),
-    ("metax-v3-dl", f"https://metax.fairdata.fi/v3/datasets/{ID}/download?file={ek}", None),
-]:
+body = json.dumps({"dataset": ID, "file": F}).encode()
+for url in ["https://download.fairdata.fi/authorize", "https://etsin.fairdata.fi/api/v3/download/authorize",
+            "https://etsin.fairdata.fi/api/download/authorize", "https://etsin.fairdata.fi/api/v2/download/authorize",
+            "https://metax.fairdata.fi/v3/download/authorize", "https://etsin.fairdata.fi/api/v3/authorize"]:
     try:
-        st, ct, b = get(url, data)
-        print(nimi, st, ct, len(b), [(i.filename, i.file_size) for i in zipfile.ZipFile(io.BytesIO(b)).infolist()] if b[:2] == b"PK" else b[:200])
+        st, ct, b = get(url, body, "application/json")
+        print("auth", url, st, b[:160]); tok = json.loads(b).get("token")
+        if tok:
+            st, ct, z = get("https://download.fairdata.fi/download?token=" + tok)
+            print("  lataus", st, len(z), [(i.filename, i.file_size) for i in zipfile.ZipFile(io.BytesIO(z)).infolist()] if z[:2] == b"PK" else z[:200])
+            break
     except Exception as e:
-        print(nimi, "VIRHE", e, getattr(e, "read", lambda: b"")()[:200])
+        print("auth", url, "VIRHE", e, getattr(e, "read", lambda: b"")()[:160])
     sys.stdout.flush()
-q = '[out:json][timeout:120];area["ISO3166-1"="FI"][admin_level=2]->.a;node["generator:source"="wind"](area.a);out count;'
-try:
-    st, ct, b = get("https://overpass-api.de/api/interpreter", urllib.parse.urlencode({"data": q}).encode(), "application/x-www-form-urlencoded")
-    print("overpass", json.loads(b)["elements"][0]["tags"])
-except Exception as e:
-    print("overpass VIRHE", e, getattr(e, "read", lambda: b"")()[:200])
