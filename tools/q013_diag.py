@@ -1,18 +1,7 @@
-"""YVA O–Ö 406 -diagnoosi: HTTP-tilat ja hakemistolinkit."""
-import re, urllib.request, urllib.parse
-B = "https://www.ymparisto.fi"
-UA = [("python", {"User-Agent": "OGAS3/0.1"}), ("selain", {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36", "Accept": "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "fi"})]
-def get(p, h):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(B + p, headers=h), timeout=60) as r:
-            return r.status, r.geturl(), r.read().decode("utf-8", "replace")
-    except urllib.error.HTTPError as e:
-        return e.code, p, e.read()[:200].decode("utf-8", "replace")
-st, u, t = get("/fi/yva-hankkeiden-n-lyhytosoitteet-ymparistofissa", UA[0][1])
-print("A-N", st, len(t))
-for l in sorted(set(re.findall(r'href="([^"]*(?:lyhytosoit|yva-hank|hankkeiden-[a-z]-)[^"]*)"', t, re.I))):
-    print("  linkki:", l)
-for p in ["/fi/yva-hankkeiden-o-o-lyhytosoitteet-ymparistofissa", "/fi/yva-hankkeiden-o-%C3%B6-lyhytosoitteet-ymparistofissa",
-          "/fi/yva-hankkeiden-o-lyhytosoitteet-ymparistofissa", "/fi/yva-hankkeet"]:
-    for n, h in UA:
-        st, u, t = get(p, h); print(p, n, st, u if u != p else "", len(t), t[:80].replace("\n", " ") if st != 200 else "")
+"""Q-014 saatavuus: Overpass-johtokyselyn lukumäärä ja kesto. Ei geometrioita."""
+import json, time, urllib.parse, urllib.request
+q = '[out:json][timeout:300];area["ISO3166-1"="FI"][admin_level=2]->.a;way["power"="line"]["voltage"~"110000|220000|400000"](area.a);out count;'
+t0 = time.time()
+r = urllib.request.urlopen(urllib.request.Request("https://overpass-api.de/api/interpreter", data=urllib.parse.urlencode({"data": q}).encode(),
+    headers={"User-Agent": "ACI-ogas3/1.0 (+https://github.com/AetherContinuity/ogas3)", "Content-Type": "application/x-www-form-urlencoded"}), timeout=600)
+print("johdot count:", json.loads(r.read())["elements"][0]["tags"], round(time.time() - t0, 1), "s")
