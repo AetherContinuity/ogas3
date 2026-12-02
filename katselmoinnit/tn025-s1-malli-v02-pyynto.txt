@@ -1,0 +1,352 @@
+TEHTÄVÄ: TN-025:n S1-tuntitasemalli, versio 0.2. Tämä ei ole katselmointi; sinä rakennat.
+
+Kierros 1 (v0.1, alla) toimi: 7/7 omaa testiä meni läpi. Tarkistaja ajoi sen synteettisellä
+vuodella ja löysi kolme virhettä, jotka kaikki olivat PYYNNÖN virheitä, eivät sinun.
+Korjaa ne alla olevan mukaan. Muuta koodia vain sen verran kuin muutokset vaativat.
+
+MUUTOKSET v0.1 -> v0.2
+
+1. Kalibrointi. 300 MW on Haapaniemen kaukolämmön huipputeho eli kapasiteetti, ei vuoden
+   toteutunut huippu. Pakottaminen vuoden kylmimpään tuntiin antoi leudolla vuodella q0 < 0.
+   Uusi tapa: q0 (kesäkuorma, MW) on parametri, oletus 35 MW [A]. k ratkaistaan vuosienergiasta
+   (1 015,6 GWh) annetulla sarjalla. Mallin huippu raportoidaan yhteenvedossa
+   ("lampo_huippu_mw"). Jos se ylittää 300 MW:n kapasiteetin, yhteenvetoon lippu
+   "huippu_ylittaa_kapasiteetin": true; ei virhettä. Jos q0 * tunnit >= vuosienergia, nosta virhe.
+
+2. LNG:n täydennys. Lautakunnan mukaan 200 MW:n moottori vaatii täydellä teholla noin kaksi
+   säiliöautollista LNG:tä tunnissa; polttoaineteho 490 MW, joten yksi auto = 245 MWh [A, johdettu].
+   Uudet parametrit: lng_rekka_mwh = 245, lng_rekat_h = 2 (normaali) [A]. Täydennys enintään
+   lng_rekat_h * lng_rekka_mwh tunnissa, varasto enintään 25 020 MWh. Saartotila: lng_rekat_h = 0.
+   Komentoriville lippu --saarto, joka asettaa lng_rekat_h = 0.
+
+3. Datakeskuksen hukkalämpö kaukolämpöön vaatii lämpöpumput. Sähkö = dc_lampo_mw / dc_cop,
+   dc_cop oletus 3,0 [A]. Sähkö lisätään kuormiin ("dc_lampopumput") ja nettosähköön.
+
+4. Kuopion nykyinen sähkökuorma puuttui nettosähköstä. Lisää perustaso: Kuopion Sähköverkon
+   vuosisiirto 606,7 GWh [O]. Malli: kuorma(t) = a + b * max(0, T_tasapaino - T(t)), jossa
+   b valitaan niin, että lämpötilasta riippuvan osan osuus vuosienergiasta on 0,30 [A], ja a
+   niin, että vuosisumma = 606,7 GWh. Raportoi mallin huippu ja vertaa raportoituun 121,17 MW [O]
+   (ero kirjataan, ei pakoteta). Nettosähkö = paikallinen tuotanto - (perustaso + uudet kuormat).
+   Pidä erikseen myös vanha "nettosahko_uudet" (ilman perustasoa).
+
+5. Itsenäiset testit. Lisää vähintään kolme testiä, joissa yhden tunnin odotusarvot on laskettu
+   käsin ja lasku on kommenttina testissä (ei mallin omaa funktiota odotusarvon laskuun):
+   (a) S0, T = -20 °C, hinta 50 €/MWh: lämmönlähteiden MW ja CHP-sähkö;
+   (b) S1c, T = +15 °C, hinta 10 €/MWh: hylätty lämpö ja sähkökattilan käynti;
+   (c) LNG: varasto 300 MWh, rekat 0, hinta 200 €/MWh, kaksi tuntia: käynti 300/490 h ensimmäisellä
+       tunnilla ja 0 toisella.
+   Tunnin testaamista varten saat lisätä funktion aja_tunti(p, q0, k, tila, rivi), jota aja() käyttää.
+
+Säilytä: vakiokirjasto, Python 3.12, parametrien luokat docstringissä, skenaariot S0/S1a/S1b/S1c,
+CSV-muoto, JSON-yhteenveto, kaikki v0.1:n testit (päivitä kalibrointitesti uuteen tapaan).
+
+PALAUTUSMUOTO
+1. Lyhyt luettelo uusista oletuksista [A].
+2. Koodilohko ```python otsikolla # s1_tase.py (koko tiedosto)
+3. Koodilohko ```python otsikolla # test_s1_tase.py (koko tiedosto)
+4. Muutosloki v0.1 -> v0.2 (lyhyt).
+Tavoite alle 450 riviä yhteensä.
+
+V0.1-KOODI (sinun kierroksen 1 tuotoksesi, rivinumeroin)
+=== s1_tase.py ===
+     1	# s1_tase.py
+     2	import argparse, csv, json
+     3	from dataclasses import dataclass
+     4	from datetime import datetime, timedelta, timezone
+     5	
+     6	LAHTEET = ("pitkalahti", "pienydinvoimala", "volaghy", "datakeskus",
+     7	           "sahkokattila", "chp", "varakattilat")
+     8	
+     9	@dataclass
+    10	class Parametrit:
+    11	    """Kentät [luokka]:
+    12	    vuosi_gwh [O], huippu_mw [O], tasapaino_c [A], vuositunnit [A]
+    13	    pitkalahti_mw [O], smr_mw [S/A], volaghy_gwh_v [S], dc_lampo_mw [A]
+    14	    sahkokattila_mw [O], sahkokattila_kynnys [A], chp_mw [A]
+    15	    chp_sahko_osuus [A], varakattilat_mw [O nimellinen; A käytettävyys]
+    16	    jarjestys [A], dc_sahko_mw [S], volaghy_kaytossa [S]
+    17	    volaghy_sahko_mw [S], volaghy_kynnys [A], ve2_kaytossa [S/A]
+    18	    ve2_sahko_mw [S/A], ve2_kynnys [A], lng_mwh [S/A]
+    19	    lng_polttoaineteho_mw [S/A], lng_taydennys_mwh_h [A]
+    20	    jakelu_huippu_mw [O]
+    21	    """
+    22	    vuosi_gwh: float = 1015.6
+    23	    huippu_mw: float = 300.0
+    24	    tasapaino_c: float = 17.0
+    25	    vuositunnit: float = 8760.0
+    26	    pitkalahti_mw: float = 3.5
+    27	    smr_mw: float = 0.0
+    28	    volaghy_gwh_v: float = 640.0
+    29	    dc_lampo_mw: float = 0.0
+    30	    sahkokattila_mw: float = 60.0
+    31	    sahkokattila_kynnys: float = 20.0
+    32	    chp_mw: float = 250.0
+    33	    chp_sahko_osuus: float = 0.199
+    34	    varakattilat_mw: float = 362.1
+    35	    jarjestys: tuple[str, ...] = LAHTEET
+    36	    dc_sahko_mw: float = 0.0
+    37	    volaghy_kaytossa: bool = False
+    38	    volaghy_sahko_mw: float = 250.0
+    39	    volaghy_kynnys: float = 100.0
+    40	    ve2_kaytossa: bool = False
+    41	    ve2_sahko_mw: float = 200.0
+    42	    ve2_kynnys: float = 100.0
+    43	    lng_mwh: float = 25020.0
+    44	    lng_polttoaineteho_mw: float = 490.0
+    45	    lng_taydennys_mwh_h: float = 0.0
+    46	    jakelu_huippu_mw: float = 121.17
+    47	
+    48	def _aika(arvo):
+    49	    if isinstance(arvo, str):
+    50	        arvo = datetime.fromisoformat(arvo.replace("Z", "+00:00"))
+    51	    if arvo.tzinfo is None:
+    52	        arvo = arvo.replace(tzinfo=timezone.utc)
+    53	    return arvo.astimezone(timezone.utc)
+    54	
+    55	def tunneiksi(sarja):
+    56	    ryhmat = {}
+    57	    for r in sarja:
+    58	        a = _aika(r["aika_utc"]).replace(minute=0, second=0, microsecond=0)
+    59	        ryhmat.setdefault(a, []).append(r)
+    60	    if not ryhmat:
+    61	        raise ValueError("Tyhjä aikasarja")
+    62	    tulos = [{
+    63	        "aika_utc": a,
+    64	        "lampotila_c": sum(float(r["lampotila_c"]) for r in rs) / len(rs),
+    65	        "hinta_eur_mwh": sum(float(r["hinta_eur_mwh"]) for r in rs) / len(rs),
+    66	    } for a, rs in sorted(ryhmat.items())]
+    67	    if any(b["aika_utc"] - a["aika_utc"] != timedelta(hours=1)
+    68	           for a, b in zip(tulos, tulos[1:])):
+    69	        raise ValueError("Sarjan on oltava jatkuva tuntisarja")
+    70	    return tulos
+    71	
+    72	def lue_csv(polku):
+    73	    with open(polku, encoding="utf-8-sig", newline="") as f:
+    74	        return list(csv.DictReader(f))
+    75	
+    76	def kalibroi(tunnit, p):
+    77	    n = len(tunnit)
+    78	    x = [max(0.0, p.tasapaino_c - r["lampotila_c"]) for r in tunnit]
+    79	    xm = max(x)
+    80	    nimittaja = sum(x) - n * xm
+    81	    if abs(nimittaja) < 1e-12:
+    82	        raise ValueError("Kalibrointi on singulaarinen: lämpötilavaihtelua ei ole")
+    83	    k = (p.vuosi_gwh * 1000.0 - p.huippu_mw * n) / nimittaja
+    84	    q0 = p.huippu_mw - k * xm
+    85	    if q0 < 0:
+    86	        raise ValueError(f"Kalibrointi antoi q0 < 0: {q0}")
+    87	    return q0, k
+    88	
+    89	def _pahin_168(t):
+    90	    if len(t) < 168:
+    91	        return None
+    92	    net = [r["nettosahko_mwh"] for r in t]
+    93	    summa = sum(net[:168])
+    94	    paras_i, paras_s = 0, summa
+    95	    for i in range(1, len(t) - 167):
+    96	        summa += net[i + 167] - net[i - 1]
+    97	        if summa < paras_s:
+    98	            paras_i, paras_s = i, summa
+    99	    return {
+   100	        "alku_utc": t[paras_i]["aika_utc"],
+   101	        "viimeinen_tunti_utc": t[paras_i + 167]["aika_utc"],
+   102	        "nettosahko_gwh": paras_s / 1000.0,
+   103	        "keskiteho_mw": paras_s / 168.0,
+   104	    }
+   105	
+   106	def aja(p: Parametrit, sarja) -> tuple[list[dict], dict]:
+   107	    tunnit = tunneiksi(sarja)
+   108	    if len(tunnit) not in (8760, 8784):
+   109	        raise ValueError("Kalibrointi vaatii 8760 tai 8784 tuntia")
+   110	    q0, k = kalibroi(tunnit, p)
+   111	    tulokset = []
+   112	    lampo_summat = dict.fromkeys(LAHTEET, 0.0)
+   113	    lng, loppui, kayntitunnit = p.lng_mwh, None, 0.0
+   114	
+   115	    for r in tunnit:
+   116	        aika, hinta = r["aika_utc"], r["hinta_eur_mwh"]
+   117	        q = q0 + k * max(0.0, p.tasapaino_c - r["lampotila_c"])
+   118	        volaghy_on = p.volaghy_kaytossa and hinta <= p.volaghy_kynnys
+   119	        lampo = dict.fromkeys(LAHTEET, 0.0)
+   120	
+   121	        for nimi in p.jarjestys:
+   122	            if nimi not in LAHTEET:
+   123	                raise ValueError(f"Tuntematon lämmönlähde: {nimi}")
+   124	            jaljella = max(0.0, q - sum(lampo.values()))
+   125	            if nimi == "pitkalahti":
+   126	                lampo[nimi] = p.pitkalahti_mw
+   127	            elif nimi == "pienydinvoimala":
+   128	                lampo[nimi] = min(p.smr_mw, q)
+   129	            elif nimi == "volaghy":
+   130	                lampo[nimi] = (p.volaghy_gwh_v * 1000.0 / p.vuositunnit
+   131	                               if volaghy_on else 0.0)
+   132	            elif nimi == "datakeskus":
+   133	                lampo[nimi] = p.dc_lampo_mw
+   134	            elif nimi == "sahkokattila":
+   135	                if hinta <= p.sahkokattila_kynnys:
+   136	                    lampo[nimi] = min(p.sahkokattila_mw, jaljella)
+   137	            elif nimi == "chp":
+   138	                lampo[nimi] = min(p.chp_mw, jaljella)
+   139	            elif nimi == "varakattilat":
+   140	                lampo[nimi] = min(p.varakattilat_mw, jaljella)
+   141	
+   142	        for nimi in LAHTEET:
+   143	            lampo_summat[nimi] += lampo[nimi]
+   144	        tuotanto = sum(lampo.values())
+   145	        hylatty, vaje = max(0.0, tuotanto - q), max(0.0, q - tuotanto)
+   146	
+   147	        lng = min(p.lng_mwh, lng + p.lng_taydennys_mwh_h)
+   148	        kaynti_h, ve2_s = 0.0, 0.0
+   149	        if p.ve2_kaytossa and hinta >= p.ve2_kynnys and lng > 0.0:
+   150	            kaynti_h = min(1.0, lng / p.lng_polttoaineteho_mw)
+   151	            ve2_s = p.ve2_sahko_mw * kaynti_h
+   152	            lng = max(0.0, lng - p.lng_polttoaineteho_mw * kaynti_h)
+   153	            kayntitunnit += kaynti_h
+   154	            if lng == 0.0 and loppui is None:
+   155	                loppui = (aika + timedelta(hours=kaynti_h)).isoformat()
+   156	
+   157	        chp_s = lampo["chp"] * p.chp_sahko_osuus
+   158	        mk = p.dc_sahko_mw
+   159	        vk = p.volaghy_sahko_mw if volaghy_on else 0.0
+   160	        sk = lampo["sahkokattila"]
+   161	        netto = chp_s + ve2_s - mk - vk - sk
+   162	        tulokset.append({
+   163	            "aika_utc": aika.isoformat(),
+   164	            "lampotila_c": r["lampotila_c"], "hinta_eur_mwh": hinta,
+   165	            "kysynta_mw": q, "tuotanto_mw": tuotanto,
+   166	            "hylatty_mw": hylatty, "vaje_mw": vaje, "lampo_mw": lampo,
+   167	            "chp_sahko_mwh": chp_s, "ve2_sahko_mwh": ve2_s,
+   168	            "mustakorpi_kuorma_mwh": mk, "volaghy_kuorma_mwh": vk,
+   169	            "sahkokattila_kuorma_mwh": sk, "nettosahko_mwh": netto,
+   170	            "ve2_kaynti_h": kaynti_h, "lng_mwh": lng,
+   171	        })
+   172	
+   173	    kuormat = {
+   174	        "mustakorpi": sum(r["mustakorpi_kuorma_mwh"] for r in tulokset) / 1000.0,
+   175	        "volaghy": sum(r["volaghy_kuorma_mwh"] for r in tulokset) / 1000.0,
+   176	        "sahkokattila": sum(r["sahkokattila_kuorma_mwh"] for r in tulokset) / 1000.0,
+   177	    }
+   178	    kuormat["yhteensa"] = sum(kuormat.values())
+   179	    yhteenveto = {
+   180	        "kalibrointi": {"q0_mw": q0, "k_mw_per_c": k},
+   181	        "lampo_gwh": {n: v / 1000.0 for n, v in lampo_summat.items()},
+   182	        "hylatty_lampo_gwh": sum(r["hylatty_mw"] for r in tulokset) / 1000.0,
+   183	        "vajetunnit": sum(r["vaje_mw"] > 1e-9 for r in tulokset),
+   184	        "vaje_gwh": sum(r["vaje_mw"] for r in tulokset) / 1000.0,
+   185	        "chp_sahko_gwh": sum(r["chp_sahko_mwh"] for r in tulokset) / 1000.0,
+   186	        "kuormat_gwh": kuormat,
+   187	        "nettosahko_gwh": sum(r["nettosahko_mwh"] for r in tulokset) / 1000.0,
+   188	        "nettosahko_tunneittain": [
+   189	            {"aika_utc": r["aika_utc"], "nettosahko_mwh": r["nettosahko_mwh"]}
+   190	            for r in tulokset
+   191	        ],
+   192	        "pahin_168h": _pahin_168(tulokset),
+   193	        "kaasumoottori": {
+   194	            "kayntitunnit": kayntitunnit,
+   195	            "sahko_gwh": sum(r["ve2_sahko_mwh"] for r in tulokset) / 1000.0,
+   196	            "lng_loppumishetki_utc": loppui,
+   197	            "lng_jaljella_mwh": tulokset[-1]["lng_mwh"],
+   198	        },
+   199	        "jakeluverkon_huippu_mw": p.jakelu_huippu_mw,
+   200	    }
+   201	    return tulokset, yhteenveto
+   202	
+   203	def tee_skenaario(nimi):
+   204	    if nimi not in ("S0", "S1a", "S1b", "S1c"):
+   205	        raise ValueError(f"Tuntematon skenaario: {nimi}")
+   206	    p = Parametrit()
+   207	    if nimi != "S0":
+   208	        p.dc_sahko_mw, p.ve2_kaytossa = 500.0, True
+   209	    if nimi in ("S1b", "S1c"):
+   210	        p.volaghy_kaytossa = True
+   211	    if nimi == "S1c":
+   212	        p.smr_mw, p.dc_lampo_mw = 150.0, 100.0
+   213	    return p
+   214	
+   215	def main():
+   216	    ap = argparse.ArgumentParser()
+   217	    ap.add_argument("sarja_csv")
+   218	    ap.add_argument("--skenaario", required=True,
+   219	                    choices=("S0", "S1a", "S1b", "S1c"))
+   220	    args = ap.parse_args()
+   221	    _, yhteenveto = aja(tee_skenaario(args.skenaario), lue_csv(args.sarja_csv))
+   222	    print(json.dumps(yhteenveto, ensure_ascii=False, indent=2, allow_nan=False))
+   223	
+   224	if __name__ == "__main__":
+   225	    main()
+=== test_s1_tase.py ===
+     1	# test_s1_tase.py
+     2	import unittest
+     3	from datetime import datetime, timedelta, timezone
+     4	from s1_tase import Parametrit, aja, tee_skenaario, tunneiksi
+     5	
+     6	ALOITUS = datetime(2025, 1, 1, tzinfo=timezone.utc)
+     7	
+     8	def tee_sarja(kylmia=2190):
+     9	    return [{
+    10	        "aika_utc": (ALOITUS + timedelta(hours=i)).isoformat(),
+    11	        "lampotila_c": -3.0 if i < kylmia else 20.0,
+    12	        "hinta_eur_mwh": 50.0,
+    13	    } for i in range(8760)]
+    14	
+    15	class TaseTest(unittest.TestCase):
+    16	    @classmethod
+    17	    def setUpClass(cls):
+    18	        cls.sarja = tee_sarja()
+    19	        cls.s0, cls.y0 = aja(Parametrit(), cls.sarja)
+    20	
+    21	    def test_kalibrointi(self):
+    22	        energia = sum(r["kysynta_mw"] for r in self.s0) / 1000.0
+    23	        huippu = max(r["kysynta_mw"] for r in self.s0)
+    24	        self.assertAlmostEqual(energia, 1015.6, delta=1015.6 * 0.001)
+    25	        self.assertAlmostEqual(huippu, 300.0, delta=300.0 * 0.001)
+    26	
+    27	    def test_lampotase_joka_tunti(self):
+    28	        for r in self.s0:
+    29	            self.assertAlmostEqual(
+    30	                r["kysynta_mw"],
+    31	                r["tuotanto_mw"] - r["hylatty_mw"] + r["vaje_mw"],
+    32	                delta=1e-6,
+    33	            )
+    34	
+    35	    def test_s0_ei_vajetta(self):
+    36	        self.assertEqual(self.y0["vajetunnit"], 0)
+    37	        self.assertAlmostEqual(self.y0["vaje_gwh"], 0.0, delta=1e-9)
+    38	
+    39	    def test_s1c_hylkaa_lampoa_kesalla(self):
+    40	        tul, y = aja(tee_skenaario("S1c"), self.sarja)
+    41	        self.assertGreater(y["hylatty_lampo_gwh"], 0.0)
+    42	        self.assertTrue(any(
+    43	            datetime.fromisoformat(r["aika_utc"]).month == 7
+    44	            and r["hylatty_mw"] > 0.0 for r in tul
+    45	        ))
+    46	
+    47	    def test_lng_ei_negatiivinen_ja_moottori_pysahtyy(self):
+    48	        p = tee_skenaario("S1a")
+    49	        p.ve2_kynnys = 0.0
+    50	        tul, y = aja(p, self.sarja)
+    51	        self.assertTrue(all(r["lng_mwh"] >= 0.0 for r in tul))
+    52	        self.assertIsNotNone(y["kaasumoottori"]["lng_loppumishetki_utc"])
+    53	        loppu = next(i for i, r in enumerate(tul) if r["lng_mwh"] == 0.0)
+    54	        self.assertTrue(all(r["ve2_sahko_mwh"] == 0.0
+    55	                            for r in tul[loppu + 1:]))
+    56	        self.assertAlmostEqual(y["kaasumoottori"]["kayntitunnit"],
+    57	                               25020.0 / 490.0, delta=1e-9)
+    58	
+    59	    def test_negatiivinen_q0_nostaa_virheen(self):
+    60	        with self.assertRaises(ValueError):
+    61	            aja(Parametrit(), tee_sarja(kylmia=4380))
+    62	
+    63	    def test_vartit_aggregoidaan_keskiarvona(self):
+    64	        rivit = [{
+    65	            "aika_utc": (ALOITUS + timedelta(minutes=15 * i)).isoformat(),
+    66	            "lampotila_c": float(i),
+    67	            "hinta_eur_mwh": float(10 * i),
+    68	        } for i in range(4)]
+    69	        tunnit = tunneiksi(rivit)
+    70	        self.assertEqual(len(tunnit), 1)
+    71	        self.assertEqual(tunnit[0]["lampotila_c"], 1.5)
+    72	        self.assertEqual(tunnit[0]["hinta_eur_mwh"], 15.0)
+    73	
+    74	if __name__ == "__main__":
+    75	    unittest.main()
