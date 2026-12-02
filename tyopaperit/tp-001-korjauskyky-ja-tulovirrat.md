@@ -212,6 +212,22 @@ ja valtiolle, siitä kertoo hintakatto, ja tuotto on sidottu ostajalle 22 vuodek
 Avoinna: oliko Loviisa osa TEM:n neuvottelupakettia, ja kuka sen toi mukaan. Saatavilla on vain
 HS:n jutun ingressi.
 
+**Jatkumo: Caruna, Uniper, Google** (lisätty 2.12.2026) [L]:
+- **Caruna.** Fortum myi Suomen sähkönjakelun 12.12.2013 Suomi Power Networksille 2,55 mrd eurolla.
+  Ostajina olivat Borealis (OMERS), First State ja suomalaiset eläkeyhtiöt. Fortum kirjasi myyntivoittoa
+  1,9 mrd €, ja Ruotsin jakelu myytiin 2014 (6,6 mrd €). Verkon markkinaosuus Suomessa oli noin 20 %.
+- **Uniper.** Fortum sijoitti Uniperiin noin 7–7,5 mrd € ja sai siitä osinkoina noin 0,9 mrd €.
+  Saksan valtio lunasti osuuden 2022 noin 0,5 mrd eurolla. Rauramon mukaan kustannus oli
+  "vajaa kuusi miljardia" (Verkkouutiset 21.9.2022). Fortumin 8 mrd euron hätärahoitus palautettiin.
+
+[A]: Kolmessa kaupassa on sama kaava. Kotimaista, vakaasti tuottavaa infrastruktuuria muutetaan rahaksi
+tai riskiksi pääoman tuottotavoitteen nimissä, ja valtio-omistaja hyväksyy päätöksen. Caruna myi
+monopolin kassavirran. Uniperissa samat rahat ja enemmän sijoitettiin ulkomaiseen fossiiliriskiin.
+Google-PPA myy Loviisan hinnannousun ulkomaiselle ostajalle 22 vuodeksi. Ero aiempiin on se, että
+Google-hankkeessa valtio ei ollut passiivinen: se neuvotteli itse, mutta isäntänä eikä omistajana.
+Kaava on havainto kolmesta tapauksesta, ei testattu väite. Vastaesimerkkejä, kuten Loviisan
+käyttöiän jatkoa, ei ole käyty läpi.
+
 **Seuranta:** Q-007 (`ennakkorekisteroinnit/fortum-allokointi/`).
 
 ### 6.2 Puola ja Suomi
@@ -319,6 +335,7 @@ ulkoy), Eurostat (nama_10_gdp, nasa_10_nf_tr, nama_10_pe, apri_ap_anouta), Luke 
 Verkkolähteet on haettu 28.11.2026: Fortum (PPA-tiedote 9.9.2026, Loviisan investointiohjelma),
 World Nuclear News, Yle, Kaleva, Kauppalehti/Oura, CSO Ireland (ANA 2025), HS 28.11.2026
 (Irlanti), HS 13.9.2026 (Sajari, Google-neuvottelut), Demokraatti, MTV ja Uusi Suomi 9/2026,
-TrVM 10/2026 vp, Riksrevisionen 2025 (LKAB), Notes from Poland, Polskie Radio, Euroopan komissio (SA.109707),
+TrVM 10/2026 vp, Fortum (pörssitiedote 12.12.2013, sähkönjakelun myynti), Yle (Uniper 9/2022, Ruotsin jakelu 2014),
+Verkkouutiset 21.9.2022 (Rauramo), Kaleva 9/2022, Riksrevisionen 2025 (LKAB), Notes from Poland, Polskie Radio, Euroopan komissio (SA.109707),
 Tilastokeskus (energia 2021–2023), Suomen Pankki, Finnvera, Luke, Metsäteollisuus, VM
 (EU-nettomaksu), Energiavirasto.
