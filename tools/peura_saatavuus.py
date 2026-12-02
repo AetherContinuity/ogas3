@@ -1,91 +1,52 @@
-"""Saatavuuskoe: metsäpeura-tiheysruudukko (Luke) ja maakuntakaavojen tuulivoima-alueet (Syke).
-
-Tulostaa VAIN metatiedot: HTTP-tila, sisältötyyppi, koko, zip-tiedostojen nimet, JSON-avaimet,
-GetCapabilities-tasojen nimet. Ei arvoja, ei geometrioita, ei ruutujen tiheyksiä.
-Tarkoitus: varmistaa ennen ennakkorekisteröintiä, että aineistot ovat ladattavissa ilman pyyntöä.
-"""
-import io
-import json
-import sys
-import urllib.request
-import zipfile
-
+"""Saatavuuskoe 3: Fairdata-lataus (vain zip-nimet) ja Syken maakuntakaava-rajapinnat (vain metatiedot)."""
+import io, json, re, sys, urllib.request, zipfile
 UA = {"User-Agent": "curl/8.5.0"}
-DOI = "10.23729/507b9134-bde5-4212-8bf1-8759e44920b0"
-
 ID = "069fc75b-4bf7-45aa-8896-74f52fcd78ba"
-KOHTEET = [
-    ("metax-v3-files", f"https://metax.fairdata.fi/v3/datasets/{ID}/files"),
-    ("metax-v2-files", f"https://metax.fairdata.fi/rest/v2/datasets/{ID}/files"),
-    ("dl-v1-files", f"https://download.fairdata.fi/api/v1/dataset/{ID}"),
-    ("syke-ckan-mkkanta", "https://ckan.ymparisto.fi/api/3/action/package_show?id=valtakunnallinen-maakuntakaavapaikkatietokanta"),
+F = "/metsapeurojen-paikkatieto/wfr_ss_geotif_5x5.zip"
 
-    ("metax-v3-doi", f"https://metax.fairdata.fi/v3/datasets?persistent_identifier=doi:{DOI}"),
-    ("metax-v2-doi", f"https://metax.fairdata.fi/rest/v2/datasets?preferred_identifier=doi:{DOI}"),
-    ("doi-resolve", f"https://doi.org/{DOI}"),
-    ("luke-ckan", "https://opendata.luke.fi/api/3/action/package_search?q=mets%C3%A4peura"),
-    ("syke-ckan-mk", "https://ckan.ymparisto.fi/api/3/action/package_search?q=maakuntakaavat"),
-    ("syke-ckan-tv", "https://ckan.ymparisto.fi/api/3/action/package_search?q=tuulivoima"),
-    ("syke-geoserver-caps", "https://paikkatiedot.ymparisto.fi/geoserver/wfs?service=WFS&request=GetCapabilities"),
-    ("syke-arcgis-rest", "https://paikkatieto.ymparisto.fi/arcgis/rest/services?f=json"),
-    ("syke-geoportal-meta", "https://geoportal.ymparisto.fi/meta/julkinen/dokumentit/Maakuntakaavat.pdf"),
-]
+def req(url, data=None, ct=None):
+    h = dict(UA)
+    if ct: h["Content-Type"] = ct
+    r = urllib.request.Request(url, data=data, headers=h)
+    with urllib.request.urlopen(r, timeout=60) as x:
+        return x.status, x.headers.get("Content-Type", ""), x.read(5_000_000)
 
+def yritä(nimi, f):
+    print("==", nimi)
+    try: f()
+    except Exception as e: print("  VIRHE", type(e).__name__, str(e)[:300])
+    sys.stdout.flush()
 
-def hae(url, maks=60_000_000):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.status, r.headers.get("Content-Type", ""), r.geturl(), r.read(maks)
-
-
-def kuvaa(nimi, data, ctype):
-    if data[:2] == b"PK":
-        z = zipfile.ZipFile(io.BytesIO(data))
-        print(f"  zip: {[i.filename for i in z.infolist()][:40]}")
-        return
-    if "json" in ctype or data[:1] in (b"{", b"["):
+def fairdata():
+    for base in ("https://download.fairdata.fi", "https://download.fairdata.fi/api/v1"):
         try:
-            j = json.loads(data)
-        except Exception:
-            print("  json-jäsennys epäonnistui")
+            st, ct, b = req(base + "/authorize", json.dumps({"dataset": ID, "file": F}).encode(), "application/json")
+            tok = json.loads(b).get("token")
+            print(" ", base, "authorize", st, "token" if tok else b[:200])
+            st, ct, b = req(base + "/download?token=" + tok)
+            print("  download", st, ct, len(b))
+            z = zipfile.ZipFile(io.BytesIO(b)); print("  zip:", [(i.filename, i.file_size) for i in z.infolist()])
             return
-        # vain rakenne ja resurssien URL:t/formaatit, ei sisältöarvoja
-        def resurssit(o, syv=0):
-            if syv > 6:
-                return
-            if isinstance(o, dict):
-                for k, v in o.items():
-                    if k in ("url", "download_url", "access_url", "format", "name", "title",
-                             "file_format", "identifier", "file_path", "pathname", "size", "byte_size", "filename", "resource_locator", "path", "license", "access_type", "results"):
-                        if isinstance(v, (str, int)):
-                            print(f"  {k}: {str(v)[:160]}")
-                    resurssit(v, syv + 1)
-            elif isinstance(o, list):
-                for v in o[:30]:
-                    resurssit(v, syv + 1)
-        resurssit(j)
-        return
-    teksti = data[:400_000].decode("utf-8", "replace")
-    import re
-    tasot = re.findall(r"<(?:wfs:)?Name>([^<]+)</", teksti)
-    osumat = [t for t in tasot if any(s in t.lower() for s in ("tuuli", "mk", "maakunta", "peura"))]
-    print(f"  tasoja {len(tasot)}, osumia: {osumat[:40]}")
-    linkit = re.findall(r'href="([^"]+)"', teksti)
-    linkit = [l for l in linkit if any(s in l.lower() for s in ("zip", "download", "lataa", "files", "tiff", "shp", "gpkg"))]
-    print(f"  latauslinkit: {linkit[:20]}")
-
-
-def main():
-    for nimi, url in KOHTEET:
-        print(f"== {nimi}: {url}")
-        try:
-            st, ct, lopullinen, data = hae(url)
-            print(f"  {st} {ct} {len(data)} B -> {lopullinen}")
-            kuvaa(nimi, data, ct)
         except Exception as e:
-            print(f"  VIRHE {type(e).__name__}: {str(e)[:200]}")
-        sys.stdout.flush()
+            print(" ", base, "VIRHE", type(e).__name__, str(e)[:200])
 
+def syke_pkg():
+    st, ct, b = req("https://ckan.ymparisto.fi/api/3/action/package_show?id=valtakunnallinen-maakuntakaavapaikkatietokanta")
+    j = json.loads(b)["result"]
+    for r in j.get("resources", []): print("  res:", {k: r.get(k) for k in ("name", "url", "format")})
+    for e in j.get("extras", []):
+        if any(s in e["key"].lower() for s in ("url", "access", "licen", "resource", "constraint", "date")):
+            print("  extra:", e["key"], "=", str(e["value"])[:300])
 
-if __name__ == "__main__":
-    main()
+def arcgis():
+    st, ct, b = req("https://paikkatieto.ymparisto.fi/arcgis/rest/services?f=json"); print(" ", b[:400])
+    for fld in json.loads(b).get("folders", []):
+        try:
+            st, ct, b2 = req(f"https://paikkatieto.ymparisto.fi/arcgis/rest/services/{fld}?f=json")
+            s = [x["name"] for x in json.loads(b2).get("services", [])]
+            print(f"  {fld}: {[x for x in s if re.search('kaava|tuuli|Mk', x, re.I)] or len(s)}")
+        except Exception as e: print(" ", fld, "VIRHE", str(e)[:100])
+
+yritä("fairdata", fairdata)
+yritä("syke-pkg", syke_pkg)
+yritä("syke-arcgis", arcgis)
