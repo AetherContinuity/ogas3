@@ -1,0 +1,37 @@
+name: q013-p1
+
+# Q-013 mittaus poikkeaman 1 mukaan (ks. poikkeama_1.md; ennakkorekisteroinnit/peura-tuuli/q013.md). Käsin, vasta lukituksen jälkeen.
+# Raaka-aineistot (Luke-rasteri, OSM) jäävät ajon työhakemistoon; lokiin vain tiivisteet ja R-arvot.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mittaus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testi
+        run: python3 -I ennakkorekisteroinnit/peura-tuuli/q013_poikkeama_1.py --testi
+      - name: Keruu
+        run: python3 -I ennakkorekisteroinnit/peura-tuuli/q013_poikkeama_1.py --keraa /tmp/q013
+      - name: Mittaus
+        run: |
+          mkdir -p ennakkorekisteroinnit/peura-tuuli/tulokset
+          python3 -I ennakkorekisteroinnit/peura-tuuli/q013_poikkeama_1.py --mittaa /tmp/q013 \
+            --out ennakkorekisteroinnit/peura-tuuli/tulokset/q013.json
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ennakkorekisteroinnit/peura-tuuli/tulokset/q013.json
+          git commit -m "Q-013 tulos, poikkeama 1 (ajo ${{ github.run_id }})"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
