@@ -1,0 +1,346 @@
+TEHTÄVÄ: olet TN-025-laboratorion kierroksen 3 ARKKITEHTI. Kirjoita tietomoduulin sopimus (tieto/CONTRACT.md)
+ja sen hyväksymistestit. Et rakenna moduulia: rakentaja on Claude, tarkastaja ChatGPT, valvoja Marko.
+Sinulla ei ole repoa eikä verkkoa; kaikki tarvittava on tässä pyynnössä.
+
+TAVOITE (valvoja): opas ACI:n proxyjen käyttöön säästeliäästi ja järkevästi, ja niin, että jälkikäteen löytyy,
+miten proxyt ovat tietoa hakeneet. Lukijat: Claude, ChatGPT, Kimi (vain pyynnön kautta), DeepSeek, valvoja.
+
+SOPIMUKSEN PITÄÄ MÄÄRITTÄÄ
+1. Rajaus: mitä moduuli on ja mitä se ei ole. Suhde olemassa olevaan S0-S1-aineistorekisteriin (laajennus, ei kopio).
+2. Tiedostorakenne hakemistossa tieto/ ja kunkin tiedoston tehtävä.
+3. Hakulokin skeema: kentät, tyypit, pakollisuus, mihin tiedostoon, ja miten loki kirjoitetaan sekä työtilasta
+   että GitHub Actionsista. Kentät, jotka kone voi validoida, erikseen niistä, jotka vaativat ihmisen.
+4. Säästeliään käytön säännöt muotoon, jonka noudattamisen voi tarkistaa (mieluiten koneellisesti lokista).
+5. Käyttöehtojen esitys: miten rajattu lähde (Nord Pool UMM, off-record) kirjataan niin, ettei sisältöä vuoda
+   julkiseen repoon, lokeihin eikä artefakteihin.
+6. Proxyoppaan muoto: mitä jokaisesta proxysta kirjataan, ja miten opas pysyy ajan tasalla.
+7. Validointityökalu: nimi, rajapinta (vain Pythonin vakiokirjasto), mitä se tarkistaa ja mitä ei.
+8. Hyväksymistestit: tunnistetunnukset (T-01…), synteettiset syötteet ja odotetut tulokset. Mukaan ainakin
+   negatiivikontrollit: rikottu loki, puuttuva pakollinen kenttä, rajatun lähteen sisältö lokissa.
+9. Vastaukset lähtöaineiston §9:n viiteen avoimeen kysymykseen perusteluineen.
+
+SÄÄNNÖT
+- Älä keksi proxyja, reittejä tai lukuja, joita lähtöaineistossa ei ole.
+- Älä kirjoita oppaan sisältöä; määritä sen rakenne. Sisällön kirjoittaa rakentaja.
+- Pidä sopimus toteutettavana yhdellä kierroksella (tavoite: validointityökalu + skeema + opas + loki, ei palvelua).
+- Merkitse oletuksesi [A] ja kysymykset valvojalle [?].
+
+PALAUTUSMUOTO
+Yksi markdown-dokumentti, joka alkaa rivillä "# Tietomoduuli — rajapinta v0.1". Lopuksi lista [?]-kysymyksistä.
+
+=== KIERROKSEN 3 SOPIMUS (ROOLIT.md) ===
+## Kierros 3, sovittu 2.12.2026 (valvoja, ChatGPT, Claude)
+
+- Alkaa vasta, kun PR #21 on korjattu (löydökset 1–7), testattu, Kimin uusintatarkastama ja yhdistetty, ja S1 v0.2 -vertailutesti on kirjoitettu.
+- Kimi kirjoittaa sopimukset ja hyväksymistestit ogas3:n katselmointi-workflown kautta. Valvoja välittää ja hyväksyy fyysiset oletukset. Kimi ratkaisee hylkäyksen jälkeiset arkkitehtuurikysymykset.
+- Rakentaja ei muuta sopimusta. Ristiriita, puute tai mahdottomuus kirjataan erikseen; toteutus sopimuksen mukaan.
+- `heat_balance` laajentaa `heat.dispatch_heat`ia ja `demand`ia eikä kopioi niiden vastuita. Varaston, verkon rajan ja Haapaniemen yksiköiden luvuille lähde ja paikannin, muuten [A]. Kasvihuone [H], oletuksena pois.
+- Rakentajien ehdotukset arkkitehdille (Kimi päättää): lämpövarasto on tilallinen, lataus ja purku eivät samanaikaisesti, häviöt, tehorajat ja kapasiteetti erillisinä; tunnit käsitellään aikajärjestyksessä, varaston tila siirtyy tunnilta seuraavalle (kirjataan INTERFACE-CONTRACTiin).
+- Tietomoduuli laajentaa `S0-S1-aineistorekisteri.md`:tä eikä kopioi sitä. Rajatuista lähteistä (UMM) lokiin vain haun tekeminen, ei sisältöä. Ensimmäinen käyttötapaus: Kuopion todellinen lämpötilasarja Actions-haulla.
+- Lähdedata ei muuta mallin sopimusta eikä sopimus lähdedataa; ne kohtaavat vain eksplisiittisessä syötekerroksessa.
+- Sähkö, CO₂/metaaniketju ja skenaariovertailu: kierros 4.
+
+=== LÄHTÖAINEISTO: tieto/LAHTOAINEISTO.md ===
+# Tietomoduuli — arkkitehdin lähtöaineisto
+
+**Tila:** lähtöaineisto kierroksen 3 arkkitehdille (Kimi). Ei rakenne eikä sopimus.
+**Koonnut:** Claude (kierroksen 3 rakentaja), 2.12.2026.
+**Sovittu:** `tn-025-scenario-lab/ROOLIT.md`, kierros 3.
+
+Tämä tiedosto kertoo, mitä on olemassa. Se ei ehdota, miten opas, säännöt tai hakuloki rakennetaan;
+se on arkkitehdin päätös. Faktat ovat ACI:n proxyjen käyttökokemuksesta (Clauden istuntomuistiinpanot
+29.8.–2.12.2026) ja repojen koodista. Päivämäärä kertoo, milloin asia on todettu.
+
+## 1. Tavoite (valvoja, 2.12.2026)
+
+Opas proxyjen käyttöön: säästeliäästi ja järkevästi, ja niin, että jälkikäteen löytyy, miten proxyt ovat
+tietoa hakeneet. Lukijat: Claude, ChatGPT, Kimi (vain pyynnön kautta), DeepSeek (lukee repoa), valvoja.
+
+## 2. Proxyt
+
+Kaikki ovat Cloudflare Workereita osoitteessa `https://<nimi>.ruotsalainen-marko.workers.dev`, repo
+`AetherContinuity/<nimi>`, käyttöönotto Cloudflaren Git-integraatiolla mainista.
+Kaikki haut tulevat samasta Workerista, joten kohde näkee yhden hakijan, ei istuntoja.
+
+| Proxy | Lähteet | Tärkeimmät reitit / parametrit | Todettu |
+|---|---|---|---|
+| aci-fingrid-proxy | Fingrid avoin data | `ds`, `start`, `end` (ISO, Z), `size` | 29.8.–18.11. |
+| aci-entsoe-proxy | ENTSO-E Transparency | `/day-ahead-price?bzn=FI&periodStart=YYYY-MM-DDTHH:MMZ&periodEnd=…`; A80/A78 katkot | 30.11. |
+| aci-pxweb-proxy | Tilastokeskus StatFin, Verohallinto | `up=statfin|vero`, `p=<polku>`; GET = metatiedot, POST = data | 31.8. |
+| aci-policy-proxy | Hankeikkuna v2, Eduskunta v1, Finlex; Digitraffic (`?meri=`) | `?hi=`, `?hi_since=`, `?asia=`, `?votes=`, `?fx=`, `?doc=` | 1.9.–17.11. |
+| aci-ecb-proxy | Eurostat-korot, ECB SDMX, Valtiokonttori, Suomen Pankki | `series=`, `?ecb=`, `?vk=`, `?vkdebt=`, `?vkapi=`, `?bof=` | 1.–3.9. |
+| aci-yva-proxy | ymparisto.fi YVA-hankkeet (HTML-jäsennin) | `?index=`, `?filter=`, `?project=` | 9.9. |
+| aci-avoimuus-proxy | VTV Avoimuusrekisteri | `?spec=`, `?r=terms_all`, `?term_route=`, `?report=` | 11.9. |
+| aci-nve-proxy | NVE, SYKE Hydrologiarajapinta, ERA5 (Open-Meteo) | `/syke`, `/era5`, `/era5/hourly?lat=&lng=&start=&end=` (≤ 400 vrk) | 24.9. |
+| aci-corine-proxy | Sentinel Hub Statistical API (CDSE) | CORINE, NDVI, MNDWI, NDCI; `?polygon=` | 22.9. |
+| aci-metsa-proxy | Metsäkeskus WFS, Sentinel-2 (Earth Search), Ryhti, Ruokavirasto | `?typeName=`, `props=`, `src=` | 21.9. |
+| aci-baltic-proxy | Elering, ENTSOG | — | 3.11. |
+| aci-transmission-proxy | siirtodata | ei kuvattu tässä | — |
+
+## 3. Tunnetut ansat (hiljaiset väärät vastaukset ensin)
+
+Hiljainen väärä vastaus = uskottavan näköinen tulos ilman virhettä.
+
+- **Fingrid DS 105 (spot) palauttaa vakionollaa** oikeilla aikaleimoilla (4.9.). Hinta haetaan ENTSO-E:stä.
+- **Fingrid `startTime`/`endTime` ohitetaan** ja palautetaan tuore data; oikeat nimet `start`/`end`.
+  `pageSize`, `limit` ym. ohitetaan; ilman `size`a tulee yksi piste.
+- **Fingrid: enintään 400 riviä per kutsu, `page` ei välity** (21.9.). Pitkät jaksot aikaviipaleina ≤ 380 riviä.
+  Monivuotiset historiahaut eivät toimi proxyn kautta; valvoja lataa CSV:t data.fingrid.fi:stä (18.11.).
+- **Fingridin 429 tulee HTTP 200:lla** viestinä `{"error":"Fingrid returned 429"}`: tarkista runko, ei statusta.
+  Rinnakkaiset kutsut laukaisevat 429:n heti; peräkkäin 0,9–2 s välein toimii.
+- **Fingridin 15 min resoluutio alkoi 13.6.2023**; vanhempi historia on tunneittaista.
+- **PxWeb json-stat2:n `category.index` on sanakirja**, ei lista: listana luettuna rivit nimetään väärin.
+  Muuttujakoodit muuttuivat 8.6.2026; verkon esimerkit ovat vanhentuneita. Aina GET ensin.
+- **Hankeikkuna `kohteet/haku`: tuntematon hakukenttä ohitetaan** ja palautetaan koko korpus. Vain `teksti` suodattaa.
+  Tulokset ovat sisäkkäisiä (`kohde.tunnus`, ei juuressa).
+- **Eduskunnan `search` järjestää, ei suodata:** `?asia=` palauttaa parhaan osuman, vaikka pyydettyä ei ole.
+  Palautettu tunnus on verrattava pyydettyyn.
+- **Valtiokonttori:** `momentti` muodossa `27.01.29.`; muut muodot palauttavat tyhjää. Yli 3 vuoden ikkuna → tyhjä.
+- **Avoimuusrekisteri:** polku `open-data-` väliviivalla.
+- **Cache API ei toimi `*.workers.dev`:ssä** (3.9.); välimuistiin tarvitaan Workers Cache. Yhdelläkään proxylla
+  ei ollut välimuistia 3.9.2026.
+
+## 4. Mikä vastaa mistä
+
+- Työtilasta: kaikki `*.workers.dev`-proxyt. Suoraan lähteisiin (FMI, Open-Meteo, Fingrid, ENTSO-E, Hankeikkuna,
+  ECB) ei pääse.
+- Vain GitHub Actionsista: FMI ja Open-Meteo suoraan, Moonshot (Kimi), api.usaspending.gov,
+  comptroller.war.gov (`us-lahteet`), Nord Pool UMM.
+- **Korjaus aiempaan oletukseen:** tuntilämpötila on saatavilla työtilasta reitillä `aci-nve-proxy/era5/hourly`
+  (ERA5 Open-Meteon kautta). Testattu 2.12.2026: Kuopio 62,89 N / 27,68 E, 48 tuntia, vastaus kunnossa.
+  TN-025:n S1-työssä oletettiin, ettei lämpötilaa saa työtilasta.
+
+## 5. Olemassa olevat haut ja tallennettu data
+
+ogas3 (`tools/`, `.github/workflows/`, tulokset `data/` ja `snapshots/`):
+
+| Työkalu | Lähde | Tulos |
+|---|---|---|
+| `itameri_lampotila.py` (`lampotila`) | FMI, SMHI, Open-Meteo; mm. Kuopio Savilahti 101586 | `data/itameri/lampotila-2025-2027.json`, 10/2025 alkaen |
+| `itameri*.py` (`itameri`) | ENTSO-E: hinnat, rajavirrat, katkot, tuotanto | `data/itameri/*.json` |
+| `wem_tallenne.py`, `wem_lopputulos.py` | Fingrid, Open-Meteo | `data/wem-tallenne/`, `data/wem-lopputulos/` |
+| `sarjakeruu.py` | Fingrid 15 min | `data/sarjat/` |
+| `btd.py` | aci-baltic-proxy | `data/btd/` |
+| `talvimeri.py` | Digitraffic (`aci-policy-proxy ?meri=`) | `data/talvimeri/`, vain koosteet |
+| `us_lahteet.py` | USAspending, DoD | `data/us/` |
+| `rahavirrat.py` | UN, World Bank, Eurostat, OWID | `data/rahavirrat/` |
+| `monthly-snapshot.yml` | Hankeikkuna, YVA ym. | `snapshots/<kk>.json`, `yva-rekisteri.json` |
+
+Muualla: SM-020 kattaa 1.1.2025–23.8.2026 (14 400 h) Fingrid DS 124/74/75/60/89/180/187/194/30/142 ja
+ENTSO-E day-ahead FI/SE1/SE3/EE.
+
+**Hakujen jäljitettävyys nyt:**
+- Commit-viesti ja Actions-ajon numero.
+- `snapshots/*.json` → `queries[].error` (lähdevirhe ei kaada kaappausta).
+- Katselmointivastausten JSON-otsake (malli, aika, tokenit, hinta).
+- Ei yhtenäistä hakulokia: istunnon työtilasta tekemät haut eivät jätä jälkeä repoon.
+
+## 6. Säästeliään käytön todetut säännöt ja tapaukset
+
+- **Yksi hakija kerrallaan** (ogas3 CLAUDE.md, 1.12.): 2.12.2026 neljä istuntoa haki ymparisto.fi:tä saman Workerin
+  kautta, ja O–Ö-hakemisto palautti 406:n. Raskaan haun tekee yksi istunto; muut lukevat commitoidun tuloksen.
+- **Kaappausikkuna:** kuun 1. päivän kaappauksen aikana ei raskaita hakuja proxyjen kautta.
+- **Valmis haku ensin:** SM-020:n jo kattamaa Fingrid-dataa haettiin uudelleen useaan kertaan (toistuva virhe).
+- **VTV:n 403/429 = volyymiraja, lopeta.** Ehdot: kevyt käyttö, palvelu voi rajata yksittäisen käyttäjän.
+  Workerissa kaikki tulee yhdestä IP:stä, joten väärinkäyttö sulkee pääsyn kaikilta.
+- **Fingrid:** 7–9 s väli riitti 29.8.; 11.9. 1,8–2,2 s, backoff 6–8 s × yritys, enintään 3 yritystä.
+- **Kuivaharjoitukset ja diagnoosit** kirjataan ajonumeroineen ja kellonaikoineen PR:ään.
+
+## 7. Käyttöehdot ja julkaisurajat
+
+Repot ja niiden Actions-lokit ovat julkisia.
+
+| Lähde | Ehto | Seuraus |
+|---|---|---|
+| Nord Pool UMM | analyysi sallittu, uudelleenjulkaisu vaatii luvan | ei committeihin, lokeihin eikä artefakteihin; ei julkista proxya |
+| Digitraffic talvimerenkulku | CC BY 4.0 | julkaistaan vain koosteet merialue × kuukausi |
+| VTV Avoimuusrekisteri | kevyt käyttö | ei massahakua; välimuisti 30 vrk |
+| budjetti.vm.fi | robots.txt kieltää automaattisen haun | ei proxya; käsin |
+| Hankeikkuna, Valtiokonttori | CC BY 4.0 | lähdeviite |
+| Off-record-aineistot | eivät ole julkisia | eivät tule repoon missään muodossa |
+
+## 8. TN-025:n datatarve
+
+- `S1-syotteet.md`: kalibrointiarvot (lämpö 1 015,6 GWh, sähkö 606,7 GWh, kapasiteetit), L-viitteet.
+- `S0-S1-aineistorekisteri.md` §5: puuttuvat paikalliset tuntisarjat (Haapaniemi 2/3, sähkökattila, lämpöakku,
+  varalämpökeskukset, polttoainevarastot, menolämpötila); ei julkisina. Tietopyyntöjä ei lähetetä (valvoja).
+- Kysyntämoduuli tarvitsee täyden kalibrointivuoden tuntilämpötilat (8 760/8 784 h). `itameri_lampotila` alkaa
+  10/2025; ERA5-reitti kattaa täyden vuoden yhdellä kutsulla.
+- Hinta: ENTSO-E FI day-ahead, 15 min 1.10.2025 alkaen.
+- Vertailu: Fingrid DS 201 (kaukolämpö-CHP, 3 min), valtakunnallinen.
+
+## 9. Avoimet kysymykset arkkitehdille
+
+1. Kattaako moduuli kaikki ACI:n proxyt vai vain TN-025:n käyttämät?
+2. Mihin hakuloki kirjoitetaan, kun haku tehdään työtilasta eikä Actionsista?
+3. Miten rajatun lähteen (UMM) haku kirjataan niin, ettei sisältöä vuoda?
+4. Miten opas pysyy ajan tasalla, kun proxyn reitit muuttuvat (proxyjen omat README:t vs tämä hakemisto)?
+5. Lasketaanko ERA5 (malliaineisto) ja FMI (havainto) samaksi suureeksi vai eri provenienssiluokiksi?
+
+=== OLEMASSA OLEVA: tn-025-scenario-lab/S0-S1-aineistorekisteri.md ===
+# TN-025 — S0–S1 lähtöaineistorekisteri
+
+**Tila:** kehitysluonnos 0.1  
+**Päiväys:** 2026-12-02  
+**Haara:** `s0-tarkistus`  
+**Tarkoitus:** kirjata, mitä S0–S1-vertailun aikasarjoista on julkisesti saatavilla, mitä ne mittaavat ja mitä ei voi päätellä niiden perusteella.
+
+## 1. Johtopäätös aineistohausta
+
+Julkinen aineisto riittää Suomen sähköjärjestelmän ulkoisten olosuhteiden kuvaamiseen varsin hyvin. Fingrid julkaisee tuotantoa, kulutusta, rajasiirtoja ja pohjois–etelä-siirtoa 15 minuutin tai sitä tiheämmällä resoluutiolla. Sääaineistoa saa Ilmatieteen laitoksen avoimesta rajapinnasta. Sähkön markkinahinnat saa Nord Poolin/ENTSO-E:n aineistoista.
+
+Sen sijaan julkisista lähteistä ei löytynyt Kuopion Energian Haapaniemen tuntikohtaista tuotantoa, Kuopion kaukolämmön tuntikuormaa, sähkökattilan käyttöprofiilia eikä lämpöakun lataus-/purkutietoja. Yhtiön julkiset tunnusluvut ja Energiateollisuuden kaukolämpötilastot ovat vuositasoisia tai alueellisia koonteja. Ne eivät korvaa tuntiaineistoa.
+
+Tästä seuraa tärkeä rajaus: E0–E3:n sää- ja sähkömarkkinatilanteet voidaan rakentaa julkisista aikasarjoista, mutta Kuopion paikallisen lämpöjärjestelmän numeerinen simulointi edellyttää toimijalta saatavia käyttöaineistoja tai erikseen merkittyä mallinnettua lämpökuormaa.
+
+## 2. Julkiset aikasarjat — ensisijainen lähde
+
+| Aineisto | Lähde / tunniste | Resoluutio | Käyttö TN-025:ssa | Rajoite |
+|---|---|---:|---|---|
+| Suomen sähkönkulutus | Fingrid dataset 124 | 15 min | E0–E3:n valtakunnallinen sähkökuorma | Kulutus lasketaan tuotanto + tuonti − vienti; osa tuotannosta arvioidaan |
+| Suomen sähköntuotanto | Fingrid dataset 74 | 15 min | Tuotantotilanne ja vähätuulisten jaksojen konteksti | Pieni osa mittaamattomasta tuotannosta arvioidaan |
+| Suomen sähkönkulutus, reaaliaikainen | Fingrid dataset 193 | 3 min | Lyhyen aikavälin tarkistus | Ei ensisijainen historiallisten 15 min sarjojen rinnalla |
+| FI–SE1 kaupallinen siirto | Fingrid dataset 31 | 15 min | Pohjois-Ruotsin rajasiirto; tuonnin/viennin ja kapasiteettitilanteen tarkastelu | Kaupallinen virta, ei sama asia kuin mitattu fyysinen virta |
+| FI–EE kaupallinen siirto | Fingrid dataset 140 | 15 min | Viron rajasiirto | Kaupallinen virta |
+| Suomen pohjois–etelä-leikkaus P1 | Fingrid dataset 30 | 1 min | Suomen sisäisen siirtotilanteen konteksti | Ei Kuopion paikallinen liittymä- tai siirtoraja |
+| Suomen alueellinen sää | Ilmatieteen laitoksen avoin data | havaintoasemasta riippuva | E1:n kylmäjaksojen ja E3:n kesäolosuhteiden valinta | Asema ja havaintojen edustavuus on dokumentoitava |
+| FI-vuorokausimarkkinan hinta | Nord Pool / ENTSO-E | 15 min 1.10.2025 alkaen; aiemmin 60 min | E0/E3:n hintatilanne, jouston taloudellinen konteksti | Markkinahinta ei ole paikallinen siirtohinta eikä yksittäisen toimijan toteutunut sähkönhankintahinta |
+
+### 2.1 Fingridin aineistojen tulkintasäännöt
+
+- Fingridin dataset 124 on 15 minuutin sähkönkulutusarvio; kulutus määritellään tuotannon ja rajasiirtojen perusteella.
+- Dataset 74 kuvaa Suomen sähköntuotantoa. Mittaamattoman tuotannon pieni osuus arvioidaan.
+- Dataset 31:n FI–SE1- ja dataset 140:n FI–EE-arvot ovat kaupallisia siirtoja. Niitä ei pidä nimetä fyysisiksi mittausvirroiksi.
+- Dataset 30 kuvaa P1-leikkauksen pohjois–etelä-virtaa. Se on hyödyllinen valtakunnallisen siirtotilanteen taustamuuttuja, ei Kuopion alueen vapaa siirtokapasiteetti.
+- Fingridin data haetaan ACI:n välityspalvelimen kautta (`aci-fingrid-proxy`), jossa avain on palvelimen salaisuutena; avainta ei tarvita eikä tallenneta tähän repoon. Välityspalvelin palauttaa enintään 400 riviä kutsua kohden, joten pitkät jaksot haetaan aikaviipaleina; monivuotiset historiat ladataan CSV:nä data.fingrid.fi:stä. DS 105 (spot-hinta) palauttaa nollia: hinnat haetaan `aci-entsoe-proxy`:n kautta (`/day-ahead-price?bzn=FI`). Aineistoissa on CC BY -lisenssi; lähde ja lisenssi säilytetään jatkojalostetussa aineistossa.
+- DS 201 (kaukolämmön yhteistuotanto, koko Suomi, 3 min) antaa kansallisen CHP-ajoprofiilin, jota voi käyttää Kuopion profiilin muodon [A]-arvioon, kun paikallista sarjaa ei ole.
+- Valmiit ACI-analyysit: SM-020 kattaa 14 400 h (1.1.2025–23.8.2026, Fingrid DS 124/74/75/60/89/180/187/194/30/142 ja ENTSO-E-hinnat FI/SE1/SE3/EE) ja tunnistaa pisimmän tuontijakson 17.1.–17.2.2026; SP-001 mittaa tuulettomien pakkasjaksojen kestot. E1-jakso valitaan näistä, ei hakemalla samaa dataa uudelleen.
+- Sisäinen laskenta tehdään UTC-aikaleimoilla. Käyttötilanteet esitetään lisäksi Suomen paikallisajassa (Europe/Helsinki), jotta talvi-/kesäajan siirtymät eivät aiheuta kaksoistunteja tai aukkoja.
+
+## 3. Sääaineisto ja käyttötilanteiden valinta
+
+Ilmatieteen laitoksen avoimen datan rajapinnasta haetaan vähintään:
+- ulkolämpötila (tunti- tai tiheämpi havainto);
+- tuulen nopeus ja suunta;
+- mahdollisuuksien mukaan pilvisyys/säteily E3:n kesätilanteen taustaksi.
+
+Kuopion alueen asema valitaan havaintojen jatkuvuuden ja sijainnin perusteella. Aseman nimi, koordinaatit, havaintojen kattavuus ja mahdolliset aukot kirjataan aineiston metatietoihin.
+
+E1 ei ole mielivaltaisesti nimetty kylmä viikko. Se valitaan historiallisesta aineistosta yhdistämällä kylmyys ja vähäinen Suomen tuulituotanto. E2 valitaan ajanjaksosta, jossa rajasiirto tai markkinatilanne osoittaa tuonnin rajoittuneen; synteettinen tuontikatko pidetään erillisenä stressitestinä. E3 valitaan ajanjaksosta, jossa Suomen sähköntuotanto on suuri suhteessa kulutukseen ja sähkön hinta matala, mutta paikallinen kaukolämmön kysyntä on pieni.
+
+Käyttötilanteiden valinta dokumentoidaan ennen S0/S1-laskentaa. Valintaa ei tehdä jälkikäteen sen perusteella, kumpi järjestelmä näyttää paremmalta.
+
+## 4. Kaukolämpö ja paikallinen sähkö — aineistoaukko
+
+### 4.1 Julkisesti saatavilla
+
+- Kuopion Energian tunnuslukusivu ilmoittaa vuodelle 2025 sähkön tuotannon 140 GWh, tukkumyynnin 160 GWh, kaukolämmön tuotannon 920 GWh ja myynnin 860 GWh.
+- Energiateollisuus julkaisee vuosittain yritys- ja paikkakuntakohtaisia kaukolämmön tuotanto-, käyttö-, kapasiteetti- ja polttoainetietoja. Vuoden 2025 alueellinen Excel on julkaistu.
+- Kuopion Energian vuosikertomukset ja vastuullisuusraportit sisältävät vuosienergioita, investointeja ja laitostietoja.
+
+Nämä ovat hyödyllisiä vuositasoisen S0-taseen tarkistukseen, mutta eivät anna tuntikohtaista lämpökuormaa tai yksikkökohtaista ajotapaa.
+
+### 4.2 Ei löytynyt julkisena tuntiaineistona
+
+Seuraavia tietoja ei löytynyt tämän aineistohaun perusteella julkisesta koneluettavasta lähteestä:
+
+1. Haapaniemi 2:n ja 3:n tuntikohtainen lämpö- ja sähköntuotanto;
+2. kattiloiden polttoaineiden tunti- tai päiväkohtainen käyttö;
+3. kaukolämpöverkon tuntikohtainen kuorma ja menolämpötila;
+4. sähkökattilan tuntikohtainen kulutus ja lämpötuotto;
+5. lämpöakun energiasisältö, lataus-/purkuteho ja käyttöhistoria;
+6. Iloharjun, Niiralan ja muiden varalämpökeskusten käyttöjaksot;
+7. Kuopion alueen sähköverkon tuntikohtainen kokonaiskuorma sekä suurten liittymien vapaa kapasiteetti.
+
+“Ei löytynyt julkisena” ei tarkoita, ettei aineistoa olisi olemassa. Se tarkoittaa, että aineisto on mallinnettava erikseen.
+
+## 5. Puuttuvat paikalliset aikasarjat
+
+**Tietopyyntöjä ei lähetetä** (ACI:n linja). Alla olevat sarjat puuttuvat julkisesta aineistosta. Ne korvataan mallilla ja julkisista lähteistä johdetulla arviolla, ja korvaus merkitään luokalla A tai ?. Jos yhtiö julkaisee aineistoa itse, se otetaan käyttöön.
+
+| Aikasarja | Aikaväli / resoluutio | Yksikkö | Miksi tarvitaan |
+|---|---|---|---|
+| Kaukolämmön verkkoon toimitettu kokonaislämpö | 1 vuosi, 1 h tai 15 min | MW tai MWh/jakso | Kuorman muoto ja huiput |
+| Haapaniemi 2/3 lämpöteho | sama | MWth | Laitoskohtainen ajotapa |
+| Haapaniemi 2/3 sähköteho | sama | MWe | CHP:n sähkö–lämpö-sidonnaisuus |
+| Sähkökattilan ottoteho ja lämpötuotto | sama | MWe / MWth | Sähkön ja lämmön kytkentä |
+| Lämpöakun varaustila, lataus ja purku | sama | MWh / MW | Käytettävissä oleva jousto |
+| Varalämpökeskusten käyttö | sama | MWth ja polttoaine | Huippu- ja häiriötilanteiden kattaminen |
+| Polttoaineiden kulutus ja varastot | päivä tai tunti, saatavuuden mukaan | MWh, t, m³ | Polttoaineen kesto ja toimitusriippuvuus |
+| Kaukolämmön meno- ja paluulämpötila | sama | °C | Hukkalämmön liitettävyyden tekninen raja |
+
+Jos aineistoa julkaistaan, siitä tarvitaan metatiedot: mittauspisteen määritelmä, brutto/netto, aikaleiman aikavyöhyke, arvioidut/korjatut arvot, puuttuvat jaksot ja mittausmuutokset. Asiakaskohtaisia henkilötietoja tai käyttöpaikkatietoja ei tarvita.
+
+## 6. Paikallisen sähköverkon puuttuvat tiedot
+
+S1:n 750 MW:n nimelliskuorman vaikutuksen arviointiin puuttuu julkisesta aineistosta (ei pyydetä; arvioidaan Kuopion Sähköverkon julkaisemista vuosiluvuista ja Fingridin liittymäaineistosta):
+- Kuopion alueen kokonaiskuorman tuntisarja tai riittävän karkea alueellinen aggregaatti;
+- suurjänniteverkon ja sähköasemien kuormitus-/kapasiteettirajat;
+- suunnitellun Mustakorven liittymän tekninen tarkastelupiste ja liittymäkapasiteetti;
+- tiedossa olevat verkkovahvistukset ja aikataulut;
+- käyttövarmuus- ja N-1-rajoitteet soveltuvalla tasolla.
+
+Tarkkoja verkon turvallisuuteen liittyviä yksityiskohtia ei tarvita julkiseen raporttiin. Riittää, että toimija antaa aggregoidut rajat ja ilmoittaa, mitä voidaan julkaista.
+
+## 7. Ensimmäisen aineistokeruun työjärjestys
+
+| Vaihe | Toimi | Tuotos |
+|---|---|---|
+| A | Hanki Fingridin datasetit 124, 74, 31, 140 ja 30 vähintään vuosilta 2024–2026 | Suomen sähköjärjestelmän yhteinen 15 min aikasarja |
+| B | Hanki Ilmatieteen laitoksen Kuopion sääsarja samalta ajalta | Lämpötila- ja tuuliprofiili |
+| C | Hanki FI-vuorokausimarkkinan hintasarja | Hintaprofiili ja E3:n valintaperuste |
+| D | Valitse E1, E2 ja E3 ennalta määritellyillä kriteereillä | Dokumentoidut 168 h jaksot |
+| E | Mallinna Kuopion kaukolämpökuorma ulkolämpötilasta, vuosienergiasta ja 300 MW:n huipusta [A] | Paikallisen S0-taseen arviopohja |
+| F | Yhdistä sarjat samaan aikaleimaan ja tarkista puuttuvat jaksot | Aineistoversio 0.1 |
+
+## 8. Aineiston hyväksymiskriteerit
+
+- [ ] Lähde, aineiston tunniste, latauspäivä ja lisenssi kirjattu.
+- [ ] Aikaleimat normalisoitu UTC:hen; paikallisaika säilytetään esitystä varten.
+- [ ] Yksiköt ja mittaustavan merkitys tarkistettu.
+- [ ] Teho (MW) ja energia (MWh) erotettu.
+- [ ] Mitattu, laskettu, arvioitu ja ennustettu arvo erotettu.
+- [ ] Aukot, korjaukset ja aggregointitavat kirjattu.
+- [ ] Kaupallinen rajavirta ja fyysinen rajavirta erotettu.
+- [ ] Valtakunnallinen sähködataa ei esitetä Kuopion paikallisena kapasiteettina.
+- [ ] Vuosittaiset kaukolämpötilastot eivät korvaa tuntikohtaista lämpökuormaa.
+- [ ] E1–E3-jaksot valittu ennen S0/S1-vertailutulosten tarkastelua.
+
+## 9. Lähteet
+
+1. Fingrid, dataset 124 — [Sähkönkulutus Suomessa](https://data.fingrid.fi/datasets/124).
+2. Fingrid, dataset 74 — [Sähköntuotanto Suomessa](https://data.fingrid.fi/en/datasets/74).
+3. Fingrid, dataset 193 — [Sähkönkulutus Suomessa, reaaliaikainen](https://data.fingrid.fi/en/datasets/193).
+4. Fingrid, dataset 31 — [Kaupallinen siirto FI–SE1](https://data.fingrid.fi/en/datasets/31).
+5. Fingrid, dataset 140 — [Kaupallinen siirto FI–EE](https://data.fingrid.fi/en/datasets/140).
+6. Fingrid, dataset 30 — [Pohjois–etelä-leikkauksen P1 virta](https://data.fingrid.fi/en/datasets/30).
+7. Fingrid — [Avoimen datan API-ohjeet](https://data.fingrid.fi/en/instructions).
+8. Ilmatieteen laitos — [Avoin data](https://www.ilmatieteenlaitos.fi/avoin-data).
+9. Energiateollisuus — [Kaukolämpötilasto ja alueelliset aineistot](https://energia.fi/tilastot/kaukolampotilasto/).
+10. Kuopion Energia — [Tunnusluvut](https://www.kuopionenergia.fi/yritys/yritystiedot/tunnusluvut/).
+11. Nord Pool — [Day-ahead market data](https://www.nordpoolgroup.com/en/services/power-market-data-services/day-ahead-market-data/).
+12. ENTSO-E — [Transparency Platform](https://transparency.entsoe.eu/).
+
+## 10. Seuraava konkreettinen toimi
+
+Ensimmäiseksi valitaan E1–E3-jaksot SM-020:n ja SP-001:n valmiista tuloksista ja täydennetään ne säädatalla. Paikallinen lämpökuorma mallinnetaan ulkolämpötilasta, vuoden 2024 vuosienergiasta (1 015,6 GWh) ja 300 MW:n huipusta; muoto voidaan tarkistaa DS 201:n kansallisesta CHP-profiilista. Tulos on [A]-tasoinen, ja se merkitään sellaiseksi.
+
+Paikallinen lämpö- ja liittymävaikutus jää tällöin arvioksi eikä laskelmaksi. Ero kirjataan tuloksiin.
+
+=== PROVENIENSSILUOKAT: INTERFACE-CONTRACT.md §3 ===
+## 3. Provenienssi ja tilaluokat
+
+Tilaluokat säilytetään nykyisen rekisterin mukaisina:
+
+| Luokka | Merkitys |
+|---|---|
+| O | havaittu / toteutunut |
+| P | päätetty tai luvitettu; tarkenna aina |
+| S | suunnitelma tai hankkeen ilmoittama arvo |
+| A | mallinnusoletus |
+| H | hypoteesi / vaihtoehtoinen skenaario |
+| ? | tuntematon tai lähteistämätön |
+
+Jokaisen parametrin provenienssi sisältää vähintään luokan ja kuvauksen. Kun tieto perustuu ulkoiseen lähteeseen, mukaan lisätään lähde-URL ja paikannin (sivu, kohta, taulukko tai tiedostopolku). Arvoon liittyvä epävarmuus kirjataan erikseen. P ei automaattisesti tarkoita toteutunutta eikä sitovaa käyttörajaa.
+
+## 4. Yhteiset tietorakenteet
