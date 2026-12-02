@@ -2025,6 +2025,38 @@ def test_yva_capture_fetches_only_changing_pages():
     assert new["vanha"]["checked_at"] == "2027-04-01T00:00:00+00:00"
 
 
+def test_yva_index_fallback_oo_direct():
+    """index=all kaatuu (O–Ö 406 proxyn kautta) -> A–N proxy + O–Ö suora.
+    Reitti kirjataan lokiin; molempien osioiden hankkeet mukana."""
+    from yva import YvaError, index
+    an = [{"slug": f"a{i}", "name": f"A{i}"} for i in range(80)]
+    html = "".join(f'<a href="/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/o{i}" '
+                   f'title="O&amp;{i}">ymparisto.fi/o{i}YVA</a>' for i in range(30))
+    html += '<a href="/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/o0" title="O&amp;0">x</a>'
+    def get(params):
+        if params == {"index": "all"}:
+            raise YvaError("yva-proxy HTTP 502")
+        assert params == {"index": "A-N"}, params
+        return {"data": an}
+    projects, route = index(get, lambda path: html)
+    assert len(projects) == 110 and route["hakemisto_reitti"] == "proxy:A-N + suora:O-Ö", route
+    assert route["n_O-Ö"] == 30 and projects[80]["name"] == "O&0", projects[80]
+
+
+def test_yva_index_fallback_short_list_is_error():
+    from yva import YvaError, index
+    def get(params):
+        if params == {"index": "all"}:
+            raise YvaError("x")
+        return {"data": [{"slug": "a", "name": "A"}]}
+    try:
+        index(get, lambda path: "<html>ei linkkejä</html>")
+    except YvaError as e:
+        assert "liian lyhyt" in str(e)
+    else:
+        raise AssertionError("lyhyt hakemisto ei saa kelvata")
+
+
 def test_yva_parser_change_refetches_closed_once():
     """Ennen PARSER_SINCE:ä tarkistettu päättynyt hanke haetaan kerran
     uudelleen; sen jälkeen tarkistettu ei."""
