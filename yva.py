@@ -48,11 +48,13 @@ seuraavaan kuukauteen ja se kirjataan, ei niellä.
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html import unescape
 from pathlib import Path
 from typing import Callable
 
@@ -102,6 +104,69 @@ def _get(params: dict) -> dict:
         raise YvaError(f"yva-proxy: {d['error']}")
     time.sleep(SPACING_S)
     return d
+
+
+# ── O–Ö-HAKEMISTON KIERTO (lisätty 2026-12-02, Q-001 poikkeama 3) ──────
+# ymparisto.fi:n nginx palauttaa O–Ö-lyhytosoitesivulle HTTP 406 Cloudflare
+# Workerin pyynnöille kaikilla otsakkeilla (proxyn ?diag, 2.12.2026), mutta
+# sivu aukeaa selaimella ja A–N toimii proxyn kautta. `index=all` kaatui siksi
+# kokonaan 2026-11 ja 2026-12, ja koko YVA puuttui molemmista snapshoteista.
+#
+# Kierto: A–N proxyn kautta, O–Ö suoraan ymparisto.fi:stä samalla
+# linkkisäännöllä kuin proxyn parseIndex. Hankesivut haetaan edelleen
+# proxyn kautta. Reitti kirjataan lokiin (hakemisto_reitti), ei niellä.
+YMPARISTO = "https://www.ymparisto.fi"
+OO_PATH = "/fi/yva-hankkeiden-o-o-lyhytosoitteet-ymparistofissa"
+_LINK = re.compile(r'<a\s+href="(/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/[^"]+)"'
+                   r'[^>]*?title="([^"]*)"[^>]*>([^<]*)</a>', re.I)
+MIN_PROJECTS = 100   # sama turvakynnys kuin proxyssä: lyhyt lista on jäsentimen vika
+
+
+def parse_index_html(html: str, section: str) -> list[dict]:
+    """Proxyn parseIndex Pythonina. Sama hanke voi olla sivulla kahdesti."""
+    out, seen = [], set()
+    for path, title, short in _LINK.findall(html):
+        if path in seen:
+            continue
+        seen.add(path)
+        out.append({"name": unescape(title).strip(), "slug": path.rsplit("/", 1)[-1],
+                    "path": path, "url": YMPARISTO + path,
+                    "shortcut": short.strip() or None, "section": section})
+    return out
+
+
+def _get_direct_html(path: str) -> str:
+    req = urllib.request.Request(YMPARISTO + path, headers={
+        "User-Agent": "OGAS3/0.1 (aethercontinuity.org)", "Accept": "text/html"})
+    for wait in (*RETRY_WAIT_S, None):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read().decode("utf-8", "replace")
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as e:
+            if wait is not None:
+                time.sleep(wait)
+                continue
+            raise YvaError(f"ymparisto.fi suora {path}: {e}") from e
+    raise YvaError("ei pitäisi tapahtua")
+
+
+def index(get: Getter = None, direct: Callable[[str], str] = None) -> tuple[list[dict], dict]:
+    """Koko hakemisto ja reitti. Ensin proxy `all`; jos se kaatuu, A–N
+    proxyn kautta ja O–Ö suoraan. Molempien epäonnistuminen = YvaError."""
+    get = get or _get
+    direct = direct or _get_direct_html
+    try:
+        return get({"index": "all"}).get("data") or [], {"hakemisto_reitti": "proxy:all"}
+    except YvaError as exc_all:
+        first = str(exc_all)[:200]
+    an = get({"index": "A-N"}).get("data") or []
+    oo = parse_index_html(direct(OO_PATH), "O-Ö")
+    projects = an + oo
+    if len(projects) < MIN_PROJECTS or not oo:
+        raise YvaError(f"hakemisto kierrolla liian lyhyt: A-N {len(an)}, O-Ö {len(oo)} "
+                       f"(proxy all: {first})")
+    return projects, {"hakemisto_reitti": "proxy:A-N + suora:O-Ö",
+                      "proxy_all_virhe": first, "n_A-N": len(an), "n_O-Ö": len(oo)}
 
 
 def _closed(tila: str | None) -> bool:
@@ -159,13 +224,13 @@ def project_events(page: dict, slug: str, name: str, stats: dict | None = None) 
 
 
 def capture(now: datetime | None = None, get: Getter = _get, registry: Path = REGISTRY,
-            max_pages: int = 900) -> tuple[list[RawEvent], dict, dict]:
+            max_pages: int = 900, direct: Callable[[str], str] | None = None
+            ) -> tuple[list[RawEvent], dict, dict]:
     """Palauttaa (tapahtumat, loki, päivitetty rekisteri). Rekisteriä ei
     kirjoiteta tässä — kutsuja päättää (kuivaharjoitus ei kirjoita)."""
     now = now or datetime.now(timezone.utc)
     reg = json.loads(registry.read_text(encoding="utf-8")) if registry.exists() else {}
-    idx = get({"index": "all"})
-    projects = idx.get("data") or []
+    projects, route = index(get, direct)
     # Järjestys: ensin koskaan tarkistamattomat (uudet hankkeet), sitten
     # keskeneräiset, lopuksi vanhentuneet päättyneet. Lykkäys osuu näin
     # vähiten muuttuviin.
@@ -192,7 +257,7 @@ def capture(now: datetime | None = None, get: Getter = _get, registry: Path = RE
     known = {p["slug"] for p in projects}
     for slug in reg:
         reg[slug]["hakemistossa"] = slug in known     # poistunut hanke: merkitään, ei poisteta
-    log = {"source": "YVA", "hakemistossa": len(projects), "haettu": len(todo) - len(deferred),
+    log = {"source": "YVA", **route, "hakemistossa": len(projects), "haettu": len(todo) - len(deferred),
            "lykatty_seuraavaan": len(deferred), "virheita": len(errors), "virheet": errors[:20],
            "tapahtumia": len(events),
            "tulevia_ohitettu": stats.get("tulevia", 0),
