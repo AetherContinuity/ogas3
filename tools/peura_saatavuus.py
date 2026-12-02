@@ -10,22 +10,10 @@ def get(url, data=None, ct=None):
     with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=180) as x:
         return x.status, x.headers.get("Content-Type", ""), x.read()
 ek = urllib.parse.quote(F)
-import itertools
-for url, (kentta_ds, kentta_f), muoto in itertools.product(
-        ["https://etsin.fairdata.fi/api/v3/download/authorize", "https://etsin.fairdata.fi/api/download/authorize"],
-        [("cr_id", "file"), ("dataset", "file"), ("dataset_id", "file"), ("cr_id", "files"), ("dataset", "files")],
-        ["json", "form"]):
-    arvo_f = [F] if kentta_f == "files" else F
-    d = {kentta_ds: ID, kentta_f: arvo_f}
-    body, ct = (json.dumps(d).encode(), "application/json") if muoto == "json" else (urllib.parse.urlencode(d, doseq=True).encode(), "application/x-www-form-urlencoded")
-    try:
-        st, c, b = get(url, body, ct)
-        print("auth OK", url, kentta_ds, kentta_f, muoto, st, b[:200]); tok = json.loads(b).get("token")
-        if tok:
-            st, c, z = get("https://download.fairdata.fi/download?token=" + tok)
-            print("  lataus", st, len(z), [(i.filename, i.file_size) for i in zipfile.ZipFile(io.BytesIO(z)).infolist()] if z[:2] == b"PK" else z[:200])
-            break
-    except Exception as e:
-        r = getattr(e, "read", lambda: b"")()
-        print("auth", url[-28:], kentta_ds, kentta_f, muoto, "VIRHE", getattr(e, "code", e), r[-160:].replace(b"\n", b" "))
-    sys.stdout.flush()
+st, c, b = get("https://etsin.fairdata.fi/api/v3/download/authorize", json.dumps({"cr_id": ID, "file": F}).encode(), "application/json")
+st, c, z = get(json.loads(b)["url"])
+print("lataus", st, c, len(z))
+zf = zipfile.ZipFile(io.BytesIO(z))
+for i in zf.infolist():
+    alku = zf.read(i.filename)[:4]
+    print("  ", i.filename, i.file_size, alku)
