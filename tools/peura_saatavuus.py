@@ -10,17 +10,22 @@ def get(url, data=None, ct=None):
     with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h), timeout=180) as x:
         return x.status, x.headers.get("Content-Type", ""), x.read()
 ek = urllib.parse.quote(F)
-body = json.dumps({"dataset": ID, "file": F}).encode()
-for url in ["https://download.fairdata.fi/authorize", "https://etsin.fairdata.fi/api/v3/download/authorize",
-            "https://etsin.fairdata.fi/api/download/authorize", "https://etsin.fairdata.fi/api/v2/download/authorize",
-            "https://metax.fairdata.fi/v3/download/authorize", "https://etsin.fairdata.fi/api/v3/authorize"]:
+import itertools
+for url, (kentta_ds, kentta_f), muoto in itertools.product(
+        ["https://etsin.fairdata.fi/api/v3/download/authorize", "https://etsin.fairdata.fi/api/download/authorize"],
+        [("cr_id", "file"), ("dataset", "file"), ("dataset_id", "file"), ("cr_id", "files"), ("dataset", "files")],
+        ["json", "form"]):
+    arvo_f = [F] if kentta_f == "files" else F
+    d = {kentta_ds: ID, kentta_f: arvo_f}
+    body, ct = (json.dumps(d).encode(), "application/json") if muoto == "json" else (urllib.parse.urlencode(d, doseq=True).encode(), "application/x-www-form-urlencoded")
     try:
-        st, ct, b = get(url, body, "application/json")
-        print("auth", url, st, b[:160]); tok = json.loads(b).get("token")
+        st, c, b = get(url, body, ct)
+        print("auth OK", url, kentta_ds, kentta_f, muoto, st, b[:200]); tok = json.loads(b).get("token")
         if tok:
-            st, ct, z = get("https://download.fairdata.fi/download?token=" + tok)
+            st, c, z = get("https://download.fairdata.fi/download?token=" + tok)
             print("  lataus", st, len(z), [(i.filename, i.file_size) for i in zipfile.ZipFile(io.BytesIO(z)).infolist()] if z[:2] == b"PK" else z[:200])
             break
     except Exception as e:
-        print("auth", url, "VIRHE", e, getattr(e, "read", lambda: b"")()[:160])
+        r = getattr(e, "read", lambda: b"")()
+        print("auth", url[-28:], kentta_ds, kentta_f, muoto, "VIRHE", getattr(e, "code", e), r[-160:].replace(b"\n", b" "))
     sys.stdout.flush()
