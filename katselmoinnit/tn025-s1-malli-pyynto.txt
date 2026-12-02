@@ -1,0 +1,79 @@
+TEHTÄVÄ: rakenna TN-025:n S1-tuntitasemalli (versio 0.1). Tämä ei ole katselmointi.
+
+Sinä rakennat, ACI:n Claude-istunto ajaa ja tarkistaa. Sinulla ei ole verkkoa, repoa eikä
+mahdollisuutta ajaa koodia; kirjoita siksi koodi, jonka testit voi ajaa sellaisenaan.
+Tarkistaja ei muokkaa koodiasi hiljaa: raakatuloksesi tallennetaan muuttumattomana, ja
+korjaukset tehdään erilliseen tiedostoon perusteluineen.
+
+TAUSTA (lyhyesti)
+TN-025 tutkii, menettääkö Kuopio paikallisen ohjattavan sähköntuotannon, kun kaukolämpö
+siirtyy pelkkää lämpöä tuottaviin lähteisiin ja kaupunkiin tulee suuria uusia sähkökuormia.
+Malli ei ennusta hankkeiden toteutumista eikä kannattavuutta. Se laskee, mitä annetuista
+syötteistä seuraa tunneittain lämpö- ja sähkötaseelle. Jokainen parametri on merkitty
+luokalla: O toteutunut, S suunniteltu, A arvio/oletus, H hypoteesi.
+
+SYÖTTEET (älä muuta arvoja; käytä niitä oletusparametreina)
+Lämpö:
+- Kaukolämmön vuosienergia verkkoon 2024: 1 015,6 GWh [O]
+- Haapaniemen kaukolämmön huipputeho: 300 MW [O]
+- Sähkökattila: 60 MW sähköä -> 60 MW lämpöä, käy kun sähkön hinta <= kynnys [O; kynnys A]
+- Varalämpökattilat (öljy, nimellinen): 362,1 MW [O nimellinen, käytettävyys ?]
+- Haapaniemen CHP: kattaa jäännöslämmön; sähkö = 0,199 x CHP-lämpö
+  (195,7 GWh netto / 984,9 GWh lämpöä 2024) [A]; CHP:n lämpökapasiteetti parametri, oletus 250 MW [A]
+- Pienydinvoimala: 0, 50, 100 tai 150 MW lämpöä, ajetaan tasaisesti mutta enintään kysynnän verran [S/A]
+- VolagHy-hukkalämpö: 640 GWh/v, tasainen kun VolagHy käy [S]
+- Mustakorven datakeskuksen hukkalämpö kaukolämpöön: 0, 50 tai 100 MW [A; YVA:n 10-20 % x 500 MW]
+- Pitkälahden biokaasukattila: 3,5 MW tasainen [O]
+Sähkö:
+- Mustakorven datakeskus: 500 MW tasainen kuorma [S]
+- VolagHy: 250 MW kuorma, pysähtyy kun hinta > kynnys [S; kynnys A]
+- Sähkökattila: 60 MW kuorma kun käy
+- Mustakorven kaasumoottorivoimala (VE2): 200 MW, käy kun hinta >= kynnys; LNG-varasto
+  1 800 t x 13,9 MWh/t = 25 020 MWh polttoainetta, polttoaineteho 490 MW täydellä teholla;
+  täydennys parametri (oletus 0 MWh/h eli ei täydennystä jakson aikana) [S/A]
+- Jakeluverkon nykyinen huippukuorma: 121,17 MW [O] (vain vertailuun)
+
+AJOJÄRJESTYS LÄMMÖSSÄ (merit order, parametroitava lista)
+1. pakkokäyttöiset: Pitkälahti, pienydinvoimala, VolagHy-hukkalämpö, datakeskuksen hukkalämpö
+2. sähkökattila (jos hinta <= kynnys)
+3. Haapaniemen CHP (enintään kapasiteetti)
+4. varalämpökattilat (enintään 362,1 MW)
+5. vaje (kirjataan, ei piiloteta)
+Pakkokäyttöisten ylijäämä kirjataan hylätyksi lämmöksi (ei negatiivista CHP:tä).
+
+LÄMMÖN KYSYNTÄMALLI
+Q(t) = q0 + k * max(0, T_tasapaino - T(t)), T_tasapaino oletus 17 °C.
+Kalibroi q0 ja k annetusta lämpötilasarjasta niin, että vuosisumma = 1 015,6 GWh ja
+maksimi = 300 MW (kaksi yhtälöä, kaksi tuntematonta; ratkaise suljetussa muodossa).
+Jos ratkaisu antaa q0 < 0, nosta virhe; älä leikkaa hiljaa.
+
+TOIMINNALLISET VAATIMUKSET
+- Vain Pythonin vakiokirjasto (3.12). Ei numpy, pandas, requests.
+- Tiedosto 1: s1_tase.py
+  - lue lämpötila ja hinta CSV:stä (sarakkeet: aika_utc, lampotila_c, hinta_eur_mwh), tunti- tai
+    15 min resoluutio (15 min aggregoidaan tunneiksi keskiarvona)
+  - parametrit dataclassina; jokaisella kentällä luokka (O/S/A/H) docstringissä
+  - funktio aja(parametrit, sarja) -> tuntitulokset (lista dict) ja yhteenveto (dict)
+  - yhteenveto: GWh lähteittäin, hylätty lämpö GWh, vajetunnit ja vaje-GWh, CHP-sähkö GWh,
+    kuormat GWh, Kuopion nettosähkö tunneittain (paikallinen tuotanto - uudet kuormat),
+    pahin 168 tunnin jakso nettosähkössä, kaasumoottorin käyntitunnit ja LNG:n loppumishetki
+  - komentorivi: python3 s1_tase.py sarja.csv --skenaario S0|S1a|S1b|S1c -> tulostaa yhteenvedon
+    JSONina stdoutiin
+  - skenaariot: S0 = nykytila 2026 (sähkökattila, ei uusia hankkeita);
+    S1a = S0 + Mustakorpi 500 MW + VE2; S1b = S1a + VolagHy; S1c = S1b + pienydinvoimala 150 MW
+    + datakeskuksen hukkalämpö 100 MW
+- Tiedosto 2: test_s1_tase.py (unittest), synteettinen sarja generoidaan testissä itse:
+  - kalibrointi tuottaa vuosisumman 1 015,6 GWh ±0,1 % ja maksimin 300 MW ±0,1 %
+  - lämpötase pitää joka tunti: kysyntä = tuotanto - hylätty + vaje (toleranssi 1e-6)
+  - S0:ssa ei vajetta, kun CHP 250 MW + varakattilat riittävät
+  - S1c:ssä hylättyä lämpöä syntyy kesällä (> 0)
+  - LNG ei mene negatiiviseksi; moottori pysähtyy kun varasto loppuu
+  - q0 < 0 nostaa virheen
+
+PALAUTUSMUOTO
+1. Lyhyt luettelo omista oletuksistasi, jotka eivät ole yllä (merkitse [A]).
+2. Koodilohko ```python otsikolla # s1_tase.py
+3. Koodilohko ```python otsikolla # test_s1_tase.py
+4. Lista asioista, joita malli ei tee (rajaukset).
+Pidä koodi lyhyenä ja luettavana (tavoite alle 350 riviä yhteensä). Älä keksi lukuja,
+joita ei ole annettu; jos tarvitset uuden parametrin, anna sille oletus ja merkitse [A].
