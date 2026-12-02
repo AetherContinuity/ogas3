@@ -1,0 +1,1425 @@
+TEHTÄVÄ: UUSINTATARKASTUS. Olet TN-025:n koordinaattorin (runner) tarkastaja. Hylkäsit commitin 4ff80db
+löydöksin 1–8 (alla runner/TARKASTUS.md, jossa Claude on tarkistanut löydöksesi koodia vasten).
+Rakentaja ChatGPT on korjannut ne commitissa bc65c9a. Sinulla ei ole repoa eikä ajoympäristöä.
+Testit ajettu Actionsissa (ajo 46968242450, commit bc65c9a): tuloste lopussa.
+
+TARKASTA
+1. Jokaiselle löydökselle 1–7: KORJATTU / OSITTAIN / EI KORJATTU, perusteluna tiedosto:rivi uudesta koodista.
+   Testilöydöksissä: menisikö uusi testi läpi myös sillä rikkinäisellä toteutuksella, jonka kuvasit?
+2. Laske uusien testien odotusarvot itse uudelleen (R-03 run_series -osuus, R-05 nollasta poikkeava polttoaine,
+   linked_load-testi), ja vertaa assertteihin.
+3. Toiko korjaus uusia virheitä tai sopimuspoikkeamia? Tarkista erityisesti muuttuneet rivit (diff alla).
+
+SÄÄNNÖT
+- Viittaa riveihin. Älä kirjoita korjattua koodia.
+- Luokittele uudet löydökset: ESTÄVÄ / EI-ESTÄVÄ / HUOMIO.
+
+PALAUTUSMUOTO
+1. Taulukko löydöksistä 1–7 (tila, perustelu).
+2. Uusien testien käsinlaskut.
+3. Uudet löydökset taulukkona (tai "ei uusia").
+4. Kokonaisarvio yhdellä rivillä: HYVÄKSYTTÄVISSÄ / HYVÄKSYTTÄVISSÄ KORJAUKSIN / EI HYVÄKSYTTÄVISSÄ.
+
+=== runner/TARKASTUS.md ===
+# Koordinaattorin tarkastus, kierros 2
+
+Rakentaja: ChatGPT. Arkkitehti: Claude. Tarkastaja: Kimi (ogas3 katselmointi-ajo 46947393640, 2.12.2026).
+Tarkastettu commit 4ff80db; testiajo Actions 46947069864: 59/59 OK.
+Kimin lausunto muuttumattomana: `raaka/kimi-tarkastus-2026-12-02.md` (sha256 `d35dfcc6…894f08b9`).
+Lausunto ei ole mittaus; alla jokainen löydös on tarkistettu koodia vasten (Claude, arkkitehti).
+
+## Tarkastajan arvio
+
+EI HYVÄKSYTTÄVISSÄ. Käsinlaskut R-01, R-02, R-03 ja R-05 täsmäävät sopimukseen ja testeihin.
+`s1_v02_scenario` vastaa v0.2:n arvoja kaikissa käytössä olevissa kentissä.
+
+## Löydökset, tarkistettu
+
+| Nro | Kimi | Tarkistus | Korjaus |
+|---|---|---|---|
+| 1 | ESTÄVÄ | Vahvistettu. `hour.py:86–87` vertaa hintaa myös `enabled=False`-lähteelle; hinta `None` → `TypeError`. S1-skenaarioissa ei laukea (sähkökattila vaatii hinnan aina). | Vertailu vain, kun lähde on käytössä. Testi. |
+| 2 | EI-ESTÄVÄ | Vahvistettu. R-03 ajaa `run_hour`ia käsin; `run_series`in varastonsiirto, offset ja `first_depletion_utc` jäävät testaamatta. | R-03 myös `run_series`illä; assertoi offset 0,2244897959 h ja aikaleima. |
+| 3 | EI-ESTÄVÄ | Vahvistettu. R-05:ssä polttoainevirrat ovat nollia, joten kestoskaalaus ei näy. | Lisätapaus, jossa VE2 käy kestolla 0,25 h. |
+| 4 | EI-ESTÄVÄ | Vahvistettu, ja se on sopimuspoikkeama: sopimus R-06 vaatii S1a:n, testi käyttää `_scenario()`a. `s1_v02_scenario`a ei kutsuta missään testissä. | R-06 S1a:lla. |
+| 5 | EI-ESTÄVÄ | Vahvistettu. `linked_load_mw` ja `<lähde>_sahko`-erät ilman omaa assertia. | Assertit R-01:een; linked_load-testi. |
+| 6 | EI-ESTÄVÄ | Vahvistettu. Oletuspolku `fuel.step_storage` ilman runner-testiä. | Yksi testi ilman injektiota. |
+| 7 | EI-ESTÄVÄ | Vahvistettu. R-04 kattaa vain `None`n. | NaN ja inf. |
+| 8 | HUOMIO | Vahvistettu, ei vaikutusta: pois kytketyn VolagHyn kentät 0/None. | Ei vaadita. |
+
+Arkkitehdin luokitus: löydös 1 ja 4 ovat sopimusrikkoja ja estävät. 2, 3, 5, 6 ja 7 ovat testiaukkoja,
+jotka korjataan samalla, koska ne ovat halpoja ja juuri niissä rikkinäinen koodi menisi läpi.
+Korjaus rakentajalta (ChatGPT) uutena committina; tämän jälkeen testiajo ja tarkastajan uusinta löydösten 1–7 osalta.
+
+=== runner/CONTRACT.md ===
+# Tuntitaseen koordinaattori — rajapinta v0.1
+
+**Rakentaja:** ChatGPT
+**Arkkitehti:** Claude
+**Tarkastaja:** Kimi (ogas3:n katselmointi-workflow; testiajon tuloste liitetään pyyntöön)
+**Riippuvuudet:** `core`, `demand`, `heat`, `fuel` ja Pythonin standardikirjasto
+**Lähdevertailu:** S1 v0.2, `malli/s1_tase.py` `aja_tunti` ja `aja`; INTERFACE-CONTRACT.md §6–7
+
+## 1. Tehtävä ja rajaus
+
+Koordinaattori ajaa yhden aikavälin INTERFACE-CONTRACT §6:n järjestyksessä ja kokoaa `HourResult`in.
+Sarja-ajo toistaa tämän aikaväleittäin ja kuljettaa polttoainevaraston tilan eteenpäin.
+
+Koordinaattori ei:
+- laske kysyntää itse (kutsuu `demand.calculate_demand`);
+- valitse lämmön toimitusta itse (kutsuu `heat.dispatch_heat`);
+- päivitä varastoa itse (kutsuu `fuel.step_storage`);
+- iteroi lämpö- ja sähködispatchia: v0.1:ssä lämpö ratkaistaan ensin, sähkö kirjataan seurauksena;
+- rajoita tuontia: tuonti ja vienti tasaavat sähkötaseen, `unserved_mw` = 0 [A, v0.1];
+- tee skenaariokohtaisia haaroja koodiin. Skenaario on dataa (§2).
+
+## 2. Skenaariokonfiguraatio
+
+Toteutuspolku: `malli/runner/config.py`.
+
+```python
+@dataclass(frozen=True)
+class HeatSourceSpec:
+    name: str
+    capacity_mwth: float
+    provenance: Provenance
+    enabled: bool = True
+    price_max_eur_mwh: Optional[float] = None    # tarjolla vain, kun hinta <= raja
+    electricity_mw_per_mwth: float = 0.0         # lämpöpumppu 1/COP, sähkökattila 1.0 [A]
+    coupled_electricity_mw_per_mwth: float = 0.0 # CHP 0.199 [A]
+    linked_load_mw: float = 0.0                  # sähkökuorma aina, kun lähde on tarjolla,
+                                                 # toimituksesta riippumatta (Volaghy-elektrolyysi)
+
+@dataclass(frozen=True)
+class GasEngineSpec:            # VE2
+    name: str
+    electricity_mw: float
+    fuel_mw_lhv: float
+    price_min_eur_mwh: float    # käy, kun hinta >= raja
+    fuel_name: str
+    provenance: Provenance
+    enabled: bool = True
+
+@dataclass(frozen=True)
+class LoadSpec:                 # esim. Mustakorven datakeskus
+    name: str
+    electricity_mw: float
+    provenance: Provenance
+
+@dataclass(frozen=True)
+class ScenarioConfig:
+    name: str
+    heat_sources: tuple[HeatSourceSpec, ...]     # järjestys = dispatch-prioriteetti
+    gas_engines: tuple[GasEngineSpec, ...]
+    loads: tuple[LoadSpec, ...]
+    storages: tuple[StorageConfig, ...]          # fuel.StorageConfig
+    initial_storage_mwh_lhv: Mapping[str, float]  # fuel_name -> alkuvarasto
+```
+
+Tarjouksen muodostus (`HeatOffer`): `available_mwth` = `capacity_mwth`, jos `enabled` ja
+(`price_max_eur_mwh is None` tai hinta ≤ raja), muuten 0. `coupled_electricity_mw` =
+`coupled_electricity_mw_per_mwth × available_mwth`. `fuel_mw_lhv` = 0 v0.1:ssä (CHP:n polttoainetta
+ei seurata) [?]. Prioriteetti = `heat_sources`-järjestys.
+
+Funktio `s1_v02_scenario(name: str) -> ScenarioConfig` rakentaa S0, S1a, S1b ja S1c v0.2:n
+`Parametrit`-oletuksista ja `tee_skenaario`-säännöistä. Arvot ja provenienssiluokat v0.2:n
+docstringin mukaan. Volaghy: `capacity_mwth` = 640 000 / 8 760 MWth, `linked_load_mw` 250,
+`price_max` 100. Datakeskus: `electricity_mw_per_mwth` = 1 / `dc_cop`. Ei uusia arvoja.
+
+## 3. Rajapinta
+
+Toteutuspolku: `malli/runner/hour.py`. Testit: `malli/runner/test_runner.py`.
+
+```python
+def run_hour(inp: HourlyInput, demand: DemandPoint, scenario: ScenarioConfig,
+             storage_opening_mwh_lhv: Mapping[str, float],
+             fuel_step=fuel.step_storage) -> HourOutcome
+
+@dataclass(frozen=True)
+class HourOutcome:
+    result: HourResult                           # core.types.HourResult
+    storage_closing_mwh_lhv: Mapping[str, float]
+    depleted_offset_h: Mapping[str, float]       # vain tässä aikavälissä tyhjenneet
+
+def run_series(inputs: Sequence[HourlyInput], calibration: DemandCalibration,
+               scenario: ScenarioConfig) -> SeriesResult
+
+@dataclass(frozen=True)
+class SeriesResult:
+    hours: tuple[HourResult, ...]
+    first_depletion_utc: Mapping[str, Optional[datetime]]
+    closing_storage_mwh_lhv: Mapping[str, float]
+```
+
+`fuel_step` on injektoitava, jotta koordinaattorin testit voi ajaa ennen kuin `fuel`-moduuli on yhdistetty.
+Testidouble saa olla vain testitiedostossa, ja sen pitää noudattaa `fuel/CONTRACT.md`:tä. Tuotantopolku
+käyttää aina `fuel.step_storage`a.
+
+## 4. Yhden aikavälin laskenta
+
+1. `Demand(electricity_mw = demand.electricity_demand_mw, heat_mwth = demand.heat_demand_mwth)`.
+   `demand.step` on oltava sama kuin `inp.step`, muuten virhe.
+2. Hinta: jos jokin käytössä oleva spec on hintasidonnainen ja `inp.electricity_price_eur_mwh` on `None`
+   tai ei-äärellinen → `ValueError`. Puuttuva hinta ei ole nolla.
+3. Tarjoukset §2:n mukaan → `dispatch_heat(heat_mwth, offers, priority, duration_h)`.
+4. Lähdekohtainen sähkö: `delivered × electricity_mw_per_mwth` jokaiselle lähteelle.
+   Summa tarkistetaan `HeatDispatch.heat_pump_electricity_mw`:tä vasten (1e-9); ero → virhe.
+5. CHP-sähkö: `heat.chp_coupled(offer, delivered)` jokaiselle lähteelle, jolla `coupled_electricity_mw > 0`.
+6. Kaasumoottorit: jos `enabled` ja hinta ≥ raja, pyyntö = `fuel_mw_lhv`, muuten 0.
+   `fuel_step(opening, pyyntö, storage, duration_h)`; sähkö = `electricity_mw × served_fraction`.
+   Kaksi moottoria samasta varastosta: virhe v0.1:ssä.
+7. `PowerLedger`:
+   - `generation_mw`: CHP-lähteet ja kaasumoottorit nimillään;
+   - `demand_mw`: `"kuopio_peruskuorma"`, jokainen `LoadSpec`, jokaisen lähteen `linked_load_mw`
+     (kun lähde tarjolla) ja jokaisen lähteen §4.4-sähkö nimellä `"<lähde>_sahko"`, kun > 0;
+   - netto = tuotanto − kysyntä; `exports_mw` = max(0, netto), `imports_mw` = max(0, −netto), `unserved_mw` = 0.
+8. `HourResult`: `fuel` = varastojen `FuelState`it, `co2_t` = {} v0.1:ssä, `diagnostics` = tyhjenemiset
+   muodossa `"depleted:<fuel_name>:<offset_h>"`.
+
+Tasejäännökset (INTERFACE-CONTRACT §7) tarkistetaan jokaisessa aikavälissä; ylitys (1e-6) → virhe, ei pyöristystä.
+
+## 5. Testitapaukset (käsin lasketut)
+
+Yhteinen testiskenaario R: järjestys pitkalahti 3,5 MWth; datakeskus-lämpöpumppu 30 MWth, COP 3;
+sähkökattila 60 MWth, hinta ≤ 20, sähkö 1,0/MWth; CHP 250 MWth, 0,199; varakattilat 362,1 MWth.
+Kuorma Mustakorpi 500 MW. VE2 200 MW / 490 MW_LHV, hinta ≥ 100, LNG-varasto 25 020 MWh, nopeus 490.
+
+| Testi | Syöte | Odotus |
+|---|---|---|
+| R-01 | lämpö 100, peruskuorma 50, hinta 10 | lämpö pitkalahti 3,5 / HP 30 / kattila 60 / CHP 6,5; HP-sähkö 10, kattila 60, CHP-sähkö 1,2935; kysyntä 620; tuonti 618,7065; vienti 0; VE2 0; LNG 25 020 |
+| R-02 | lämpö 20, hinta 50 | pitkalahti 3,5, HP 16,5, HP hylätty 13,5, HP-sähkö 5,5, kattila 0, CHP 0 |
+| R-03 | saarto (nopeus 0), LNG alku 600, hinta 150, lämpö 0, perus 100, ei Mustakorpea, 3 aikaväliä | t1: VE2 200, LNG 110. t2: VE2 200 × 110/490 = 44,8979591837, LNG 0, tyhjeneminen t2 + 0,2244897959 h. t3: VE2 0 |
+| R-04 | hintasidonnainen spec, hinta `None` | `ValueError` |
+| R-05 | R-01 kestolla 0,25 h | tehot samat kuin R-01; polttoaine-energiat × 0,25 |
+| R-06 | synteettinen vuosi (8 760 h, siniprofiili kuten `demand/test_demand.py`), S1a | jokaisen tunnin lämpö-, sähkö- ja polttoainejäännös < 1e-6 |
+| R-07 | R-06 kahdesti | identtiset tulokset |
+| R-08 | `demand.step` ≠ `inp.step` | `ValueError` |
+
+S1 v0.2 -vertailu ei ole rakentajan testi. Arkkitehti kirjoittaa sen (`malli/test_v02_vertailu.py`), kun
+`fuel` ja `runner` on yhdistetty. Odotus: lämpötoimitus, vaje, CHP- ja VE2-sähkö sekä LNG tunneittain
+samat kuin v0.2; lämpöpumpun sähkö ≤ v0.2 (ero = v0.2:n hylätyn lämmön virhe).
+
+=== DIFF 4ff80db..bc65c9a (runner/) ===
+diff --git a/tn-025-scenario-lab/malli/runner/hour.py b/tn-025-scenario-lab/malli/runner/hour.py
+index 2d49e1d..7aad8d3 100644
+--- a/tn-025-scenario-lab/malli/runner/hour.py
++++ b/tn-025-scenario-lab/malli/runner/hour.py
+@@ -83,7 +83,7 @@ def run_hour(
+         if spec.coupled_electricity_mw_per_mwth < 0 or spec.linked_load_mw < 0:
+             raise ValueError(f"Negative coupled or linked load parameter: {spec.name}")
+         available = spec.capacity_mwth if spec.enabled else 0.0
+-        if spec.price_max_eur_mwh is not None:
++        if spec.enabled and spec.price_max_eur_mwh is not None:
+             available = available if inp.electricity_price_eur_mwh <= spec.price_max_eur_mwh else 0.0
+         from core.types import HeatOffer
+         offer = HeatOffer(
+diff --git a/tn-025-scenario-lab/malli/runner/test_runner.py b/tn-025-scenario-lab/malli/runner/test_runner.py
+index a3249fc..2f95101 100644
+--- a/tn-025-scenario-lab/malli/runner/test_runner.py
++++ b/tn-025-scenario-lab/malli/runner/test_runner.py
+@@ -2,13 +2,14 @@
+ import math
+ import unittest
+ from datetime import datetime, timedelta, timezone
++from dataclasses import replace
+ from types import SimpleNamespace
+ 
+ from core.types import FuelState, HourlyInput, Provenance, TimeStep
+ from demand.temperature_demand import DemandPoint, calibrate_demand
+ from fuel.storage import StorageConfig
+ from runner.config import (
+-    GasEngineSpec, HeatSourceSpec, LoadSpec, ScenarioConfig,
++    GasEngineSpec, HeatSourceSpec, LoadSpec, ScenarioConfig, s1_v02_scenario,
+ )
+ from runner.hour import run_hour, run_series
+ 
+@@ -104,30 +105,87 @@ class RunnerTests(unittest.TestCase):
+         self.assertAlmostEqual(heat.heat_pump_electricity_mw, 5.5)
+ 
+     def test_R03_blockade_and_partial_engine_hour(self):
+-        scenario = _scenario(load=False, rate=0.0)
+-        openings = [600.0, 110.0, 0.0]
++        scenario = replace(
++            _scenario(load=False, rate=0.0),
++            initial_storage_mwh_lhv={"LNG": 600.0},
++        )
++        inputs = [_input(hour=i, price=150.0) for i in range(3)]
++        calibration = calibrate_demand(
++            inputs,
++            heat_annual_mwh=0.0,
++            heat_base_mw=0.0,
++            electricity_annual_mwh=300.0,
++            electricity_temperature_share=0.0,
++            allow_partial_period=True,
++        )
++        result = run_series(inputs, calibration, scenario, _fuel_step)
+         expected_electric = [200.0, 200.0 * 110.0 / 490.0, 0.0]
+         expected_closing = [110.0, 0.0, 0.0]
+-        for i in range(3):
+-            inp = _input(hour=i, price=150.0)
+-            out = run_hour(inp, _demand(inp, heat=0.0, electricity=100.0),
+-                           scenario, {"LNG": openings[i]}, _fuel_step)
+-            self.assertAlmostEqual(out.result.power.generation_mw["VE2"], expected_electric[i])
+-            self.assertAlmostEqual(out.storage_closing_mwh_lhv["LNG"], expected_closing[i])
+-        self.assertAlmostEqual(out.result.power.generation_mw["VE2"], 0.0)
+-
+-    def test_R04_missing_price_is_error(self):
++        expected_consumption = [490.0, 110.0, 0.0]
++        for i, hour in enumerate(result.hours):
++            self.assertAlmostEqual(
++                hour.power.generation_mw["VE2"], expected_electric[i]
++            )
++            self.assertAlmostEqual(
++                hour.fuel[0].closing_mwh_lhv, expected_closing[i]
++            )
++            self.assertAlmostEqual(
++                hour.fuel[0].consumption_mwh_lhv, expected_consumption[i]
++            )
++        expected_depletion = inputs[1].step.start_utc + timedelta(hours=110.0 / 490.0)
++        self.assertEqual(result.first_depletion_utc["LNG"], expected_depletion)
++        self.assertAlmostEqual(result.closing_storage_mwh_lhv["LNG"], 0.0)
++
++    def test_R04_missing_or_nonfinite_price_is_error(self):
++        for price in (None, float("nan"), float("inf"), float("-inf")):
++            with self.subTest(price=price):
++                inp = _input(price=price)
++                with self.assertRaises(ValueError):
++                    run_hour(
++                        inp, _demand(inp), _scenario(),
++                        {"LNG": 25020.0}, _fuel_step,
++                    )
++
++    def test_disabled_price_bound_source_does_not_require_price(self):
++        scenario = ScenarioConfig(
++            name="disabled-price-source",
++            heat_sources=(
++                HeatSourceSpec(
++                    "disabled", 5.0, _p(), enabled=False,
++                    price_max_eur_mwh=20.0,
++                ),
++            ),
++            gas_engines=(),
++            loads=(),
++            storages=(),
++            initial_storage_mwh_lhv={},
++        )
+         inp = _input(price=None)
+-        with self.assertRaises(ValueError):
+-            run_hour(inp, _demand(inp), _scenario(), {"LNG": 25020.0}, _fuel_step)
++        out = run_hour(inp, _demand(inp, heat=0.0, electricity=0.0), scenario, {})
++        self.assertEqual(out.result.heat.delivered_by_source_mwth["disabled"], 0.0)
++        self.assertEqual(out.result.heat.unmet_heat_mwth, 0.0)
+ 
+-    def test_R05_quarter_hour_keeps_power_and_scales_energy(self):
+-        inp = _input(price=10.0, duration=0.25)
+-        out = run_hour(inp, _demand(inp), _scenario(), {"LNG": 25020.0}, _fuel_step)
+-        self.assertAlmostEqual(out.result.power.demand_total_mw, 620.0)
+-        self.assertAlmostEqual(out.result.power.imports_mw, 618.7065)
++    def test_R05_quarter_hour_scales_nonzero_fuel_energy(self):
++        scenario = ScenarioConfig(
++            name="R05-fuel-duration",
++            heat_sources=(),
++            gas_engines=(
++                GasEngineSpec("VE2", 200.0, 490.0, 100.0, "LNG", _p()),
++            ),
++            loads=(),
++            storages=(_storage(rate=0.0),),
++            initial_storage_mwh_lhv={"LNG": 25020.0},
++        )
++        inp = _input(price=150.0, duration=0.25)
++        out = run_hour(
++            inp, _demand(inp, heat=0.0, electricity=0.0),
++            scenario, {"LNG": 25020.0}, _fuel_step,
++        )
++        fuel = out.result.fuel[0]
++        self.assertAlmostEqual(out.result.power.generation_mw["VE2"], 200.0)
++        self.assertAlmostEqual(fuel.consumption_mwh_lhv, 122.5)
++        self.assertAlmostEqual(fuel.closing_mwh_lhv, 24897.5)
+         self.assertAlmostEqual(out.result.step.duration_h, 0.25)
+-        self.assertAlmostEqual(out.result.fuel[0].consumption_mwh_lhv, 0.0)
+ 
+     def _year(self):
+         start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+@@ -143,7 +201,7 @@ class RunnerTests(unittest.TestCase):
+     def test_R06_full_year_balances(self):
+         inputs = self._year()
+         calibration = calibrate_demand(inputs)
+-        result = run_series(inputs, calibration, _scenario(), _fuel_step)
++        result = run_series(inputs, calibration, s1_v02_scenario("S1a"))
+         self.assertEqual(len(result.hours), 8760)
+         for hour in result.hours:
+             self.assertLess(abs(hour.power.residual_mw), 1e-6)
+@@ -159,10 +217,36 @@ class RunnerTests(unittest.TestCase):
+     def test_R07_determinism(self):
+         inputs = self._year()
+         calibration = calibrate_demand(inputs)
+-        first = run_series(inputs, calibration, _scenario(), _fuel_step)
+-        second = run_series(inputs, calibration, _scenario(), _fuel_step)
++        scenario = s1_v02_scenario("S1a")
++        first = run_series(inputs, calibration, scenario)
++        second = run_series(inputs, calibration, scenario)
+         self.assertEqual(first, second)
+ 
++    def test_linked_load_and_source_electricity_are_separate_ledger_items(self):
++        scenario = ScenarioConfig(
++            name="linked-load",
++            heat_sources=(
++                HeatSourceSpec(
++                    "linked", 5.0, _p(),
++                    electricity_mw_per_mwth=0.5,
++                    linked_load_mw=12.5,
++                ),
++            ),
++            gas_engines=(),
++            loads=(),
++            storages=(),
++            initial_storage_mwh_lhv={},
++        )
++        inp = _input(price=10.0)
++        out = run_hour(
++            inp, _demand(inp, heat=4.0, electricity=50.0),
++            scenario, {},
++        )
++        ledger = out.result.power.demand_mw
++        self.assertAlmostEqual(ledger["linked_linked_load"], 12.5)
++        self.assertAlmostEqual(ledger["linked_sahko"], 2.0)
++        self.assertAlmostEqual(out.result.power.demand_total_mw, 64.5)
++
+     def test_R08_demand_step_mismatch_is_error(self):
+         inp = _input()
+         other = _input(hour=1)
+
+=== runner/hour.py @ bc65c9a (rivinumerot) ===
+     1	"""TN-025 one-step and time-series coordinator."""
+     2	from __future__ import annotations
+     3	
+     4	from dataclasses import dataclass
+     5	from datetime import datetime, timedelta
+     6	import math
+     7	from typing import Callable, Mapping, Optional, Sequence
+     8	
+     9	from core.types import Demand, HourResult, HourlyInput, PowerLedger
+    10	from demand.temperature_demand import DemandCalibration, DemandPoint, calculate_demand
+    11	from heat.dispatch import chp_coupled, dispatch_heat
+    12	from fuel.storage import step_storage
+    13	
+    14	FuelStep = Callable[..., object]
+    15	
+    16	
+    17	@dataclass(frozen=True)
+    18	class HourOutcome:
+    19	    result: HourResult
+    20	    storage_closing_mwh_lhv: Mapping[str, float]
+    21	    depleted_offset_h: Mapping[str, float]
+    22	
+    23	
+    24	@dataclass(frozen=True)
+    25	class SeriesResult:
+    26	    hours: tuple[HourResult, ...]
+    27	    first_depletion_utc: Mapping[str, Optional[datetime]]
+    28	    closing_storage_mwh_lhv: Mapping[str, float]
+    29	
+    30	
+    31	def _finite(name: str, value: float) -> None:
+    32	    if not math.isfinite(value):
+    33	        raise ValueError(f"{name} must be finite")
+    34	
+    35	
+    36	def _add_unique(target: dict[str, float], name: str, value: float) -> None:
+    37	    if name in target:
+    38	        raise ValueError(f"Duplicate ledger key: {name}")
+    39	    _finite(name, value)
+    40	    if value < 0:
+    41	        raise ValueError(f"{name} cannot be negative")
+    42	    target[name] = value
+    43	
+    44	
+    45	def _resolve_fuel_step(fuel_step: Optional[FuelStep], has_storages: bool) -> Optional[FuelStep]:
+    46	    if not has_storages:
+    47	        return fuel_step
+    48	    if fuel_step is not None:
+    49	        return fuel_step
+    50	    return step_storage
+    51	
+    52	
+    53	def run_hour(
+    54	    inp: HourlyInput,
+    55	    demand: DemandPoint,
+    56	    scenario,
+    57	    storage_opening_mwh_lhv: Mapping[str, float],
+    58	    fuel_step: Optional[FuelStep] = None,
+    59	) -> HourOutcome:
+    60	    """Run one interval. fuel_step is injectable for deterministic tests."""
+    61	    if demand.step != inp.step:
+    62	        raise ValueError("demand.step must equal inp.step")
+    63	    duration_h = inp.step.duration_h
+    64	    _finite("duration_h", duration_h)
+    65	    if duration_h <= 0:
+    66	        raise ValueError("duration_h must be positive")
+    67	
+    68	    price_bound = any(
+    69	        spec.enabled and spec.price_max_eur_mwh is not None
+    70	        for spec in scenario.heat_sources
+    71	    ) or any(spec.enabled for spec in scenario.gas_engines)
+    72	    if price_bound:
+    73	        price = inp.electricity_price_eur_mwh
+    74	        if price is None or not math.isfinite(price):
+    75	            raise ValueError("A finite electricity price is required by an enabled price-bound source")
+    76	
+    77	    offers = []
+    78	    available_by_source: dict[str, float] = {}
+    79	    offer_by_source = {}
+    80	    for spec in scenario.heat_sources:
+    81	        if spec.capacity_mwth < 0 or spec.electricity_mw_per_mwth < 0:
+    82	            raise ValueError(f"Negative heat source parameter: {spec.name}")
+    83	        if spec.coupled_electricity_mw_per_mwth < 0 or spec.linked_load_mw < 0:
+    84	            raise ValueError(f"Negative coupled or linked load parameter: {spec.name}")
+    85	        available = spec.capacity_mwth if spec.enabled else 0.0
+    86	        if spec.enabled and spec.price_max_eur_mwh is not None:
+    87	            available = available if inp.electricity_price_eur_mwh <= spec.price_max_eur_mwh else 0.0
+    88	        from core.types import HeatOffer
+    89	        offer = HeatOffer(
+    90	            source=spec.name,
+    91	            available_mwth=available,
+    92	            provenance=spec.provenance,
+    93	            electricity_mw_per_mwth=spec.electricity_mw_per_mwth,
+    94	            coupled_electricity_mw=spec.coupled_electricity_mw_per_mwth * available,
+    95	            fuel_mw_lhv=0.0,
+    96	        )
+    97	        offers.append(offer)
+    98	        offer_by_source[spec.name] = offer
+    99	        available_by_source[spec.name] = available
+   100	
+   101	    priority = [spec.name for spec in scenario.heat_sources]
+   102	    heat = dispatch_heat(demand.heat_demand_mwth, offers, priority, duration_h)
+   103	
+   104	    source_electricity: dict[str, float] = {}
+   105	    for spec in scenario.heat_sources:
+   106	        delivered = heat.delivered_by_source_mwth[spec.name]
+   107	        source_electricity[spec.name] = delivered * spec.electricity_mw_per_mwth
+   108	    hp_and_boiler_electricity = sum(source_electricity.values())
+   109	    if abs(hp_and_boiler_electricity - heat.heat_pump_electricity_mw) > 1e-9:
+   110	        raise ValueError("HeatDispatch electricity does not match source-level electricity")
+   111	
+   112	    generation: dict[str, float] = {}
+   113	    for spec in scenario.heat_sources:
+   114	        if offer_by_source[spec.name].coupled_electricity_mw > 0:
+   115	            electric, _ = chp_coupled(
+   116	                offer_by_source[spec.name],
+   117	                heat.delivered_by_source_mwth[spec.name],
+   118	            )
+   119	            _add_unique(generation, spec.name, electric)
+   120	
+   121	    requested_by_fuel: dict[str, float] = {}
+   122	    engine_by_fuel = {}
+   123	    for engine in scenario.gas_engines:
+   124	        if engine.fuel_name in engine_by_fuel:
+   125	            raise ValueError(f"Multiple gas engines use the same storage: {engine.fuel_name}")
+   126	        engine_by_fuel[engine.fuel_name] = engine
+   127	        requested_by_fuel[engine.fuel_name] = (
+   128	            engine.fuel_mw_lhv
+   129	            if engine.enabled and inp.electricity_price_eur_mwh >= engine.price_min_eur_mwh
+   130	            else 0.0
+   131	        )
+   132	
+   133	    storage_configs = {storage.fuel_name: storage for storage in scenario.storages}
+   134	    if len(storage_configs) != len(scenario.storages):
+   135	        raise ValueError("Duplicate fuel storage name")
+   136	    unknown_fuels = set(requested_by_fuel) - set(storage_configs)
+   137	    if unknown_fuels:
+   138	        raise ValueError(f"Gas engine has no matching storage: {sorted(unknown_fuels)}")
+   139	    if set(storage_opening_mwh_lhv) - set(storage_configs):
+   140	        raise ValueError("Opening balance supplied for unknown storage")
+   141	    stepper = _resolve_fuel_step(fuel_step, bool(storage_configs))
+   142	
+   143	    fuel_states = []
+   144	    closing: dict[str, float] = {}
+   145	    depleted: dict[str, float] = {}
+   146	    for fuel_name, storage in storage_configs.items():
+   147	        if fuel_name not in storage_opening_mwh_lhv:
+   148	            raise ValueError(f"Missing opening storage balance: {fuel_name}")
+   149	        opening = storage_opening_mwh_lhv[fuel_name]
+   150	        requested_mw = requested_by_fuel.get(fuel_name, 0.0)
+   151	        storage_result = stepper(opening, requested_mw, storage, duration_h)
+   152	        state = storage_result.state
+   153	        fuel_states.append(state)
+   154	        closing[fuel_name] = state.closing_mwh_lhv
+   155	        offset = storage_result.depleted_offset_h
+   156	        if offset is not None:
+   157	            depleted[fuel_name] = offset
+   158	        engine = engine_by_fuel.get(fuel_name)
+   159	        if engine is not None:
+   160	            _add_unique(
+   161	                generation,
+   162	                engine.name,
+   163	                engine.electricity_mw * storage_result.served_fraction,
+   164	            )
+   165	
+   166	    power_demand: dict[str, float] = {}
+   167	    _add_unique(power_demand, "kuopio_peruskuorma", demand.electricity_demand_mw)
+   168	    for load in scenario.loads:
+   169	        _add_unique(power_demand, load.name, load.electricity_mw)
+   170	    for spec in scenario.heat_sources:
+   171	        if available_by_source[spec.name] > 0 and spec.linked_load_mw > 0:
+   172	            _add_unique(power_demand, spec.name + "_linked_load", spec.linked_load_mw)
+   173	        if source_electricity[spec.name] > 0:
+   174	            _add_unique(power_demand, spec.name + "_sahko", source_electricity[spec.name])
+   175	
+   176	    generation_total = sum(generation.values())
+   177	    demand_total = sum(power_demand.values())
+   178	    imports = max(0.0, demand_total - generation_total)
+   179	    exports = max(0.0, generation_total - demand_total)
+   180	    power = PowerLedger(
+   181	        generation_mw=generation,
+   182	        demand_mw=power_demand,
+   183	        imports_mw=imports,
+   184	        exports_mw=exports,
+   185	        unserved_mw=0.0,
+   186	    )
+   187	    if abs(power.residual_mw) > 1e-6:
+   188	        raise ValueError(f"Power balance residual exceeds tolerance: {power.residual_mw}")
+   189	
+   190	    diagnostics = tuple(
+   191	        f"depleted:{name}:{offset}"
+   192	        for name, offset in depleted.items()
+   193	    )
+   194	    result = HourResult(
+   195	        step=inp.step,
+   196	        demand=Demand(demand.electricity_demand_mw, demand.heat_demand_mwth),
+   197	        heat=heat,
+   198	        power=power,
+   199	        fuel=tuple(fuel_states),
+   200	        co2_t={},
+   201	        diagnostics=diagnostics,
+   202	    )
+   203	    heat_residual = (
+   204	        demand.heat_demand_mwth
+   205	        - sum(heat.delivered_by_source_mwth.values())
+   206	        - heat.unmet_heat_mwth
+   207	    )
+   208	    if abs(heat_residual) > 1e-6:
+   209	        raise ValueError(f"Heat balance residual exceeds tolerance: {heat_residual}")
+   210	    for state in fuel_states:
+   211	        if abs(state.residual_mwh) > 1e-6 or state.closing_mwh_lhv < 0:
+   212	            raise ValueError(f"Fuel balance invalid for {state.fuel_name}")
+   213	    return HourOutcome(result, closing, depleted)
+   214	
+   215	
+   216	def run_series(
+   217	    inputs: Sequence[HourlyInput],
+   218	    calibration: DemandCalibration,
+   219	    scenario,
+   220	    fuel_step: Optional[FuelStep] = None,
+   221	) -> SeriesResult:
+   222	    """Apply one calibration to a sequence and carry every storage forward."""
+   223	    inputs = tuple(inputs)
+   224	    demand_points = calculate_demand(inputs, calibration)
+   225	    if len(inputs) != len(demand_points):
+   226	        raise ValueError("Demand output length does not match input length")
+   227	    opening = dict(scenario.initial_storage_mwh_lhv)
+   228	    first_depletion: dict[str, Optional[datetime]] = {
+   229	        storage.fuel_name: None for storage in scenario.storages
+   230	    }
+   231	    outcomes = []
+   232	    for inp, point in zip(inputs, demand_points):
+   233	        outcome = run_hour(inp, point, scenario, opening, fuel_step=fuel_step)
+   234	        for fuel_name, offset in outcome.depleted_offset_h.items():
+   235	            if first_depletion[fuel_name] is None:
+   236	                first_depletion[fuel_name] = inp.step.start_utc + timedelta(hours=offset)
+   237	        opening = dict(outcome.storage_closing_mwh_lhv)
+   238	        outcomes.append(outcome.result)
+   239	    return SeriesResult(tuple(outcomes), first_depletion, opening)
+
+=== runner/config.py @ bc65c9a (rivinumerot) ===
+     1	"""TN-025 scenario configuration.
+     2	
+     3	Scenario values are copied from malli/s1_tase.py v0.2. No new scenario
+     4	numbers are introduced here.
+     5	"""
+     6	from __future__ import annotations
+     7	
+     8	from dataclasses import dataclass
+     9	from typing import Mapping, Optional
+    10	
+    11	from core.types import Provenance
+    12	from fuel.storage import StorageConfig
+    13	
+    14	
+    15	@dataclass(frozen=True)
+    16	class HeatSourceSpec:
+    17	    name: str
+    18	    capacity_mwth: float
+    19	    provenance: Provenance
+    20	    enabled: bool = True
+    21	    price_max_eur_mwh: Optional[float] = None
+    22	    electricity_mw_per_mwth: float = 0.0
+    23	    coupled_electricity_mw_per_mwth: float = 0.0
+    24	    linked_load_mw: float = 0.0
+    25	
+    26	
+    27	@dataclass(frozen=True)
+    28	class GasEngineSpec:
+    29	    name: str
+    30	    electricity_mw: float
+    31	    fuel_mw_lhv: float
+    32	    price_min_eur_mwh: float
+    33	    fuel_name: str
+    34	    provenance: Provenance
+    35	    enabled: bool = True
+    36	
+    37	
+    38	@dataclass(frozen=True)
+    39	class LoadSpec:
+    40	    name: str
+    41	    electricity_mw: float
+    42	    provenance: Provenance
+    43	
+    44	
+    45	@dataclass(frozen=True)
+    46	class ScenarioConfig:
+    47	    name: str
+    48	    heat_sources: tuple[HeatSourceSpec, ...]
+    49	    gas_engines: tuple[GasEngineSpec, ...]
+    50	    loads: tuple[LoadSpec, ...]
+    51	    storages: tuple[StorageConfig, ...]
+    52	    initial_storage_mwh_lhv: Mapping[str, float]
+    53	
+    54	
+    55	def _p(state: str, description: str, uncertainty: Optional[str] = None) -> Provenance:
+    56	    return Provenance(state=state, description=description, uncertainty=uncertainty)
+    57	
+    58	
+    59	def _storage_spec() -> StorageConfig:
+    60	    p_capacity = _p("S", "S1 v0.2 LNG-varaston kapasiteettiparametri 25 020 MWh_LHV.")
+    61	    p_rate = _p("A", "S1 v0.2 toimitusoletus 2 rekkaa/h × 245 MWh_LHV/rekka = 490 MWh_LHV/h.")
+    62	    return StorageConfig(
+    63	        fuel_name="LNG",
+    64	        capacity_mwh_lhv=25020.0,
+    65	        delivery_rate_mwh_per_h=490.0,
+    66	        provenance={
+    67	            "capacity_mwh_lhv": p_capacity,
+    68	            "delivery_rate_mwh_per_h": p_rate,
+    69	        },
+    70	    )
+    71	
+    72	def s1_v02_scenario(name: str) -> ScenarioConfig:
+    73	    """Build S0, S1a, S1b or S1c using only S1 v0.2 parameter values."""
+    74	    if name not in ("S0", "S1a", "S1b", "S1c"):
+    75	        raise ValueError(f"Unknown scenario: {name}")
+    76	
+    77	    planned = name != "S0"
+    78	    volaghy = name in ("S1b", "S1c")
+    79	    smr = name == "S1c"
+    80	    dc_heat = 100.0 if smr else 0.0
+    81	
+    82	    heat = (
+    83	        HeatSourceSpec("pitkalahti", 3.5, _p("O", "Pitkälahti v0.2:n nykyinen lämpöteho.")),
+    84	        HeatSourceSpec("pienydinvoimala", 150.0 if smr else 0.0,
+    85	                       _p("S", "S1c:n pienydinvoimalan lämpöteho; muissa skenaarioissa pois.")),
+    86	        HeatSourceSpec("volaghy", 640000.0 / 8760.0 if volaghy else 0.0,
+    87	                       _p("S", "VolagHy 640 GWh/v muunnettuna vuosikeskitehoksi; käyttö hintarajan mukaan."),
+    88	                       enabled=volaghy, price_max_eur_mwh=100.0 if volaghy else None,
+    89	                       linked_load_mw=250.0 if volaghy else 0.0),
+    90	        HeatSourceSpec("datakeskus", dc_heat,
+    91	                       _p("A", "S1c:n datakeskuksen lämpöteho v0.2-parametrin mukaan."),
+    92	                       electricity_mw_per_mwth=1.0 / 3.0),
+    93	        HeatSourceSpec("sahkokattila", 60.0, _p("O", "S1 v0.2 sähkökattilan nimellisteho."),
+    94	                       price_max_eur_mwh=20.0, electricity_mw_per_mwth=1.0),
+    95	        HeatSourceSpec("chp", 250.0, _p("A", "S1 v0.2 CHP:n lämpötarjous."),
+    96	                       coupled_electricity_mw_per_mwth=0.199),
+    97	        HeatSourceSpec("varakattilat", 362.1, _p("O", "S1 v0.2 varakattiloiden nimellisteho; käytettävyys oletus.")),
+    98	    )
+    99	
+   100	    engines = (
+   101	        GasEngineSpec("VE2", 200.0, 490.0, 100.0, "LNG",
+   102	                      _p("S", "S1 v0.2 VE2: 200 MWe, polttoaineteho 490 MW_LHV."),
+   103	                      enabled=planned),
+   104	    )
+   105	    loads = (
+   106	        (LoadSpec("mustakorpi", 500.0, _p("S", "Mustakorven datakeskuksen 500 MW sähkökuorma.")),)
+   107	        if planned else ()
+   108	    )
+   109	    return ScenarioConfig(
+   110	        name=name,
+   111	        heat_sources=heat,
+   112	        gas_engines=engines,
+   113	        loads=loads,
+   114	        storages=(_storage_spec(),),
+   115	        initial_storage_mwh_lhv={"LNG": 25020.0},
+   116	    )
+
+=== runner/test_runner.py @ bc65c9a (rivinumerot) ===
+     1	"""Coordinator contract tests R-01..R-08; all values are synthetic."""
+     2	import math
+     3	import unittest
+     4	from datetime import datetime, timedelta, timezone
+     5	from dataclasses import replace
+     6	from types import SimpleNamespace
+     7	
+     8	from core.types import FuelState, HourlyInput, Provenance, TimeStep
+     9	from demand.temperature_demand import DemandPoint, calibrate_demand
+    10	from fuel.storage import StorageConfig
+    11	from runner.config import (
+    12	    GasEngineSpec, HeatSourceSpec, LoadSpec, ScenarioConfig, s1_v02_scenario,
+    13	)
+    14	from runner.hour import run_hour, run_series
+    15	
+    16	
+    17	def _p():
+    18	    return Provenance("A", "Synthetic runner test value")
+    19	
+    20	
+    21	def _storage(rate=490.0):
+    22	    return StorageConfig(
+    23	        "LNG", 25020.0, rate,
+    24	        {"capacity_mwh_lhv": _p(), "delivery_rate_mwh_per_h": _p()},
+    25	    )
+    26	
+    27	
+    28	def _scenario(load=True, rate=490.0):
+    29	    heat = (
+    30	        HeatSourceSpec("pitkalahti", 3.5, _p()),
+    31	        HeatSourceSpec("dc_hp", 30.0, _p(), electricity_mw_per_mwth=1.0/3.0),
+    32	        HeatSourceSpec("sahkokattila", 60.0, _p(), price_max_eur_mwh=20.0,
+    33	                       electricity_mw_per_mwth=1.0),
+    34	        HeatSourceSpec("chp", 250.0, _p(),
+    35	                       coupled_electricity_mw_per_mwth=0.199),
+    36	        HeatSourceSpec("varakattilat", 362.1, _p()),
+    37	    )
+    38	    return ScenarioConfig(
+    39	        name="R",
+    40	        heat_sources=heat,
+    41	        gas_engines=(GasEngineSpec("VE2", 200.0, 490.0, 100.0, "LNG", _p()),),
+    42	        loads=(LoadSpec("mustakorpi", 500.0, _p()),) if load else (),
+    43	        storages=(_storage(rate),),
+    44	        initial_storage_mwh_lhv={"LNG": 25020.0},
+    45	    )
+    46	
+    47	
+    48	def _input(hour=0, price=10.0, duration=1.0, temperature=5.0):
+    49	    start = datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(hours=hour)
+    50	    step = TimeStep(start, duration)
+    51	    return HourlyInput(step, temperature, price)
+    52	
+    53	
+    54	def _demand(inp, heat=100.0, electricity=50.0):
+    55	    return DemandPoint(inp.step, heat, electricity)
+    56	
+    57	
+    58	def _fuel_step(opening, requested_mw, config, duration_h=1.0):
+    59	    deliveries = min(
+    60	        config.delivery_rate_mwh_per_h * duration_h,
+    61	        config.capacity_mwh_lhv - opening,
+    62	    )
+    63	    available = opening + deliveries
+    64	    requested = requested_mw * duration_h
+    65	    consumption = min(requested, available)
+    66	    closing = 0.0 if consumption == available else available - consumption
+    67	    served = 0.0 if requested == 0.0 else consumption / requested
+    68	    offset = (
+    69	        consumption / requested_mw
+    70	        if consumption > 0.0 and closing == 0.0 else None
+    71	    )
+    72	    state = FuelState("LNG", opening, deliveries, consumption, closing)
+    73	    return SimpleNamespace(
+    74	        state=state,
+    75	        requested_mwh_lhv=requested,
+    76	        served_fraction=served,
+    77	        depleted_offset_h=offset,
+    78	    )
+    79	
+    80	
+    81	class RunnerTests(unittest.TestCase):
+    82	    def test_R01_heat_and_power_dispatch(self):
+    83	        inp = _input(price=10.0)
+    84	        out = run_hour(inp, _demand(inp), _scenario(), {"LNG": 25020.0}, _fuel_step)
+    85	        r = out.result
+    86	        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["pitkalahti"], 3.5)
+    87	        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["dc_hp"], 30.0)
+    88	        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["sahkokattila"], 60.0)
+    89	        self.assertAlmostEqual(r.heat.delivered_by_source_mwth["chp"], 6.5)
+    90	        self.assertAlmostEqual(r.power.demand_total_mw, 620.0)
+    91	        self.assertAlmostEqual(r.power.generation_mw["chp"], 1.2935)
+    92	        self.assertAlmostEqual(r.power.imports_mw, 618.7065)
+    93	        self.assertEqual(r.power.exports_mw, 0.0)
+    94	        self.assertEqual(r.power.unserved_mw, 0.0)
+    95	        self.assertEqual(out.storage_closing_mwh_lhv["LNG"], 25020.0)
+    96	
+    97	    def test_R02_price_disables_boiler(self):
+    98	        inp = _input(price=50.0)
+    99	        out = run_hour(inp, _demand(inp, heat=20.0), _scenario(), {"LNG": 25020.0}, _fuel_step)
+   100	        heat = out.result.heat
+   101	        self.assertAlmostEqual(heat.delivered_by_source_mwth["pitkalahti"], 3.5)
+   102	        self.assertAlmostEqual(heat.delivered_by_source_mwth["dc_hp"], 16.5)
+   103	        self.assertAlmostEqual(heat.rejected_by_source_mwth["dc_hp"], 13.5)
+   104	        self.assertEqual(heat.delivered_by_source_mwth["sahkokattila"], 0.0)
+   105	        self.assertAlmostEqual(heat.heat_pump_electricity_mw, 5.5)
+   106	
+   107	    def test_R03_blockade_and_partial_engine_hour(self):
+   108	        scenario = replace(
+   109	            _scenario(load=False, rate=0.0),
+   110	            initial_storage_mwh_lhv={"LNG": 600.0},
+   111	        )
+   112	        inputs = [_input(hour=i, price=150.0) for i in range(3)]
+   113	        calibration = calibrate_demand(
+   114	            inputs,
+   115	            heat_annual_mwh=0.0,
+   116	            heat_base_mw=0.0,
+   117	            electricity_annual_mwh=300.0,
+   118	            electricity_temperature_share=0.0,
+   119	            allow_partial_period=True,
+   120	        )
+   121	        result = run_series(inputs, calibration, scenario, _fuel_step)
+   122	        expected_electric = [200.0, 200.0 * 110.0 / 490.0, 0.0]
+   123	        expected_closing = [110.0, 0.0, 0.0]
+   124	        expected_consumption = [490.0, 110.0, 0.0]
+   125	        for i, hour in enumerate(result.hours):
+   126	            self.assertAlmostEqual(
+   127	                hour.power.generation_mw["VE2"], expected_electric[i]
+   128	            )
+   129	            self.assertAlmostEqual(
+   130	                hour.fuel[0].closing_mwh_lhv, expected_closing[i]
+   131	            )
+   132	            self.assertAlmostEqual(
+   133	                hour.fuel[0].consumption_mwh_lhv, expected_consumption[i]
+   134	            )
+   135	        expected_depletion = inputs[1].step.start_utc + timedelta(hours=110.0 / 490.0)
+   136	        self.assertEqual(result.first_depletion_utc["LNG"], expected_depletion)
+   137	        self.assertAlmostEqual(result.closing_storage_mwh_lhv["LNG"], 0.0)
+   138	
+   139	    def test_R04_missing_or_nonfinite_price_is_error(self):
+   140	        for price in (None, float("nan"), float("inf"), float("-inf")):
+   141	            with self.subTest(price=price):
+   142	                inp = _input(price=price)
+   143	                with self.assertRaises(ValueError):
+   144	                    run_hour(
+   145	                        inp, _demand(inp), _scenario(),
+   146	                        {"LNG": 25020.0}, _fuel_step,
+   147	                    )
+   148	
+   149	    def test_disabled_price_bound_source_does_not_require_price(self):
+   150	        scenario = ScenarioConfig(
+   151	            name="disabled-price-source",
+   152	            heat_sources=(
+   153	                HeatSourceSpec(
+   154	                    "disabled", 5.0, _p(), enabled=False,
+   155	                    price_max_eur_mwh=20.0,
+   156	                ),
+   157	            ),
+   158	            gas_engines=(),
+   159	            loads=(),
+   160	            storages=(),
+   161	            initial_storage_mwh_lhv={},
+   162	        )
+   163	        inp = _input(price=None)
+   164	        out = run_hour(inp, _demand(inp, heat=0.0, electricity=0.0), scenario, {})
+   165	        self.assertEqual(out.result.heat.delivered_by_source_mwth["disabled"], 0.0)
+   166	        self.assertEqual(out.result.heat.unmet_heat_mwth, 0.0)
+   167	
+   168	    def test_R05_quarter_hour_scales_nonzero_fuel_energy(self):
+   169	        scenario = ScenarioConfig(
+   170	            name="R05-fuel-duration",
+   171	            heat_sources=(),
+   172	            gas_engines=(
+   173	                GasEngineSpec("VE2", 200.0, 490.0, 100.0, "LNG", _p()),
+   174	            ),
+   175	            loads=(),
+   176	            storages=(_storage(rate=0.0),),
+   177	            initial_storage_mwh_lhv={"LNG": 25020.0},
+   178	        )
+   179	        inp = _input(price=150.0, duration=0.25)
+   180	        out = run_hour(
+   181	            inp, _demand(inp, heat=0.0, electricity=0.0),
+   182	            scenario, {"LNG": 25020.0}, _fuel_step,
+   183	        )
+   184	        fuel = out.result.fuel[0]
+   185	        self.assertAlmostEqual(out.result.power.generation_mw["VE2"], 200.0)
+   186	        self.assertAlmostEqual(fuel.consumption_mwh_lhv, 122.5)
+   187	        self.assertAlmostEqual(fuel.closing_mwh_lhv, 24897.5)
+   188	        self.assertAlmostEqual(out.result.step.duration_h, 0.25)
+   189	
+   190	    def _year(self):
+   191	        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+   192	        return [
+   193	            HourlyInput(
+   194	                TimeStep(start + timedelta(hours=i), 1.0),
+   195	                5.0 + 20.0 * math.sin(2.0 * math.pi * i / 8760.0),
+   196	                0.0,
+   197	            )
+   198	            for i in range(8760)
+   199	        ]
+   200	
+   201	    def test_R06_full_year_balances(self):
+   202	        inputs = self._year()
+   203	        calibration = calibrate_demand(inputs)
+   204	        result = run_series(inputs, calibration, s1_v02_scenario("S1a"))
+   205	        self.assertEqual(len(result.hours), 8760)
+   206	        for hour in result.hours:
+   207	            self.assertLess(abs(hour.power.residual_mw), 1e-6)
+   208	            self.assertLess(
+   209	                abs(hour.demand.heat_mwth
+   210	                    - sum(hour.heat.delivered_by_source_mwth.values())
+   211	                    - hour.heat.unmet_heat_mwth),
+   212	                1e-6,
+   213	            )
+   214	            for fuel in hour.fuel:
+   215	                self.assertLess(abs(fuel.residual_mwh), 1e-6)
+   216	
+   217	    def test_R07_determinism(self):
+   218	        inputs = self._year()
+   219	        calibration = calibrate_demand(inputs)
+   220	        scenario = s1_v02_scenario("S1a")
+   221	        first = run_series(inputs, calibration, scenario)
+   222	        second = run_series(inputs, calibration, scenario)
+   223	        self.assertEqual(first, second)
+   224	
+   225	    def test_linked_load_and_source_electricity_are_separate_ledger_items(self):
+   226	        scenario = ScenarioConfig(
+   227	            name="linked-load",
+   228	            heat_sources=(
+   229	                HeatSourceSpec(
+   230	                    "linked", 5.0, _p(),
+   231	                    electricity_mw_per_mwth=0.5,
+   232	                    linked_load_mw=12.5,
+   233	                ),
+   234	            ),
+   235	            gas_engines=(),
+   236	            loads=(),
+   237	            storages=(),
+   238	            initial_storage_mwh_lhv={},
+   239	        )
+   240	        inp = _input(price=10.0)
+   241	        out = run_hour(
+   242	            inp, _demand(inp, heat=4.0, electricity=50.0),
+   243	            scenario, {},
+   244	        )
+   245	        ledger = out.result.power.demand_mw
+   246	        self.assertAlmostEqual(ledger["linked_linked_load"], 12.5)
+   247	        self.assertAlmostEqual(ledger["linked_sahko"], 2.0)
+   248	        self.assertAlmostEqual(out.result.power.demand_total_mw, 64.5)
+   249	
+   250	    def test_R08_demand_step_mismatch_is_error(self):
+   251	        inp = _input()
+   252	        other = _input(hour=1)
+   253	        with self.assertRaises(ValueError):
+   254	            run_hour(inp, _demand(other), _scenario(), {"LNG": 25020.0}, _fuel_step)
+   255	
+   256	
+   257	if __name__ == "__main__":
+   258	    unittest.main()
+
+=== core/types.py ===
+     1	"""TN-025 modular core shared data contracts.
+     2	
+     3	Only standard-library types. Power is MW, interval energy is MWh.
+     4	Timestamps are UTC interval starts.
+     5	"""
+     6	from __future__ import annotations
+     7	
+     8	from dataclasses import dataclass, field
+     9	from datetime import datetime, timezone
+    10	from typing import Mapping, Optional, Tuple
+    11	
+    12	
+    13	VALID_CLASSES = {"O", "P", "S", "A", "H", "?"}
+    14	
+    15	
+    16	@dataclass(frozen=True)
+    17	class Provenance:
+    18	    state: str
+    19	    description: str
+    20	    source_url: Optional[str] = None
+    21	    locator: Optional[str] = None
+    22	    uncertainty: Optional[str] = None
+    23	
+    24	    def __post_init__(self) -> None:
+    25	        if self.state not in VALID_CLASSES:
+    26	            raise ValueError(f"Unknown provenance state: {self.state}")
+    27	        if not self.description.strip():
+    28	            raise ValueError("Provenance description must not be empty")
+    29	
+    30	
+    31	@dataclass(frozen=True)
+    32	class ParameterValue:
+    33	    value: float
+    34	    unit: str
+    35	    provenance: Provenance
+    36	
+    37	    def __post_init__(self) -> None:
+    38	        if not self.unit.strip():
+    39	            raise ValueError("Parameter unit must not be empty")
+    40	
+    41	
+    42	@dataclass(frozen=True)
+    43	class TimeStep:
+    44	    start_utc: datetime
+    45	    duration_h: float = 1.0
+    46	
+    47	    def __post_init__(self) -> None:
+    48	        if self.start_utc.tzinfo is None or self.start_utc.utcoffset() is None:
+    49	            raise ValueError("start_utc must be timezone-aware")
+    50	        if self.start_utc.utcoffset().total_seconds() != 0:
+    51	            raise ValueError("start_utc must be expressed in UTC")
+    52	        if self.duration_h <= 0:
+    53	            raise ValueError("duration_h must be positive")
+    54	
+    55	
+    56	@dataclass(frozen=True)
+    57	class HourlyInput:
+    58	    step: TimeStep
+    59	    temperature_c: Optional[float]
+    60	    electricity_price_eur_mwh: Optional[float]
+    61	    external_constraints: Mapping[str, float] = field(default_factory=dict)
+    62	
+    63	
+    64	@dataclass(frozen=True)
+    65	class Demand:
+    66	    electricity_mw: float
+    67	    heat_mwth: float
+    68	
+    69	    def __post_init__(self) -> None:
+    70	        if self.electricity_mw < 0 or self.heat_mwth < 0:
+    71	            raise ValueError("Demand cannot be negative")
+    72	
+    73	
+    74	@dataclass(frozen=True)
+    75	class HeatOffer:
+    76	    source: str
+    77	    available_mwth: float
+    78	    provenance: Provenance
+    79	    electricity_mw_per_mwth: float = 0.0
+    80	    coupled_electricity_mw: float = 0.0
+    81	    fuel_mw_lhv: float = 0.0
+    82	
+    83	    def __post_init__(self) -> None:
+    84	        if not self.source.strip():
+    85	            raise ValueError("Heat source name must not be empty")
+    86	        if min(self.available_mwth, self.electricity_mw_per_mwth,
+    87	               self.coupled_electricity_mw, self.fuel_mw_lhv) < 0:
+    88	            raise ValueError("Offer values cannot be negative")
+    89	
+    90	
+    91	@dataclass(frozen=True)
+    92	class HeatDispatch:
+    93	    delivered_by_source_mwth: Mapping[str, float]
+    94	    rejected_by_source_mwth: Mapping[str, float]
+    95	    unmet_heat_mwth: float
+    96	    heat_pump_electricity_mw: float
+    97	
+    98	    def __post_init__(self) -> None:
+    99	        values = list(self.delivered_by_source_mwth.values())
+   100	        values += list(self.rejected_by_source_mwth.values())
+   101	        if min(values + [self.unmet_heat_mwth,
+   102	                         self.heat_pump_electricity_mw]) < 0:
+   103	            raise ValueError("Dispatch values cannot be negative")
+   104	
+   105	
+   106	@dataclass(frozen=True)
+   107	class PowerLedger:
+   108	    generation_mw: Mapping[str, float]
+   109	    demand_mw: Mapping[str, float]
+   110	    imports_mw: float = 0.0
+   111	    exports_mw: float = 0.0
+   112	    unserved_mw: float = 0.0
+   113	
+   114	    @property
+   115	    def generation_total_mw(self) -> float:
+   116	        return sum(self.generation_mw.values())
+   117	
+   118	    @property
+   119	    def demand_total_mw(self) -> float:
+   120	        return sum(self.demand_mw.values())
+   121	
+   122	    @property
+   123	    def residual_mw(self) -> float:
+   124	        return (self.generation_total_mw + self.imports_mw
+   125	                - self.exports_mw - self.demand_total_mw
+   126	                + self.unserved_mw)
+   127	
+   128	
+   129	@dataclass(frozen=True)
+   130	class FuelState:
+   131	    fuel_name: str
+   132	    opening_mwh_lhv: float
+   133	    deliveries_mwh_lhv: float
+   134	    consumption_mwh_lhv: float
+   135	    closing_mwh_lhv: float
+   136	
+   137	    @property
+   138	    def residual_mwh(self) -> float:
+   139	        return (self.opening_mwh_lhv + self.deliveries_mwh_lhv
+   140	                - self.consumption_mwh_lhv - self.closing_mwh_lhv)
+   141	
+   142	
+   143	@dataclass(frozen=True)
+   144	class HourResult:
+   145	    step: TimeStep
+   146	    demand: Demand
+   147	    heat: HeatDispatch
+   148	    power: PowerLedger
+   149	    fuel: Tuple[FuelState, ...] = ()
+   150	    co2_t: Mapping[str, float] = field(default_factory=dict)
+   151	    diagnostics: Tuple[str, ...] = ()
+
+=== fuel/storage.py ===
+     1	# fuel/storage.py
+     2	"""Yhden polttoainevaraston täydennys ja kulutus aikavälillä."""
+     3	from __future__ import annotations
+     4	
+     5	from dataclasses import dataclass
+     6	from math import isfinite
+     7	from typing import Mapping, Optional
+     8	
+     9	from core.types import FuelState, Provenance
+    10	
+    11	
+    12	def _require_finite(name: str, value: float) -> None:
+    13	    if not isfinite(value):
+    14	        raise ValueError(f"{name} must be finite")
+    15	
+    16	
+    17	@dataclass(frozen=True)
+    18	class StorageConfig:
+    19	    fuel_name: str
+    20	    capacity_mwh_lhv: float
+    21	    delivery_rate_mwh_per_h: float
+    22	    provenance: Mapping[str, Provenance]
+    23	
+    24	    def __post_init__(self) -> None:
+    25	        if not isinstance(self.fuel_name, str) or not self.fuel_name.strip():
+    26	            raise ValueError("fuel_name must not be empty")
+    27	        _require_finite("capacity_mwh_lhv", self.capacity_mwh_lhv)
+    28	        _require_finite(
+    29	            "delivery_rate_mwh_per_h", self.delivery_rate_mwh_per_h
+    30	        )
+    31	        if self.capacity_mwh_lhv < 0.0:
+    32	            raise ValueError("capacity_mwh_lhv cannot be negative")
+    33	        if self.delivery_rate_mwh_per_h < 0.0:
+    34	            raise ValueError("delivery_rate_mwh_per_h cannot be negative")
+    35	
+    36	
+    37	def delivery_rate(trucks_per_h: float, truck_mwh_lhv: float) -> float:
+    38	    _require_finite("trucks_per_h", trucks_per_h)
+    39	    _require_finite("truck_mwh_lhv", truck_mwh_lhv)
+    40	    if trucks_per_h < 0.0 or truck_mwh_lhv < 0.0:
+    41	        raise ValueError("delivery rate inputs cannot be negative")
+    42	    return float(trucks_per_h * truck_mwh_lhv)
+    43	
+    44	
+    45	def step_storage(
+    46	    opening_mwh_lhv: float,
+    47	    requested_mw_lhv: float,
+    48	    config: StorageConfig,
+    49	    duration_h: float = 1.0,
+    50	) -> StorageStep:
+    51	    _require_finite("opening_mwh_lhv", opening_mwh_lhv)
+    52	    _require_finite("requested_mw_lhv", requested_mw_lhv)
+    53	    _require_finite("duration_h", duration_h)
+    54	
+    55	    if opening_mwh_lhv < 0.0:
+    56	        raise ValueError("opening_mwh_lhv cannot be negative")
+    57	    if requested_mw_lhv < 0.0:
+    58	        raise ValueError("requested_mw_lhv cannot be negative")
+    59	    if duration_h <= 0.0:
+    60	        raise ValueError("duration_h must be positive")
+    61	    if opening_mwh_lhv > config.capacity_mwh_lhv:
+    62	        raise ValueError("opening_mwh_lhv cannot exceed capacity")
+    63	
+    64	    deliveries = min(
+    65	        config.delivery_rate_mwh_per_h * duration_h,
+    66	        config.capacity_mwh_lhv - opening_mwh_lhv,
+    67	    )
+    68	    available = opening_mwh_lhv + deliveries
+    69	    requested = requested_mw_lhv * duration_h
+    70	    consumption = min(requested, available)
+    71	    closing = (
+    72	        0.0 if consumption == available else available - consumption
+    73	    )
+    74	    served_fraction = (
+    75	        0.0 if requested == 0.0 else consumption / requested
+    76	    )
+    77	
+    78	    if consumption > 0.0 and closing == 0.0:
+    79	        depleted_offset_h: Optional[float] = (
+    80	            consumption / requested_mw_lhv
+    81	        )
+    82	    else:
+    83	        depleted_offset_h = None
+    84	
+    85	    state = FuelState(
+    86	        fuel_name=config.fuel_name,
+    87	        opening_mwh_lhv=opening_mwh_lhv,
+    88	        deliveries_mwh_lhv=deliveries,
+    89	        consumption_mwh_lhv=consumption,
+    90	        closing_mwh_lhv=closing,
+    91	    )
+    92	    return StorageStep(
+    93	        state=state,
+    94	        requested_mwh_lhv=requested,
+    95	        served_fraction=served_fraction,
+    96	        depleted_offset_h=depleted_offset_h,
+    97	    )
+    98	
+    99	
+   100	@dataclass(frozen=True)
+   101	class StorageStep:
+   102	    state: FuelState
+   103	    requested_mwh_lhv: float
+   104	    served_fraction: float
+   105	    depleted_offset_h: Optional[float]
+
+=== heat/dispatch.py ===
+     1	# heat/dispatch.py
+     2	"""Prioriteettijärjestykseen perustuva lämmön dispatch; suureet ovat tehoja."""
+     3	from core.types import HeatDispatch, HeatOffer
+     4	
+     5	
+     6	def chp_coupled(
+     7	    offer: HeatOffer, delivered_mwth: float
+     8	) -> tuple[float, float]:
+     9	    """Johda CHP-sähkö ja polttoaine lineaarisesti toimitetusta lämmöstä."""
+    10	    available = offer.available_mwth
+    11	    if available <= 0:
+    12	        raise ValueError("CHP available_mwth must be positive")
+    13	    if delivered_mwth < 0 or delivered_mwth > available:
+    14	        raise ValueError("delivered_mwth must be within the offered heat")
+    15	    share = delivered_mwth / available
+    16	    return (
+    17	        offer.coupled_electricity_mw * share,
+    18	        offer.fuel_mw_lhv * share,
+    19	    )
+    20	
+    21	
+    22	def dispatch_heat(
+    23	    heat_demand_mwth: float,
+    24	    offers: list[HeatOffer],
+    25	    priority: list[str],
+    26	    duration_h: float = 1.0,
+    27	) -> HeatDispatch:
+    28	    if heat_demand_mwth < 0:
+    29	        raise ValueError("heat_demand_mwth cannot be negative")
+    30	    if duration_h <= 0:
+    31	        raise ValueError("duration_h must be positive")
+    32	
+    33	    by_source: dict[str, HeatOffer] = {}
+    34	    for offer in offers:
+    35	        if offer.source in by_source:
+    36	            raise ValueError(f"duplicate heat source: {offer.source}")
+    37	        if min(
+    38	            offer.available_mwth,
+    39	            offer.electricity_mw_per_mwth,
+    40	            offer.coupled_electricity_mw,
+    41	            offer.fuel_mw_lhv,
+    42	        ) < 0:
+    43	            raise ValueError("offer values cannot be negative")
+    44	        if offer.available_mwth == 0 and (
+    45	            offer.coupled_electricity_mw > 0 or offer.fuel_mw_lhv > 0
+    46	        ):
+    47	            raise ValueError("zero-sized CHP offer cannot have coupled output")
+    48	        by_source[offer.source] = offer
+    49	
+    50	    if (
+    51	        len(priority) != len(set(priority))
+    52	        or set(priority) != set(by_source)
+    53	    ):
+    54	        raise ValueError(
+    55	            "priority must contain every offered source exactly once and no others"
+    56	        )
+    57	
+    58	    delivered = {source: 0.0 for source in by_source}
+    59	    remaining = heat_demand_mwth
+    60	
+    61	    # Ainoa dispatch-järjestys on eksplisiittinen priority.
+    62	    for source in priority:
+    63	        offer = by_source[source]
+    64	        take = min(offer.available_mwth, remaining)
+    65	        delivered[source] = take
+    66	        remaining -= take
+    67	
+    68	    rejected = {
+    69	        source: by_source[source].available_mwth - delivered[source]
+    70	        for source in by_source
+    71	    }
+    72	    heat_pump_electricity = sum(
+    73	        delivered[offer.source] * offer.electricity_mw_per_mwth
+    74	        for offer in by_source.values()
+    75	        if offer.electricity_mw_per_mwth > 0
+    76	    )
+    77	
+    78	    # duration_h validoidaan, mutta tehoja ei muuteta HeatDispatchiin energioiksi.
+    79	    return HeatDispatch(
+    80	        delivered_by_source_mwth=delivered,
+    81	        rejected_by_source_mwth=rejected,
+    82	        unmet_heat_mwth=remaining,
+    83	        heat_pump_electricity_mw=heat_pump_electricity,
+    84	    )
+
+=== TESTIAJO (Actions 46968242450, bc65c9a) ===
+[36;1mpython3 -m unittest discover -v 2>&1 | tee /tmp/testit.txt[0m
+shell: /usr/bin/bash -e {0}
+Python 3.14.4
+test_D01_hand_calculated (demand.test_demand.DemandModuleTests.test_D01_hand_calculated) ... ok
+test_D02_no_heating_demand (demand.test_demand.DemandModuleTests.test_D02_no_heating_demand) ... ok
+test_D03_energy_conservation (demand.test_demand.DemandModuleTests.test_D03_energy_conservation) ... ok
+test_D04_30_percent_is_annual_share (demand.test_demand.DemandModuleTests.test_D04_30_percent_is_annual_share) ... ok
+test_D05_base_load (demand.test_demand.DemandModuleTests.test_D05_base_load) ... ok
+test_D06_duration_scaling (demand.test_demand.DemandModuleTests.test_D06_duration_scaling) ... ok
+test_D07_duplicate_timestamp (demand.test_demand.DemandModuleTests.test_D07_duplicate_timestamp) ... ok
+test_D07_inf_temperature (demand.test_demand.DemandModuleTests.test_D07_inf_temperature) ... ok
+test_D07_missing_temperature (demand.test_demand.DemandModuleTests.test_D07_missing_temperature) ... ok
+test_D07_nan_temperature (demand.test_demand.DemandModuleTests.test_D07_nan_temperature) ... ok
+test_D07_negative_duration (demand.test_demand.DemandModuleTests.test_D07_negative_duration) ... ok
+test_D07_timestamp_gap (demand.test_demand.DemandModuleTests.test_D07_timestamp_gap) ... ok
+test_D08_determinism (demand.test_demand.DemandModuleTests.test_D08_determinism) ... ok
+test_calculate_demand_reproducible (demand.test_demand.DemandModuleTests.test_calculate_demand_reproducible) ... ok
+test_full_year_required_by_default (demand.test_demand.DemandModuleTests.test_full_year_required_by_default) ... ok
+test_f01_full_storage (fuel.test_storage.StorageTests.test_f01_full_storage) ... ok
+test_f02_balance (fuel.test_storage.StorageTests.test_f02_balance) ... ok
+test_f03_blockade (fuel.test_storage.StorageTests.test_f03_blockade) ... ok
+test_f04_quarter_hour (fuel.test_storage.StorageTests.test_f04_quarter_hour) ... ok
+test_f05_capacity_limit (fuel.test_storage.StorageTests.test_f05_capacity_limit) ... ok
+test_f06_delivery_rate_helper (fuel.test_storage.StorageTests.test_f06_delivery_rate_helper) ... ok
+test_f07_errors (fuel.test_storage.StorageTests.test_f07_errors) ... ok
+test_f08_balance (fuel.test_storage.StorageTests.test_f08_balance) ... ok
+test_f09_determinism (fuel.test_storage.StorageTests.test_f09_determinism) ... ok
+test_h01_excess_waste_heat (heat.test_dispatch.TestHeatDispatch.test_h01_excess_waste_heat) ... ok
+test_h02_chp_then_heat_pump (heat.test_dispatch.TestHeatDispatch.test_h02_chp_then_heat_pump) ... ok
+test_h03_zero_heat_demand (heat.test_dispatch.TestHeatDispatch.test_h03_zero_heat_demand) ... ok
+test_h04_insufficient_supply (heat.test_dispatch.TestHeatDispatch.test_h04_insufficient_supply) ... ok
+test_h05_priority_controls_delivery (heat.test_dispatch.TestHeatDispatch.test_h05_priority_controls_delivery) ... ok
+test_h06_invalid_inputs (heat.test_dispatch.TestHeatDispatch.test_h06_invalid_inputs) ... ok
+test_R01_heat_and_power_dispatch (runner.test_runner.RunnerTests.test_R01_heat_and_power_dispatch) ... ok
+test_R02_price_disables_boiler (runner.test_runner.RunnerTests.test_R02_price_disables_boiler) ... ok
+test_R03_blockade_and_partial_engine_hour (runner.test_runner.RunnerTests.test_R03_blockade_and_partial_engine_hour) ... ok
+test_R04_missing_or_nonfinite_price_is_error (runner.test_runner.RunnerTests.test_R04_missing_or_nonfinite_price_is_error) ... ok
+test_R05_quarter_hour_scales_nonzero_fuel_energy (runner.test_runner.RunnerTests.test_R05_quarter_hour_scales_nonzero_fuel_energy) ... ok
+test_R06_full_year_balances (runner.test_runner.RunnerTests.test_R06_full_year_balances) ... ok
+test_R07_determinism (runner.test_runner.RunnerTests.test_R07_determinism) ... ok
+test_R08_demand_step_mismatch_is_error (runner.test_runner.RunnerTests.test_R08_demand_step_mismatch_is_error) ... ok
+test_disabled_price_bound_source_does_not_require_price (runner.test_runner.RunnerTests.test_disabled_price_bound_source_does_not_require_price) ... ok
+test_linked_load_and_source_electricity_are_separate_ledger_items (runner.test_runner.RunnerTests.test_linked_load_and_source_electricity_are_separate_ledger_items) ... ok
+test_demand_rejects_negative_values (test_core_types.CoreTypeTests.test_demand_rejects_negative_values) ... ok
+test_fuel_balance_residual (test_core_types.CoreTypeTests.test_fuel_balance_residual) ... ok
+test_heat_dispatch_rejects_negative_pump_power (test_core_types.CoreTypeTests.test_heat_dispatch_rejects_negative_pump_power) ... ok
+test_heat_offer_rejects_negative_capacity (test_core_types.CoreTypeTests.test_heat_offer_rejects_negative_capacity) ... ok
+test_parameter_value_requires_unit (test_core_types.CoreTypeTests.test_parameter_value_requires_unit) ... ok
+test_power_ledger_residual (test_core_types.CoreTypeTests.test_power_ledger_residual) ... ok
+test_provenance_rejects_unknown_state (test_core_types.CoreTypeTests.test_provenance_rejects_unknown_state) ... ok
+test_provenance_requires_description (test_core_types.CoreTypeTests.test_provenance_requires_description) ... ok
+test_timestep_accepts_utc_and_non_hour_duration (test_core_types.CoreTypeTests.test_timestep_accepts_utc_and_non_hour_duration) ... ok
+test_timestep_requires_timezone (test_core_types.CoreTypeTests.test_timestep_requires_timezone) ... ok
+test_timestep_requires_utc (test_core_types.CoreTypeTests.test_timestep_requires_utc) ... ok
+test_lng_300_mwh_ilman_rekkoja_kaksi_tuntia (test_s1_tase.KasinLasketutTunnit.test_lng_300_mwh_ilman_rekkoja_kaksi_tuntia) ... ok
+test_s0_miinus_20_ja_hinta_50 (test_s1_tase.KasinLasketutTunnit.test_s0_miinus_20_ja_hinta_50) ... ok
+test_s1c_plus_15_ja_hinta_10 (test_s1_tase.KasinLasketutTunnit.test_s1c_plus_15_ja_hinta_10) ... ok
+test_kalibrointi (test_s1_tase.TaseTest.test_kalibrointi) ... ok
+test_lampotase_joka_tunti (test_s1_tase.TaseTest.test_lampotase_joka_tunti) ... ok
+test_leuto_vuosi_toimii_ja_q0_energiaraja_nostaa_virheen (test_s1_tase.TaseTest.test_leuto_vuosi_toimii_ja_q0_energiaraja_nostaa_virheen) ... ok
+test_lng_ei_negatiivinen_ja_moottori_pysahtyy (test_s1_tase.TaseTest.test_lng_ei_negatiivinen_ja_moottori_pysahtyy) ... ok
+test_s0_ei_vajetta (test_s1_tase.TaseTest.test_s0_ei_vajetta) ... ok
+test_s1c_hylkaa_lampoa_kesalla (test_s1_tase.TaseTest.test_s1c_hylkaa_lampoa_kesalla) ... ok
+test_vartit_aggregoidaan_keskiarvona (test_s1_tase.TaseTest.test_vartit_aggregoidaan_keskiarvona) ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 1.244s
+
+OK
