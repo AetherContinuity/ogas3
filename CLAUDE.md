@@ -120,6 +120,15 @@ Päätetty 1.12.2026. Samassa repossa voi työskennellä kaksi istuntoa samaan a
   arvoja lopputuloksen rinnalla) on sallittu milloin tahansa. Selittävä analyysi on sallittu vasta
   lukitun tuloksen jälkeen, merkittynä jälkikäteiseksi. Testin osaksi toisen istunnon data tulee
   vain poikkeamana ennen tulosta.
+- **Ulkoiset lähteet: yksi hakija kerrallaan.** Kohde ei näe istuntoja vaan lähteen: kaikki
+  proxyn kautta kulkevat haut tulevat samasta Cloudflare Workerista. 2.12.2026 neljä istuntoa
+  haki ymparisto.fi:tä saman Workerin kautta, ja O–Ö-hakemisto palautti 406:n. Raskaan haun
+  tekee yksi istunto, ja muut lukevat commitoidun tuloksen (esim. `snapshots/yva-rekisteri.json`).
+  Kuivaharjoitukset ja diagnoosit kirjataan ajonumeroineen ja kellonaikoineen PR:ään.
+- **Kaappausikkuna.** Kuukausikaappauksen aikana mainiin ei yhdistetä mitään eikä proxyjen
+  kautta ajeta raskaita hakuja. Ikkuna alkaa kuun 1. päivän ajastuksesta (06:17 UTC, varmistus
+  13:41) ja päättyy, kun `snapshots/<kk>.json` on mainissa. GitHub voi myöhästyttää ajastusta
+  tunteja (2.12.2026 ajo käynnistyi vasta 02:14 UTC), joten tarkista mainista, älä kellosta.
 - **WEM-tallenne** (`tools/wem_tallenne.py`, `data/wem-tallenne/`) ja **Itämeri** (`tools/itameri*.py`,
   `data/itameri/`) pidetään erillisinä tiedostoina. Lämpötila haetaan kummassakin omasta lähteestään
   tarkoituksella: Open-Meteo vastaa WEM:iä, FMI havaintoja. Syötetarkistus 1.12.2026:
