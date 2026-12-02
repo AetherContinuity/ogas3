@@ -1,0 +1,346 @@
+TEHTÄVÄ: rakenna TN-025:n lämpömoduuli (heat) arkkitehdin rajapintasopimuksen mukaan.
+Tämä ei ole katselmointi; sinä olet tämän moduulin rakentaja.
+
+Roolit tällä kierroksella: arkkitehti ChatGPT (kirjoitti alla olevan sopimuksen), rakentaja
+sinä (Kimi), tarkastaja Claude (ajaa testit ja laskee testitapaukset itse uudelleen), valvoja
+Marko. Sinulla ei ole repoa eikä ajoympäristöä; kaikki tarvittava on tässä pyynnössä.
+Raakatuloksesi tallennetaan muuttumattomana ennen testejä.
+
+TOTEUTA
+1. Tiedosto heat/dispatch.py: funktio
+   dispatch_heat(heat_demand_mwth, offers, priority, duration_h=1.0) -> HeatDispatch
+   sekä apufunktio chp_coupled(offer, delivered_mwth) -> (electricity_mw, fuel_mw_lhv)
+   sopimuksen kohdan 3 lineaarisilla kaavoilla.
+   Tuonti: from core.types import HeatOffer, HeatDispatch (paketti core on valmis, alla).
+   Lämpöpumppu tunnistetaan kentästä electricity_mw_per_mwth > 0.
+2. Tiedosto heat/test_dispatch.py (unittest): testit H-01–H-06 täsmälleen sopimuksen
+   odotusarvoilla, toleranssi 1e-9. Kirjoita jokaisen testin kommenttiin käsin laskettu
+   odotusarvo ja käytetty prioriteettijärjestys. Lisää taseehtojen (sopimuksen kohta 6)
+   tarkistus jokaiseen testiin. Tuonti: from heat.dispatch import dispatch_heat, chp_coupled.
+3. heat/__init__.py tyhjänä.
+
+SÄÄNNÖT
+- Vain Pythonin vakiokirjasto, Python 3.12.
+- Älä muuta core/types.py:tä. Jos tarvitset jotain, mitä siinä ei ole, kirjaa se rajaukseksi.
+- Älä lisää piilotettua järjestystä, oletusarvoja tai hiljaisia korjauksia.
+- Ilmoita lopussa, mitä moduuli ei laske, ja omat oletuksesi [A].
+
+PALAUTUSMUOTO
+1. Omat oletukset [A] (lyhyt).
+2. ```python -lohko otsikolla # heat/dispatch.py
+3. ```python -lohko otsikolla # heat/test_dispatch.py
+4. Rajaukset.
+Tavoite alle 250 riviä yhteensä.
+
+=== ARKKITEHDIN SOPIMUS: heat/CONTRACT.md ===
+# Lämpömoduuli — Kimi / rajapinta v0.1
+
+**Rakentaja:** Kimi  
+**Arkkitehti:** ChatGPT  
+**Tarkastaja:** Claude  
+**Riippuvuudet:** TN-025:n ydintyypit ja Pythonin standardikirjasto  
+**Lähdevertailu:** S1-tuntitasemalli v0.2; erityisesti lämpölähteiden järjestys, hylätty lämpö ja lämpöpumppujen sähkönkulutus.
+
+## 1. Tehtävä ja rajaus
+
+Moduuli ratkaisee yhden aikavälin kaukolämmön toimituksen tarjottujen lämpölähteiden, kysynnän ja käyttöjärjestyksen perusteella. Se palauttaa toteutuneet lämpötehot lähteittäin, hylätyt lämpötehot, lämpövajeen sekä toteutuneen lämpöpumppujen sähkötehon.
+
+Moduuli ei:
+- muodosta ulkolämpötilasta kysyntäprofiilia (DeepSeekin kysyntämoduuli tekee sen);
+- laske sähköjärjestelmän kokonaistasetta;
+- päätä polttoainekuljetuksista tai LNG-varaston täydennyksistä;
+- optimoi hintoja;
+- muuta tarjottujen lähteiden teknisiä ominaisuuksia;
+- oleta, että kaikki tarjolla oleva hukkalämpö voidaan ottaa vastaan.
+
+## 2. Syötteet
+
+Yhden aikavälin funktio saa:
+
+1. `heat_demand_mwth`: kysynnän MWth, DeepSeekin kysyntämoduulin tuloksesta.
+2. `offers`: lista `HeatOffer`-rakenteita:
+   - `source`: yksilöllinen lähdetunniste;
+   - `available_mwth`: lähteen suurin kyseisellä tunnilla toimitettavissa oleva lämpöteho MWth;
+   - `provenance`: lähteen saatavuuden luokka ja lähde;
+   - `electricity_mw_per_mwth`: kyseisen lähteen sähkötehon suhde toimitettuun lämpötehoon. Suora lämpölähde = 0. Lämpöpumpun tuotos = 1/COP;
+   - `coupled_electricity_mw`: lähteen täyden tarjotun lämpötehon yhteydessä syntyvä sähköteho, esimerkiksi CHP:llä;
+   - `fuel_mw_lhv`: täyden tarjotun lämpötehon yhteydessä käytettävä polttoaineteho.
+3. `priority`: lähdetunnisteiden järjestetty lista. Se määrää dispatch-järjestyksen; mitään piilotettua automaattista järjestystä ei ole.
+4. `duration_h`: aikavälin kesto, positiivinen tuntimäärä.
+
+**Tärkeä rajapintatulkinta:** `available_mwth` tarkoittaa lämpöverkkoon tarjottavaa, toimituskelpoista lämpötehoa, ei datakeskuksen raakaa hukkalämpövirtaa. Lämpöpumpun lähdepuolen saatavuus, lämpötilataso ja lämmönsiirtimen rajat on muunnettava toimituskelpoiseksi lämpötehoksi ennen dispatchia. Jos tämä muunnos ei ole tiedossa, sitä ei saa olettaa yhtä suureksi kuin datakeskuksen sähkökuorma.
+
+Lämpöpumpun `electricity_mw_per_mwth` perustuu sen todelliseen COP-oletukseen. COP:n on oltava positiivinen. Lämpöpumpputarjouksen sähköteho syntyy vain toimitetulle lämpöteholle.
+
+## 3. Tulos
+
+Pakollinen funktio:
+
+`dispatch_heat(heat_demand_mwth, offers, priority, duration_h=1.0) -> HeatDispatch`
+
+Palautettava `HeatDispatch` sisältää:
+- `delivered_by_source_mwth`: toimitettu lämpöteho lähteittäin;
+- `rejected_by_source_mwth`: tarjottu mutta käyttämättä jäänyt lämpöteho lähteittäin;
+- `unmet_heat_mwth`: toimittamatta jäänyt lämpöteho;
+- `heat_pump_electricity_mw`: vain toteutuneen lämpöpumppulämmön aiheuttama sähköteho.
+
+Lämpö- ja polttoaine-energia voidaan laskea kertomalla toteutunut teho aikavälin kestolla. Moduuli ei muuta tehosuureita energiaksi ilman selvästi nimettyä MWh-kenttää.
+
+CHP:n yhteistuotantosähkö ja polttoainekulutus johdetaan tuloksen jälkeen samasta toteutuneesta lämpötehosta. V0.1:n yksinkertaisessa lineaarisessa käyttötilassa:
+
+`electricity_mw = coupled_electricity_mw × delivered_mwth / available_mwth`
+
+`fuel_mw_lhv = offer.fuel_mw_lhv × delivered_mwth / available_mwth`
+
+Nämä ovat vain rajapinnan lineaarisia suhteita. Jos CHP:n todellinen osakuormakäyrä, minimikuorma tai lämpö-/sähkötehon riippuvuus ei ole lineaarinen, tarvitaan erillinen lähdekohtainen käyttötilamalli ennen tämän oletuksen käyttöä.
+
+## 4. Käyttöjärjestys
+
+1. Kysyntämoduuli tuottaa tunnin `heat_demand_mwth`.
+2. Lähdemoduulit muodostavat kyseisen tunnin toimituskelpoiset lämpötarjoukset ja niiden provenienssit.
+3. Koordinaattori antaa tarjoukset ja eksplisiittisen prioriteettilistan lämpömoduulille.
+4. Lämpömoduuli käy tarjoukset prioriteettijärjestyksessä ja ottaa kustakin enintään jäljellä olevan kysynnän.
+5. Ylijäävä tarjottu lämpö kirjataan hylätyksi; sitä ei käsitellä toimitettuna.
+6. Lämpöpumpun sähköteho lasketaan vain toimitetusta lämpöpumpputehosta.
+7. Koordinaattori johtaa CHP:n yhteissähkön ja polttoaineen samasta toteutuneesta käyttötilasta ja siirtää sähkötehon sähkömoduulin taseeseen.
+8. Tulos ja tasejäännökset tarkistetaan.
+
+## 5. Testitapaukset ja odotusarvot
+
+Kaikki testit ovat yhden tunnin synteettisiä tapauksia. Teho MW = saman tunnin energia MWh, mutta tuloskenttien yksiköt säilyvät silti tehoina.
+
+### H-01: hukkalämpöä on tarjolla enemmän kuin kysyntää
+
+Kysyntä 40 MWth. Datakeskuksen lämpöpumpputarjous 60 MWth, COP 3 eli sähköteho/tuotettu lämpöteho = 1/3.
+
+Odotus:
+- toimitettu lämpö 40 MWth;
+- hylätty lämpö 20 MWth;
+- lämpöpumpun sähköteho 13,333333 MW;
+- hylätty 20 MWth ei aiheuta sähkötehoa.
+
+### H-02: CHP ja lämpöpumppu samassa tunnissa
+
+Kysyntä 100 MWth. Prioriteetti CHP ensin:
+- CHP-tarjous 50 MWth, siihen liittyvä sähköteho 10 MW ja polttoaineteho 100 MW;
+- lämpöpumpputarjous 60 MWth, sähköteho/tuotettu lämpöteho 1/3.
+
+Odotus:
+- CHP toimittaa 50 MWth;
+- lämpöpumppu toimittaa 50 MWth;
+- lämpöpumpun sähköteho 16,666667 MW;
+- CHP:n yhteissähkö on 10 MW ja polttoaineteho 100 MW lineaarisen käyttötilaoletuksen mukaan;
+- lämpöpumpun 10 MWth käyttämätön tarjous hylätään;
+- lämpövaje 0 MWth.
+
+### H-03: lämpöä ei tarvita
+
+Kysyntä 0 MWth, tarjolla lämpöpumppulämpöä 60 MWth, suhde 1/3.
+
+Odotus:
+- toimitettu lämpö 0 MWth;
+- hylätty lämpö 60 MWth;
+- lämpöpumpun sähköteho 0 MW.
+
+Tämä on suora regressiotesti v0.2:n tunnetulle virheelle.
+
+### H-04: tarjonta ei riitä
+
+Kysyntä 100 MWth, CHP tarjoaa 40 MWth ja lämpöpumppu 30 MWth.
+
+Odotus:
+- toimitettu lämpö yhteensä 70 MWth;
+- lämpövaje 30 MWth;
+- hylätty lämpö 0 MWth.
+
+### H-05: prioriteetti määrää toimituksen
+
+Kysyntä 50 MWth, kaksi lähdettä tarjoaa 40 MWth kumpikin. Prioriteettilista A ennen B.
+
+Odotus:
+- A toimittaa 40 MWth;
+- B toimittaa 10 MWth;
+- B:n hylätty lämpö 30 MWth.
+- Prioriteetin kääntäminen vaihtaa lähdekohtaiset toimitukset mutta ei kokonaislämpöä.
+
+### H-06: virheelliset syötteet
+
+Negatiivinen kysyntä, negatiivinen tarjonta, duplikaattinen lähdetunniste, puuttuva prioriteettitunniste, negatiivinen sähkösuhde tai nollalla jaettu CHP-tarjous aiheuttaa selkeän virheen. Hiljaisia korjauksia ei tehdä.
+
+## 6. Tase- ja hyväksymisehdot
+
+Jokaiselle aikavälille:
+
+- kysyntä = toimitettu lämpö + lämpövaje;
+- tarjottu lämpö = toimitettu lämpö + hylätty lämpö;
+- toimitettu lämpö ei ylitä tarjousta;
+- toimitettu lämpö ei ylitä kysyntää;
+- lämpöpumpun sähköteho = toimitettu lämpöpumppulämpö × sähkösuhde;
+- jos lämpöpumppu ei toimita lämpöä, sen sähköteho on nolla;
+- CHP:n yhteissähkö ja polttoaine johdetaan samasta käyttötilasta, eikä niitä saa lisätä erillisenä riippumattomana tarjouksena.
+
+Taseiden toleranssi: enintään 1e-9 MW synteettisissä yksikkötesteissä tai dokumentoitu liukulukutoleranssi.
+
+## 7. Ei kuulu moduuliin
+
+- Ulkolämpötilasta johdettu kysyntäprofiili.
+- Lämpöpumpun COP-käyrän estimointi ulkolämpötilasta; COP annetaan lähdekohtaisena syötteenä.
+- Lämpöverkon lämpötilat, painehäviöt ja hydraulinen optimointi.
+- CHP:n epälineaarinen osakuormakäyrä, minimikuorma ja käynnistys-/pysäytysviiveet.
+- Polttoainevaraston ajallinen dynamiikka ja toimituslogistiikka.
+- Sähköverkon tuontirajat tai sähköntuotannon dispatch.
+
+Jos jokin näistä tarvitaan, se määritellään omaksi rajapinnakseen; sitä ei lisätä tähän moduuliin piilotettuna oletuksena.
+
+=== VALMIS: core/types.py (rivinumeroin) ===
+     1	"""TN-025 modular core shared data contracts.
+     2	
+     3	Only standard-library types. Power is MW, interval energy is MWh.
+     4	Timestamps are UTC interval starts.
+     5	"""
+     6	from __future__ import annotations
+     7	
+     8	from dataclasses import dataclass, field
+     9	from datetime import datetime, timezone
+    10	from typing import Mapping, Optional, Tuple
+    11	
+    12	
+    13	VALID_CLASSES = {"O", "P", "S", "A", "H", "?"}
+    14	
+    15	
+    16	@dataclass(frozen=True)
+    17	class Provenance:
+    18	    state: str
+    19	    description: str
+    20	    source_url: Optional[str] = None
+    21	    locator: Optional[str] = None
+    22	    uncertainty: Optional[str] = None
+    23	
+    24	    def __post_init__(self) -> None:
+    25	        if self.state not in VALID_CLASSES:
+    26	            raise ValueError(f"Unknown provenance state: {self.state}")
+    27	        if not self.description.strip():
+    28	            raise ValueError("Provenance description must not be empty")
+    29	
+    30	
+    31	@dataclass(frozen=True)
+    32	class ParameterValue:
+    33	    value: float
+    34	    unit: str
+    35	    provenance: Provenance
+    36	
+    37	    def __post_init__(self) -> None:
+    38	        if not self.unit.strip():
+    39	            raise ValueError("Parameter unit must not be empty")
+    40	
+    41	
+    42	@dataclass(frozen=True)
+    43	class TimeStep:
+    44	    start_utc: datetime
+    45	    duration_h: float = 1.0
+    46	
+    47	    def __post_init__(self) -> None:
+    48	        if self.start_utc.tzinfo is None or self.start_utc.utcoffset() is None:
+    49	            raise ValueError("start_utc must be timezone-aware")
+    50	        if self.start_utc.utcoffset().total_seconds() != 0:
+    51	            raise ValueError("start_utc must be expressed in UTC")
+    52	        if self.duration_h <= 0:
+    53	            raise ValueError("duration_h must be positive")
+    54	
+    55	
+    56	@dataclass(frozen=True)
+    57	class HourlyInput:
+    58	    step: TimeStep
+    59	    temperature_c: Optional[float]
+    60	    electricity_price_eur_mwh: Optional[float]
+    61	    external_constraints: Mapping[str, float] = field(default_factory=dict)
+    62	
+    63	
+    64	@dataclass(frozen=True)
+    65	class Demand:
+    66	    electricity_mw: float
+    67	    heat_mwth: float
+    68	
+    69	    def __post_init__(self) -> None:
+    70	        if self.electricity_mw < 0 or self.heat_mwth < 0:
+    71	            raise ValueError("Demand cannot be negative")
+    72	
+    73	
+    74	@dataclass(frozen=True)
+    75	class HeatOffer:
+    76	    source: str
+    77	    available_mwth: float
+    78	    provenance: Provenance
+    79	    electricity_mw_per_mwth: float = 0.0
+    80	    coupled_electricity_mw: float = 0.0
+    81	    fuel_mw_lhv: float = 0.0
+    82	
+    83	    def __post_init__(self) -> None:
+    84	        if not self.source.strip():
+    85	            raise ValueError("Heat source name must not be empty")
+    86	        if min(self.available_mwth, self.electricity_mw_per_mwth,
+    87	               self.coupled_electricity_mw, self.fuel_mw_lhv) < 0:
+    88	            raise ValueError("Offer values cannot be negative")
+    89	
+    90	
+    91	@dataclass(frozen=True)
+    92	class HeatDispatch:
+    93	    delivered_by_source_mwth: Mapping[str, float]
+    94	    rejected_by_source_mwth: Mapping[str, float]
+    95	    unmet_heat_mwth: float
+    96	    heat_pump_electricity_mw: float
+    97	
+    98	    def __post_init__(self) -> None:
+    99	        values = list(self.delivered_by_source_mwth.values())
+   100	        values += list(self.rejected_by_source_mwth.values())
+   101	        if min(values + [self.unmet_heat_mwth,
+   102	                         self.heat_pump_electricity_mw]) < 0:
+   103	            raise ValueError("Dispatch values cannot be negative")
+   104	
+   105	
+   106	@dataclass(frozen=True)
+   107	class PowerLedger:
+   108	    generation_mw: Mapping[str, float]
+   109	    demand_mw: Mapping[str, float]
+   110	    imports_mw: float = 0.0
+   111	    exports_mw: float = 0.0
+   112	    unserved_mw: float = 0.0
+   113	
+   114	    @property
+   115	    def generation_total_mw(self) -> float:
+   116	        return sum(self.generation_mw.values())
+   117	
+   118	    @property
+   119	    def demand_total_mw(self) -> float:
+   120	        return sum(self.demand_mw.values())
+   121	
+   122	    @property
+   123	    def residual_mw(self) -> float:
+   124	        return (self.generation_total_mw + self.imports_mw
+   125	                - self.exports_mw - self.demand_total_mw
+   126	                + self.unserved_mw)
+   127	
+   128	
+   129	@dataclass(frozen=True)
+   130	class FuelState:
+   131	    fuel_name: str
+   132	    opening_mwh_lhv: float
+   133	    deliveries_mwh_lhv: float
+   134	    consumption_mwh_lhv: float
+   135	    closing_mwh_lhv: float
+   136	
+   137	    @property
+   138	    def residual_mwh(self) -> float:
+   139	        return (self.opening_mwh_lhv + self.deliveries_mwh_lhv
+   140	                - self.consumption_mwh_lhv - self.closing_mwh_lhv)
+   141	
+   142	
+   143	@dataclass(frozen=True)
+   144	class HourResult:
+   145	    step: TimeStep
+   146	    demand: Demand
+   147	    heat: HeatDispatch
+   148	    power: PowerLedger
+   149	    fuel: Tuple[FuelState, ...] = ()
+   150	    co2_t: Mapping[str, float] = field(default_factory=dict)
+   151	    diagnostics: Tuple[str, ...] = ()
