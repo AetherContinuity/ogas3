@@ -1,0 +1,21 @@
+name: peura-saatavuus
+
+# Kertaluonteinen saatavuuskoe ennen ennakkorekisteröintiä. Tulostaa vain metatiedot.
+on:
+  push:
+    branches: [peura-saatavuus]
+    paths: [tools/peura_saatavuus.py, .github/workflows/peura-saatavuus.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  koe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -u tools/peura_saatavuus.py
