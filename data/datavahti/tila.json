@@ -1,5 +1,5 @@
 {
- "ajettu": "2026-11-30T19:04:06+00:00",
+ "ajettu": "2026-12-02T02:15:18+00:00",
  "tilat": {
   "FG-244": {
    "tila": "OK",
@@ -38,8 +38,10 @@
    "syyt": []
   },
   "FG-371": {
-   "tila": "OK",
-   "syyt": []
+   "tila": "AUKKO",
+   "syyt": [
+    "1 aukkoa ikkunassa"
+   ]
   },
   "FG-398": {
    "tila": "OK",
@@ -70,9 +72,9 @@
    "syyt": []
   },
   "TM-2026-2027": {
-   "tila": "OK",
+   "tila": "VANHENTUNUT",
    "syyt": [
-    "ei kaudella"
+    "keruutiedosto puuttuu kaudella"
    ]
   },
   "WEM-L1-DATA": {
