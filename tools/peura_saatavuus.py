@@ -13,7 +13,13 @@ import zipfile
 UA = {"User-Agent": "curl/8.5.0"}
 DOI = "10.23729/507b9134-bde5-4212-8bf1-8759e44920b0"
 
+ID = "069fc75b-4bf7-45aa-8896-74f52fcd78ba"
 KOHTEET = [
+    ("metax-v3-files", f"https://metax.fairdata.fi/v3/datasets/{ID}/files"),
+    ("metax-v2-files", f"https://metax.fairdata.fi/rest/v2/datasets/{ID}/files"),
+    ("dl-v1-files", f"https://download.fairdata.fi/api/v1/dataset/{ID}"),
+    ("syke-ckan-mkkanta", "https://ckan.ymparisto.fi/api/3/action/package_show?id=valtakunnallinen-maakuntakaavapaikkatietokanta"),
+
     ("metax-v3-doi", f"https://metax.fairdata.fi/v3/datasets?persistent_identifier=doi:{DOI}"),
     ("metax-v2-doi", f"https://metax.fairdata.fi/rest/v2/datasets?preferred_identifier=doi:{DOI}"),
     ("doi-resolve", f"https://doi.org/{DOI}"),
@@ -50,7 +56,7 @@ def kuvaa(nimi, data, ctype):
             if isinstance(o, dict):
                 for k, v in o.items():
                     if k in ("url", "download_url", "access_url", "format", "name", "title",
-                             "file_format", "identifier", "license", "access_type", "results"):
+                             "file_format", "identifier", "file_path", "pathname", "size", "byte_size", "filename", "resource_locator", "path", "license", "access_type", "results"):
                         if isinstance(v, (str, int)):
                             print(f"  {k}: {str(v)[:160]}")
                     resurssit(v, syv + 1)
