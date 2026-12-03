@@ -1,5 +1,5 @@
 {
- "ajettu": "2026-12-02T02:15:18+00:00",
+ "ajettu": "2026-12-03T07:07:48+00:00",
  "tilat": {
   "FG-244": {
    "tila": "OK",
@@ -38,10 +38,8 @@
    "syyt": []
   },
   "FG-371": {
-   "tila": "AUKKO",
-   "syyt": [
-    "1 aukkoa ikkunassa"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-398": {
    "tila": "OK",
