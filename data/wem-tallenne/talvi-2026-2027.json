@@ -3375,6 +3375,57 @@
     "chp_teollisuus_ka": 1057
    },
    "haettu": "2026-12-06T14:33:42Z"
+  },
+  "2026-12-06": {
+   "vrk": {
+    "n_h": 24,
+    "kulutus_ka": 11468,
+    "tuotanto_ka": 11374,
+    "gap_ka": 93,
+    "sp": 0.2917,
+    "sp_depth": 0.0247,
+    "pisin_stressi_h": 6,
+    "fs": 0.3647,
+    "n_h_fs": 24,
+    "n_h_lampotila": 24,
+    "n_h_lampotila_asema_puuttui": 0,
+    "lampotila_ka": 2.4756,
+    "dp_t": 0.214,
+    "dp_t_raw": 0.214,
+    "fs_wem": 0.3647,
+    "wr": 0.523,
+    "epp_v3": 0.4755,
+    "ydinvoima_ka": 2818,
+    "vesivoima_ka": 1364,
+    "tuulivoima_ka": 5949,
+    "chp_kaukolampo_ka": 190,
+    "chp_teollisuus_ka": 923
+   },
+   "w168": {
+    "n_h": 168,
+    "kulutus_ka": 11467,
+    "tuotanto_ka": 10564,
+    "gap_ka": 903,
+    "sp": 0.6429,
+    "sp_depth": 0.0817,
+    "pisin_stressi_h": 43,
+    "fs": 0.3703,
+    "n_h_fs": 168,
+    "n_h_lampotila": 168,
+    "n_h_lampotila_asema_puuttui": 0,
+    "lampotila_ka": 2.0259,
+    "dp_t": 0.4532,
+    "dp_t_raw": 0.4532,
+    "fs_wem": 0.3703,
+    "wr": 0.4401,
+    "epp_v3": 0.6804,
+    "ydinvoima_ka": 2528,
+    "vesivoima_ka": 1719,
+    "tuulivoima_ka": 4649,
+    "chp_kaukolampo_ka": 476,
+    "chp_teollisuus_ka": 1037
+   },
+   "haettu": "2026-12-07T17:16:49Z"
   }
  },
  "_source_lampotila": "Open-Meteo forecast API (CC BY 4.0), Helsinki/Kuopio/Rovaniemi 0,45/0,30/0,25"
