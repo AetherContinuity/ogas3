@@ -1,16 +1,161 @@
 {
- "haettu": "2026-12-08T11:45:08+00:00",
+ "haettu": "2026-12-08T11:46:27+00:00",
  "rajaus": "Kohesio: myönnetyt; Dynasty: pykäläotsikot, joissa EU-rahoitusviite; tulos on alaraja",
  "kohesio": {
   "tila": "ei haettu",
   "syy": "rajapinta vastasi 403 ajossa 48052613467; ei kierretä, haetaan julkisesta latauksesta"
  },
  "dynasty": {
-  "toimielimet_kaikki": 0,
-  "toimielimet_valitut": [],
-  "kokouksia_luettu": 0,
+  "toimielimet_kaikki": 18,
+  "toimielimet_valitut": [
+   "Elinvoimajaosto",
+   "Kaupunginhallitus",
+   "Kaupunginvaltuusto",
+   "Kaupunkirakennelautakunta",
+   "Konsernijaosto",
+   "Omistajaohjausjaosto",
+   "Ympäristö- ja rakennuslautakunta"
+  ],
+  "kokouksia_luettu": 282,
   "ohitetut_pyyntokaton_vuoksi": [],
-  "osumat": []
+  "osumat": [
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 19.10.2026",
+    "paiva": "2026-10-19",
+    "pykala_id": "2026784-4",
+    "otsikko": "Hankehakemus ⁄ CORESEC – Kokonaisturvallisuuden osaamiskeskuksen vakiinnuttaminen ja digitaalisen Hubin rakentaminen -ryhmähanke (Uudistuva ja osaava Suomi 2021–2027 ohjelma⁄Kestävä kaupunkikehittäminen)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2026784-4"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 17.08.2026",
+    "paiva": "2026-08-17",
+    "pykala_id": "2026756-7",
+    "otsikko": "Avustushakemus ⁄ Suomen ortodoksinen kirkkomuseo (Riisa)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2026756-7"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 16.03.2026",
+    "paiva": "2026-03-16",
+    "pykala_id": "2026687-6",
+    "otsikko": "Avustushakemus ⁄ Tapahtuma- ja kulttuurikeskus Hermanni ry",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2026687-6"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 23.02.2026",
+    "paiva": "2026-02-23",
+    "pykala_id": "2026675-3",
+    "otsikko": "Avustushakemus ⁄ Maaningan kehittämisyhdistys",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2026675-3"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 26.05.2025",
+    "paiva": "2025-05-26",
+    "pykala_id": "2025524-8",
+    "otsikko": "Avustushakemus / Hirvilahden Nuorisoseura ry",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2025524-8"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 26.05.2025",
+    "paiva": "2025-05-26",
+    "pykala_id": "2025524-9",
+    "otsikko": "Avustushakemus 2024 / Tapahtuma- ja kulttuurikeskus Hermanni ry",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2025524-9"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 13.01.2025",
+    "paiva": "2025-01-13",
+    "pykala_id": "2025441-6",
+    "otsikko": "Hankehakemus / KYVYKÄS- Pk-yritysten ja yritysneuvonnan uudistuminen ja jatkuvuus Pohjois-Savossa (Uudistuva ja osaava Suomi 2021–2027 ohjelma/Oikeudenmukaisen siirtymän Suomi)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2025441-6"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 16.12.2024",
+    "paiva": "2024-12-16",
+    "pykala_id": "2024439-11",
+    "otsikko": "Avustushakemus 2024 / Tapahtuma- ja kulttuurikeskus Hermanni ry",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024439-11"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 28.10.2024",
+    "paiva": "2024-10-28",
+    "pykala_id": "2024419-4",
+    "otsikko": "Avustushakemus / Työmoottorikelkan hankinta",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024419-4"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 28.10.2024",
+    "paiva": "2024-10-28",
+    "pykala_id": "2024419-5",
+    "otsikko": "Avustushakemus 2024 / Tapahtuma- ja kulttuurikeskus Hermanni ry",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024419-5"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 09.09.2024",
+    "paiva": "2024-09-09",
+    "pykala_id": "2024387-7",
+    "otsikko": "Hankehakemus / Kokonaisturvallisuuden osaamiskeskus (Uudistuva ja osaava Suomi 2021–2027 ohjelma/Kestävä kaupunkikehittäminen)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024387-7"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 13.05.2024",
+    "paiva": "2024-05-13",
+    "pykala_id": "2024346-4",
+    "otsikko": "TechSavo-hankkeen kuntarahoitus (Uudistuva ja osaava Suomi 2021-2027 RR-ohjelma, EAKR TL 1)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024346-4"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 06.05.2024",
+    "paiva": "2024-05-06",
+    "pykala_id": "2024345-8",
+    "otsikko": "Avustushakemus / Taiteilijoiden työtiloina toimivien Puijon vanhojen koulurakennusten kunnostustyöt",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024345-8"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 22.04.2024",
+    "paiva": "2024-04-22",
+    "pykala_id": "2024340-8",
+    "otsikko": "Avustushakemus / Riuttalan talonpoikaiskulttuurin suojelusäätiö",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024340-8"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 11.03.2024",
+    "paiva": "2024-03-11",
+    "pykala_id": "2024327-12",
+    "otsikko": "Eronpyyntö ja uuden edustajan nimeäminen ONCE - One health Network for Cities in Europe -hankkeeseen (EAKR/Urbact IV/Interreg)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024327-12"
+   },
+   {
+    "toimielin": "Kaupunginhallitus",
+    "kokous": "Pöytäkirja 15.01.2024",
+    "paiva": "2024-01-15",
+    "pykala_id": "2024270-7",
+    "otsikko": "Yksinyrittäjästä työnantajaksi-hankkeen kuntarahoitus (Uudistuva ja osaava Suomi 2021-2027, ESR+)",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2024270-7"
+   },
+   {
+    "toimielin": "Ympäristö- ja rakennuslautakunta",
+    "kokous": "Pöytäkirja 11.06.2026",
+    "paiva": "2026-06-11",
+    "pykala_id": "2026708-3",
+    "otsikko": "Oikaisuvaatimus ⁄ Ympäristöjohtajan päätös §31⁄2026 ⁄ Kuopion EU-meluselvityksen hankinta",
+    "url": "https://kuopio.oncloudos.com/cgi/DREQUEST.PHP?page=meetingitem&id=2026708-3"
+   }
+  ]
  },
- "pyyntoja": 3
+ "pyyntoja": 292
 }
