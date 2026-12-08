@@ -1,0 +1,23 @@
+{
+ "haettu": "2026-12-08T11:44:14+00:00",
+ "rajaus": "Kohesio: myönnetyt; Dynasty: pykäläotsikot, joissa EU-rahoitusviite; tulos on alaraja",
+ "kohesio": {
+  "yritykset": [
+   {
+    "url": "https://kohesio.ec.europa.eu/api/facet/eu/search/beneficiaries?language=fi&keywords=Kuopio&country=https%3A%2F%2Flinkedopendata.eu%2Fentity%2FQ20",
+    "status": 403,
+    "pituus": 0,
+    "tiedosto": null
+   }
+  ],
+  "keskeytetty": 403
+ },
+ "dynasty": {
+  "toimielimet_kaikki": 0,
+  "toimielimet_valitut": [],
+  "kokouksia_luettu": 0,
+  "ohitetut_pyyntokaton_vuoksi": [],
+  "osumat": []
+ },
+ "pyyntoja": 2
+}
