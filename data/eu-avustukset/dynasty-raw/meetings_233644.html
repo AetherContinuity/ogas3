@@ -1,0 +1,413 @@
+<!-- status 200 -->
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta http-equiv="Content-Type" content="text/html;charset=ISO-8859-1">
+    <meta http-equiv="pragma" content="no-cache">
+    <meta http-equiv="cache-control" content="no-cache" />
+
+    <title>Konsernijaosto | Dynasty tietopalvelu : Kuopion kaupunki</title>
+
+    <link rel="icon" type="image/ico" href="../kuvat/DWEB.ICO" />
+    <link rel="shortcut icon" type="image/x-icon" href="../kuvat/DWEB.ICO" />
+
+    <link rel="stylesheet" type="text/css" href="../css/DWEB.CSS" />
+    <!--CSS2-->
+    <link rel="stylesheet" type="text/css" href="../css/jquery-ui-1.14.1.min.css" />
+
+    <script language="javascript" src="../script/DWEB.JS"></script>
+    <script language='javascript' src='../script/DPARENTUPD.JS'></script>
+    <script language="javascript" src="../script/jquery-3.7.1.min.js"></script>
+    <script language="javascript" src="../script/js.cookie-3.0.5.min.js"></script>
+    <script language="javascript" src="../script/jquery-ui-1.14.1.min.js"></script>
+    <script language="javascript" src="../script/jquery-ui-datepicker-fi.js"></script>
+    <script language="javascript" src="../script/jquery-ui-datepicker-sv.js"></script>
+    <!--PARENTUPD-->
+    <script language=javascript>
+	 gVersion='7.00.030';
+	 gApplication='3';
+	 gLevel='meetings';
+	 gSearch='MySQLi';
+	 gLang='FIN';
+    </script>
+    <script language=javascript>
+	 var resources = {"openSearch":"Avaa haku","closeSearch":"Sulje haku","expandSearch":"Lis\u00e4\u00e4 hakuehtoja","collapseSearch":"Piilota hakuehtoja","openRss":"N\u00e4yt\u00e4 rss-linkit","closeRss":"Piilota rss-linkit"}
+    </script>
+</head>
+
+<body onload="init()" onresize="resize()" class="meetings board ISO-8859-1">
+    <div class="content">
+        <div class="header" style="display: flex;">
+            <div style="display: flex; flex: 1;">
+                <span class="header-application">
+                    <span tabindex="0">Dynasty tietopalvelu</span>
+                </span>
+            </div>
+
+            <div class="skiplink-container">
+                <a href="#maincontent" class="skiplink" style="background-color: #ffffff;">
+                    &nbsp;Siirry suoraan p&auml;&auml;sis&auml;lt&ouml;&ouml;n&nbsp;
+                </a>
+            </div>
+
+            <div style="display: flex;">
+                <span class="header-tenant">
+                    <span tabindex="0">Kuopion kaupunki</span>
+                </span>
+                
+                <span class="header-rss">
+                    <a role="button" class="" href="#" onclick="openRSS();">
+                        <img alt='' src="../kuvat/icon_rss.png" class="header-image" />RSS
+                    </a>
+                </span>
+                
+                <span class="header-search">
+                    <a role="button" class="" href="#" onclick="openSearch();">
+                        <img alt='' src="../kuvat/icon_search.png" class="header-image" />Haku
+                    </a>
+                </span>
+            </div>
+        </div>
+
+        <div class="rss">
+            <div class="rssClose">
+                <a role="button" href="#" onclick="openRSS();"><img alt='' src="../kuvat/icon_close.png" /></a>
+            </div>
+            <h2>RSS-linkki</h2><b>Kokousasiat:</b><br><a aria-label='RSS-linkki/Kokousasiat' class='rssLink' href='https://kuopio.oncloudos.com:443/cgi/DREQUEST.PHP?page=rss/meetingitems&show=30' target='_blank'>https://kuopio.oncloudos.com:443/cgi/DREQUEST.PHP?page=rss/meetingitems&show=30</a><p><b>Kokoukset:</b><br><a aria-label='RSS-linkki/Kokoukset' class='rssLink' href='https://kuopio.oncloudos.com:443/cgi/DREQUEST.PHP?page=rss/meetingitems&show=30?page=rss/meetings&show=30' target='_blank'>https://kuopio.oncloudos.com:443/cgi/DREQUEST.PHP?page=rss/meetingitems&show=30?page=rss/meetings&show=30</a>
+        </div>
+
+        <div class="search">
+            <div class="searchClose">
+                <a role="button" href="#" onclick="openSearch();"><img alt='' src="../kuvat/icon_close.png" /></a>
+            </div>
+            <h2>Hae kokousasioista</h2><form class='searchForm' method='get' action='../cgi/DREQUEST.PHP' accept-charset='utf-8'><input name='alo' type='hidden' value='1'><input name='page' type='hidden' value='meeting_search'><table class='tbl' cellSpacing='0'>
+
+<tr class='trDat '>
+<td   class='txtLeft tcDat thSrch' style='width:50%' colspan='1' ><label for='kas'>Toimielin</label></td>
+<td   class='txtLeft tcDat thSrch' style='' colspan='1' ><label for='txt'>Hakusanat</label></td>
+<tr class='trDat '>
+<td   class='txtLeft tcDat ' style='' colspan='1' ><select name='kas' id='kas'><option value='' selected>Kaikki<option value='Elinvoimajaosto'>Elinvoimajaosto<option value='Hyvinvoinnin edist&auml;misen lautakunta'>Hyvinvoinnin edist&auml;misen lautakunta<option value='Kasvun ja oppimisen lautakunta'>Kasvun ja oppimisen lautakunta<option value='Kaupunginhallitus'>Kaupunginhallitus<option value='Kaupunginvaltuusto'>Kaupunginvaltuusto<option value='Kaupunkirakennelautakunta'>Kaupunkirakennelautakunta<option value='Keskusvaalilautakunta'>Keskusvaalilautakunta<option value='Konsernijaosto'>Konsernijaosto<option value='Kuopion kaupunkiseudun joukkoliikennelautakunta'>Kuopion kaupunkiseudun joukkoliikennelautakunta<option value='L&auml;hidemokratiajaosto'>L&auml;hidemokratiajaosto<option value='Omistajaohjausjaosto'>Omistajaohjausjaosto<option value='Perusturva- ja terveyslautakunta'>Perusturva- ja terveyslautakunta<option value='Savo-Pielisen j&auml;telautakunta'>Savo-Pielisen j&auml;telautakunta<option value='Sivistyslautakunta'>Sivistyslautakunta<option value='Tarkastuslautakunta'>Tarkastuslautakunta<option value='Ty&ouml;llisyysaluejaosto'>Ty&ouml;llisyysaluejaosto<option value='Ty&ouml;llisyysaluelautakunta'>Ty&ouml;llisyysaluelautakunta<option value='Ymp&auml;rist&ouml;- ja rakennuslautakunta'>Ymp&auml;rist&ouml;- ja rakennuslautakunta</select></td>
+<td   class='txtLeft tcDat ' style='' colspan='1' ><input name='txt' id='txt' type='text' style='' maxlength='25'></td>
+<tr class='trDat '>
+<td   class='txtLeft tcDat ' style='' colspan='1' ></td>
+<td   class='txtLeft tcDat ' style='' colspan='1' >
+        <div role='radiogroup' class='radio-group'>
+            
+        <div class='radio-container'>
+            <input checked name='koh' type='radio' value='1' 
+                   class='radio-button' aria-label='Hae Otsikosta'>
+            <div onclick='tglRadio(event, "koh", 1);' 
+                 class='radio-label'>
+                Otsikosta
+            </div>
+        </div>
+    
+        <div class='radio-container'>
+            <input  name='koh' type='radio' value='2' 
+                   class='radio-button' aria-label='Hae Tekstist&auml;'>
+            <div onclick='tglRadio(event, "koh", 2);' 
+                 class='radio-label'>
+                Tekstist&auml;
+            </div>
+        </div>
+    
+        </div>
+    </td>
+<tr class='trDat advSearch'>
+<td   class='txtLeft tcDat thSrch' style='' colspan='1' ><label for='pvm'>Kokousp&auml;iv&auml;m&auml;&auml;r&auml;</label></td>
+<td   class='txtLeft tcDat thSrch' style='' colspan='1' ><label for='siv'>Rivej&auml; per sivu</label></td>
+<tr class='trDat advSearch'>
+<td   class='txtLeft tcDat ' style='' colspan='1' ><table class=tbl cellspacing=0> <td style='width:100%;padding:0 5px 0 0;'>  <input id=pvm name=pvm size=15 maxlength=10 type=text> </td> <td style='padding:0;'>  <a role='button' href='#' aria-label='Avaa kalenteri' onclick='showCal("pvm");'>   <img alt='' src='../kuvat/icon_cal.png'>  </a> </td></table></td>
+<td   class='txtLeft tcDat ' style='' colspan='1' ><select name='siv' id='siv'><option value='20'>20 rivi&auml;<option value='50' selected>50 rivi&auml;<option value='100'>100 rivi&auml;</select></td>
+<tr class='trDat advSearch'>
+<td   class='txtLeft tcDat ' style='' colspan='1' >
+        <div role='radiogroup' class='radio-group'>
+            
+        <div class='radio-container'>
+            <input checked name='dir' type='radio' value='1' 
+                   class='radio-button' aria-label='Hae Uudemmat'>
+            <div onclick='tglRadio(event, "dir", 1);' 
+                 class='radio-label'>
+                Uudemmat
+            </div>
+        </div>
+    
+        <div class='radio-container'>
+            <input  name='dir' type='radio' value='2' 
+                   class='radio-button' aria-label='Hae Vanhemmat'>
+            <div onclick='tglRadio(event, "dir", 2);' 
+                 class='radio-label'>
+                Vanhemmat
+            </div>
+        </div>
+    
+        </div>
+    </td>
+<td   class='txtLeft tcDat ' style='' colspan='1' >
+        <div role='radiogroup' class='radio-group'>
+            
+        <div class='radio-container'>
+            <input checked name='jar' type='radio' value='1' 
+                   class='radio-button' aria-label='Hae P&auml;iv&auml;m&auml;&auml;r&auml;n mukaan'>
+            <div onclick='tglRadio(event, "jar", 1);' 
+                 class='radio-label'>
+                P&auml;iv&auml;m&auml;&auml;r&auml;n mukaan
+            </div>
+        </div>
+    
+        <div class='radio-container'>
+            <input  name='jar' type='radio' value='2' 
+                   class='radio-button' aria-label='Hae Otsikon mukaan'>
+            <div onclick='tglRadio(event, "jar", 2);' 
+                 class='radio-label'>
+                Otsikon mukaan
+            </div>
+        </div>
+    
+        </div>
+    </td>
+</table>
+<table class='tbl' cellSpacing='0'>
+
+<tr class='trDat '>
+<td   class='txtLeft tcDat ' style='' colspan='1' ><input type='button' class='btn advBtn' onclick='openAdvSearch();' value='+'></td>
+<td   class='txtLeft tcDat txtRight' style='' colspan='1' ><input type='reset' class='btn' onclick='' value='Tyhjenn&auml;'>&nbsp;<input type='submit' class='btn' onclick='' value='Hae'></td>
+</table>
+</form>
+        </div>
+
+        <nav class="breadcrumb" aria-label="breadcrumbs">
+            <ul class="breadcrumb-items">
+                <li class='breadcrumb-item'><a href='https://www.kuopio.fi/'>Kuopion kaupunki</a></li><li class='breadcrumb-item'><a   href='../cgi/DREQUEST.PHP?page=meeting_handlers&id='>Toimielimet</a></li><li class='breadcrumb-item'tabindex="0" aria-current='page'>Konsernijaosto</li>
+            </ul>
+        </nav>
+
+        <h1 tabindex="0" id="maincontent" class="h1title">
+            Konsernijaosto
+            <!--READSPEAKER-->
+        </h1>
+
+        <div class="data" style="min-height:50px;">
+            <!--DATABEGIN-->
+            
+<!--PAGEMETA:233644|Konsernijaosto||||||-->
+<!--CLIENTMETA:DYNASTY/10.5.0.260629-K/08.12.2026/09:09:22-->
+<div class='data-part board-year' >
+<table class='data-part-table' cellSpacing='0'>
+<caption class='data-part-table-caption'>Vuosi&nbsp;2026</caption>
+<colgroup><col width='30%' /><col width='auto' /></colgroup>
+<tr class='trHea '>
+<th  scope='col' class='txtLeft tcHea ' style='' colspan='1' >Kokousp&auml;iv&auml;m&auml;&auml;r&auml;</th>
+<th  scope='col' class='txtLeft tcHea ' style='' colspan='1' >Asiakirjatyyppi</th>
+<!--TIETUE:2026737-->
+<!--2026-12-07-->
+<!--2026737.HTM-->
+<!--8-->
+<!--737/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >07.12.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 07.12.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026737'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026736-->
+<!--2026-11-19-->
+<!--2026736.HTM-->
+<!--8-->
+<!--736/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >19.11.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 19.11.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026736'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026735-->
+<!--2026-10-29-->
+<!--2026735.HTM-->
+<!--8-->
+<!--735/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >29.10.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 29.10.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026735'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026734-->
+<!--2026-10-01-->
+<!--2026734.HTM-->
+<!--8-->
+<!--734/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >01.10.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 01.10.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026734'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026733-->
+<!--2026-09-14-->
+<!--2026733.HTM-->
+<!--8-->
+<!--733/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >14.09.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 14.09.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026733'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026732-->
+<!--2026-08-24-->
+<!--2026732.HTM-->
+<!--8-->
+<!--732/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >24.08.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 24.08.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026732'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026668-->
+<!--2026-06-16-->
+<!--2026668.HTM-->
+<!--8-->
+<!--668/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >16.06.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 16.06.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026668'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026667-->
+<!--2026-06-01-->
+<!--2026667.HTM-->
+<!--8-->
+<!--667/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >01.06.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 01.06.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026667'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026666-->
+<!--2026-05-13-->
+<!--2026666.HTM-->
+<!--8-->
+<!--666/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >13.05.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 13.05.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026666'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026665-->
+<!--2026-04-20-->
+<!--2026665.HTM-->
+<!--8-->
+<!--665/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >20.04.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 20.04.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026665'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026664-->
+<!--2026-03-30-->
+<!--2026664.HTM-->
+<!--8-->
+<!--664/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >30.03.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 30.03.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026664'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026663-->
+<!--2026-03-09-->
+<!--2026663.HTM-->
+<!--8-->
+<!--663/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >09.03.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 09.03.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026663'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026652-->
+<!--2026-02-18-->
+<!--2026652.HTM-->
+<!--8-->
+<!--652/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >18.02.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 18.02.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026652'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2026647-->
+<!--2026-01-19-->
+<!--2026647.HTM-->
+<!--8-->
+<!--647/2026-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >19.01.2026</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 19.01.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026647'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+</table>
+</div>
+<br/>
+<div class='data-part board-year' >
+<table class='data-part-table' cellSpacing='0'>
+<caption class='data-part-table-caption'>Vuosi&nbsp;2025</caption>
+<colgroup><col width='30%' /><col width='auto' /></colgroup>
+<tr class='trHea '>
+<th  scope='col' class='txtLeft tcHea ' style='' colspan='1' >Kokousp&auml;iv&auml;m&auml;&auml;r&auml;</th>
+<th  scope='col' class='txtLeft tcHea ' style='' colspan='1' >Asiakirjatyyppi</th>
+<!--TIETUE:2025613-->
+<!--2025-12-08-->
+<!--2025613.HTM-->
+<!--8-->
+<!--613/2025-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >08.12.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 08.12.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025613'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2025612-->
+<!--2025-11-10-->
+<!--2025612.HTM-->
+<!--8-->
+<!--612/2025-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >10.11.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 10.11.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025612'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2025597-->
+<!--2025-10-20-->
+<!--2025597.HTM-->
+<!--8-->
+<!--597/2025-->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >20.10.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 20.10.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025597'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2025594-->
+<!--2025-09-22-->
+<!--2025594.HTM-->
+<!--8-->
+<!---->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >22.09.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 22.09.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025594'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2025566-->
+<!--2025-09-11-->
+<!--2025566.HTM-->
+<!--8-->
+<!---->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >11.09.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 11.09.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025566'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2025565-->
+<!--2025-08-20-->
+<!--2025565.HTM-->
+<!--8-->
+<!---->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >20.08.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 20.08.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025565'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+<!--TIETUE:2025547-->
+<!--2025-06-26-->
+<!--2025547.HTM-->
+<!--8-->
+<!---->
+<tr class='trDat '>
+<td tabindex='0'  class='txtLeft tcDat ' style='' colspan='1' >26.06.2025</td>
+<td   class='txtLeft tcDat filetitle protocol' style='' colspan='1' ><a aria-label='P&ouml;yt&auml;kirja 26.06.2025'  href='../cgi/DREQUEST.PHP?page=meeting&id=2025547'>P&ouml;yt&auml;kirja</a></td>
+<!--TIETUE-->
+</table>
+</div>
+
+            <!--DATAEND-->
+        </div>
+
+        <div class="footer">
+            <A CLASS='co' ID='co' HREF='javascript:co()'>&copy;</A>
+        </div>
+    </div>
+</body>
+</html>
