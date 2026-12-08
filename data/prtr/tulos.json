@@ -1,0 +1,987 @@
+{
+ "lahde": "SYKE PRTR API (E-PRTR Suomi)",
+ "haettu": "2026-12-08T17:26:19Z",
+ "yritykset": [
+  {
+   "base": "https://syke-prtr-fastapi-d-cont.azurewebsites.net/api/v1",
+   "path": "/prtr-metadata",
+   "status": 200
+  },
+  {
+   "base": "https://syke-prtr-fastapi-d-cont.azurewebsites.net/api/v1",
+   "path": "/facilities",
+   "hae": "Mondi",
+   "status": 200
+  },
+  {
+   "base": "https://syke-prtr-fastapi-d-cont.azurewebsites.net/api/v1",
+   "path": "/facilities",
+   "hae": "Powerflute",
+   "status": 200
+  },
+  {
+   "base": "https://syke-prtr-fastapi-d-cont.azurewebsites.net/api/v1",
+   "path": "/facilities",
+   "hae": "Kuopion Energia",
+   "status": 200
+  }
+ ],
+ "laitokset": {
+  "0000001495": {
+   "laitos": {
+    "facilityId": "0000001495",
+    "parentCompanyName": "Mondi Powerflute Oy",
+    "nameOfFeature": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "topMainActivity": "6",
+    "mainActivityCode": "6(b)",
+    "x": 536074,
+    "y": 6979635,
+    "streetName": "Selluntie",
+    "buildingNumber": "142",
+    "postalCode": "70101",
+    "city": "Kuopio",
+    "authorityName": "Centre for Economic Development, Transport and the Environment for North Savo",
+    "authorityTelephoneNo": "+358 29 502 6500",
+    "status": "functional"
+   },
+   "releases_status": 200,
+   "raaka": [
+    {
+     "facilityId": "0000001495",
+     "reportingYear": 2017,
+     "pollutantCode": "CO2",
+     "medium": "AIR",
+     "totalPollutantQuantityKg": 300000000.0,
+     "AccidentalPollutantQuantityKG": 0.0,
+     "methodCode": "M",
+     "nameOfFeature": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+     "city": "Kuopio"
+    },
+    {
+     "facilityId": "0000001495",
+     "reportingYear": 2018,
+     "pollutantCode": "CO2",
+     "medium": "AIR",
+     "totalPollutantQuantityKg": 288000000.0,
+     "AccidentalPollutantQuantityKG": 0.0,
+     "methodCode": "C",
+     "nameOfFeature": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+     "city": "Kuopio"
+    },
+    {
+     "facilityId": "0000001495",
+     "reportingYear": 2019,
+     "pollutantCode": "CO2",
+     "medium": "AIR",
+     "totalPollutantQuantityKg": 308000000.0,
+     "AccidentalPollutantQuantityKG": 0.0,
+     "methodCode": "C",
+     "nameOfFeature": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+     "city": "Kuopio"
+    },
+    {
+     "facilityId": "0000001495",
+     "reportingYear": 2020,
+     "pollutantCode": "CO2",
+     "medium": "AIR",
+     "totalPollutantQuantityKg": 298000000.0,
+     "AccidentalPollutantQuantityKG": 0.0,
+     "methodCode": "C",
+     "nameOfFeature": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+     "city": "Kuopio"
+    },
+    {
+     "facilityId": "0000001495",
+     "reportingYear": 2021,
+     "pollutantCode": "CO2",
+     "medium": "AIR",
+     "totalPollutantQuantityKg": 296000000.0,
+     "AccidentalPollutantQuantityKG": 0.0,
+     "methodCode": "C",
+     "nameOfFeature": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+     "city": "Kuopio"
+    }
+   ],
+   "vuosittain": {
+    "2017": {
+     "CO2": 300000000.0,
+     "CO2EXCLBIOMASS": 95600000.0,
+     "CO2_BIO_kg": 204400000.0
+    },
+    "2018": {
+     "CO2": 288000000.0,
+     "CO2EXCLBIOMASS": 97200000.0,
+     "CO2_BIO_kg": 190800000.0
+    },
+    "2019": {
+     "CO2": 308000000.0,
+     "CO2EXCLBIOMASS": 107000000.0,
+     "CO2_BIO_kg": 201000000.0
+    },
+    "2020": {
+     "CO2": 298000000.0,
+     "CO2EXCLBIOMASS": 104000000.0,
+     "CO2_BIO_kg": 194000000.0
+    },
+    "2021": {
+     "CO2": 296000000.0,
+     "CO2EXCLBIOMASS": 101000000.0,
+     "CO2_BIO_kg": 195000000.0
+    },
+    "2022": {
+     "CO2": 289000000.0,
+     "CO2EXCLBIOMASS": 95000000.0,
+     "CO2_BIO_kg": 194000000.0
+    },
+    "2023": {
+     "CO2": 253000000.0,
+     "CO2EXCLBIOMASS": 90300000.0,
+     "CO2_BIO_kg": 162700000.0
+    },
+    "2024": {
+     "CO2": 232000000.0,
+     "CO2EXCLBIOMASS": 79400000.0,
+     "CO2_BIO_kg": 152600000.0
+    }
+   }
+  },
+  "0000003158": {
+   "laitos": {
+    "facilityId": "0000003158",
+    "parentCompanyName": "Kuopion Energia Oy",
+    "nameOfFeature": "Kuopion Energia Oy, Haapaniemen voimalaitos",
+    "topMainActivity": "1",
+    "mainActivityCode": "1(c)",
+    "x": 534415,
+    "y": 6972358,
+    "streetName": "Haapaniementie",
+    "buildingNumber": "32",
+    "postalCode": "70100",
+    "city": "Kuopio",
+    "authorityName": "Centre for Economic Development, Transport and the Environment for North Savo",
+    "authorityTelephoneNo": "+358 29 502 6500",
+    "status": "functional"
+   },
+   "releases_status": 200,
+   "raaka": [],
+   "vuosittain": {}
+  },
+  "0000003162": {
+   "laitos": {
+    "facilityId": "0000003162",
+    "parentCompanyName": "Kuopion Energia Oy",
+    "nameOfFeature": "Kuopion Energia Oy, Kuopion Energia Oy, Iloharjun lämpökeskus 86MW",
+    "topMainActivity": "1",
+    "mainActivityCode": "1(c)",
+    "x": 532286,
+    "y": 6973437,
+    "streetName": "Iloharjunkatu",
+    "buildingNumber": "1",
+    "postalCode": "70100",
+    "city": "Kuopio",
+    "authorityName": "Centre for Economic Development, Transport and the Environment for North Savo",
+    "authorityTelephoneNo": "+358 29 502 6500",
+    "status": "functional"
+   },
+   "releases_status": 200,
+   "raaka": [],
+   "vuosittain": {}
+  },
+  "0000003160": {
+   "laitos": {
+    "facilityId": "0000003160",
+    "parentCompanyName": "Kuopion Energia Oy",
+    "nameOfFeature": "Kuopion Energia Oy, Kuopion Energia Oy, Niiralan lämpökeskus 80MW",
+    "topMainActivity": "1",
+    "mainActivityCode": "1(c)",
+    "x": 533655,
+    "y": 6974047,
+    "streetName": "Kultasepänkatu",
+    "buildingNumber": "4",
+    "postalCode": "70600",
+    "city": "Kuopio",
+    "authorityName": "Centre for Economic Development, Transport and the Environment for North Savo",
+    "authorityTelephoneNo": "+358 29 502 6500",
+    "status": "functional"
+   },
+   "releases_status": 200,
+   "raaka": [],
+   "vuosittain": {}
+  },
+  "0000003177": {
+   "laitos": {
+    "facilityId": "0000003177",
+    "parentCompanyName": "Kuopion Energia Oy",
+    "nameOfFeature": "Kuopion Energia Oy, Kuopion Energia Oy, Pitkälahden lämpökeskus 66,8MW",
+    "topMainActivity": "1",
+    "mainActivityCode": "1(c)",
+    "x": 530771,
+    "y": 6967425,
+    "streetName": "Kylmämäentie",
+    "buildingNumber": "3",
+    "postalCode": "70800",
+    "city": "Kuopio",
+    "authorityName": "Centre for Economic Development, Transport and the Environment for North Savo",
+    "authorityTelephoneNo": "+358 29 502 6500",
+    "status": "functional"
+   },
+   "releases_status": 200,
+   "raaka": [],
+   "vuosittain": {}
+  }
+ },
+ "metadata": {
+  "available_reporting_years": [
+   2024,
+   2023,
+   2022,
+   2021,
+   2020,
+   2019,
+   2018,
+   2017
+  ],
+  "present_pollutant_codes": [
+   "CH4",
+   "BENZENE",
+   "DEHP",
+   "CO2EXCLBIOMASS",
+   "TOC",
+   "ZNANDCOMPOUNDS",
+   "CO",
+   "CHLORIDES",
+   "PCDD+PCDF(DIOXINS+FURANS)",
+   "NMVOC",
+   "HCN",
+   "DCE-1,2",
+   "CFCS",
+   "PHENOLS",
+   "HGANDCOMPOUNDS",
+   "NH3",
+   "DCM",
+   "CDANDCOMPOUNDS",
+   "TRICHLOROMETHANE",
+   "CUANDCOMPOUNDS",
+   "NOX",
+   "SOX",
+   "FLUORINEANDINORGANICCOMPOUNDS",
+   "PBANDCOMPOUNDS",
+   "PER",
+   "TOTALNITROGEN",
+   "TCM",
+   "HALOGENATEDORGANICCOMPOUNDS",
+   "CHLORINEANDINORGANICCOMPOUNDS",
+   "PCBS",
+   "N2O",
+   "CO2",
+   "CYANIDES",
+   "NAPHTHALENE",
+   "PAHS",
+   "CRANDCOMPOUNDS",
+   "NPANDNPES",
+   "HCB",
+   "TOTALPHOSPHORUS",
+   "PM10",
+   "HFCS",
+   "ASANDCOMPOUNDS",
+   "ORGANOTINCOMPOUNDS",
+   "FLUORIDES",
+   "OCTYLPHENOLSANDOCTYLPHENOLETHOXYLATES",
+   "HCH",
+   "NIANDCOMPOUNDS"
+  ],
+  "present_cities": [
+   "Akaa",
+   "Alajärvi",
+   "Alavus",
+   "Aura",
+   "Espoo",
+   "Eura",
+   "Eurajoki",
+   "Forssa",
+   "Fortum",
+   "Haapavesi",
+   "Hamina",
+   "Hankasalmi",
+   "Hanko",
+   "Harjavalta",
+   "Hausjärvi",
+   "Heinola",
+   "Heinävesi",
+   "Helsinki",
+   "Hollola",
+   "Huittinen",
+   "Humppila",
+   "Hyvinkää",
+   "Hämeenkyrö",
+   "Hämeenlinna",
+   "Iisalmi",
+   "Ikaalinen",
+   "Ilmajoki",
+   "Ilomantsi",
+   "Imatra",
+   "Inkeroinen",
+   "Inkoo",
+   "Isokyrö",
+   "Janakkala",
+   "Joensuu",
+   "Joroinen",
+   "Juuka",
+   "Juva",
+   "Jyväskylä",
+   "Jämsä",
+   "Jämsänkoski",
+   "Järvenpää",
+   "Kaarina",
+   "Kaavi",
+   "Kajaani",
+   "Kalajoki",
+   "Kangasala",
+   "Kankaanpää",
+   "Kannus",
+   "Karkkila",
+   "Kaskinen",
+   "Kauhajoki",
+   "Kauhava",
+   "Kaustinen",
+   "Kauttua",
+   "Kemi",
+   "Kemijärvi",
+   "Keminmaa",
+   "Kemiönsaari",
+   "Kerava",
+   "Keuruu",
+   "Kirkkonummi",
+   "Kitee",
+   "Kittilä",
+   "Kiuruvesi",
+   "Kokemäki",
+   "Kokkola",
+   "Koski tl",
+   "Kotka",
+   "Kouvola",
+   "Kristiinankaupunki",
+   "Kruunupyy",
+   "Kuhmo",
+   "Kuhmoinen",
+   "Kuopio",
+   "Kuortane",
+   "Kurikka",
+   "Kuusamo",
+   "Kyröskoski",
+   "Kärkölä",
+   "Kärsämäki",
+   "Lahti",
+   "Laihia",
+   "Laitila",
+   "Lapinjärvi",
+   "Lapinlahti",
+   "Lappajärvi",
+   "Lappeenranta",
+   "Lapua",
+   "Laukaa",
+   "Lauteala",
+   "Leppävirta",
+   "Lieksa",
+   "Lieto",
+   "Liperi",
+   "Lohja",
+   "Loimaa",
+   "Loviisa",
+   "Luumäki",
+   "Maalahti",
+   "Marttila",
+   "Masku",
+   "Mellilä",
+   "Mikkeli",
+   "Mustasaari",
+   "Mynämäki",
+   "Mäntsälä",
+   "Mänttä-vilppula",
+   "Mäntyharju",
+   "N/a",
+   "Naantali",
+   "Nakkila",
+   "Niinijoki",
+   "Nivala",
+   "Nokia",
+   "Nousiainen",
+   "Nurmes",
+   "Nurmijärvi",
+   "Närpiö",
+   "Ollila",
+   "Oripää",
+   "Orivesi",
+   "Otanmäki",
+   "Oulu",
+   "Outokumpu",
+   "Padasjoki",
+   "Paimio",
+   "Paltamo",
+   "Parainen",
+   "Parikkala",
+   "Parkano",
+   "Pedersören kunta",
+   "Petäjävesi",
+   "Pieksämäki",
+   "Pietarsaari",
+   "Pirkkala",
+   "Polvijärvi",
+   "Pori",
+   "Porvoo",
+   "Puhos",
+   "Punkalaidun",
+   "Pyhäjoki",
+   "Pyhäjärvi",
+   "Pälkäne",
+   "Pöytyä",
+   "Raahe",
+   "Raasepori",
+   "Raisio",
+   "Rajamäki",
+   "Rauma",
+   "Rautjärvi",
+   "Riihimäki",
+   "Rovaniemi",
+   "Ruokolahti",
+   "Rusko",
+   "Saarijärvi",
+   "Salo",
+   "Sastamala",
+   "Savonlinna",
+   "Seinäjoki",
+   "Sievi",
+   "Siikainen",
+   "Siikajoki",
+   "Siikalatva",
+   "Siilinjärvi",
+   "Sipoo",
+   "Sodankylä",
+   "Somero",
+   "Sotkamo",
+   "Suomussalmi",
+   "Suonenjoki",
+   "Säkylä",
+   "Taivalkoski",
+   "Taivassalo",
+   "Tampere",
+   "Teuva",
+   "Tornio",
+   "Turku",
+   "Tuusula",
+   "Urjala",
+   "Uusikaarlepyy",
+   "Uusikaupunki",
+   "Vaasa",
+   "Valkeakoski",
+   "Vampula",
+   "Vantaa",
+   "Varkaus",
+   "Vehmaa",
+   "Vihti",
+   "Viitasaari",
+   "Virrat",
+   "Vääksy",
+   "Vöyri",
+   "Ylivieska",
+   "Äänekoski"
+  ],
+  "present_main_activity_codes": [
+   "5(c)",
+   "4(b)(i)",
+   "6(b)",
+   "2(b)",
+   "3(f)",
+   "3(c)(ii)",
+   "7(a)",
+   "3(e)",
+   "3(c)(i)",
+   "7(a)(iii)",
+   "3(b)",
+   "2(c)(iii)",
+   "7(a)(ii)",
+   "2(e)(ii)",
+   "4(a)",
+   "4(b)(v)",
+   "4(a)(xi)",
+   "1(a)",
+   "4(a)(ii)",
+   "4(b)(ii)",
+   "2(c)",
+   "4(a)(viii)",
+   "8(a)",
+   "4(a)(iv)",
+   "4(b)(iv)",
+   "4(a)(ix)",
+   "2(c)(i)",
+   "4(d)",
+   "5(e)",
+   "9(c)",
+   "1(c)",
+   "4(f)",
+   "3(g)",
+   "6(a)",
+   "4(c)",
+   "5(a)",
+   "2(e)(i)",
+   "6(c)",
+   "4(e)",
+   "8(b)(i)",
+   "8(b)(ii)",
+   "4(a)(i)",
+   "5(b)",
+   "8(c)",
+   "9(e)",
+   "5(f)",
+   "5(d)",
+   "3(a)",
+   "2(f)",
+   "1(b)",
+   "7(a)(i)",
+   "2(d)",
+   "5(g)"
+  ]
+ },
+ "diagnoosi": {
+  "kuopio_facilities_status": 200,
+  "kuopio_facilities": [
+   {
+    "id": "0100183739",
+    "nimi": "FinVector Oy, Kemianteollisuus",
+    "toiminta": "4(e)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003887",
+    "nimi": "Jätekukko Oy, Heinälamminrinteen jätekeskus",
+    "toiminta": "5(d)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003158",
+    "nimi": "Kuopion Energia Oy, Haapaniemen voimalaitos",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003162",
+    "nimi": "Kuopion Energia Oy, Kuopion Energia Oy, Iloharjun lämpökeskus 86MW",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003160",
+    "nimi": "Kuopion Energia Oy, Kuopion Energia Oy, Niiralan lämpökeskus 80MW",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003177",
+    "nimi": "Kuopion Energia Oy, Kuopion Energia Oy, Pitkälahden lämpökeskus 66,8MW",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000018236",
+    "nimi": "Kuopion Kuumasinkitys Oy, Metalliteollisuus",
+    "toiminta": "2(f)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000000437",
+    "nimi": "Kuopion Vesi Oy, Jätevedenpuhdistamo, Lehtoniemi",
+    "toiminta": "5(f)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003820",
+    "nimi": "Kuusakoski Oy, Airakselan kierrätyslaitos, Jätteiden käsittely",
+    "toiminta": "5(a)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "toiminta": "6(b)",
+    "tila": "functional"
+   },
+   {
+    "id": "0100190261",
+    "nimi": "NG Nordic Finland Oy, Heinälamminrinteen vaarallisen jätteen vastaanotto- ja käsittelykeskus",
+    "toiminta": "5(a)",
+    "tila": "functional"
+   },
+   {
+    "id": "0100181576",
+    "nimi": "NG Nordic Finland Oy, Materiaalikeskus (MRC), Kuopio, Sorsasalo",
+    "toiminta": "5(d)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000001275",
+    "nimi": "Premium Board Finland Oy, Kartonkitehdas, Juankoski",
+    "toiminta": "6(b)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003193",
+    "nimi": "Sibelco Nordic Oy Ab, Nilsiän kvartsi",
+    "toiminta": "3(b)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000018214",
+    "nimi": "Suomen Elektropinta Oy, Neulamäen tehdas, Kuopio",
+    "toiminta": "2(f)",
+    "tila": "functional"
+   }
+  ],
+  "0000003158": {
+   "status": 200,
+   "n": 14,
+   "koodit": [
+    [
+     "ASANDCOMPOUNDS",
+     2017
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2018
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2019
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2020
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2021
+    ],
+    [
+     "NOX",
+     2017
+    ],
+    [
+     "NOX",
+     2018
+    ],
+    [
+     "NOX",
+     2019
+    ],
+    [
+     "NOX",
+     2020
+    ],
+    [
+     "NOX",
+     2021
+    ],
+    [
+     "NOX",
+     2022
+    ],
+    [
+     "NOX",
+     2023
+    ],
+    [
+     "NOX",
+     2024
+    ],
+    [
+     "ZNANDCOMPOUNDS",
+     2020
+    ]
+   ]
+  },
+  "0000001495": {
+   "status": 200,
+   "n": 41,
+   "koodit": [
+    [
+     "CO2",
+     2017
+    ],
+    [
+     "CO2",
+     2018
+    ],
+    [
+     "CO2",
+     2019
+    ],
+    [
+     "CO2",
+     2020
+    ],
+    [
+     "CO2",
+     2021
+    ],
+    [
+     "CO2",
+     2022
+    ],
+    [
+     "CO2",
+     2023
+    ],
+    [
+     "CO2",
+     2024
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2017
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2018
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2019
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2020
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2021
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2022
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2023
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2024
+    ],
+    [
+     "NH3",
+     2017
+    ],
+    [
+     "NH3",
+     2018
+    ],
+    [
+     "NH3",
+     2019
+    ],
+    [
+     "NH3",
+     2020
+    ],
+    [
+     "NH3",
+     2021
+    ],
+    [
+     "NH3",
+     2023
+    ],
+    [
+     "NH3",
+     2024
+    ],
+    [
+     "NOX",
+     2017
+    ],
+    [
+     "NOX",
+     2018
+    ],
+    [
+     "NOX",
+     2019
+    ],
+    [
+     "NOX",
+     2020
+    ],
+    [
+     "NOX",
+     2021
+    ],
+    [
+     "NOX",
+     2022
+    ],
+    [
+     "NOX",
+     2023
+    ],
+    [
+     "NOX",
+     2024
+    ],
+    [
+     "SOX",
+     2022
+    ],
+    [
+     "TOTALNITROGEN",
+     2017
+    ],
+    [
+     "TOTALNITROGEN",
+     2018
+    ],
+    [
+     "TOTALNITROGEN",
+     2019
+    ],
+    [
+     "TOTALNITROGEN",
+     2020
+    ],
+    [
+     "TOTALNITROGEN",
+     2021
+    ],
+    [
+     "TOTALNITROGEN",
+     2022
+    ],
+    [
+     "TOTALNITROGEN",
+     2023
+    ],
+    [
+     "TOTALNITROGEN",
+     2024
+    ],
+    [
+     "TOTALPHOSPHORUS",
+     2017
+    ]
+   ]
+  },
+  "kuopio_co2_status": 200,
+  "kuopio_co2": [
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2017,
+    "koodi": "CO2",
+    "kg": 300000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2018,
+    "koodi": "CO2",
+    "kg": 288000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2019,
+    "koodi": "CO2",
+    "kg": 308000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2020,
+    "koodi": "CO2",
+    "kg": 298000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2021,
+    "koodi": "CO2",
+    "kg": 296000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2022,
+    "koodi": "CO2",
+    "kg": 289000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2023,
+    "koodi": "CO2",
+    "kg": 253000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2024,
+    "koodi": "CO2",
+    "kg": 232000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2017,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 95600000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2018,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 97200000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2019,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 107000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2020,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 104000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2021,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 101000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2022,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 95000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2023,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 90300000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2024,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 79400000.0
+   }
+  ]
+ }
+}
