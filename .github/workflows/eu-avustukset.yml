@@ -1,0 +1,41 @@
+name: eu-avustukset
+
+# TN-025 liite A, kysymys 9: onko Kuopio hakenut / saanut EU-avustuksia.
+# Kohesio (myönnetyt) + Kuopion Dynasty-pykäläotsikot (hakemisen jälki).
+# Ajo haaralla push-tapahtumasta (työtila ei tavoita kohteita), käsin dispatchilla mainissa.
+
+on:
+  push:
+    branches: [eu-avustukset]
+    paths: ["tools/eu_avustukset.py", ".github/workflows/eu-avustukset.yml"]
+  workflow_dispatch:
+    inputs:
+      alku:
+        description: "Pöytäkirjat alkaen (YYYY-MM-DD)"
+        default: "2021-01-01"
+
+permissions:
+  contents: write
+
+jobs:
+  haku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hae
+        env:
+          ALKU: ${{ inputs.alku || '2021-01-01' }}
+        run: python3 tools/eu_avustukset.py --alku "$ALKU" --out data/eu-avustukset
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "ogas3-eu-avustukset"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/eu-avustukset/
+          git commit -m "eu-avustukset: haku $(date -u +%Y-%m-%d) [skip ci]" || { echo "ei muutoksia"; exit 0; }
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
