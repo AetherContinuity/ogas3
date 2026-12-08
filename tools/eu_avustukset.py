@@ -14,6 +14,9 @@ B. Kuopion Dynasty-pöytäkirjat (kuopio.oncloudos.com): HAKEMISEN jälki. Hylä
 
 RAJAT
 -----
+- Dynastyn toimielinkohtainen kokousluettelo näyttää vain kuluvan ja edellisen
+  vuoden kokoukset (todettu 8.12.2026: konsernijaosto 2025–2026). Vanhemmat
+  pöytäkirjat eivät tule mukaan.
 - Vain julkista aineistoa. Henkilönimiä ei tallenneta (vain pykälän otsikko,
   toimielin, päivä, linkki).
 - Kevyt käyttö: yksi pyyntö / 1,5 s, enintään MAX_PYYNNOT pyyntöä Dynastyyn.
@@ -43,7 +46,7 @@ KOHESIO = "https://kohesio.ec.europa.eu/api/facet/eu/search/"
 VALI = 1.5
 MAX_PYYNNOT = 600
 
-TOIMIELIMET = re.compile(r"kaupunginhallitus|konsernijaosto|kaupunginvaltuusto|elinvoima|"
+TOIMIELIMET = re.compile(r"kaupunginhallitus|konsernijaosto|omistajaohjausjaosto|kaupunginvaltuusto|elinvoima|"
                          r"ympäristö- ja rakennus|kaupunkirakenne", re.I)
 EU = re.compile(r"\bEU\b|EU-|Euroopan|EAKR|ESR|JTF|oikeudenmukaisen siirtymän|PSLF|"
                 r"Horizon|Interreg|LIFE\b|Innovation Fund|innovaatiorahasto|CEF\b|"
@@ -90,11 +93,14 @@ def kohesio(out: Path) -> dict:
 
 
 def linkit(txt: str, sivu: str) -> list[tuple[str, str]]:
-    pat = re.compile(r'href="[^"]*page=' + sivu + r'&(?:amp;)?id=([0-9\-]+)"[^>]*>(.*?)</a>', re.S | re.I)
+    # Dynasty: <a aria-label='Pöytäkirja 19.11.2026'  href='../cgi/DREQUEST.PHP?page=meeting&id=2026736'>…</a>
+    pat = re.compile(r"<a\b([^>]*?)href=['\"][^'\"]*page=" + sivu + r"&(?:amp;)?id=([0-9\-]+)['\"][^>]*>(.*?)</a>",
+                     re.S | re.I)
     res = []
     for m in pat.finditer(txt):
-        teksti = html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))
-        res.append((m.group(1), re.sub(r"\s+", " ", teksti).strip()))
+        aria = re.search(r"aria-label=['\"]([^'\"]*)['\"]", m.group(1))
+        teksti = aria.group(1) if aria else re.sub(r"<[^>]+>", " ", m.group(3))
+        res.append((m.group(2), re.sub(r"\s+", " ", html.unescape(teksti)).strip()))
     return res
 
 
@@ -109,10 +115,7 @@ def dynasty(alku: str, out: Path) -> dict:
     if st != 200:
         return {"virhe": f"meeting_frames {st}"}
     # toimielinten kokousluettelot: page=meetings&id=...
-    elimet = {}
-    for m in re.finditer(r'page=meetings&(?:amp;)?id=(\d+)"[^>]*>(.*?)</a>', txt, re.S | re.I):
-        nimi = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
-        elimet[m.group(1)] = nimi
+    elimet = dict(linkit(txt, "meetings"))
     # jos nimiä ei saatu linkkiteksteistä, käytä riviä linkin ympäriltä
     valitut = {k: v for k, v in elimet.items() if TOIMIELIMET.search(v)} or elimet
     osumat, kokoukset_luettu, ohitetut = [], 0, []
