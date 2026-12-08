@@ -1,0 +1,24 @@
+name: prtr
+on:
+  push:
+    branches: [prtr-co2]
+    paths: [tools/prtr.py, .github/workflows/prtr.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hae:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hae PRTR CO2
+        run: python3 tools/prtr.py --out data/prtr --hae Mondi --hae Powerflute --hae "Kuopion Energia"
+      - name: Commit
+        run: |
+          git config user.name "ogas3-bot"
+          git config user.email "ogas3-bot@users.noreply.github.com"
+          git add data/prtr/tulos.json
+          git diff --cached --quiet && exit 0
+          git commit -m "PRTR CO2: Mondi ja Kuopion Energia [skip ci]"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
