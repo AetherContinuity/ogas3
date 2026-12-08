@@ -98,8 +98,14 @@ def linkit(txt: str, sivu: str) -> list[tuple[str, str]]:
     return res
 
 
-def dynasty(alku: str) -> dict:
+def dynasty(alku: str, out: Path) -> dict:
+    d = out / "dynasty-raw"; d.mkdir(parents=True, exist_ok=True)
     st, txt = hae(f"{DYN}?page=meeting_frames")
+    (d / "meeting_frames.html").write_text(txt, encoding="utf-8")
+    for nimi, url in (("meetings_233644.html", f"{DYN}?page=meetings&id=233644"),
+                      ("meeting_2026737.html", f"{DYN}?page=meeting&id=2026737")):
+        s2, t2 = hae(url)
+        (d / nimi).write_text(f"<!-- status {s2} -->\n" + t2, encoding="utf-8")
     if st != 200:
         return {"virhe": f"meeting_frames {st}"}
     # toimielinten kokousluettelot: page=meetings&id=...
@@ -148,12 +154,11 @@ def main() -> int:
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     tulos = {"haettu": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "rajaus": "Kohesio: myönnetyt; Dynasty: pykäläotsikot, joissa EU-rahoitusviite; tulos on alaraja",
-             "kohesio": kohesio(out),
-             "dynasty": dynasty(a.alku),
+             "kohesio": {"tila": "ei haettu", "syy": "rajapinta vastasi 403 ajossa 48052613467; ei kierretä, haetaan julkisesta latauksesta"},
+             "dynasty": dynasty(a.alku, out),
              "pyyntoja": pyynnot}
     (out / "tulos.json").write_text(json.dumps(tulos, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"pyyntoja": pyynnot,
-                      "kohesio": [(y["status"], y["pituus"]) for y in tulos["kohesio"].get("yritykset", [])],
                       "dynasty_osumia": len(tulos["dynasty"].get("osumat", [])),
                       "kokouksia": tulos["dynasty"].get("kokouksia_luettu")}, ensure_ascii=False))
     return 0
