@@ -1,0 +1,1112 @@
+Tehtävä: katselmoi K-PÄÄTÖS-poikkeaman 8 (varaston tunnittainen tase, v08.py) ja K-TALVI v0.4:n (pitkä LNG-katko, v12.py) koodi ennakkokirjauksia vasten. Sinulla ei ole verkkoa eikä repoa; kaikki tarvittava on alla.
+
+Tausta: ACI:n TN-025 / K-PÄÄTÖS on tuntitason vuosimalli Kuopion kaukolämmöstä (Kuopion Energia, KE). Strategiat: P0 (ei uutta), P1c (hakekattila), P6c (hakekattila + kaasumoottorit + LNG-varasto, ostokaasu), P7 (P6c + oma PtX: elektrolyysi, metanointi, CO2-talteenotto). Mittari 1 = lämmön vuosikustannus €/MWh menetelmällä A (sähkötulo vähennetään). v04.py on lukittu perusmalli. Poikkeamat ovat herkkyysajoja v04:n päälle; kukin on ennakkokirjattu ja lukittu ennen ajoa. Tunnetut viat, jotka jo on kirjattu: v04 hinnoittelee P7:n moottorien polttoaineen ostokaasulla ja siltä puuttuu varaston tase; ulkoinen lämpö otetaan verkkoon ennen PtX-lämpöä (v04.py simulate: must-lista). Etsi muita.
+
+Kysymykset tärkeysjärjestyksessä:
+1. Varaston kirjanpito (v08.simulate_storage, v12.simulate): voiko taso mennä negatiiviseksi tai yli kapasiteetin, kirjataanko jokainen poltettu MWh kerran, vastaako kassavirta (PtX-sähkö + varaston muutos keskihintaan) todellista kustannusta, ja onko alkuvaraston arvostus puolueeton?
+2. Noudattaako koodi ennakkokirjausta (poikkeama 8, K-TALVI v0.4): kynnys q, varmuuspohja, pohjan alittava käyttö vain vajeeseen, L1-laukaisija, LNG-täydennys, tapausten määrittely?
+3. Vertailukelpoisuus: ovatko P6c (v06.cost → v04.evaluate) ja P7 (v08/v12) laskettu samoilla oletuksilla (kysyntä, moottorit, varasto, verot, pääoma)? Jos ei, kumpaa ero suosii?
+4. Tulosten tulkinta: tukevatko tulosraporttien väitteet dataa (luvut alla)? Mikä yksittäinen oletus kääntäisi päähavainnot (P7 kalliimpi kuin P6c; LNG-katkossa P6c palvelee 55–68 % kalleimmista tunneista)?
+
+Säännöt:
+- Viittaa tiedostoon ja rivinumeroon. Jokaiseen löydökseen: tiedosto:rivi(t), mikä on väärin, näyttö koodista tai dokumentista, vaikutuksen suunta (suosiiko jotakin strategiaa), vakavuus (A = tulos väärä, B = tulos väärä tietyissä oloissa, C = dokumentaatio/kosmeettinen).
+- Älä arvaa. Jos jokin ei käy ilmi aineistosta, sano se.
+- Älä ehdota lukittujen ennakkokirjausten hypoteesien, kynnysten tai kumoamisehtojen muuttamista. Korjaukset tehdään uusina poikkeamina.
+- Et voi ajaa koodia etkä tarkistaa ulkoisia lukuja (VolagHyn YVA, E-PRTR, investointihinnat). Älä arvioi niiden oikeellisuutta, vaan sitä, käytetäänkö niitä oikein.
+- Vastaa suomeksi. Lopuksi lista löydöksistä vakavuusjärjestyksessä.
+
+===== k_paatos/v04.py (rivit 1–300) =====
+   1| """K-PÄÄTÖS v0.4 (poikkeama 3): laajennettu strategiajoukko, mittarit 1–4.
+   2| 
+   3| Mittari 1 kuten v0.3 (poikkeama 2), lisäksi:
+   4|   - P0, P1a/b/c, P6o, P6c, P7, P7s sekä SMR-variantit 150 (take-or-pay) ja 50 (joustava)
+   5|   - PtX-lämpö pakkotuotantona elektrolyysin ajotunteina (ketjuhyötysuhteesta johdettu)
+   6|   - moottorien sähköajo: jäljelle jäävä teho ajaa, kun tuntihinta ylittää sähkön rajakustannuksen;
+   7|     lämpö hukataan, jos verkossa ei ole tilaa
+   8|   - käyttämätön lämpö lähteittäin ja kuukausittain, hukkajäähdyttimen huipputeho
+   9|   - päästöoikeus kaikelle fossiiliselle polttoaineelle, öljyn vero pois sähköajosta
+  10|   - hakkeen hinta kolmella tasolla puuta käyttäville strategioille
+  11|   - moottorit omana pääomana ja kolmannen osapuolen rahoittamina
+  12| 
+  13| Rajaukset: lämpöjohtoinen ajo muuten kuin moottoreiden sähköajossa; VolagHy- ja
+  14| Mustakorpi-lämpö ensin hinnatta (?); olemassa olevan CHP:n, varakattiloiden ja
+  15| sähkökattilan kiinteät kulut puuttuvat kaikista samalla tavalla; kysyntä 2024-säällä;
+  16| PtX:n ajotunnit valitaan ensimmäisen ajon polttoaineesta, eikä toisen ajon muutos
+  17| palaa valintaan; P6o:n öljyvaraston koko oletetaan satama_storage_mwh:ksi mittarissa 2.
+  18| 
+  19| Käyttö (tn-025-scenario-lab-hakemistosta):
+  20|   python3 k_paatos/v04.py --out k_paatos/tulokset
+  21| """
+  22| from __future__ import annotations
+  23| 
+  24| import argparse
+  25| import json
+  26| import math
+  27| from pathlib import Path
+  28| 
+  29| import m1 as m13
+  30| import run_k_paatos as k
+  31| 
+  32| LAB = Path(__file__).resolve().parents[1]
+  33| WOOD_LEVELS = ("perus", "2021", "stressi")
+  34| WOOD_SENSITIVE = ("P0", "P1a", "P1b", "P1c", "P6c", "P7", "P7s-150", "P7s-50")
+  35| SUMMER_TEMPS = (5, 6, 7, 8, 9)
+  36| 
+  37| 
+  38| def wood_price(reg, year, level):
+  39|     return {"perus": reg.get(f"woodchip_eur_mwh_{year}"), "2021": reg.get("woodchip_eur_mwh_2021"),
+  40|             "stressi": reg.get("woodchip_stress_eur_mwh")}[level]
+  41| 
+  42| 
+  43| def lowgrade_fraction(reg, month):
+  44|     key = "dh_supply_return_summer_c" if month in SUMMER_TEMPS else "dh_supply_return_winter_c"
+  45|     sup, ret = (float(x) for x in str(reg.get(key)).split(","))
+  46|     src, app = reg.get("ptx_low_grade_source_c"), reg.get("heat_exchanger_approach_c")
+  47|     return max(0.0, min(1.0, (src - app - ret) / (sup - ret)))
+  48| 
+  49| 
+  50| def smr_capex(reg, strategy, v):
+  51|     """Poikkeama 3 § 9b.3."""
+  52|     if strategy.endswith("-50"):
+  53|         return reg.get("smr_series_capex_eur", "low") if v == "low" else reg.get("smr_foak_capex_eur", "high") / 2
+  54|     if v == "low":
+  55|         return 3 * reg.get("smr_series_capex_eur", "low")
+  56|     return reg.get("smr_foak_capex_eur", "high") + reg.get("smr_series_capex_eur", "high")
+  57| 
+  58| 
+  59| def simulate(reg, strategy, u, pts, prices, year, v, wood, ptx_hours=frozenset()):
+  60|     """Yksi vuosi tunneittain. Palauttaa kustannukset (EUR) ja lämpövirrat."""
+  61|     season = {int(m) for m in reg.get("mustakorpi_heat_months").split(",")}
+  62|     eua = reg.get(f"eua_eur_t_{year}")
+  63|     lfo = reg.get(f"lfo_eur_mwh_{year}")
+  64|     oil_full = lfo + eua * reg.get("lfo_co2_t_per_mwh")
+  65|     oil_power = oil_full - reg.get("lfo_heat_tax_eur_mwh")
+  66|     gas_power = reg.get(f"natural_gas_eur_mwh_{year}") + reg.get("lng_delivery_premium_eur_mwh", v) + eua * reg.get("natural_gas_co2_t_per_mwh")
+  67|     gas_heat = gas_power + reg.get("gas_chp_tax_eur_mwh")
+  68|     tax2 = reg.get("electricity_tax_class2_eur_mwh")
+  69|     heat_eff = reg.get("engine_heat_eff")
+  70|     vom = reg.get("engine_vom_eur_per_mwh_el")
+  71|     hob_eff = reg.get("biomass_hob_eff") if v == "low" else reg.get("biomass_hob_eff", "low")
+  72|     hob_vom = reg.get("biomass_hob_vom_eur_mwh", v)
+  73|     fuel_of = {"HP2": reg.get("hp2_rated_fuel_mw"), "HP3": reg.get("hp3_rated_fuel_mw")}
+  74|     ptx_el = -u["PtX"]["el"] if "PtX" in u else 0.0
+  75|     meth_heat = ptx_el * reg.get("methanation_heat_per_el")
+  76|     low_heat = ptx_el * reg.get("ely_low_grade_heat_per_el", "base" if v == "low" else "low")
+  77|     A = B = 0.0
+  78|     r = dict(heat_by_kind={}, engine_fuel_mwh=0.0, engine_power_only_mwh_el=0.0, dumped_engine_heat_mwh=0.0, dump_peak_mw=0.0,
+  79|              smr_absorbed_mwh=0.0, ext_absorbed_by_month={}, oil_heat_mwh=0.0, ptx_heat_delivered_mwh=0.0,
+  80|              unabsorbed_by_source={}, unabsorbed_by_month={}, deficit_mwh=0.0)
+  81|     ub, um = r["unabsorbed_by_source"], r["unabsorbed_by_month"]
+  82| 
+  83|     hour_dump = [0.0]
+  84| 
+  85|     def reject(src, q, month):
+  86|         if q > 1e-9:
+  87|             if src in ("PtX", "moottorit"):
+  88|                 hour_dump[0] += q
+  89|             ub[src] = ub.get(src, 0.0) + q
+  90|             um.setdefault(src, {})
+  91|             um[src][month] = um[src].get(month, 0.0) + q
+  92| 
+  93|     for t, h, _ in pts:
+  94|         p = prices[t]
+  95|         rest = h
+  96|         dump = 0.0
+  97|         hour_dump[0] = 0.0
+  98|         must = []
+  99|         for name, x in u.items():
+ 100|             if x["kind"] in ("smr", "ext") or (x["kind"] == "ext_season" and t.month in season):
+ 101|                 must.append((name, x["kind"], x["th"]))
+ 102|         if t in ptx_hours and ptx_el:
+ 103|             lim = lowgrade_fraction(reg, t.month) * h
+ 104|             reject("PtX", max(0.0, low_heat - lim), t.month)
+ 105|             must.append(("PtX", "ptx", meth_heat + min(low_heat, lim)))
+ 106|         for name, kind, q0 in must:
+ 107|             q = min(q0, rest)
+ 108|             rest -= q
+ 109|             src = "SMR" if kind == "smr" else name
+ 110|             reject(src, q0 - q, t.month)
+ 111|             if kind == "smr":
+ 112|                 r["smr_absorbed_mwh"] += q
+ 113|             elif kind in ("ext", "ext_season"):
+ 114|                 r["ext_absorbed_by_month"][t.month] = r["ext_absorbed_by_month"].get(t.month, 0.0) + q
+ 115|             elif kind == "ptx":
+ 116|                 r["ptx_heat_delivered_mwh"] += q
+ 117|         offers = []
+ 118|         for name, x in u.items():
+ 119|             kd = x["kind"]
+ 120|             if kd == "chp":
+ 121|                 f = fuel_of[name] / x["th"]
+ 122|                 offers.append((wood * f - p * x["el"] / x["th"], name, x, wood * f))
+ 123|             elif kd == "hob":
+ 124|                 c = wood / hob_eff + hob_vom
+ 125|                 offers.append((c, name, x, c))
+ 126|             elif kd == "engine":
+ 127|                 ee = x["el_eff"]
+ 128|                 fuel_h = {"gas": gas_heat, "oil": oil_full, "meoh": None}[x["fuel"]]
+ 129|                 if fuel_h is None:
+ 130|                     offers.append((-p * ee / heat_eff + vom * ee / heat_eff, name, x, None))
+ 131|                 else:
+ 132|                     gross = fuel_h / heat_eff + vom * ee / heat_eff
+ 133|                     offers.append((gross - p * ee / heat_eff, name, x, gross))
+ 134|             elif kd == "eboiler":
+ 135|                 c = (p + m13.grid_fee(reg, t) + tax2) / reg.get("eboiler_eff")
+ 136|                 offers.append((c, name, x, c))
+ 137|             elif kd == "reserve":
+ 138|                 c = oil_full / reg.get("reserve_boiler_eff")
+ 139|                 offers.append((c, name, x, c))
+ 140|         used = {}
+ 141|         for c, name, x, gross in sorted(offers, key=lambda o: o[0]):
+ 142|             if rest <= 0:
+ 143|                 break
+ 144|             q = min(x["th"], rest)
+ 145|             rest -= q
+ 146|             used[name] = q
+ 147|             r["heat_by_kind"][x["kind"]] = r["heat_by_kind"].get(x["kind"], 0.0) + q
+ 148|             if x["kind"] == "chp":
+ 149|                 A += q * c
+ 150|                 B += q * gross * m13.heat_share(x["th"], x["el"], reg)
+ 151|             elif x["kind"] == "engine":
+ 152|                 r["engine_fuel_mwh"] += q / heat_eff
+ 153|                 ept = x["el_eff"] / heat_eff
+ 154|                 if gross is None:
+ 155|                     A += q * (vom * ept - p * ept)
+ 156|                     B += q * vom * ept * m13.heat_share(x["th"], x["el"], reg)
+ 157|                 else:
+ 158|                     A += q * c
+ 159|                     B += q * gross * m13.heat_share(x["th"], x["el"], reg)
+ 160|             else:
+ 161|                 A += q * c
+ 162|                 B += q * c
+ 163|                 if x["kind"] == "reserve":
+ 164|                     r["oil_heat_mwh"] += q
+ 165|         if rest > 1e-6:
+ 166|             r["deficit_mwh"] += rest
+ 167|         # moottorien sähköajo: jäljelle jäävä teho, lämpö hukataan (verkossa ei tilaa)
+ 168|         for name, x in u.items():
+ 169|             if x["kind"] != "engine" or x["fuel"] == "meoh":
+ 170|                 continue
+ 171|             ee = x["el_eff"]
+ 172|             fp = gas_power if x["fuel"] == "gas" else oil_power
+ 173|             mc = fp / ee + vom
+ 174|             spare = x["th"] - used.get(name, 0.0)
+ 175|             if p >= mc and spare > 1e-9:
+ 176|                 el = spare * ee / heat_eff
+ 177|                 fuel = spare / heat_eff
+ 178|                 r["engine_fuel_mwh"] += fuel if x["fuel"] == "gas" else 0.0
+ 179|                 r["engine_power_only_mwh_el"] += el
+ 180|                 A += fuel * fp + el * vom - el * p  # menetelmä A: sähköajon kate lämmön hyväksi
+ 181|                 dump += spare
+ 182|         if dump:
+ 183|             r["dumped_engine_heat_mwh"] += dump
+ 184|             reject("moottorit", dump, t.month)
+ 185|         r["dump_peak_mw"] = max(r["dump_peak_mw"], hour_dump[0])
+ 186|     r["A"], r["B"] = A, B
+ 187|     return r
+ 188| 
+ 189| 
+ 190| def fixed_costs(reg, strategy, u, sim, pts, prices, year, v, ptx_hours):
+ 191|     """Pääoma ja kiinteät vuodessa (EUR). Palauttaa (A_lisä, B_lisä, moottorien osuus, puuttuvat)."""
+ 192|     b = k.base_of(strategy)
+ 193|     ann = lambda yrs: m13.annuity(reg, yrs)  # noqa: E731
+ 194|     missing = []
+ 195|     eng_kw = sum(x["el"] for x in u.values() if x["kind"] == "engine") * 1000
+ 196|     eng_share = m13.heat_share(1.0, reg.get("engine_el_eff") / reg.get("engine_heat_eff"), reg) if eng_kw else 0.0
+ 197|     eng_fixed = (reg.get("engine_capex_eur_per_kwe", v) * ann(reg.get("asset_lifetime_y")) + reg.get("engine_fom_eur_per_kw_y")) * eng_kw
+ 198|     lng_m3 = reg.get("satama_storage_mwh") / 13.89 / 0.45 / 0.85
+ 199|     tank = reg.get("lng_tank_capex_eur_per_m3", v) * lng_m3 * ann(reg.get("asset_lifetime_y"))
+ 200|     capA = capB = 0.0
+ 201|     if eng_kw and b in ("P4", "P6", "P6c", "P7", "P7s"):
+ 202|         capA += tank
+ 203|         capB += tank * eng_share
+ 204|         missing.append("nesteytys / vastaanotto ja höyrystys")
+ 205|     if b == "P4b" and eng_kw:
+ 206|         t2 = reg.get("methanol_tank_capex_eur_per_gwh") * reg.get("satama_storage_mwh") / 1000 * ann(reg.get("asset_lifetime_y"))
+ 207|         capA += t2
+ 208|         capB += t2 * eng_share
+ 209|         missing.append("metanolin hinta")
+ 210|     if b == "P6o":
+ 211|         missing.append("öljyvaraston koko (oletettu satama_storage_mwh)")
+ 212|     if b in k.PTX:
+ 213|         ely = reg.get("electrolysis_capex_eur_per_kw", v) * reg.get("satama_electrolysis_mw") * 1000
+ 214|         meth = reg.get("methanation_capex_eur_per_kw_ch4", v) * reg.get("satama_methanation_kg_ch4_h") * 13.89
+ 215|         cc = reg.get("co2_capture_capex_eur", v)
+ 216|         chain = (ely + meth + cc) * ann(reg.get("asset_lifetime_y"))
+ 217|         cap_el = reg.get("satama_electrolysis_mw")
+ 218|         tax2 = reg.get("electricity_tax_class2_eur_mwh")
+ 219|         el_cost = sum((prices[t] + m13.grid_fee(reg, t) + tax2) * cap_el for t in ptx_hours)
+ 220|         own = min(sim["engine_fuel_mwh"], cap_el * len(ptx_hours) * reg.get("ptx_chain_eff_ch4_per_el"))
+ 221|         gas_fossil = (reg.get(f"natural_gas_eur_mwh_{year}") + reg.get("lng_delivery_premium_eur_mwh", v)
+ 222|                       + reg.get(f"eua_eur_t_{year}") * reg.get("natural_gas_co2_t_per_mwh"))
+ 223|         net = chain + el_cost - own * gas_fossil
+ 224|         capA += net
+ 225|         capB += net * eng_share
+ 226|     if b in k.WOOD_BOILER:
+ 227|         mw = reg.get("p1c_hob_mwth")
+ 228|         hob = reg.get("biomass_hob_capex_eur_per_mwth", v) * mw * ann(reg.get("chp_lifetime_y")) + reg.get("biomass_hob_fom_eur_per_mwth_y", v) * mw
+ 229|         capA += hob
+ 230|         capB += hob
+ 231|     if b == "P1a":
+ 232|         missing.append("HP2:n modernisointi")
+ 233|     if b == "P1b":
+ 234|         c = reg.get("hp2_replacement_chp_capex_eur") * ann(reg.get("chp_lifetime_y"))
+ 235|         share = m13.heat_share(reg.get("hp2_rated_heat_mwth"), reg.get("hp2_rated_electric_mw"), reg)
+ 236|         capA += c
+ 237|         capB += c * share
+ 238|         missing += ["P1b:n pääoman yläraja", "P1b:n kiinteät käyttökulut"]
+ 239|     smr_mods = sum(1 for x in u.values() if x["kind"] == "smr")
+ 240|     if smr_mods:
+ 241|         avail = smr_mods * reg.get("ldr50_unit_mwh_per_y")
+ 242|         om = reg.get("smr_om_eur_mwh", "low" if v == "low" else "high")
+ 243|         capex = smr_capex(reg, strategy, v)
+ 244|         cap_ann = capex * ann(reg.get("smr_lifetime_y"))
+ 245|         if b == "P2":
+ 246|             cost = cap_ann + om * avail
+ 247|         else:
+ 248|             price = cap_ann / avail + om
+ 249|             take_or_pay = b in ("P3", "P5a", "P7s") and not strategy.endswith("-50")
+ 250|             if b == "P5b":
+ 251|                 take_or_pay = False
+ 252|             cost = price * (avail if take_or_pay else sim["smr_absorbed_mwh"])
+ 253|         capA += cost
+ 254|         capB += cost
+ 255|     if any(x["kind"] in ("ext", "ext_season") for x in u.values()):
+ 256|         missing.append("ostolämmön hinta (VolagHy/Mustakorpi)")
+ 257|     if sim["deficit_mwh"] > 1e-6:
+ 258|         missing.append("lämpövaje")
+ 259|     eng_A = eng_fixed
+ 260|     eng_B = eng_fixed * eng_share
+ 261|     return capA, capB, eng_A, eng_B, sorted(set(missing))
+ 262| 
+ 263| 
+ 264| def ptx_schedule(reg, prices_list, engine_fuel):
+ 265|     cap = reg.get("satama_electrolysis_mw")
+ 266|     need_el = engine_fuel / reg.get("ptx_chain_eff_ch4_per_el")
+ 267|     n = min(len(prices_list), math.ceil(need_el / cap)) if need_el > 0 else 0
+ 268|     return frozenset(t for t, _ in sorted(prices_list, key=lambda x: x[1])[:n])
+ 269| 
+ 270| 
+ 271| def pricelist_cost(reg, ext_by_month):
+ 272|     w, s, su = (reg.get(f"ke_heat_purchase_{x}_eur_mwh") for x in ("winter", "shoulder", "summer"))
+ 273|     price = {12: w, 1: w, 2: w, 6: su, 7: su, 8: su}
+ 274|     return sum(q * price.get(m, s) for m, q in ext_by_month.items())
+ 275| 
+ 276| 
+ 277| def evaluate(reg, strategy, state, pts, prices, year, v, wood_level, cache):
+ 278|     if k.base_of(strategy) == "P4b" and not state["volaghy"]:
+ 279|         return None
+ 280|     u = k.units(reg, strategy, state)
+ 281|     key = (strategy, json.dumps({n: (x["kind"], round(x["th"], 6)) for n, x in u.items()}, sort_keys=True), year, v, wood_level)
+ 282|     if key in cache:
+ 283|         return cache[key]
+ 284|     wood = wood_price(reg, year, wood_level)
+ 285|     sim = simulate(reg, strategy, u, pts, prices, year, v, wood)
+ 286|     hours = frozenset()
+ 287|     if "PtX" in u:
+ 288|         hours = ptx_schedule(reg, [(t, prices[t]) for t, _, _ in pts], sim["engine_fuel_mwh"])
+ 289|         sim = simulate(reg, strategy, u, pts, prices, year, v, wood, hours)
+ 290|     capA, capB, engA, engB, missing = fixed_costs(reg, strategy, u, sim, pts, prices, year, v, hours)
+ 291|     demand = sum(h for _, h, _ in pts)
+ 292|     out = dict(
+ 293|         A=(sim["A"] + capA + engA) / demand, B=(sim["B"] + capB + engB) / demand,
+ 294|         A_engines_third_party=(sim["A"] + capA) / demand, B_engines_third_party=(sim["B"] + capB) / demand,
+ 295|         missing=missing, sim=sim, ptx_hours=len(hours),
+ 296|         ext_cost_at_pricelist_eur_mwh=pricelist_cost(reg, sim["ext_absorbed_by_month"]) / demand)
+ 297|     cache[key] = out
+ 298|     return out
+ 299| 
+ 300| 
+
+===== k_paatos/m1.py (rivit 29–50) =====
+  29| def read_prices(path):
+  30|     with open(path) as f:
+  31|         return {datetime.fromisoformat(r["timestamp_utc"].replace("Z", "+00:00")): float(r["price_eur_mwh"]) for r in csv.DictReader(f)}
+  32| 
+  33| 
+  34| def annuity(reg, years):
+  35|     r = reg.get("discount_rate")
+  36|     return r / (1 - (1 + r) ** -years)
+  37| 
+  38| 
+  39| def grid_fee(reg, t):
+  40|     lo, hi = reg.get("grid_energy_fee_eur_mwh", "low"), reg.get("grid_energy_fee_eur_mwh", "high")
+  41|     # talviarkipäivä 7–21 Suomen aikaa (UTC+2): joulu–helmi, ma–pe, 5–19 UTC
+  42|     return hi if t.month in (12, 1, 2) and t.weekday() < 5 and 5 <= t.hour < 19 else lo
+  43| 
+  44| 
+  45| def heat_share(q, e, reg):
+  46|     a = q / reg.get("benefit_alloc_eta_heat")
+  47|     b = e / reg.get("benefit_alloc_eta_power")
+  48|     return a / (a + b)
+  49| 
+  50| 
+
+===== k_paatos/run_k_paatos.py (rivit 76–135) =====
+  76| STRATEGIES_V04 = ("P0", "P1a", "P1b", "P1c", "P2-150", "P2-50", "P3-150", "P3-50", "P4", "P4b", "P5a", "P5b",
+  77|                   "P6", "P6o", "P6c", "P7", "P7s-150", "P7s-50")
+  78| # v0.3-joukko laajennetun joukon tunnuksin (poikkeama 3 § 7)
+  79| ORIGINAL_V04 = {"P1": "P1a", "P2": "P2-150", "P3": "P3-150", "P4": "P4", "P4b": "P4b", "P5a": "P5a", "P5b": "P5b", "P6": "P6"}
+  80| WOOD_BOILER = ("P1c", "P6c", "P7", "P7s")
+  81| ENGINES = ("P4", "P6", "P6o", "P6c", "P7", "P7s")
+  82| PTX = ("P4", "P7", "P7s")
+  83| SMR_BASES = ("P2", "P3", "P5a", "P5b", "P7s")
+  84| 
+  85| 
+  86| def base_of(strategy: str) -> str:
+  87|     return strategy.split("-")[0]
+  88| 
+  89| 
+  90| def smr_modules(reg: Registry, strategy: str) -> int:
+  91|     size = strategy.split("-")[1] if "-" in strategy else None
+  92|     if size == "50":
+  93|         return 1
+  94|     return int(reg.get("smr_max_mwth") // reg.get("ldr50_unit_mwth"))
+  95| 
+  96| 
+  97| def units(reg: Registry, strategy: str, state: dict) -> dict:
+  98|     """Lämpöyksiköt rakennevuonna (MWth, MWe, tyyppi). Hyväksyy v0.3- ja v0.4-tunnukset."""
+  99|     yr = reg.get("structural_year")
+ 100|     b = base_of(strategy)
+ 101|     u = {}
+ 102|     if reg.get("hp3_continues"):
+ 103|         u["HP3"] = dict(th=reg.get("hp3_rated_heat_mwth"), el=reg.get("hp3_rated_electric_mw"), kind="chp")
+ 104|     if b in ("P1", "P1a", "P1b"):
+ 105|         u["HP2"] = dict(th=reg.get("hp2_rated_heat_mwth"), el=reg.get("hp2_rated_electric_mw"), kind="chp")
+ 106|     if b in WOOD_BOILER:
+ 107|         u["Hakekattila"] = dict(th=reg.get("p1c_hob_mwth"), el=0.0, kind="hob", fuel_per_th=1.0 / reg.get("biomass_hob_eff"))
+ 108|     smr_year = {"ajallaan": reg.get("smr_target_year"), "myohassa": reg.get("smr_late_year"), "ei": None}[state["smr"]]
+ 109|     if b in SMR_BASES and smr_year is not None and smr_year <= yr:
+ 110|         for i in range(smr_modules(reg, strategy)):
+ 111|             u[f"SMR{i+1}"] = dict(th=reg.get("ldr50_unit_mwth"), el=0.0, kind="smr")
+ 112|     if state["volaghy"]:
+ 113|         u["VolagHy"] = dict(th=reg.get("volaghy_heat_mwh") / 8760.0, el=0.0, kind="ext")
+ 114|     if state["mustakorpi"] and state["recovery"] != 0.0:
+ 115|         u["Mustakorpi"] = dict(th=reg.get("mustakorpi_load_mw") * reg.get("mustakorpi_heat_recovery_share", state["recovery"]),
+ 116|                                el=0.0, kind="ext_season")
+ 117|     if b in ENGINES or (b == "P4b" and state["volaghy"]):
+ 118|         ue = reg.get("engine_unit_mwe")
+ 119|         oil = b == "P6o"
+ 120|         el_eff = reg.get("df_oil_el_eff") if oil else reg.get("engine_el_eff")
+ 121|         for i in range(int(reg.get("engine_count"))):
+ 122|             u[f"M{i+1}"] = dict(th=ue / el_eff * reg.get("engine_heat_eff"), el=ue, kind="engine",
+ 123|                                 fuel_per_th=1.0 / reg.get("engine_heat_eff"), fuel="oil" if oil else "meoh" if b == "P4b" else "gas",
+ 124|                                 el_eff=el_eff)
+ 125|     if b in PTX:
+ 126|         u["PtX"] = dict(th=0.0, el=-reg.get("satama_electrolysis_mw"), kind="ptx")
+ 127|     u["Sähkökattila"] = dict(th=reg.get("electric_boiler_mw"), el=-reg.get("electric_boiler_mw"), kind="eboiler")
+ 128|     u["Varakattilat"] = dict(th=reg.get("reserve_boilers_mwth"), el=0.0, kind="reserve")
+ 129|     return u
+ 130| 
+ 131| 
+ 132| ORDER = ("smr", "ext", "ext_season", "chp", "hob", "engine", "eboiler", "reserve")
+ 133| 
+ 134| 
+ 135| def dispatch(u: dict, demand: float, month: int, season: set, engine_fuel: float, exclude: set = frozenset(),
+
+===== k_paatos/v06.py (rivit 1–140) =====
+   1| """K-PÄÄTÖS poikkeama 6: PtX-ketjun kääntöpiste, EU-avustus ja biogeenisen CO2:n päästöoikeus.
+   2| 
+   3| Herkkyysajo v0.4:n laskennan päälle (v04.evaluate). Rekisteriä ei muuteta: koot, avustus ja
+   4| biogeeninen päästöoikeus syötetään kääreen kautta, ja kääre kirjataan tulokseen.
+   5| 
+   6| Käyttö (tn-025-scenario-lab-hakemistosta):
+   7|   python3 k_paatos/v06.py --out k_paatos/tulokset
+   8| """
+   9| from __future__ import annotations
+  10| 
+  11| import argparse
+  12| import json
+  13| from pathlib import Path
+  14| 
+  15| import m1 as m13
+  16| import run_k_paatos as k
+  17| import v04
+  18| 
+  19| LAB = Path(__file__).resolve().parents[1]
+  20| STRATS = ("P0", "P1c", "P6c", "P7")
+  21| REFS = ("P0", "P1c", "P6c")
+  22| GRANTS = (0.0, 0.2, 0.4, 0.6)
+  23| GAS_STRESS = {"vuosi": None, "2022": 96.78, "2022-huippukk": 153.23}  # StatFin ehi/12gw E, ks. poikkeama 6 § 3.4
+  24| STATE = dict(mustakorpi=False, volaghy=False, smr="ei", recovery=0.0)
+  25| LIGHT1 = {"satama_electrolysis_mw": 10, "satama_methanation_kg_ch4_h": 500, "engine_count": 1, "satama_storage_mwh": 5000}
+  26| CHAIN = ("electrolysis_capex_eur_per_kw", "methanation_capex_eur_per_kw_ch4", "co2_capture_capex_eur")
+  27| 
+  28| 
+  29| class Wrap:
+  30|     """Rekisterin kääre: korvatut perusarvot, ketjun kerroin ja hakkeen päästöoikeuslisä."""
+  31| 
+  32|     def __init__(self, reg, size: dict, chain_factor: float, bio_ets: bool, year: int = 2025, gas: float | None = None):
+  33|         self.reg, self.size, self.cf, self.bio, self.year, self.gas = reg, size, chain_factor, bio_ets, year, gas
+  34|         self.cc_scale = size.get("satama_methanation_kg_ch4_h", reg.get("satama_methanation_kg_ch4_h")) / reg.get("satama_methanation_kg_ch4_h")
+  35| 
+  36|     def get(self, pid, variant="base"):
+  37|         if pid in self.size and variant == "base":
+  38|             return self.size[pid]
+  39|         if self.gas is not None and pid.startswith("natural_gas_eur_mwh_"):
+  40|             return self.gas
+  41|         v = self.reg.get(pid, variant)
+  42|         if pid in CHAIN:
+  43|             v *= self.cf
+  44|             if pid == "co2_capture_capex_eur":
+  45|                 v *= self.cc_scale
+  46|         if self.bio and pid.startswith("woodchip_"):  # ajovuoden EUA kaikille hakkeen tasoille
+  47|             v += self.reg.get(f"eua_eur_t_{self.year}") * self.reg.get("wood_co2_t_per_mwh_fuel")
+  48|         return v
+  49| 
+  50|     def __getattr__(self, name):
+  51|         return getattr(self.reg, name)
+  52| 
+  53| 
+  54| def shifted_prices(pts, year):
+  55|     prices = m13.read_prices(LAB / f"tieto/syotteet/spot-fi-{year}.csv")
+  56|     out = {}
+  57|     for t, _, _ in pts:
+  58|         try:
+  59|             tt = t.replace(year=year)
+  60|         except ValueError:
+  61|             tt = t.replace(year=year, day=28)
+  62|         out[t] = prices.get(tt, prices.get(tt.replace(hour=0)))
+  63|     return out
+  64| 
+  65| 
+  66| def cost(reg, strat, pts, prices, year, corner, size, cf, bio, gas=None):
+  67|     w = Wrap(reg, size, cf, bio, year, gas)
+  68|     r = v04.evaluate(w, strat, STATE, pts, prices, year, corner, "perus", {})
+  69|     assert not r["missing"] or set(r["missing"]) <= {"nesteytys / vastaanotto ja höyrystys"}, r["missing"]
+  70|     return r
+  71| 
+  72| 
+  73| def chain_meur(reg, size, corner):
+  74|     w = Wrap(reg, size, 1.0, False)
+  75|     ely = w.get("electrolysis_capex_eur_per_kw", corner) * w.get("satama_electrolysis_mw") * 1000
+  76|     meth = w.get("methanation_capex_eur_per_kw_ch4", corner) * w.get("satama_methanation_kg_ch4_h") * 13.89
+  77|     return (ely + meth + w.get("co2_capture_capex_eur", corner)) / 1e6
+  78| 
+  79| 
+  80| def main(argv=None):
+  81|     ap = argparse.ArgumentParser()
+  82|     ap.add_argument("--out", required=True)
+  83|     ap.add_argument("--hours", type=int, default=None, help="testiajo")
+  84|     a = ap.parse_args(argv)
+  85|     reg = k.Registry()
+  86|     cal, _ = k.read_weather(LAB.parent / "tieto/syotteet/kuopio-savilahti-fmi-2024.csv")
+  87|     base = k.peak_matched_base(reg, cal)
+  88|     pts, _ = k.demand_series(reg, cal, cal, base)
+  89|     if a.hours:
+  90|         pts = pts[: a.hours]
+  91|     sizes = {"satama": {}, "light1": LIGHT1}
+  92|     demand = sum(h for _, h, _ in pts)
+  93|     rows, breakeven = [], []
+  94|     for year in (2024, 2025):
+  95|         prices = shifted_prices(pts, year)
+  96|         for sname, size in sizes.items():
+  97|             for bio in (False, True):
+  98|               for gname, gas in GAS_STRESS.items():
+  99|                 for corner in ("low", "high"):
+ 100|                     res = {s: cost(reg, s, pts, prices, year, corner, size, 1.0, bio, gas) for s in STRATS}
+ 101|                     p7_0 = cost(reg, "P7", pts, prices, year, corner, size, 0.0, bio, gas)
+ 102|                     for s in STRATS:
+ 103|                         rows.append(dict(size=sname, year=year, bio_ets=int(bio), gas=gname, corner=corner, strategy=s, grant=0.0,
+ 104|                                          A_eur_mwh=round(res[s]["A"], 2)))
+ 105|                     slope = res["P7"]["A"] - p7_0["A"]  # EUR/MWh koko ketjua kohden
+ 106|                     for g in GRANTS[1:]:
+ 107|                         rows.append(dict(size=sname, year=year, bio_ets=int(bio), gas=gname, corner=corner, strategy="P7", grant=g,
+ 108|                                          A_eur_mwh=round(p7_0["A"] + (1 - g) * slope, 2)))
+ 109|                     best = min(REFS, key=lambda s: res[s]["A"])
+ 110|                     s_star = (res[best]["A"] - p7_0["A"]) / slope if slope > 0 else None
+ 111|                     cm = chain_meur(reg, size, corner)
+ 112|                     sim = res["P7"]["sim"]
+ 113|                     co2 = min(sim["engine_fuel_mwh"], w_el(reg, size) * res["P7"]["ptx_hours"] * reg.get("ptx_chain_eff_ch4_per_el")) * reg.get("natural_gas_co2_t_per_mwh")
+ 114|                     opt = {f"g{int(g*100)}": round((p7_0["A"] + (1 - g) * slope - res["P6c"]["A"]) * demand / 1e6, 2) for g in GRANTS}
+ 115|                     breakeven.append(dict(
+ 116|                         size=sname, year=year, bio_ets=int(bio), gas=gname, corner=corner, best_reference=best,
+ 117|                         option_price_vs_p6c_meur_y=opt,
+ 118|                         best_reference_eur_mwh=round(res[best]["A"], 2), p7_eur_mwh=round(res["P7"]["A"], 2),
+ 119|                         p7_chain0_eur_mwh=round(p7_0["A"], 2), chain_eur_mwh=round(slope, 2), chain_meur=round(cm, 1),
+ 120|                         s_star=None if s_star is None else round(s_star, 3),
+ 121|                         chain_meur_at_breakeven=None if s_star is None else round(s_star * cm, 1),
+ 122|                         grant_needed=None if s_star is None else round(1 - s_star, 3),
+ 123|                         ptx_hours=res["P7"]["ptx_hours"], captured_co2_t=round(co2)))
+ 124|     out = dict(experiment="K-PÄÄTÖS poikkeama 6", test_run=bool(a.hours),
+ 125|                preregistration=["K-PAATOS-ennakkokirjaus-v0.1.md", "K-PAATOS-poikkeama-3.md", "K-PAATOS-poikkeama-6.md"],
+ 126|                state=STATE, sizes=sizes, gas_stress_eur_mwh=GAS_STRESS, demand_mwh=round(demand), method="A", wood_level="perus",
+ 127|                unit="EUR/MWh verkkoon toimitettua lämpöä", rows=rows, breakeven=breakeven,
+ 128|                parameter_snapshot=reg.snapshot())
+ 129|     Path(a.out).mkdir(parents=True, exist_ok=True)
+ 130|     name = "k-paatos-p6-testi.json" if a.hours else "k-paatos-p6.json"
+ 131|     (Path(a.out) / name).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+ 132|     print(out["parameter_snapshot"]["sha256"])
+ 133| 
+ 134| 
+ 135| def w_el(reg, size):
+ 136|     return size.get("satama_electrolysis_mw", reg.get("satama_electrolysis_mw"))
+ 137| 
+ 138| 
+ 139| if __name__ == "__main__":
+ 140|     main()
+
+===== k_paatos/v08.py (rivit 1–224) =====
+   1| """K-PÄÄTÖS poikkeama 8: P7 varaston tunnittaisella taseella.
+   2| 
+   3| P7:n ajo uudella simuloinnilla (simulate_storage), joka on v04.simulate täydennettynä:
+   4|   - varasto alkaa täytenä, arvona vuoden PtX-tuntien jälleenhankintahinta; PtX ajaa, kun spot <= vuoden hintakvantiili q ja varastossa on tilaa
+   5|   - moottorit polttavat vain varastossa olevaa kaasua; ansiojärjestyksessä hinta = varaston
+   6|     keskihinta (painotettu, kausaalinen) + lämmöntuotannon kaasuvero
+   7|   - taloudellinen ajo (lämpö ja pelkkä sähkö) vain varaston pohjan (floor × kapasiteetti) yläpuolelta;
+   8|     pohjan alapuolinen osa käytetään vain, jos lämpöä ei muuten saada (varakattiloidenkin jälkeen)
+   9|   - kassavirta: PtX-sähkö ostohetkellä; loppuvaraston muutos arvostetaan keskihintaan
+  10| P0, P1c ja P6c kuten poikkeamassa 6 (v06.cost). Vain menetelmä A.
+  11| 
+  12| Käyttö (tn-025-scenario-lab-hakemistosta):
+  13|   python3 k_paatos/v08.py --out k_paatos/tulokset
+  14| """
+  15| from __future__ import annotations
+  16| 
+  17| import argparse
+  18| import json
+  19| from pathlib import Path
+  20| 
+  21| import m1 as m13
+  22| import run_k_paatos as k
+  23| import v04
+  24| import v06
+  25| 
+  26| LAB = v06.LAB
+  27| QUANTILES = (0.10, 0.25, 0.40)
+  28| FLOOR = 0.5
+  29| 
+  30| 
+  31| def simulate_storage(reg, u, pts, prices, year, v, wood, q, floor=FLOOR):
+  32|     season = {int(m) for m in reg.get("mustakorpi_heat_months").split(",")}
+  33|     eua = reg.get(f"eua_eur_t_{year}")
+  34|     oil_full = reg.get(f"lfo_eur_mwh_{year}") + eua * reg.get("lfo_co2_t_per_mwh")
+  35|     tax2 = reg.get("electricity_tax_class2_eur_mwh")
+  36|     gas_tax = reg.get("gas_chp_tax_eur_mwh")
+  37|     heat_eff = reg.get("engine_heat_eff")
+  38|     vom = reg.get("engine_vom_eur_per_mwh_el")
+  39|     hob_eff = reg.get("biomass_hob_eff") if v == "low" else reg.get("biomass_hob_eff", "low")
+  40|     hob_vom = reg.get("biomass_hob_vom_eur_mwh", v)
+  41|     fuel_of = {"HP2": reg.get("hp2_rated_fuel_mw"), "HP3": reg.get("hp3_rated_fuel_mw")}
+  42|     cap_el = reg.get("satama_electrolysis_mw")
+  43|     eff = reg.get("ptx_chain_eff_ch4_per_el")
+  44|     prod = min(cap_el * eff, reg.get("satama_methanation_kg_ch4_h") * 13.89 / 1000)
+  45|     cap = reg.get("satama_storage_mwh")
+  46|     meth_heat = cap_el * reg.get("methanation_heat_per_el")
+  47|     low_heat = cap_el * reg.get("ely_low_grade_heat_per_el", "base" if v == "low" else "low")
+  48|     plist = sorted(prices[t] for t, _, _ in pts)
+  49|     thr = plist[min(len(plist) - 1, int(q * len(plist)))]
+  50|     level = start = cap
+  51|     cheap = [(prices[t] + m13.grid_fee(reg, t) + tax2) for t, _, _ in pts if prices[t] <= thr]
+  52|     avg = sum(cheap) / len(cheap) / eff  # alkuvaraston arvo: vuoden PtX-tuntien jälleenhankintahinta
+  53|     first_unit_cost = avg
+  54|     A = 0.0
+  55|     r = dict(engine_fuel_mwh=0.0, engine_power_only_mwh_el=0.0, ptx_hours=0, ptx_el_cost_eur=0.0, ptx_heat_delivered_mwh=0.0,
+  56|              deficit_mwh=0.0, smr_absorbed_mwh=0.0, min_level_mwh=cap, oil_heat_mwh=0.0, dumped_heat_mwh=0.0,
+  57|              ext_absorbed_by_month={}, heat_by_kind={})
+  58|     for t, h, _ in pts:
+  59|         p = prices[t]
+  60|         rest = h
+  61|         if p <= thr and level + prod <= cap + 1e-9:
+  62|             c = (p + m13.grid_fee(reg, t) + tax2) * cap_el
+  63|             unit = c / prod
+  64|             avg = (avg * level + c) / (level + prod) if level > 0 else unit
+  65|             level += prod
+  66|             r["ptx_hours"] += 1
+  67|             r["ptx_el_cost_eur"] += c
+  68|             lim = v04.lowgrade_fraction(reg, t.month) * h
+  69|             q_ptx = min(meth_heat + min(low_heat, lim), rest)
+  70|             rest -= q_ptx
+  71|             r["ptx_heat_delivered_mwh"] += q_ptx
+  72|         for name, x in u.items():
+  73|             if x["kind"] in ("smr", "ext") or (x["kind"] == "ext_season" and t.month in season):
+  74|                 qq = min(x["th"], rest)
+  75|                 rest -= qq
+  76|                 if x["kind"] == "smr":
+  77|                     r["smr_absorbed_mwh"] += qq
+  78|                 elif x["kind"] in ("ext", "ext_season"):
+  79|                     r["ext_absorbed_by_month"][t.month] = r["ext_absorbed_by_month"].get(t.month, 0.0) + qq
+  80|         fuel_price = avg
+  81|         offers = []
+  82|         for name, x in u.items():
+  83|             kd = x["kind"]
+  84|             if kd == "chp":
+  85|                 f = fuel_of[name] / x["th"]
+  86|                 offers.append((wood * f - p * x["el"] / x["th"], name, x))
+  87|             elif kd == "hob":
+  88|                 offers.append((wood / hob_eff + hob_vom, name, x))
+  89|             elif kd == "engine":
+  90|                 ee = x["el_eff"]
+  91|                 offers.append(((fuel_price + gas_tax) / heat_eff + vom * ee / heat_eff - p * ee / heat_eff, name, x))
+  92|             elif kd == "eboiler":
+  93|                 offers.append(((p + m13.grid_fee(reg, t) + tax2) / reg.get("eboiler_eff"), name, x))
+  94|             elif kd == "reserve":
+  95|                 offers.append((oil_full / reg.get("reserve_boiler_eff"), name, x))
+  96|         used = {}
+  97|         for c, name, x in sorted(offers, key=lambda o: o[0]):
+  98|             if rest <= 0:
+  99|                 break
+ 100|             qq = min(x["th"], rest)
+ 101|             if x["kind"] == "engine":
+ 102|                 qq = min(qq, max(0.0, level - floor * cap) * heat_eff)  # taloudellinen ajo vain pohjan yläpuolelta
+ 103|                 if qq <= 1e-9:
+ 104|                     continue
+ 105|                 fuel = qq / heat_eff
+ 106|                 level -= fuel
+ 107|                 r["engine_fuel_mwh"] += fuel
+ 108|                 ept = x["el_eff"] / heat_eff
+ 109|                 A += qq * (gas_tax / heat_eff + vom * ept - p * ept)  # polttoaine maksettu PtX-sähkönä
+ 110|             else:
+ 111|                 A += qq * c
+ 112|                 if x["kind"] == "reserve":
+ 113|                     r["oil_heat_mwh"] += qq
+ 114|             rest -= qq
+ 115|             used[name] = qq
+ 116|             r["heat_by_kind"][x["kind"]] = r["heat_by_kind"].get(x["kind"], 0.0) + qq
+ 117|         if rest > 1e-6:  # pohjan alapuolinen varasto vain vajeen estämiseen
+ 118|             for name, x in u.items():
+ 119|                 if x["kind"] != "engine" or rest <= 1e-9:
+ 120|                     continue
+ 121|                 qq = min(x["th"] - used.get(name, 0.0), rest, level * heat_eff)
+ 122|                 if qq <= 1e-9:
+ 123|                     continue
+ 124|                 fuel = qq / heat_eff
+ 125|                 level -= fuel
+ 126|                 r["engine_fuel_mwh"] += fuel
+ 127|                 r["reserve_draw_mwh"] = r.get("reserve_draw_mwh", 0.0) + fuel
+ 128|                 ept = x["el_eff"] / heat_eff
+ 129|                 A += qq * (gas_tax / heat_eff + vom * ept - p * ept)
+ 130|                 rest -= qq
+ 131|                 used[name] = used.get(name, 0.0) + qq
+ 132|         if rest > 1e-6:
+ 133|             r["deficit_mwh"] += rest
+ 134|         for name, x in u.items():
+ 135|             if x["kind"] != "engine":
+ 136|                 continue
+ 137|             ee = x["el_eff"]
+ 138|             spare = x["th"] - used.get(name, 0.0)
+ 139|             avail = max(0.0, level - floor * cap)
+ 140|             if spare <= 1e-9 or avail <= 1e-9 or p < avg / ee + vom:
+ 141|                 continue
+ 142|             fuel = min(spare / heat_eff, avail)
+ 143|             el = fuel * ee
+ 144|             level -= fuel
+ 145|             r["engine_fuel_mwh"] += fuel
+ 146|             r["engine_power_only_mwh_el"] += el
+ 147|             r["dumped_heat_mwh"] += fuel * heat_eff
+ 148|             A += el * vom - el * p
+ 149|         r["min_level_mwh"] = min(r["min_level_mwh"], level)
+ 150|     end_avg = avg
+ 151|     r["start_mwh"], r["end_mwh"], r["avg_cost_eur_mwh_ch4"] = start, level, end_avg
+ 152|     r["first_unit_cost"] = first_unit_cost
+ 153|     # kassavirta: PtX-sähkö + varaston muutos keskihintaan (loppu > alku hyvitetään, alle veloitetaan)
+ 154|     A += r["ptx_el_cost_eur"] - (level - start) * end_avg
+ 155|     r["A"] = A
+ 156|     return r
+ 157| 
+ 158| 
+ 159| def p7_cost(reg, pts, prices, year, corner, size, cf, bio, q):
+ 160|     w = v06.Wrap(reg, size, cf, bio, year, None)
+ 161|     u = k.units(w, "P7", v06.STATE)
+ 162|     wood = v04.wood_price(w, year, "perus")
+ 163|     sim = simulate_storage(w, u, pts, prices, year, corner, wood, q)
+ 164|     capA, _, engA, _, missing = v04.fixed_costs(w, "P7", u, sim, pts, prices, year, corner, frozenset())
+ 165|     demand = sum(h for _, h, _ in pts)
+ 166|     return dict(A=(sim["A"] + capA + engA) / demand, sim=sim, missing=missing)
+ 167| 
+ 168| 
+ 169| def main(argv=None):
+ 170|     ap = argparse.ArgumentParser()
+ 171|     ap.add_argument("--out", required=True)
+ 172|     ap.add_argument("--hours", type=int, default=None, help="testiajo")
+ 173|     a = ap.parse_args(argv)
+ 174|     reg = k.Registry()
+ 175|     cal, _ = k.read_weather(LAB.parent / "tieto/syotteet/kuopio-savilahti-fmi-2024.csv")
+ 176|     base = k.peak_matched_base(reg, cal)
+ 177|     pts, _ = k.demand_series(reg, cal, cal, base)
+ 178|     if a.hours:
+ 179|         pts = pts[: a.hours]
+ 180|     demand = sum(h for _, h, _ in pts)
+ 181|     sizes = {"satama": {}, "light1": v06.LIGHT1}
+ 182|     out_be = []
+ 183|     for year in (2024, 2025):
+ 184|         prices = v06.shifted_prices(pts, year)
+ 185|         for sname, size in sizes.items():
+ 186|             for bio in (False, True):
+ 187|                 for gname, gas in v06.GAS_STRESS.items():
+ 188|                     for corner in ("low", "high"):
+ 189|                         res = {s: v06.cost(reg, s, pts, prices, year, corner, size, 1.0, bio, gas) for s in v06.REFS}
+ 190|                         best = min(v06.REFS, key=lambda s: res[s]["A"])
+ 191|                         cm = v06.chain_meur(reg, size, corner)
+ 192|                         for q in QUANTILES:
+ 193|                             p7 = p7_cost(reg, pts, prices, year, corner, size, 1.0, bio, q)
+ 194|                             p70 = p7_cost(reg, pts, prices, year, corner, size, 0.0, bio, q)
+ 195|                             slope = p7["A"] - p70["A"]
+ 196|                             s_star = (res[best]["A"] - p70["A"]) / slope if slope > 0 else None
+ 197|                             sim = p7["sim"]
+ 198|                             out_be.append(dict(
+ 199|                                 size=sname, year=year, bio_ets=int(bio), gas=gname, corner=corner, ptx_quantile=q,
+ 200|                                 best_reference=best, best_reference_eur_mwh=round(res[best]["A"], 2),
+ 201|                                 p6c_eur_mwh=round(res["P6c"]["A"], 2), p7_eur_mwh=round(p7["A"], 2),
+ 202|                                 p7_chain0_eur_mwh=round(p70["A"], 2), chain_meur=round(cm, 1),
+ 203|                                 s_star=None if s_star is None else round(s_star, 3),
+ 204|                                 grant_needed=None if s_star is None else round(1 - s_star, 3),
+ 205|                                 option_price_vs_p6c_meur_y={f"g{int(g*100)}": round((p70["A"] + (1 - g) * slope - res["P6c"]["A"]) * demand / 1e6, 2) for g in v06.GRANTS},
+ 206|                                 ptx_hours=sim["ptx_hours"], avg_cost_eur_mwh_ch4=round(sim["avg_cost_eur_mwh_ch4"], 1),
+ 207|                                 engine_fuel_mwh=round(sim["engine_fuel_mwh"]), power_only_mwh_el=round(sim["engine_power_only_mwh_el"]),
+ 208|                                 start_mwh=round(sim["start_mwh"]), end_mwh=round(sim["end_mwh"]), min_level_mwh=round(sim["min_level_mwh"]),
+ 209|                                 ptx_heat_mwh=round(sim["ptx_heat_delivered_mwh"]), oil_heat_mwh=round(sim["oil_heat_mwh"]),
+ 210|                                 deficit_mwh=round(sim["deficit_mwh"]), reserve_draw_mwh=round(sim.get("reserve_draw_mwh", 0.0)), missing=p7["missing"],
+ 211|                                 p6c_engine_fuel_mwh=round(res["P6c"]["sim"]["engine_fuel_mwh"])))
+ 212|     out = dict(experiment="K-PÄÄTÖS poikkeama 8", test_run=bool(a.hours),
+ 213|                preregistration=["K-PAATOS-ennakkokirjaus-v0.1.md", "K-PAATOS-poikkeama-6.md", "K-PAATOS-poikkeama-8.md"],
+ 214|                state=v06.STATE, sizes=sizes, gas_stress_eur_mwh=v06.GAS_STRESS, quantiles=QUANTILES, floor=FLOOR,
+ 215|                demand_mwh=round(demand), method="A", unit="EUR/MWh verkkoon toimitettua lämpöä", breakeven=out_be,
+ 216|                parameter_snapshot=reg.snapshot())
+ 217|     Path(a.out).mkdir(parents=True, exist_ok=True)
+ 218|     name = "k-paatos-p8-testi.json" if a.hours else "k-paatos-p8.json"
+ 219|     (Path(a.out) / name).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+ 220|     print(out["parameter_snapshot"]["sha256"])
+ 221| 
+ 222| 
+ 223| if __name__ == "__main__":
+ 224|     main()
+
+===== k_paatos/v12.py (rivit 1–187) =====
+   1| """K-TALVI v0.4: pitkä LNG-katko. Varaston täydennys tapahtumien välillä.
+   2| 
+   3| Vuosi tunneittain (sää 2024, hinta 2024/2025), varastotase kuten poikkeama 8 (v08.simulate_storage),
+   4| mutta täydennyslähteet erikseen:
+   5|   - LNG: jos saatavilla, varasto täydennetään täyteen joka tunti ostohinnalla (kuten P6c v0.4:ssä)
+   6|   - PtX (oma tai hankeyhtiö): tuotanto halvimpina q % tunneista, kun varastossa on tilaa
+   7| Kaksi tilaa: LNG saatavilla / LNG poikki koko vuoden. Mittarit ovat varmuusmittareita.
+   8| 
+   9| Käyttö (tn-025-scenario-lab-hakemistosta):
+  10|   python3 k_paatos/v12.py --out k_paatos/tulokset
+  11| """
+  12| from __future__ import annotations
+  13| 
+  14| import argparse
+  15| import json
+  16| from pathlib import Path
+  17| 
+  18| import m1 as m13
+  19| import run_k_paatos as k
+  20| import v04
+  21| import v06
+  22| import v10
+  23| 
+  24| LAB = v06.LAB
+  25| HIGH = 200.0     # K-TALVI v0.3:n L1-laukaisija
+  26| FLOOR = 0.5
+  27| Q = 0.6
+  28| CASES = {  # nimi: (yksiköt, PtX-tuotanto MW CH4 [elektrolyysi MW], LNG-täydennys sallittu normaalitilassa)
+  29|     "P6c": ("P6c", 0, True),
+  30|     "oma-10MW": ("P7", 10, False),
+  31|     "hankeyhtio-20MW": ("P7", 20, True),
+  32|     "hankeyhtio-50MW": ("P7", 50, True),
+  33| }
+  34| 
+  35| 
+  36| def simulate(reg, u, pts, prices, year, v, wood, ely_mw, lng_ok, lng_price, q=Q, floor=FLOOR):
+  37|     season = {int(m) for m in reg.get("mustakorpi_heat_months").split(",")}
+  38|     eua = reg.get(f"eua_eur_t_{year}")
+  39|     oil_full = reg.get(f"lfo_eur_mwh_{year}") + eua * reg.get("lfo_co2_t_per_mwh")
+  40|     tax2 = reg.get("electricity_tax_class2_eur_mwh")
+  41|     gas_tax = reg.get("gas_chp_tax_eur_mwh")
+  42|     heat_eff = reg.get("engine_heat_eff")
+  43|     vom = reg.get("engine_vom_eur_per_mwh_el")
+  44|     hob_eff = reg.get("biomass_hob_eff") if v == "low" else reg.get("biomass_hob_eff", "low")
+  45|     hob_vom = reg.get("biomass_hob_vom_eur_mwh", v)
+  46|     fuel_of = {"HP2": reg.get("hp2_rated_fuel_mw"), "HP3": reg.get("hp3_rated_fuel_mw")}
+  47|     eff = reg.get("ptx_chain_eff_ch4_per_el")
+  48|     prod = ely_mw * eff
+  49|     cap = reg.get("satama_storage_mwh")
+  50|     meth_heat = ely_mw * reg.get("methanation_heat_per_el")
+  51|     low_heat = ely_mw * reg.get("ely_low_grade_heat_per_el", "base" if v == "low" else "low")
+  52|     plist = sorted(prices[t] for t, _, _ in pts)
+  53|     thr = plist[min(len(plist) - 1, int(q * len(plist)))]
+  54|     level = cap
+  55|     avg = lng_price
+  56|     r = dict(el_total=0.0, el_high=0.0, high_hours=0, high_hours_served=0, hours_above_floor=0, hours_empty=0,
+  57|              min_level=cap, deficit=0.0, oil=0.0, lng_bought=0.0, ptx_mwh=0.0, engine_fuel=0.0)
+  58|     for t, h, _ in pts:
+  59|         p = prices[t]
+  60|         rest = h
+  61|         if lng_ok and level < cap:
+  62|             add = cap - level
+  63|             avg = (avg * level + lng_price * add) / cap
+  64|             level = cap
+  65|             r["lng_bought"] += add
+  66|         if prod > 0 and p <= thr and level + prod <= cap + 1e-9:
+  67|             c = (p + m13.grid_fee(reg, t) + tax2) * ely_mw
+  68|             avg = (avg * level + c) / (level + prod) if level > 0 else c / prod
+  69|             level += prod
+  70|             r["ptx_mwh"] += prod
+  71|             lim = v04.lowgrade_fraction(reg, t.month) * h
+  72|             rest -= min(meth_heat + min(low_heat, lim), rest)
+  73|         for name, x in u.items():
+  74|             if x["kind"] in ("smr", "ext") or (x["kind"] == "ext_season" and t.month in season):
+  75|                 rest -= min(x["th"], rest)
+  76|         offers = []
+  77|         for name, x in u.items():
+  78|             kd = x["kind"]
+  79|             if kd == "chp":
+  80|                 f = fuel_of[name] / x["th"]
+  81|                 offers.append((wood * f - p * x["el"] / x["th"], name, x))
+  82|             elif kd == "hob":
+  83|                 offers.append((wood / hob_eff + hob_vom, name, x))
+  84|             elif kd == "engine":
+  85|                 ee = x["el_eff"]
+  86|                 offers.append(((avg + gas_tax) / heat_eff + vom * ee / heat_eff - p * ee / heat_eff, name, x))
+  87|             elif kd == "eboiler":
+  88|                 offers.append(((p + m13.grid_fee(reg, t) + tax2) / reg.get("eboiler_eff"), name, x))
+  89|             elif kd == "reserve":
+  90|                 offers.append((oil_full / reg.get("reserve_boiler_eff"), name, x))
+  91|         used, el_h = {}, 0.0
+  92|         for c, name, x in sorted(offers, key=lambda o: o[0]):
+  93|             if rest <= 0:
+  94|                 break
+  95|             qq = min(x["th"], rest)
+  96|             if x["kind"] == "engine":
+  97|                 qq = min(qq, max(0.0, level - floor * cap) * heat_eff)
+  98|                 if qq <= 1e-9:
+  99|                     continue
+ 100|                 level -= qq / heat_eff
+ 101|                 r["engine_fuel"] += qq / heat_eff
+ 102|                 el_h += qq * x["el_eff"] / heat_eff
+ 103|             elif x["kind"] == "reserve":
+ 104|                 r["oil"] += qq
+ 105|             rest -= qq
+ 106|             used[name] = qq
+ 107|         if rest > 1e-6:
+ 108|             for name, x in u.items():
+ 109|                 if x["kind"] != "engine" or rest <= 1e-9:
+ 110|                     continue
+ 111|                 qq = min(x["th"] - used.get(name, 0.0), rest, level * heat_eff)
+ 112|                 if qq <= 1e-9:
+ 113|                     continue
+ 114|                 level -= qq / heat_eff
+ 115|                 r["engine_fuel"] += qq / heat_eff
+ 116|                 el_h += qq * x["el_eff"] / heat_eff
+ 117|                 rest -= qq
+ 118|                 used[name] = used.get(name, 0.0) + qq
+ 119|         if rest > 1e-6:
+ 120|             r["deficit"] += rest
+ 121|         # sähköajo: hintaohjattu pohjan yläpuolelta; yli HIGH-tunteina myös pohjasta (K-TALVI v0.3 L1)
+ 122|         for name, x in u.items():
+ 123|             if x["kind"] != "engine":
+ 124|                 continue
+ 125|             ee = x["el_eff"]
+ 126|             spare = x["th"] - used.get(name, 0.0)
+ 127|             reserve_ok = p >= HIGH
+ 128|             avail = level if reserve_ok else max(0.0, level - floor * cap)
+ 129|             if spare <= 1e-9 or avail <= 1e-9 or p < avg / ee + vom:
+ 130|                 continue
+ 131|             fuel = min(spare / heat_eff, avail)
+ 132|             level -= fuel
+ 133|             r["engine_fuel"] += fuel
+ 134|             el_h += fuel * ee
+ 135|         r["el_total"] += el_h
+ 136|         if p >= HIGH:
+ 137|             r["high_hours"] += 1
+ 138|             r["el_high"] += el_h
+ 139|             if el_h > 1e-6:
+ 140|                 r["high_hours_served"] += 1
+ 141|         if level > floor * cap + 1e-6:
+ 142|             r["hours_above_floor"] += 1
+ 143|         if level < 1.0:
+ 144|             r["hours_empty"] += 1
+ 145|         r["min_level"] = min(r["min_level"], level)
+ 146|     r["end_level"] = level
+ 147|     return r
+ 148| 
+ 149| 
+ 150| def main(argv=None):
+ 151|     ap = argparse.ArgumentParser()
+ 152|     ap.add_argument("--out", required=True)
+ 153|     ap.add_argument("--hours", type=int, default=None, help="testiajo")
+ 154|     a = ap.parse_args(argv)
+ 155|     reg = k.Registry()
+ 156|     cal, _ = k.read_weather(LAB.parent / "tieto/syotteet/kuopio-savilahti-fmi-2024.csv")
+ 157|     base = k.peak_matched_base(reg, cal)
+ 158|     pts, _ = k.demand_series(reg, cal, cal, base)
+ 159|     if a.hours:
+ 160|         pts = pts[: a.hours]
+ 161|     rows = []
+ 162|     size_base = {"engine_count": 1, "satama_storage_mwh": 5000}
+ 163|     for year in (2024, 2025):
+ 164|         prices = v06.shifted_prices(pts, year)
+ 165|         for corner in ("low", "high"):
+ 166|             lng = v10.fossil_gas(reg, year, corner)
+ 167|             for name, (strat, mw, lng_normal) in CASES.items():
+ 168|                 for state in ("lng_saatavilla", "lng_poikki"):
+ 169|                     lng_ok = lng_normal and state == "lng_saatavilla"
+ 170|                     size = dict(size_base, satama_electrolysis_mw=max(mw, 1), satama_methanation_kg_ch4_h=50 * max(mw, 1))
+ 171|                     w = v06.Wrap(reg, size, 1.0, False, year, None)
+ 172|                     u = k.units(w, strat, v06.STATE)
+ 173|                     wood = v04.wood_price(w, year, "perus")
+ 174|                     s = simulate(w, u, pts, prices, year, corner, wood, mw, lng_ok, lng)
+ 175|                     rows.append(dict(year=year, corner=corner, case=name, state=state, lng_refill=lng_ok,
+ 176|                                      **{k_: (round(v_, 1) if isinstance(v_, float) else v_) for k_, v_ in s.items()}))
+ 177|     out = dict(experiment="K-TALVI v0.4", test_run=bool(a.hours),
+ 178|                preregistration=["K-TALVI-ennakkokirjaus-v0.4.md"], high_price=HIGH, floor=FLOOR, q=Q,
+ 179|                storage_mwh=5000, engines=1, rows=rows, parameter_snapshot=reg.snapshot())
+ 180|     Path(a.out).mkdir(parents=True, exist_ok=True)
+ 181|     name = "k-talvi-v0.4-testi.json" if a.hours else "k-talvi-v0.4.json"
+ 182|     (Path(a.out) / name).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+ 183|     print(out["parameter_snapshot"]["sha256"])
+ 184| 
+ 185| 
+ 186| if __name__ == "__main__":
+ 187|     main()
+
+===== K-PAATOS-poikkeama-8.md =====
+# K-PÄÄTÖS — poikkeama 8: P7 varaston tunnittaisella taseella
+
+**8.12.2026** · kirjattu ennen ajoa · lukitaan yhdistämällä · korvaa [poikkeaman 7](K-PAATOS-poikkeama-7.md) korjauksen, joka jäi ratkaisemattomaksi ([tulokset](K-PAATOS-tulokset-p7.md))
+
+Hypoteeseja H1–H4 ja lukittuja tuloksia ei muuteta. Herkkyysajo, raportoidaan erikseen. Tarkoituksella yksinkertainen ensimmäinen versio ("mäkistartti"): sääntöpohjainen, kausaalinen ajo, ei optimointia. Korjaukset tehdään myöhemmin uusina poikkeamina.
+
+## 1. Muutos
+
+P7 (Satama- ja Light 1 -koko) ajetaan uudella simuloinnilla `k_paatos/v08.py: simulate_storage`, joka on v0.4:n `simulate` täydennettynä varaston taseella. S2:n `chronology.py` on lämpövaraston kehys eikä sovellu suoraan, joten tase toteutetaan tässä samalla periaatteella: tunnin päätöksen tekee vain sillä hetkellä tiedossa oleva tila.
+
+- **Varasto:** kapasiteetti `satama_storage_mwh` (Satama 15 GWh, Light 1 5 GWh). Alkaa täytenä 1.1. Alkuvaraston arvo on vuoden PtX-tuntien keskimääräinen jälleenhankintahinta.
+- **PtX:** ajaa, kun spot ≤ vuoden hintakvantiili q ja varastossa on tilaa tunnin tuotannolle. Tuotanto = min(elektrolyysi × ketjun hyötysuhde, metanoinnin kapasiteetti). q = 10 %, 25 % ja 40 % (pyyhkäisy). Kynnys lasketaan koko vuoden hinnoista. Tämä on ainoa tulevaisuustieto, ja se vastaa vuosisuunnitelman kynnystä.
+- **Varaston keskihinta:** painotettu, päivittyy jokaisella tuotantotunnilla (sähkö + verkkomaksu + vero lk 2) / hyötysuhde.
+- **Moottorit:** polttavat vain varastossa olevaa kaasua. Ansiojärjestyksessä polttoaineen hinta on varaston keskihinta + lämmöntuotannon kaasuvero. Ei LNG-lisää eikä päästöoikeutta.
+- **Varmuuspohja:** taloudellinen ajo, sekä lämpö että pelkkä sähkö, vain pohjan yläpuolelta (pohja 50 % kapasiteetista, luokka H). Pohjan alapuolinen kaasu käytetään vain, jos lämpöä ei muuten saada, eli kaikkien muiden yksiköiden ja varakattiloiden jälkeen. Pohja on varmuusvarasto, ei kaupankäyntivarasto.
+- **Kassavirta:** PtX-sähkö maksetaan ostohetkellä. Loppuvaraston muutos (loppu − alku) arvostetaan loppuhetken keskihintaan: ylijäämä hyvitetään, vaje veloitetaan.
+- **Pääoma:** v0.4:n `fixed_costs` ilman PtX-tunteja (ketjun ja varaston pääoma, moottorit). Sähkökulu lisätään simuloinnista.
+
+P0, P1c ja P6c kuten poikkeamassa 6. Ruudukko: koot × vuodet 2024 ja 2025 × kulmat × biogeeninen ETS 0/1 × kaasutasot × q. Kääntöpiste, avustusosuudet ja option hinta kuten poikkeamassa 6.
+
+## 2. Mitä raportoidaan lisäksi
+
+PtX-tunnit, varaston keskihinta, moottorien polttoaine, pelkkä sähköajo, varaston alku, loppu ja minimi, pohjan alapuolinen käyttö sekä öljylämpö. Jos jossain tapauksessa on lämpövajetta, se raportoidaan.
+
+## 3. Tunnetut rajaukset
+
+Sääntöpohjainen ajo ei ole optimaalinen. Kynnys q on vuositason, ei kausittainen. Varmuuspohja 50 % on valinta, ei johdettu. Nesteytyksen, vastaanoton ja CO₂-puskurin pääoma puuttuu edelleen. Kaasuvero oletetaan e-metaanille.
+
+## 4. Testiajon vaikutus määrittelyyn
+
+Toteutus tarkistettiin 400 tunnin testiajolla (tammikuu 2024). Testin tulosteesta korjattiin kaksi virhettä ennen kirjausta: (1) alkuvarasto oli hinnoiteltu nollaksi ennen ensimmäistä tuotantotuntia, jolloin moottorit polttivat sen ilmaisena; (2) varmuuspohja koski vain pelkkää sähköajoa, jolloin lämpöajo tyhjensi varmuusvaraston tammikuussa. Vuositason tuloksia ei katsottu.
+
+
+===== K-PAATOS-tulokset-p8.md =====
+# K-PÄÄTÖS — poikkeama 8: tulokset
+
+**8.12.2026** · [poikkeama 8](K-PAATOS-poikkeama-8.md), lukittu yhdistämällä #74 ennen ajoa · ajo `k_paatos/v08.py` (main 5946bf0) · tulokset `k_paatos/tulokset/k-paatos-p8.json` · parametrien SHA256 `6af9f96a…2783`
+
+**Herkkyysajo, ei lukittu tulos.** Tila M0–V0, menetelmä A, 144 tapausta: 2 kokoa × 2 vuotta × 2 kulmaa × biogeeninen ETS 0/1 × 3 kaasutasoa × 3 PtX-kynnystä.
+
+## 1. Varaston tase toimii
+
+- Lämpövajetta, varmuuspohjan käyttöä ja öljylämpöä ei ole yhdessäkään tapauksessa.
+- Varasto päätyy vuoden aikana varmuuspohjaan (50 %) kaikissa tapauksissa. Pohjan yläpuolinen kaasu käytetään siis kokonaan.
+- Pelkkää sähköajoa ei käytännössä ole: Satamassa 0–216 MWh, Light 1:ssä 0. Pohjan yläpuolinen kaasu menee lämpöön.
+
+## 2. Havainnot
+
+1. **E-metaanin hinta ei ole ongelma, määrä on.** Halvimpien tuntien sähköllä varaston keskihinta on 11–25 €/MWh CH₄, kun ostokaasu päästöoikeuksineen maksaa noin 65–75 €/MWh. Light 1 tuottaa kuitenkin vain noin 4,4–17,7 GWh metaania vuodessa (10 MW × 0,505 × 880–3 510 h). Moottorit polttavat 6,9–20 GWh. P6c:ssä samat moottorit polttavat ostokaasua 2–33 GWh. Ero syntyy siitä, ettei P7 voi ajaa moottoreita sähkön hintapiikeissä niin paljon kuin rajoittamattomalla ostokaasulla.
+2. **Light 1 ei saavuta P6c:tä 60 %:n avustuksellakaan.** Option hinta (P7 − P6c) M€/v:
+
+   | Kaasun hinta | 0 % avustus | 60 % avustus |
+   |---|---|---|
+   | ajovuosi 2024/2025 | 2,1–4,7 | 0,7–2,1 |
+   | 2022 keskiarvo | 1,6–4,5 | 0,1–1,9 |
+   | 2022 kallein kuukausi | 1,5–4,5 | 0,0–1,8 |
+
+   Satama-koossa 0 %:lla 2,9–9,9 ja 60 %:lla −0,1…+4,6 M€/v. 60 %:n avustuksella P7 on P6c:tä halvempi vain 2 tapauksessa 144:stä.
+   Poikkeaman 6 tulos (Light 1 noin kustannusneutraali 60 %:lla) oli liian optimistinen: siinä moottorit eivät olleet sidottuja tuotettuun metaaniin.
+3. **Parasta tai P0:aa vastaan kääntöpistettä ei ole** (s* −2,2…−0,4). Tulos on sama kuin poikkeamassa 6.
+4. **Kaasun hintastressi toimii nyt oikeaan suuntaan, mutta vaikutus on pieni.** P7 ei osta kaasua, joten sen hinta ei muutu. P6c kallistuu 0,2–1,5 €/MWh, koska kalliilla kaasulla sen moottorit ajavat vähemmän. Option hinta laskee 0,3–0,8 M€/v. Vuoden 2022 kalleimmankaan kuukauden hinta ei käännä tulosta.
+5. **Korkeampi PtX-kynnys on parempi.** Kynnyksellä q = 40 % option hinta on pienin jokaisessa tapauksessa. Lisätunnit maksavat enemmän, mutta lisämetaani korvaa kalliimpaa lämpöä. Tämä viittaa siihen, että Light 1:ssä on elektrolyysiä liian vähän moottoriin nähden, tai että moottori on mitoitettu varmuudelle eikä taloudelliselle ajolle.
+
+## 3. Mitä tämä tarkoittaa
+
+- Light 1:n hinta kotimaisesta, fossiilittomasta varmuudesta on ostokaasuun verrattuna noin 0–2 M€ vuodessa 60 %:n avustuksella ja 1,5–4,7 M€ ilman. Pilotin perustelu on varmuus ja oppiminen, ei kustannussäästö. Raha, jolla tämä ero katetaan, pitää nimetä: avustus, huoltovarmuusmaksu tai kapasiteettikorvaus.
+- Pitkän tuontikriisin arvo (LNG-täydennys 0) ei näy tässä ajossa. Se on K-TALVI:n kysymys.
+- Mitoitus on seuraava kysymys: elektrolyysin ja moottorin suhde sekä varmuuspohjan koko. Molemmat ovat tässä kiinteitä valintoja.
+
+## 4. Rajaukset
+
+Sääntöpohjainen ajo, vuositason kynnys, varmuuspohja 50 % (H). Nesteytyksen, vastaanoton ja CO₂-puskurin pääoma puuttuu. E-metaanille oletetaan kaasuvero. Alkuvaraston arvo käyttää vuoden hintajakaumaa.
+
+
+===== K-TALVI-ennakkokirjaus-v0.4.md =====
+# TN-025 K-TALVI v0.4 — pitkä LNG-katko
+
+**Ennakkokirjaus v0.4** · 8.12.2026 · lukitaan yhdistämällä · ei ajettu · jatkaa [v0.2](K-TALVI-ennakkokirjaus-v0.2.md)–[v0.3](K-TALVI-ennakkokirjaus-v0.3.md):ta
+
+## 1. Miksi
+
+K-TALVI v0.2 osoitti, että LNG-täydennys ratkaisee keston yhdellä 753 tunnin tuontijaksolla. K-PÄÄTÖS-poikkeamien 8–10 mukaan oma tai hankeyhtiön PtX maksaa ostokaasua enemmän, ja ainoa perustelu sille on varmuus. Varmuuden ero näkyy vasta, kun LNG:tä ei saa pitkään aikaan: ostokaasuratkaisu (P6c) tyhjenee eikä täyty, mutta PtX täyttää varaston tapahtumien välillä. Tätä tilannetta ei ole ajettu.
+
+## 2. Asetelma
+
+- Vuosi tunneittain: sää 2024, hinta 2024 ja 2025, kulmat low ja high. Kysyntä K-PÄÄTÖKSEN huippusovituksella, tila Mustakorpi ei ja VolagHy ei.
+- Kuopion Energialla on kaikissa tapauksissa sama kalusto: HP3, hakekattila, yksi moottori (18,4 MWe) ja 5 GWh:n varasto, joka alkaa täytenä 1.1.
+- Varaston tase ja ajosäännöt kuten poikkeamassa 8. Lisäksi K-TALVI v0.3:n L1-laukaisija: tunteina, joina spot on vähintään 200 €/MWh, pelkkä sähköajo saa käyttää myös 50 %:n varmuuspohjaa.
+- **Tapaukset:**
+  - **P6c:** täydennys vain LNG:llä.
+  - **Oma 10 MW:** täydennys vain omalla PtX:llä.
+  - **Hankeyhtiö 20 MW ja 50 MW:** täydennys hankeyhtiön tuotannosta, kun sillä on tilaa varastossa, ja lisäksi LNG:llä normaalitilassa.
+  - PtX ajaa halvimpina 60 %:na vuoden tunneista.
+- **Tilat:** LNG saatavilla (varasto täytetään joka tunti) / LNG poikki koko vuoden.
+
+## 3. Mittarit
+
+1. Moottorisähkö tunneilla, joina spot on vähintään 200 €/MWh (MWh), ja näistä tunneista se osuus, jolla moottori tuotti.
+2. Varaston minimi, tunnit pohjan yläpuolella ja tunnit tyhjänä.
+3. Moottorisähkö yhteensä, lämpövaje ja öljylämpö.
+
+## 4. Hypoteesi
+
+**T7.** Tilassa LNG poikki oman 10 MW:n moottorisähkö yli 200 €/MWh:n tunneilla on vähintään kaksinkertainen P6c:hen verrattuna, kummallakin hintavuodella ja kulmalla. Hypoteesi kumoutuu, jos suhde on jossain yhdistelmässä alle 1,5. Muut tulokset raportoidaan ratkaisemattomina. Hankeyhtiötapaukset raportoidaan ilman hypoteesia.
+
+## 5. Rajaukset
+
+Pitkä katko kuvataan koko vuoden pituisena, koska malli ajaa kalenterivuoden. Lämmityskauden alku ja loppu ovat siis samassa vuodessa, ja varasto alkaa täytenä tammikuussa. Hankeyhtiön tuotanto oletetaan Kuopion Energian käytettäväksi aina, kun varastossa on tilaa. Kustannuksia ei raportoida; ne ovat poikkeamissa 8–10. Testiajo (300 h) tarkisti vain toimivuuden. Koodi: `k_paatos/v12.py`.
+
+
+===== k_talvi/K-TALVI-tulokset-v0.4.md =====
+# K-TALVI v0.4 — tulokset (pitkä LNG-katko)
+
+**8.12.2026** · ennakkokirjaus [v0.4](../K-TALVI-ennakkokirjaus-v0.4.md), lukittu yhdistämällä #85 ennen ajoa · ajo `k_paatos/v12.py` (main d9fb7db) · [JSON](../k_paatos/tulokset/k-talvi-v0.4.json) · parametrien SHA256 `a68445b7…8648`
+
+Yksi moottori (18,4 MWe), 5 GWh:n varasto täytenä 1.1., varmuuspohja 50 %, L1-laukaisija 200 €/MWh. Yli 200 €/MWh:n tunteja oli 187 (hinta 2024) ja 149 (hinta 2025).
+
+## T7 kumoutuu
+
+Moottorisähkö yli 200 €/MWh:n tunneilla, LNG poikki (MWh):
+
+| Hinta, kulma | Oma 10 MW | P6c | Suhde |
+|---|---|---|---|
+| 2024 low | 3 447 | 2 012 | 1,71 |
+| 2024 high | 3 447 | 2 252 | 1,53 |
+| 2025 low | 2 747 | 1 533 | 1,79 |
+| 2025 high | 2 747 | 1 865 | **1,47** |
+
+Suhde jää yhdessä yhdistelmässä alle 1,5:n ja kaikissa alle 2:n. Ero on todellinen, mutta pienempi kuin hypoteesi oletti.
+
+## Havainnot
+
+1. **LNG-katkossa P6c palvelee 55–68 % kalleimmista tunneista** (110/187, 123/187, 84/149 ja 102/149). Varasto on tyhjä 2 226–5 899 tuntia vuodessa. Oma PtX ja hankeyhtiö palvelevat kaikki 187 tai 149 tuntia, eikä niiden varasto tyhjene koskaan (minimi 1,5–2,8 GWh).
+2. **P6c:n täysi alkuvarasto kattaa talven alun.** Varasto on täynnä 1.1., ja tammi–helmikuun kalliit tunnit ehtivät käyttää sen. Siksi suhde jää alle kahden. Jos katko alkaisi syksyllä, kun varastoa on jo kulutettu, tai jatkuisi toiselle talvelle, ero kasvaisi. Kalenterivuoden malli ei ajanut kumpaakaan.
+3. **Lämpövajetta tai öljylämpöä ei synny missään tapauksessa.** Lämmön varmuus tulee puusta (HP3 ja hakekattila), ei kaasusta. Kaasuvaraston varmuusarvo on sähköä kalleimpina tunteina, ei lämpöä.
+4. **Hankeyhtiö antaa saman varmuuden kuin oma PtX.** Kun LNG on poikki, myös hankeyhtiö palvelee kaikki kalleimmat tunnit. Normaalitilassa LNG täyttää varaston ensin, eikä hankeyhtiön kaasua tarvita.
+5. **Kalleimpien tuntien sähkömäärä on pieni:** enintään 3 447 MWh vuodessa, eli yhden moottorin täysi teho kyseisinä tunteina. Ero P6c:hen LNG-katkossa on 0,9–1,4 GWh sähköä vuodessa.
+
+## Mitä tämä tarkoittaa
+
+Oman tai hankeyhtiön PtX:n varmuusarvo on todellinen mutta rajattu. Pitkässä LNG-katkossa se pitää moottorin käytettävissä jokaisena kalliina tuntina, kun ostokaasuratkaisu menettää noin kolmanneksen niistä. Kyse on noin 1 GWh:sta sähköä vuodessa kalleimpina tunteina. Lämmön varmuus ei riipu kaasusta lainkaan. Jos tämä ero arvotetaan, hankeyhtiö tuottaa sen ilman Kuopion Energian omaa PtX-investointia (poikkeama 10).
+
+## Rajaukset
+
+Kalenterivuosi: katko alkaa täydellä varastolla tammikuussa. Hankeyhtiön tuotanto oletetaan Kuopion Energian käyttöön aina, kun varastossa on tilaa. Yksi moottori ja 5 GWh. Kustannuksia ei raportoida. Sää 2024, kysyntä mallinnettu.
+
+
+===== Ajossa käytetyt parametrit (k_paatos/tulokset/k-paatos-p8.json, parameter_snapshot) =====
+{"schema": "aci/tn025-param/v0.1", "parameters": [{"id": "asset_lifetime_y", "variant": "base", "value": 20, "unit": "vuotta", "class": "H", "source": "s2/capex.py (20 v, 5 %)"}, {"id": "benefit_alloc_eta_heat", "variant": "base", "value": 0.9, "unit": "osuus", "class": "H", "source": "K-PAATOS-poikkeama-2.md § 2"}, {"id": "benefit_alloc_eta_power", "variant": "base", "value": 0.39, "unit": "osuus", "class": "H", "source": "K-PAATOS-poikkeama-2.md § 2"}, {"id": "biomass_hob_capex_eur_per_mwth", "variant": "high", "value": 520000.0, "unit": "EUR/MWth", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), wood chips HOP large 103,4 MW, s. 169-170"}, {"id": "biomass_hob_capex_eur_per_mwth", "variant": "low", "value": 380000.0, "unit": "EUR/MWth", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), wood chips HOP large 103,4 MW, s. 169-170"}, {"id": "biomass_hob_eff", "variant": "base", "value": 1.149, "unit": "osuus (LHV)", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170"}, {"id": "biomass_hob_eff", "variant": "low", "value": 0.89, "unit": "osuus (LHV)", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170"}, {"id": "biomass_hob_fom_eur_per_mwth_y", "variant": "high", "value": 39900, "unit": "EUR/MWth/v", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170"}, {"id": "biomass_hob_fom_eur_per_mwth_y", "variant": "low", "value": 29500, "unit": "EUR/MWth/v", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170"}, {"id": "biomass_hob_vom_eur_mwh", "variant": "high", "value": 3.7, "unit": "EUR/MWh lämpöä", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170"}, {"id": "biomass_hob_vom_eur_mwh", "variant": "low", "value": 2.3, "unit": "EUR/MWh lämpöä", "class": "A", "source": "Danish Energy Agency, Technology Data for Energy Plants (ens.dk/media/6571/download), s. 169-170"}, {"id": "chp_lifetime_y", "variant": "base", "value": 25, "unit": "vuotta", "class": "H", "source": "hypoteesi; DEA:n biomassalaitosten käyttöikä samaa suuruusluokkaa, lukua ei varmennettu"}, {"id": "co2_capture_capex_eur", "variant": "high", "value": 43000000.0, "unit": "EUR", "class": "H", "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-018: Saipem/Stockholm Exergi 600 M€ / 800 kt skaalattu 10 kt/v, eksponentti 0,6–0,8"}, {"id": "co2_capture_capex_eur", "variant": "low", "value": 18000000.0, "unit": "EUR", "class": "H", "source": "Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-018: Saipem/Stockholm Exergi 600 M€ / 800 kt skaalattu 10 kt/v, eksponentti 0,6–0,8"}, {"id": "dh_supply_return_summer_c", "variant": "base", "value": "75,45", "unit": "°C", "class": "H", "source": "S2 run_integrated_annual"}, {"id": "dh_supply_return_winter_c", "variant": "base", "value": "100,50", "unit": "°C", "class": "H", "source": "S2 run_integrated_annual"}, {"id": "discount_rate", "variant": "base", "value": 0.05, "unit": "1/v", "class": "H", "source": "s2/SYSTEM-REPORT-2026-12-07.md § 5"}, {"id": "eboiler_eff", "variant": "base", "value": 0.99, "unit": "osuus", "class": "H", "source": "K-PAATOS-poikkeama-2.md"}, {"id": "electric_boiler_mw", "variant": "base", "value": 60, "unit": "MW", "class": "O", "source": "TN-025 v0.3.3 [L38][L39]; tn-025-scenario-lab/S1-syotteet.md"}, {"id": "electricity_demand_2024_mwh", "variant": "base", "value": 606700, "unit": "MWh/v", "class": "O", "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md"}, {"id": "electricity_tax_class2_eur_mwh", "variant": "base", "value": 0.63, "unit": "EUR/MWh", "class": "O", "source": "Vero.fi sähkövero veroluokka II 0,063 snt/kWh 1.1.2023–31.3.2026"}, {"id": "electrolysis_capex_eur_per_kw", "variant": "high", "value": 2300, "unit": "EUR/kWe", "class": "A", "source": "ACER 2024 MMR Hydrogen s. 49 (ALK 1900, PEM 2300, IEA 2024); IEA GHR2025 asennettu Kiinan ulkopuolella 2000–2600 USD/kW — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-020"}, {"id": "electrolysis_capex_eur_per_kw", "variant": "low", "value": 1900, "unit": "EUR/kWe", "class": "A", "source": "ACER 2024 MMR Hydrogen s. 49 (ALK 1900, PEM 2300, IEA 2024); IEA GHR2025 asennettu Kiinan ulkopuolella 2000–2600 USD/kW — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-020"}, {"id": "ely_low_grade_heat_per_el", "variant": "base", "value": 0.26, "unit": "MWh lämpöä/MWh sähköä", "class": "H", "source": "johdettu: 1 − ptx_chain_eff_ch4_per_el/0,829 − 0,06 (tasasuuntaaja ja apulaitteet) = 0,33; talteenotto 0,8 (S2 heat_recovery_fraction) → 0,26"}, {"id": "ely_low_grade_heat_per_el", "variant": "low", "value": 0.2, "unit": "MWh lämpöä/MWh sähköä", "class": "H", "source": "johdettu: 1 − ptx_chain_eff_ch4_per_el/0,829 − 0,06 (tasasuuntaaja ja apulaitteet) = 0,33; talteenotto 0,8 (S2 heat_recovery_fraction) → 0,26"}, {"id": "engine_capex_eur_per_kwe", "variant": "high", "value": 2500, "unit": "EUR/kWe", "class": "A", "source": "ACER AEGIS 1281 (FI CHP gas engine new entry 895 EUR/kW); Wärtsilä 2024 1000; Kiel 1400; TN-022 1500–2500 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-014"}, {"id": "engine_capex_eur_per_kwe", "variant": "low", "value": 895, "unit": "EUR/kWe", "class": "A", "source": "ACER AEGIS 1281 (FI CHP gas engine new entry 895 EUR/kW); Wärtsilä 2024 1000; Kiel 1400; TN-022 1500–2500 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-014"}, {"id": "engine_count", "variant": "base", "value": 3, "unit": "kpl", "class": "H", "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)"}, {"id": "engine_el_eff", "variant": "base", "value": 0.502, "unit": "osuus", "class": "A", "source": "Wärtsilä 50SG -esite (s2/engine_fleet.py)"}, {"id": "engine_fom_eur_per_kw_y", "variant": "base", "value": 28, "unit": "EUR/kW/v", "class": "A", "source": "ACER AEGIS 1281 FI CHP gas engine new entry (Mission-010-tutkimusindeksi.md M010-014)"}, {"id": "engine_heat_eff", "variant": "base", "value": 0.51, "unit": "osuus", "class": "H", "source": "s2/engine_fleet.py (lämpö 0,35 + pakokaasu 0,16)"}, {"id": "engine_unit_mwe", "variant": "base", "value": 18.434, "unit": "MW", "class": "A", "source": "Wärtsilä 50SG -esite (s2/engine_fleet.py)"}, {"id": "engine_vom_eur_per_mwh_el", "variant": "base", "value": 4.6, "unit": "EUR/MWh sähköä", "class": "A", "source": "ACER AEGIS 1281 (Mission-010-tutkimusindeksi.md M010-014)"}, {"id": "eua_eur_t_2024", "variant": "base", "value": 64.8, "unit": "EUR/t CO2", "class": "O", "source": "EEA/ETC-CM ETS Report 2025 (vuosikeskiarvo 64,8)"}, {"id": "eua_eur_t_2025", "variant": "base", "value": 74.0, "unit": "EUR/t CO2", "class": "O", "source": "ESMA Carbon markets report 2026 (vuosikeskiarvo 74)"}, {"id": "gas_chp_tax_eur_mwh", "variant": "base", "value": 15.724, "unit": "EUR/MWh", "class": "O", "source": "Vero.fi verotaulukko 3, maakaasu 1.1.2023–31.3.2026"}, {"id": "grid_energy_fee_eur_mwh", "variant": "high", "value": 11.98, "unit": "EUR/MWh", "class": "O", "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"}, {"id": "grid_energy_fee_eur_mwh", "variant": "low", "value": 6.0, "unit": "EUR/MWh", "class": "O", "source": "Savon Voima SJ110kV verkkopalveluhinnasto 1.6.2026 (Mission-010 M010-021D)"}, {"id": "haapaniemi_peak_heat_mw", "variant": "base", "value": 300, "unit": "MWth", "class": "O", "source": "S0-balances.md (Kuopion Energian sivusto)"}, {"id": "heat_demand_2024_mwh", "variant": "base", "value": 1015600, "unit": "MWh/v", "class": "O", "source": "malli/demand/temperature_demand.py; tn-025-scenario-lab/S1-syotteet.md"}, {"id": "heat_exchanger_approach_c", "variant": "base", "value": 5, "unit": "°C", "class": "H", "source": "S2 integrated_hour (approach_c)"}, {"id": "hp2_rated_fuel_mw", "variant": "base", "value": 280, "unit": "MW", "class": "O", "source": "Haapaniemi 2 tietokortti 10/2016 (malli/chp_envelope.py)"}, {"id": "hp3_continues", "variant": "base", "value": 1, "unit": "totuusarvo", "class": "H", "source": "s2/asset-transition.md"}, {"id": "hp3_rated_electric_mw", "variant": "base", "value": 50, "unit": "MW", "class": "O", "source": "https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf"}, {"id": "hp3_rated_fuel_mw", "variant": "base", "value": 159, "unit": "MW", "class": "O", "source": "Haapaniemi 3 tietokortti 2016 ja lupa 2019 (malli/chp_envelope.py)"}, {"id": "hp3_rated_heat_mwth", "variant": "base", "value": 100, "unit": "MWth", "class": "O", "source": "https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf"}, {"id": "ke_heat_purchase_shoulder_eur_mwh", "variant": "base", "value": 26.22, "unit": "EUR/MWh", "class": "O", "source": "https://www.kuopionenergia.fi/wp-content/uploads/2024/12/ke_2_suuntainen_lampokauppa_hinnasto_2025.pdf"}, {"id": "ke_heat_purchase_summer_eur_mwh", "variant": "base", "value": 14.98, "unit": "EUR/MWh", "class": "O", "source": "https://www.kuopionenergia.fi/wp-content/uploads/2024/12/ke_2_suuntainen_lampokauppa_hinnasto_2025.pdf"}, {"id": "ke_heat_purchase_winter_eur_mwh", "variant": "base", "value": 31.03, "unit": "EUR/MWh", "class": "O", "source": "https://www.kuopionenergia.fi/wp-content/uploads/2024/12/ke_2_suuntainen_lampokauppa_hinnasto_2025.pdf"}, {"id": "lfo_co2_t_per_mwh", "variant": "base", "value": 0.2668, "unit": "t CO2/MWh polttoainetta", "class": "A", "source": "IPCC 2006 oletuskerroin 74,1 t/TJ (gas/diesel oil)"}, {"id": "lfo_eur_mwh_2024", "variant": "base", "value": 110.05, "unit": "EUR/MWh", "class": "O", "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2024 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)"}, {"id": "lfo_eur_mwh_2025", "variant": "base", "value": 98.94, "unit": "EUR/MWh", "class": "O", "source": "Tilastokeskus StatFin/ehi/12ge, kevyt polttoöljy eur/MWh kuluttajahinta, 2025 kuukausien keskiarvo ilman alv:tä (24 % 1–8/2024, 25,5 % 9/2024–)"}, {"id": "lfo_heat_tax_eur_mwh", "variant": "base", "value": 22.3, "unit": "EUR/MWh", "class": "O", "source": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/nestemaiset-polttoaineet/verotaulukot (verotaulukko 1: 5,35 + 16,90 + 0,10 = 22,35 snt/l; 10,02 kWh/l)"}, {"id": "lng_delivery_premium_eur_mwh", "variant": "high", "value": 20, "unit": "EUR/MWh", "class": "H", "source": "K-PAATOS-poikkeama-2.md (pyyhkäisy 0/10/20)"}, {"id": "lng_delivery_premium_eur_mwh", "variant": "low", "value": 0, "unit": "EUR/MWh", "class": "H", "source": "K-PAATOS-poikkeama-2.md (pyyhkäisy 0/10/20)"}, {"id": "lng_tank_capex_eur_per_m3", "variant": "high", "value": 8000, "unit": "EUR/m3", "class": "H", "source": "s2/engine_storage_capex.py (analyytikon herkkyys; Hamina 2018 100 M€/30000 m3 ei pelkkä säiliö)"}, {"id": "lng_tank_capex_eur_per_m3", "variant": "low", "value": 2000, "unit": "EUR/m3", "class": "H", "source": "s2/engine_storage_capex.py (analyytikon herkkyys; Hamina 2018 100 M€/30000 m3 ei pelkkä säiliö)"}, {"id": "methanation_capex_eur_per_kw_ch4", "variant": "high", "value": 1500, "unit": "EUR/kW CH4", "class": "A", "source": "IEA Bioenergy Task 44 2025 s. 74 (katalyyttinen 1 MW 1000–1500); STORE&GO 940 (Gantenbein ym. 2021); TN-022 400–750 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-019"}, {"id": "methanation_capex_eur_per_kw_ch4", "variant": "low", "value": 400, "unit": "EUR/kW CH4", "class": "A", "source": "IEA Bioenergy Task 44 2025 s. 74 (katalyyttinen 1 MW 1000–1500); STORE&GO 940 (Gantenbein ym. 2021); TN-022 400–750 — Mission-010-tutkimusindeksi.md (PR #46, haara learning-platform/mission010-evidence) M010-019"}, {"id": "methanation_heat_per_el", "variant": "base", "value": 0.083, "unit": "MWh lämpöä/MWh sähköä", "class": "H", "source": "johdettu: (ptx_chain_eff_ch4_per_el/0,829 − ptx_chain_eff_ch4_per_el) × 0,8; 0,829 = CH4 LHV / 4 H2 LHV"}, {"id": "mustakorpi_heat_months", "variant": "base", "value": "10,11,12,1,2,3,4", "unit": "kuukaudet", "class": "H", "source": "K-PAATOS-ennakkokirjaus-v0.1.md (lämmityskausi)"}, {"id": "natural_gas_co2_t_per_mwh", "variant": "base", "value": 0.2016, "unit": "t CO2/MWh polttoainetta", "class": "A", "source": "IPCC 2006 oletuskerroin 56,1 t/TJ"}, {"id": "natural_gas_eur_mwh_2024", "variant": "base", "value": 57.44, "unit": "EUR/MWh", "class": "O", "source": "Tilastokeskus StatFin/ehi/12gw, siirtoverkkoasiakas 277 778–1 111 111 MWh/v, 2024 kuukausien keskiarvo"}, {"id": "natural_gas_eur_mwh_2025", "variant": "base", "value": 52.9, "unit": "EUR/MWh", "class": "O", "source": "Tilastokeskus StatFin/ehi/12gw, siirtoverkkoasiakas 277 778–1 111 111 MWh/v, 2025 kuukausien keskiarvo"}, {"id": "p1c_hob_mwth", "variant": "base", "value": 200, "unit": "MWth", "class": "H", "source": "= hp2_rated_heat_mwth"}, {"id": "ptx_chain_eff_ch4_per_el", "variant": "base", "value": 0.505, "unit": "MWh CH4/MWh sähköä", "class": "A", "source": "johdettu: elektrolyysi 55 kWh/kg H2 (LHV 33,33) × metanointi 0,833 stoikiometrinen"}, {"id": "ptx_low_grade_source_c", "variant": "base", "value": 60, "unit": "°C", "class": "H", "source": "S2 run_integrated_annual (source_c)"}, {"id": "reserve_boiler_eff", "variant": "base", "value": 0.9, "unit": "osuus", "class": "H", "source": "K-PAATOS-poikkeama-2.md"}, {"id": "reserve_boilers_mwth", "variant": "base", "value": 362.1, "unit": "MWth", "class": "O", "source": "S0-balances.md: Kuopion Energian kattilaluettelon nimellistehojen summa"}, {"id": "satama_electrolysis_mw", "variant": "base", "value": 20, "unit": "MWe", "class": "H", "source": "s2/RESEARCH-SYNTHESIS.md (ALK 20 MW, tutkimuskoko)"}, {"id": "satama_methanation_kg_ch4_h", "variant": "base", "value": 1000, "unit": "kg CH4/h", "class": "H", "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)"}, {"id": "satama_storage_mwh", "variant": "base", "value": 15000, "unit": "MWh polttoainetta", "class": "H", "source": "s2/RESEARCH-SYNTHESIS.md (tutkimuskoko)"}, {"id": "smr_late_year", "variant": "base", "value": 2038, "unit": "vuosi", "class": "H", "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 3"}, {"id": "smr_target_year", "variant": "base", "value": 2034, "unit": "vuosi", "class": "S", "source": "TN-025 v0.3.3 § 03"}, {"id": "structural_year", "variant": "base", "value": 2036, "unit": "vuosi", "class": "H", "source": "K-PAATOS-ennakkokirjaus-v0.1.md § 3"}, {"id": "wood_co2_t_per_mwh_fuel", "variant": "base", "value": 0.4032, "unit": "t CO2/MWh polttoainetta", "class": "A", "source": "IPCC 2006 Guidelines Vol. 2 Table 2.2, Wood/Wood Waste: 112 t CO2/TJ (vaihteluväli 95–132 t/TJ)"}, {"id": "woodchip_eur_mwh_2021", "variant": "base", "value": 23.43, "unit": "EUR/MWh polttoainetta", "class": "O", "source": "Tilastokeskus 12gb, metsähake/-murske käyttöpaikalla (E), neljännesvuosikeskiarvo, haettu aci-pxweb-proxyn kautta 7.12.2026"}, {"id": "woodchip_eur_mwh_2024", "variant": "base", "value": 36.2, "unit": "EUR/MWh polttoainetta", "class": "O", "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2024Q1–Q4 keskiarvo (aci-pxweb-proxy)"}, {"id": "woodchip_eur_mwh_2025", "variant": "base", "value": 39.05, "unit": "EUR/MWh polttoainetta", "class": "O", "source": "Tilastokeskus StatFin/ehi/12gb, metsähake/-murske käyttöpaikalla, 2025Q1–Q4 keskiarvo (aci-pxweb-proxy)"}, {"id": "woodchip_stress_eur_mwh", "variant": "base", "value": 66.0, "unit": "EUR/MWh polttoainetta", "class": "H", "source": "johdettu: woodchip_eur_mwh_2025 × (2025Q2 39,8 / 2021 keskiarvo 23,43) ≈ 39,05 × 1,70"}], "sha256": "6af9f96a584a1c24995f32cf8ec0912a10aac3266f964915b99bff9c81f52783"}
