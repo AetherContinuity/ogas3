@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Hae PRTR CO2
-        run: python3 tools/prtr.py --out data/prtr --hae Mondi --hae Powerflute --hae "Kuopion Energia"
+        run: python3 tools/prtr.py --out data/prtr --hae Mondi --hae Powerflute --hae "Kuopion Energia" --diag 0000003158 --diag 0000001495
       - name: Commit
         run: |
           git config user.name "ogas3-bot"
