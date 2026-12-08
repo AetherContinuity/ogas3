@@ -1,6 +1,6 @@
 {
  "lahde": "SYKE PRTR API (E-PRTR Suomi)",
- "haettu": "2026-12-08T17:08:21Z",
+ "haettu": "2026-12-08T17:26:19Z",
  "yritykset": [
   {
    "base": "https://syke-prtr-fastapi-d-cont.azurewebsites.net/api/v1",
@@ -540,6 +540,448 @@
    "7(a)(i)",
    "2(d)",
    "5(g)"
+  ]
+ },
+ "diagnoosi": {
+  "kuopio_facilities_status": 200,
+  "kuopio_facilities": [
+   {
+    "id": "0100183739",
+    "nimi": "FinVector Oy, Kemianteollisuus",
+    "toiminta": "4(e)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003887",
+    "nimi": "Jätekukko Oy, Heinälamminrinteen jätekeskus",
+    "toiminta": "5(d)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003158",
+    "nimi": "Kuopion Energia Oy, Haapaniemen voimalaitos",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003162",
+    "nimi": "Kuopion Energia Oy, Kuopion Energia Oy, Iloharjun lämpökeskus 86MW",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003160",
+    "nimi": "Kuopion Energia Oy, Kuopion Energia Oy, Niiralan lämpökeskus 80MW",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003177",
+    "nimi": "Kuopion Energia Oy, Kuopion Energia Oy, Pitkälahden lämpökeskus 66,8MW",
+    "toiminta": "1(c)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000018236",
+    "nimi": "Kuopion Kuumasinkitys Oy, Metalliteollisuus",
+    "toiminta": "2(f)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000000437",
+    "nimi": "Kuopion Vesi Oy, Jätevedenpuhdistamo, Lehtoniemi",
+    "toiminta": "5(f)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003820",
+    "nimi": "Kuusakoski Oy, Airakselan kierrätyslaitos, Jätteiden käsittely",
+    "toiminta": "5(a)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "toiminta": "6(b)",
+    "tila": "functional"
+   },
+   {
+    "id": "0100190261",
+    "nimi": "NG Nordic Finland Oy, Heinälamminrinteen vaarallisen jätteen vastaanotto- ja käsittelykeskus",
+    "toiminta": "5(a)",
+    "tila": "functional"
+   },
+   {
+    "id": "0100181576",
+    "nimi": "NG Nordic Finland Oy, Materiaalikeskus (MRC), Kuopio, Sorsasalo",
+    "toiminta": "5(d)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000001275",
+    "nimi": "Premium Board Finland Oy, Kartonkitehdas, Juankoski",
+    "toiminta": "6(b)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000003193",
+    "nimi": "Sibelco Nordic Oy Ab, Nilsiän kvartsi",
+    "toiminta": "3(b)",
+    "tila": "functional"
+   },
+   {
+    "id": "0000018214",
+    "nimi": "Suomen Elektropinta Oy, Neulamäen tehdas, Kuopio",
+    "toiminta": "2(f)",
+    "tila": "functional"
+   }
+  ],
+  "0000003158": {
+   "status": 200,
+   "n": 14,
+   "koodit": [
+    [
+     "ASANDCOMPOUNDS",
+     2017
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2018
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2019
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2020
+    ],
+    [
+     "ASANDCOMPOUNDS",
+     2021
+    ],
+    [
+     "NOX",
+     2017
+    ],
+    [
+     "NOX",
+     2018
+    ],
+    [
+     "NOX",
+     2019
+    ],
+    [
+     "NOX",
+     2020
+    ],
+    [
+     "NOX",
+     2021
+    ],
+    [
+     "NOX",
+     2022
+    ],
+    [
+     "NOX",
+     2023
+    ],
+    [
+     "NOX",
+     2024
+    ],
+    [
+     "ZNANDCOMPOUNDS",
+     2020
+    ]
+   ]
+  },
+  "0000001495": {
+   "status": 200,
+   "n": 41,
+   "koodit": [
+    [
+     "CO2",
+     2017
+    ],
+    [
+     "CO2",
+     2018
+    ],
+    [
+     "CO2",
+     2019
+    ],
+    [
+     "CO2",
+     2020
+    ],
+    [
+     "CO2",
+     2021
+    ],
+    [
+     "CO2",
+     2022
+    ],
+    [
+     "CO2",
+     2023
+    ],
+    [
+     "CO2",
+     2024
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2017
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2018
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2019
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2020
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2021
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2022
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2023
+    ],
+    [
+     "CO2EXCLBIOMASS",
+     2024
+    ],
+    [
+     "NH3",
+     2017
+    ],
+    [
+     "NH3",
+     2018
+    ],
+    [
+     "NH3",
+     2019
+    ],
+    [
+     "NH3",
+     2020
+    ],
+    [
+     "NH3",
+     2021
+    ],
+    [
+     "NH3",
+     2023
+    ],
+    [
+     "NH3",
+     2024
+    ],
+    [
+     "NOX",
+     2017
+    ],
+    [
+     "NOX",
+     2018
+    ],
+    [
+     "NOX",
+     2019
+    ],
+    [
+     "NOX",
+     2020
+    ],
+    [
+     "NOX",
+     2021
+    ],
+    [
+     "NOX",
+     2022
+    ],
+    [
+     "NOX",
+     2023
+    ],
+    [
+     "NOX",
+     2024
+    ],
+    [
+     "SOX",
+     2022
+    ],
+    [
+     "TOTALNITROGEN",
+     2017
+    ],
+    [
+     "TOTALNITROGEN",
+     2018
+    ],
+    [
+     "TOTALNITROGEN",
+     2019
+    ],
+    [
+     "TOTALNITROGEN",
+     2020
+    ],
+    [
+     "TOTALNITROGEN",
+     2021
+    ],
+    [
+     "TOTALNITROGEN",
+     2022
+    ],
+    [
+     "TOTALNITROGEN",
+     2023
+    ],
+    [
+     "TOTALNITROGEN",
+     2024
+    ],
+    [
+     "TOTALPHOSPHORUS",
+     2017
+    ]
+   ]
+  },
+  "kuopio_co2_status": 200,
+  "kuopio_co2": [
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2017,
+    "koodi": "CO2",
+    "kg": 300000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2018,
+    "koodi": "CO2",
+    "kg": 288000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2019,
+    "koodi": "CO2",
+    "kg": 308000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2020,
+    "koodi": "CO2",
+    "kg": 298000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2021,
+    "koodi": "CO2",
+    "kg": 296000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2022,
+    "koodi": "CO2",
+    "kg": 289000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2023,
+    "koodi": "CO2",
+    "kg": 253000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2024,
+    "koodi": "CO2",
+    "kg": 232000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2017,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 95600000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2018,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 97200000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2019,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 107000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2020,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 104000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2021,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 101000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2022,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 95000000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2023,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 90300000.0
+   },
+   {
+    "id": "0000001495",
+    "nimi": "Mondi Powerflute Oy, Puunjalostusteollisuus, Mondi Powerflute Oy",
+    "vuosi": 2024,
+    "koodi": "CO2EXCLBIOMASS",
+    "kg": 79400000.0
+   }
   ]
  }
 }
