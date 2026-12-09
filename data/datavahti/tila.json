@@ -1,10 +1,10 @@
 {
- "ajettu": "2026-12-08T18:15:14+00:00",
+ "ajettu": "2026-12-09T20:49:34+00:00",
  "tilat": {
   "FG-244": {
-   "tila": "VANHENTUNUT",
+   "tila": "AUKKO",
    "syyt": [
-    "uusin piste 2026-12-08 14:00 UTC"
+    "1 aukkoa ikkunassa"
    ]
   },
   "FG-373": {
@@ -12,62 +12,46 @@
    "syyt": []
   },
   "FG-342": {
+   "tila": "AUKKO",
+   "syyt": [
+    "resoluutio 0:04:00 ≠ 0:15:00"
+   ]
+  },
+  "FG-124": {
    "tila": "OK",
    "syyt": []
   },
-  "FG-124": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:15 UTC"
-   ]
-  },
   "FG-75": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:15 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-188": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:36 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-191": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:36 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-201": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:36 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-202": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:36 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-371": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:40 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-398": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:36 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-399": {
-   "tila": "VANHENTUNUT",
-   "syyt": [
-    "uusin piste 2026-12-08 14:36 UTC"
-   ]
+   "tila": "OK",
+   "syyt": []
   },
   "FG-RAJAPINTA": {
    "tila": "OK",
