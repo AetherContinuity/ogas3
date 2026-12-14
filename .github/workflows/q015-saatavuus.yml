@@ -6,7 +6,7 @@ name: q015-saatavuus
 on:
   push:
     branches: [q015-verkko-ennakko]
-    paths: ["tools/q015_saatavuus.py", ".github/workflows/q015-saatavuus.yml"]
+    paths: ["tools/q015_saatavuus.py", "tools/q015_suppilo.py", ".github/workflows/q015-saatavuus.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,8 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Saatavuus
-        run: python3 tools/q015_saatavuus.py --out data/q015
+      - name: Saatavuus (vain jos koetta ei ole)
+        run: test -f data/q015/saatavuus.json || python3 tools/q015_saatavuus.py --out data/q015
+      - name: Suppilo (GW-ehdokkaat tiedotteista 2022-)
+        run: python3 tools/q015_suppilo.py --out data/q015
       - name: Commit
         if: always()
         run: |
