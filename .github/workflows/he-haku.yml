@@ -19,12 +19,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Hae
         run: |
-          mkdir -p data/he
-          for u in "https://www.eduskunta.fi/FI/vaski/HallituksenEsitys/Documents/HE_354+2026.pdf"; do
-            curl -sSL -A "ogas3-he-haku/0.1" -o "data/he/HE_354_2026.pdf" -w "%{http_code} %{size_download} %{content_type}\n" "$u"
+          mkdir -p data/he && rm -f data/he/HE_354_2026.pdf
+          for page in "https://valtioneuvosto.fi/paatokset/paatos?decisionId=7592" "https://tem.fi/paatos?decisionId=7592"; do
+            curl -sSL -A "Mozilla/5.0 ogas3-he-haku" -o /tmp/page.html -w "%{http_code} %{size_download} $page\n" "$page" || true
+            grep -oE 'href="[^"]+\.pdf[^"]*"' /tmp/page.html | sed 's/href="//;s/"$//' | sed 's/&amp;/\&/g' | head -5 | tee -a /tmp/links.txt
           done
-          file data/he/HE_354_2026.pdf; sha256sum data/he/HE_354_2026.pdf
+          n=0
+          sort -u /tmp/links.txt | while read -r l; do
+            case "$l" in http*) u="$l";; *) u="https://valtioneuvosto.fi$l";; esac
+            n=$((n+1)); curl -sSL -A "Mozilla/5.0 ogas3-he-haku" -o "data/he/vn_$n.pdf" -w "%{http_code} %{size_download} %{content_type} $u\n" "$u" || true
+          done
+          file data/he/* || true; sha256sum data/he/* || true
       - name: Commit
         run: |
           git config user.name "ogas3-he-haku"; git config user.email "actions@users.noreply.github.com"
-          git add data/he/ && git commit -m "HE 354/2026 vp: PDF [skip ci]" && git push origin "HEAD:${GITHUB_REF_NAME}"
+          git add -A data/he/ && git commit -m "HE 354/2026 vp: PDF [skip ci]" && git push origin "HEAD:${GITHUB_REF_NAME}"
