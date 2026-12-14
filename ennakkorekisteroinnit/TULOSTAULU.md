@@ -29,11 +29,11 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 | Q-001 | Näkyykö datakeskuskuorma lainsäädännössä? | ennuste | sisällä | 30.9.2026 06:03 | 3, kaikki ennen tulosta | H1 tuettu, H1b tuettu, H2 kumottu (2.12.2026) | H3 3/2027; H4 snapshotit 11/2026–4/2027 |
 | Q-002 | Kuluuko Suomen tuotantopohja? | jälkikäteinen (H1–H3), ennuste (H4 kuvaileva) | ulkona | 28.11. 10:45 | 1, ennen tulosta | H1 tuettu (poikkeaman sarjalla), H2 kumoutui, H3 kumoutui (28.11.) | H4 kuvaileva, noin 2/2029 |
 | Q-003 | Siirtyikö tuontikiellon kustannus maidontuottajille? | jälkikäteinen | ulkona | 28.11. 11:31 | 0 | H1–H3 tuettu (28.11. 11:49) | — |
-| Q-004 | Kasvattaako datakeskusinvestointi BKT:ta enemmän kuin kansantuloa? | ennuste | rajalla | 28.11. 11:45 | 1, ennen tulosta | — | noin 12/2030 |
+| Q-004 | Kasvattaako datakeskusinvestointi BKT:ta enemmän kuin kansantuloa? | ennuste | ulkona | 28.11. 11:45 | 1, ennen tulosta | — | noin 12/2030 |
 | Q-005 | Hidastuuko palautuminen shokki shokilta? | ennuste (shokki B), vertailutaso (A) | ulkona | 28.11. 12:22 | 0 | — | aikaisintaan syksy 2029 |
 | Q-006 | Tuotanto ulos, omistus sisään | jälkikäteinen | ulkona | 28.11. 12:50 | 0 | H1 kumoutui, H2 tuettu, H3 kuvaileva (28.11. 12:56) | — |
-| Q-007 | Myykö Fortum perusvoimansa tuoton etukäteen suurasiakkaille? | ennuste | rajalla | 28.11. 17:08 | 0 | — | noin 2/2029 |
-| Q-008 | Tuleeko Fortumin perusvoiman myynti näkyväksi? | ennuste | rajalla | 28.11. 18:18 | 0 | — | noin 2/2028 |
+| Q-007 | Myykö Fortum perusvoimansa tuoton etukäteen suurasiakkaille? | ennuste | ulkona | 28.11. 17:08 | 0 | — | noin 2/2029 |
+| Q-008 | Tuleeko Fortumin perusvoiman myynti näkyväksi? | ennuste | ulkona | 28.11. 18:18 | 0 | — | noin 2/2028 |
 | Q-009 | Jääkö huippukerronta elämään, kun mitattu suoritus heikkenee? | jälkikäteinen | ulkona | 30.11. 08:39 | 0 | ajamatta (vain kattavuus) | tarkistettava |
 | Q-010 | Energia- ja puolustusvirtojen välimittarit 2027–2030 | ennuste | ulkona | 30.11. 10:22 | 0 | — | vuosittain 2028–2031 |
 | Q-011 | Erottelevatko WEM:n mittarit kireät vuorokaudet? | ennuste | sisällä | 1.12. 06:56 | 2, ennen tulosta | — | aikaisintaan 2.4.2027 |
@@ -50,8 +50,8 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 - Ennusteita 9 (Q-001, Q-004, Q-005, Q-007, Q-008, Q-010, Q-011, Q-012, Q-015). Mitattu niistä 1 (Q-001: kaksi
   tuettu, yksi kumottu).
 - Jälkikäteisiä 6 (Q-002 H1–H3, Q-003, Q-006, Q-009, Q-013, Q-014). Kumoutuneita hypoteeseja niissä 3.
-- Rajauksen sisällä: Q-001, Q-011, Q-012, Q-015 ja työkalut. Rajalla: Q-004, Q-007, Q-008 (riskin ja hyödyn
-  jako energiaintensiivisessä kasvussa) — päätettävä.
+- Rajauksen sisällä: Q-001, Q-011, Q-012, Q-015 ja työkalut. Q-004, Q-007 ja Q-008 (hyödyn jako
+  energiaintensiivisessä kasvussa) rajattu ulos 14.12.2026 (Marko); mitataan aikataulussaan.
 
 ## Avoimet tarkistukset
 
