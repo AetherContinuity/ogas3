@@ -45,9 +45,17 @@ def main():
             tulos["lahteet"].append({"url": u, "tila": None, "virhe": str(e)}); time.sleep(VALI); continue
         t = teksti(b)
         tulos["lahteet"].append({"url": u, "tila": tila, "sha256": hashlib.sha256(b).hexdigest(), "tavut": len(b)})
+        diag = "/2026/" in u  # 2026: ei kontekstisuodatinta + lauseet, joissa sopimus/datakeskus/PDF-linkki
+        if diag:
+            for lause in re.split(r"(?<=[.!?])\s+", t):
+                ll = lause.lower()
+                if ("sopimu" in ll or "datakesk" in ll) and len(lause) < 400:
+                    tulos.setdefault("diag_lauseet", []).append({"url": u, "lause": lause[:300]})
+            for pdf in sorted(set(re.findall(r'href="([^"]+\.pdf)"', b.decode("utf-8", "replace")))):
+                tulos.setdefault("diag_pdf", []).append({"url": u, "pdf": pdf})
         for m in LUKU.finditer(t):
             ymp = t[max(0, m.start() - 100): m.end() + 60]
-            if not any(k in ymp.lower() for k in KONTEKSTI):
+            if not diag and not any(k in ymp.lower() for k in KONTEKSTI):
                 continue
             tulos["ehdokkaat"].append({"url": u, "vuosi": POLKU.search(u).group(1),
                                       "luku": m.group(1), "yksikko": m.group(2), "konteksti": ymp.strip()})
