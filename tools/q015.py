@@ -25,6 +25,11 @@ KAAVA_KYS = re.compile(r"kulutuksen osalta liityntäkyselyiden kasvu[^.]{0,120}?
                        r"[^.]{0,60}?" + LUKU + r"\s*" + YKS, re.I)
 
 
+# Nimittäjä, katsauksen PDF-muoto: "Sähkön kulutuksen kapasiteettia lisäävien liityntäkyselyiden
+#   kumulatiivinen määrä on yli 145 gigawattia"
+KAAVA_KYS2 = re.compile(r"kulutuksen kapasiteettia lisäävien liityntäkyselyiden kumulatiivinen määrä"
+                        r"[^.]{0,40}?" + LUKU + r"\s*" + YKS, re.I)
+
 # Varakaavat (ennalta kirjatut): lause, jossa kaikki avainsanat ja GW/MW-luku. Merkitään "laajennettu".
 VARA_SOP = ("datakeskus", "liittymissopimu")
 VARA_KYS = ("kulutu", "liityntäkysel", ("kumulatiivi", "yhteensä", "kaikkiaan"))
@@ -50,8 +55,8 @@ def poimi(teksti):
     """Palauttaa {'sopimus_gw','kysely_gw','sopimus_lause','kysely_lause'}; puuttuva = None."""
     out = {"sopimus_gw": None, "kysely_gw": None, "sopimus_lause": None, "kysely_lause": None,
            "sopimus_kaava": None, "kysely_kaava": None}
-    for nimi, kaava, vara in (("sopimus", KAAVA_SOP, VARA_SOP), ("kysely", KAAVA_KYS, VARA_KYS)):
-        m = kaava.search(teksti)
+    for nimi, kaavat, vara in (("sopimus", (KAAVA_SOP,), VARA_SOP), ("kysely", (KAAVA_KYS, KAAVA_KYS2), VARA_KYS)):
+        m = next((x for x in (k.search(teksti) for k in kaavat) if x), None)
         if m:
             out[nimi + "_gw"], out[nimi + "_lause"], out[nimi + "_kaava"] = arvo(m.group(1), m.group(2)), m.group(0)[-200:], "kiintea"
         else:
@@ -81,7 +86,11 @@ def main():
         req = urllib.request.Request(u, headers={"User-Agent": "ogas3-q015/1.0"})
         with urllib.request.urlopen(req, timeout=30) as r:
             b = r.read()
-        p = poimi(_teksti(b))
+        if b[:5] == b"%PDF-":
+            from q015_h2 import pdf_teksti  # sama hakemisto
+            p = poimi(pdf_teksti(b))
+        else:
+            p = poimi(_teksti(b))
         p.update({"url": u, "sha256": hashlib.sha256(b).hexdigest(), "R": suhde(p["sopimus_gw"], p["kysely_gw"])})
         rivit.append(p)
         time.sleep(2)

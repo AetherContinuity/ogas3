@@ -32,6 +32,11 @@ class T(unittest.TestCase):
         p = q015.poimi("Sähkön kulutuksen liityntäkyselyt ovat yhteensä 120 000 megawattia.")
         self.assertEqual(p["kysely_gw"], 120); self.assertEqual(p["kysely_kaava"], "laajennettu")
 
+    def test_katsaus_pdf_145(self):
+        lause = "kulutuksen kapasiteettia lisäävien liityntäkyselyiden kumulatiivinen määrä on yli 145 gigawattia."
+        p = q015.poimi(lause)
+        self.assertEqual(p["kysely_gw"], 145); self.assertEqual(p["kysely_kaava"], "kiintea")
+
     def test_suhde(self):
         self.assertAlmostEqual(q015.suhde(5, 100), 0.05)
 
