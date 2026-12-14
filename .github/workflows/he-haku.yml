@@ -1,0 +1,30 @@
+name: he-haku
+
+# Hakee eduskunnan julkisen asiakirjan (HE) PDF:n haaralle luettavaksi. Työtila ei tavoita eduskunta.fi:tä.
+# Virallinen asiakirja (TekijäL 9 §), tallennus sallittu. Ajo haaralla push-tapahtumasta.
+
+on:
+  push:
+    branches: [he-354-haku]
+    paths: [".github/workflows/he-haku.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  haku:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hae
+        run: |
+          mkdir -p data/he
+          for u in "https://www.eduskunta.fi/FI/vaski/HallituksenEsitys/Documents/HE_354+2026.pdf"; do
+            curl -sSL -A "ogas3-he-haku/0.1" -o "data/he/HE_354_2026.pdf" -w "%{http_code} %{size_download} %{content_type}\n" "$u"
+          done
+          file data/he/HE_354_2026.pdf; sha256sum data/he/HE_354_2026.pdf
+      - name: Commit
+        run: |
+          git config user.name "ogas3-he-haku"; git config user.email "actions@users.noreply.github.com"
+          git add data/he/ && git commit -m "HE 354/2026 vp: PDF [skip ci]" && git push origin "HEAD:${GITHUB_REF_NAME}"
