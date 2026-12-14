@@ -1,0 +1,168 @@
+{
+ "skeema": "q015-h2-haarukka/1",
+ "parametrit_commit": "d5bb537",
+ "rivit": [
+  {
+   "pito_v": 40,
+   "wacc": 0.047,
+   "kuormatta": 0.25,
+   "annuiteetti_meur": 232.6,
+   "kuormatta_meur_v": 58.1,
+   "eur_per_mwh": 0.69,
+   "osuus_maksuista": 0.105
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.047,
+   "kuormatta": 0.5,
+   "annuiteetti_meur": 232.6,
+   "kuormatta_meur_v": 116.3,
+   "eur_per_mwh": 1.37,
+   "osuus_maksuista": 0.21
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.047,
+   "kuormatta": 0.75,
+   "annuiteetti_meur": 232.6,
+   "kuormatta_meur_v": 174.4,
+   "eur_per_mwh": 2.06,
+   "osuus_maksuista": 0.315
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.052,
+   "kuormatta": 0.25,
+   "annuiteetti_meur": 249.1,
+   "kuormatta_meur_v": 62.3,
+   "eur_per_mwh": 0.74,
+   "osuus_maksuista": 0.112
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.052,
+   "kuormatta": 0.5,
+   "annuiteetti_meur": 249.1,
+   "kuormatta_meur_v": 124.6,
+   "eur_per_mwh": 1.47,
+   "osuus_maksuista": 0.225
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.052,
+   "kuormatta": 0.75,
+   "annuiteetti_meur": 249.1,
+   "kuormatta_meur_v": 186.8,
+   "eur_per_mwh": 2.21,
+   "osuus_maksuista": 0.337
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.059,
+   "kuormatta": 0.25,
+   "annuiteetti_meur": 273.0,
+   "kuormatta_meur_v": 68.3,
+   "eur_per_mwh": 0.81,
+   "osuus_maksuista": 0.123
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.059,
+   "kuormatta": 0.5,
+   "annuiteetti_meur": 273.0,
+   "kuormatta_meur_v": 136.5,
+   "eur_per_mwh": 1.61,
+   "osuus_maksuista": 0.246
+  },
+  {
+   "pito_v": 40,
+   "wacc": 0.059,
+   "kuormatta": 0.75,
+   "annuiteetti_meur": 273.0,
+   "kuormatta_meur_v": 204.8,
+   "eur_per_mwh": 2.42,
+   "osuus_maksuista": 0.37
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.047,
+   "kuormatta": 0.25,
+   "annuiteetti_meur": 217.4,
+   "kuormatta_meur_v": 54.3,
+   "eur_per_mwh": 0.64,
+   "osuus_maksuista": 0.098
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.047,
+   "kuormatta": 0.5,
+   "annuiteetti_meur": 217.4,
+   "kuormatta_meur_v": 108.7,
+   "eur_per_mwh": 1.28,
+   "osuus_maksuista": 0.196
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.047,
+   "kuormatta": 0.75,
+   "annuiteetti_meur": 217.4,
+   "kuormatta_meur_v": 163.0,
+   "eur_per_mwh": 1.93,
+   "osuus_maksuista": 0.294
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.052,
+   "kuormatta": 0.25,
+   "annuiteetti_meur": 234.9,
+   "kuormatta_meur_v": 58.7,
+   "eur_per_mwh": 0.69,
+   "osuus_maksuista": 0.106
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.052,
+   "kuormatta": 0.5,
+   "annuiteetti_meur": 234.9,
+   "kuormatta_meur_v": 117.5,
+   "eur_per_mwh": 1.39,
+   "osuus_maksuista": 0.212
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.052,
+   "kuormatta": 0.75,
+   "annuiteetti_meur": 234.9,
+   "kuormatta_meur_v": 176.2,
+   "eur_per_mwh": 2.08,
+   "osuus_maksuista": 0.318
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.059,
+   "kuormatta": 0.25,
+   "annuiteetti_meur": 260.3,
+   "kuormatta_meur_v": 65.1,
+   "eur_per_mwh": 0.77,
+   "osuus_maksuista": 0.117
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.059,
+   "kuormatta": 0.5,
+   "annuiteetti_meur": 260.3,
+   "kuormatta_meur_v": 130.1,
+   "eur_per_mwh": 1.54,
+   "osuus_maksuista": 0.235
+  },
+  {
+   "pito_v": 50,
+   "wacc": 0.059,
+   "kuormatta": 0.75,
+   "annuiteetti_meur": 260.3,
+   "kuormatta_meur_v": 195.2,
+   "eur_per_mwh": 2.31,
+   "osuus_maksuista": 0.352
+  }
+ ]
+}
