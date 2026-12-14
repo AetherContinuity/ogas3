@@ -73,8 +73,19 @@ def pdf_teksti(b):
     return re.sub(r"\s+", " ", " ".join(osat))
 
 
-def ehdokkaat(teksti, url, laji):
+EURO = re.compile(r"(euro|€|investoin|asiakastarpe|kustannu)", re.I)
+
+
+def lauseet(teksti, url, laji):
     out = []
+    for l in re.split(r"(?<=[.!?])\s+", teksti):
+        if EURO.search(l) and re.search(r"\d", l) and len(l) < 500:
+            out.append({"url": url, "laji": laji, "lause": l[:350]})
+    return out
+
+
+def ehdokkaat(teksti, url, laji):
+    out = lauseet(teksti, url, laji)
     for rx in (RAHA, MUU):
         for m in rx.finditer(teksti):
             ymp = teksti[max(0, m.start() - 200): m.end() + 80]
