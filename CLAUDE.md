@@ -134,6 +134,19 @@ Päätetty 1.12.2026. Samassa repossa voi työskennellä kaksi istuntoa samaan a
   tarkoituksella: Open-Meteo vastaa WEM:iä, FMI havaintoja. Syötetarkistus 1.12.2026:
   `ennakkorekisteroinnit/wem-vertailu/syotetarkistus_2026-12-01.md`.
 
+## Menetelmän rajaus
+
+Päätetty 14.12.2026. OGAS3:n tavoite on menetelmä: luotettavuushistoria lukituista mittauksista.
+Aihe: **kenelle energiamurroksen riski siirtyy, ja näkyykö se maksajalle.** Tila ja kalenteri:
+`ennakkorekisteroinnit/TULOSTAULU.md` — päivitä se jokaisen lukituksen, poikkeaman ja tuloksen yhteydessä.
+
+- Uusia Q-kysymyksiä ei kirjata ennen kalenterin seuraavia rajauksen sisäisiä mittauksia (Q-015 2/2027,
+  Q-001 H3 3/2027, Q-011 ja Q-012 4/2027), ellei Marko päätä toisin.
+- Uusi Q vain, jos se täyttää portin: nimetyn toimijan väite tai päätös, julkinen aineisto ja mittauspäivä
+  tulevaisuudessa. Jos väite on jo nähty, se kirjataan kuvailevaksi lähtötasoksi, ei testiksi.
+- Rajauksen ulkopuoliset lukitut Q:t mitataan aikataulussaan, mutta niitä ei laajenneta.
+- Tutkivat sarjat (esim. K-PÄÄTÖS ACI-Genossa) eivät mene tulostauluun.
+
 ## Tunnetut ansat
 
 - `stance.py`:n jäsennin ottaa `{`…`}` ahneesti (poikkeama 2): Sonnet kirjoitti 6/62
@@ -148,6 +161,7 @@ Päätetty 1.12.2026. Samassa repossa voi työskennellä kaksi istuntoa samaan a
   `gh api -X POST repos/AetherContinuity/ogas3/actions/workflows/katselmointi.yml/dispatches -f ref=<haara> -f 'inputs[pyynto]=katselmoinnit/<nimi>-pyynto.txt' -f 'inputs[effort]=max' -f 'inputs[katto]=48000'`
 - Ulkoisten mallien (ChatGPT, Gemini, DeepSeek) luennat käsitellään kuten Kimin lausunnot: jokainen luku tarkistetaan lähteestä ennen käyttöä (keksittyjä lukuja on löytynyt), lukitun tulkinnan muutos poikkeamana.
 - Snapshotin lähdevirhe ei kaada kaappausta; katso `queries[].error`.
+- Aikaleimat: `git log` näyttää commitin oman aikavyöhykkeen. Lukitus- ja tulosjärjestys tarkistetaan UTC:nä (`TZ=UTC git log --date=format-local:…`), muuten järjestys voi näyttää väärältä. Työtilan klooni voi olla matala (`git rev-parse --is-shallow-repository`); vanhat commitit näkyvät vasta `git fetch --unshallow`:n jälkeen.
 
 ## Aikataulu
 
