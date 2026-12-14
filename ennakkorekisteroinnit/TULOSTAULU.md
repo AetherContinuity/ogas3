@@ -58,7 +58,9 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 1. **Q-001 poikkeama 3** yhdistettiin minuuttia ennen tuloksia (2.12. 06:54 / 06:55 UTC). Järjestys on oikea, mutta
    väli kertoo, että poikkeama ja tulos tehtiin samassa istunnossa. Poikkeama koskee YVA-kaappausta eikä
    H1–H2:n laskentaa; kirjataan näkyviin.
-2. **Q-009:** tulos puuttuu, vaikka kysymys on jälkikäteinen. Selvitetään, odottaako ajo PISA 2025 -julkaisua
+2. **Q-015:** lukituscommitin `3c878c8` otsikko on PR:n vanha otsikko "ei vielä lukittavissa". Lukitus on
+   `q015.md`:n merkinnän ja yhdistämishetken mukainen; otsikko on virheellinen, sisältö ei.
+3. **Q-009:** tulos puuttuu, vaikka kysymys on jälkikäteinen. Selvitetään, odottaako ajo PISA 2025 -julkaisua
    vai jäikö se ajamatta.
 
 ## Kalenteri
