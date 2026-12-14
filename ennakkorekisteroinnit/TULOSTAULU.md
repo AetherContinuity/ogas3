@@ -34,7 +34,7 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 | Q-006 | Tuotanto ulos, omistus sisään | jälkikäteinen | ulkona | 28.11. 12:50 | 0 | H1 kumoutui, H2 tuettu, H3 kuvaileva (28.11. 12:56) | — |
 | Q-007 | Myykö Fortum perusvoimansa tuoton etukäteen suurasiakkaille? | ennuste | ulkona | 28.11. 17:08 | 0 | — | noin 2/2029 |
 | Q-008 | Tuleeko Fortumin perusvoiman myynti näkyväksi? | ennuste | ulkona | 28.11. 18:18 | 0 | — | noin 2/2028 |
-| Q-009 | Jääkö huippukerronta elämään, kun mitattu suoritus heikkenee? | jälkikäteinen | ulkona | 30.11. 08:39 | 0 | ajamatta (vain kattavuus) | tarkistettava |
+| Q-009 | Jääkö huippukerronta elämään, kun mitattu suoritus heikkenee? | jälkikäteinen | ulkona | 30.11. 08:39 | 0 | **hylätty mittaamatta 14.12.2026** (Marko: ei arvoa menetelmälle). Ajoa ei tehty, tulosta ei ole nähty. | — |
 | Q-010 | Energia- ja puolustusvirtojen välimittarit 2027–2030 | ennuste | ulkona | 30.11. 10:22 | 0 | — | vuosittain 2028–2031 |
 | Q-011 | Erottelevatko WEM:n mittarit kireät vuorokaudet? | ennuste | sisällä | 1.12. 06:56 | 2, ennen tulosta | — | aikaisintaan 2.4.2027 |
 | Q-012 | Tuleeko Virosta sähköä kylmimpinä tunteina? | ennuste | sisällä | 1.12. 10:43 | 0 | — | aikaisintaan 6.4.2027 |
@@ -49,7 +49,7 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 - Lukittuja: 15 Q-kysymystä + 2 työkalua.
 - Ennusteita 9 (Q-001, Q-004, Q-005, Q-007, Q-008, Q-010, Q-011, Q-012, Q-015). Mitattu niistä 1 (Q-001: kaksi
   tuettu, yksi kumottu).
-- Jälkikäteisiä 6 (Q-002 H1–H3, Q-003, Q-006, Q-009, Q-013, Q-014). Kumoutuneita hypoteeseja niissä 3.
+- Jälkikäteisiä 6 (Q-002 H1–H3, Q-003, Q-006, Q-009, Q-013, Q-014), joista Q-009 hylätty mittaamatta. Kumoutuneita hypoteeseja mitatuissa 3.
 - Rajauksen sisällä: Q-001, Q-011, Q-012, Q-015 ja työkalut. Q-004, Q-007 ja Q-008 (hyödyn jako
   energiaintensiivisessä kasvussa) rajattu ulos 14.12.2026 (Marko); mitataan aikataulussaan.
 
@@ -60,8 +60,8 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
    H1–H2:n laskentaa; kirjataan näkyviin.
 2. **Q-015:** lukituscommitin `3c878c8` otsikko on PR:n vanha otsikko "ei vielä lukittavissa". Lukitus on
    `q015.md`:n merkinnän ja yhdistämishetken mukainen; otsikko on virheellinen, sisältö ei.
-3. **Q-009:** tulos puuttuu, vaikka kysymys on jälkikäteinen. Selvitetään, odottaako ajo PISA 2025 -julkaisua
-   vai jäikö se ajamatta.
+3. **Q-009** hylättiin ennen mittausta. Lukittu `q009.md` ja `q009.py` jäävät ennalleen todisteeksi siitä, mitä
+   olisi mitattu; workflow `q009` on poistettu käytöstä (GitHubin workflow-asetus), jotta ajoa ei tehdä vahingossa.
 
 ## Kalenteri
 
