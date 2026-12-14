@@ -1,6 +1,6 @@
 {
  "skeema": "q015-suppilo/0",
- "aika_utc": "2026-12-14T14:57:20+00:00",
+ "aika_utc": "2026-12-14T15:11:34+00:00",
  "lahteet": [
   {
    "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2022/",
@@ -513,6 +513,137 @@
    "luku": "100",
    "yksikko": "gigawattiin",
    "konteksti": "ksen osalta liityntäkyselyiden kasvu on ollut nopeaa ja niiden kumulatiivinen määrä on kohonnut yli 100 gigawattiin, josta yli puolet liittyy datakeskushankkeisiin. Liityntäky"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "vuosi": "2026",
+   "luku": "700",
+   "yksikko": "megawattia",
+   "konteksti": "rtoyhteys otettiin käyttöön marraskuussa 2025. Sähkönsiirtoyhteydet maiden välillä vahvistuvat noin 700 megawattia. Aurora Line tasoittaa sähkön hintavaihtelua, parantaa sähk"
+  }
+ ],
+ "diag_lauseet": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Kulutusnäkymiä kasvattavat nyt erityisesti datakeskus- ja sähkökattilahankkeet."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Kesäkuun loppuun mennessä liittymissopimusten tehneiden datakeskushankkeiden suunniteltu lopullinen kokonaislaajuus oli hanketoimijoiden ilmoittamien tietojen perusteella yhteensä yli kolme gigawattia."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Myös sähkövarastoista on solmittu runsaasti liittymissopimuksia ja jos kaikki hankkeet toteutuvat täysimääräisesti, niiden yhteenlaskettu teho kasvaa noin neljään gigawattiin."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Datakeskukset ja muut isot tasaisen sähkönkulutuksen toimijat – kuten myös koko Suomen sähköjärjestelmä – tarvitsevat lisäksi säävarmaa sähköntuotantokapasiteettia markkinaehtoisesti syntyvän jouston lisänä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Fingrid solmi noin 50 uutta liittymissopimusta viimeisen 12 kuukauden aikana."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Sopimuksista noin kolmannes koski datakeskuksia."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Fingridille taas päätöksen mukaan kohdistuvat kohteiden hankinnan ja sopimusten teon, järjestelmäsuojan hallinnoinnin ja siihen liittyvien laitosten koestusten kustannukset sekä järjestelmäsuojan mittaus- ja valvontajärjestelmän ylläpidosta Fingridin käytönvalvontajärjestelmään."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Sopimus pohjautuu Energiaviraston 30.12.2024 antamaan päätökseen järjestelmäsuojan kustannuksista."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "lause": "Erityisesti kulutuksen osalta liityntäkyselyiden kasvu on ollut nopeaa ja niiden kumulatiivinen määrä on kohonnut yli 100 gigawattiin, josta yli puolet liittyy datakeskushankkeisiin."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "lause": "Fingridille taas päätöksen mukaan kohdistuvat kohteiden hankinnan ja sopimusten teon, järjestelmäsuojan hallinnoinnin ja siihen liittyvien laitosten koestusten kustannukset sekä järjestelmäsuojan mittaus- ja valvontajärjestelmän ylläpidosta Fingridin käytönvalvontajärjestelmään."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "lause": "Sopimus pohjautuu Energiaviraston 30.12.2024 antamaan päätökseen järjestelmäsuojan kustannuksista."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Mikäli hankkeesta ei ole tehty sitovaa liittymissopimusta ennen lain voimaantuloa, sen käsittelyyn sovelletaan lakiluonnoksen mukaisesti etusijamenettelyä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Fingridiin on saapunut viime kuukausina huomattava määrä hakemuksia koskien erityisesti datakeskusten ja sähkövarastojen verkkoliityntöjä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Fingridin rajallinen käsittelykapasiteetti sekä nykyisen käsittelymallin aikaviiveet tarkoittavat, että merkittävään osaan saapuneista hakemuksista ei todennäköisesti ehditä vastata siten, että niistä voitaisiin tehdä sitova liittymissopimus ennen sähkömarkkinalain muutoksen aiottua voimaantuloa, va"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Ruuhkautuneesta tilanteesta huolimatta Fingrid jatkaa edelleen liittymissopimushakemusten käsittelyä parhaansa mukaan."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Tehtyjen liittymissopimusten määrä on jatkanut kasvuaan Suomen sähköjärjestelmään sovittujen verkosta otettua sähkötehoa kasvattavien liittymissopimusten määrä on jatkanut kasvuaan."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Lokakuun 2026 puoliväliin mennessä liittymissopimusten tehneiden datakeskushankkeiden suunniteltu lopullinen kokonaislaajuus on hanketoimijoiden ilmoittamien tietojen perusteella yhteensä yli viisi gigawattia, sisältäen jakeluverkkoihin liittyvät hankkeet."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Datakeskus- ja sähkökattilahankkeiden lisäksi liityntöjä hakevien joukossa on paljon sähkövarastohankkeita."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Sähkövarastoista tehtyjen liittymissopimusten määrä on jo lähes kuusi gigawattia."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Valmistelut jo käynnissä lakiesityksen pohjalta Fingrid valmistautuu aloittamaan liittymissopimushakemusten käsittelyn mahdollisimman nopeasti ja sujuvasti lakimuutoksen jälkeen."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Liittymissopimushakemusten käsittely on siirtymässä Oma Fingridiin, mikä sujuvoittaa käsittelyprosessia ja lisää läpinäkyvyyttä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "Fingrid on ottanut asteittain käyttöön liittymissopimushakemukset (ent."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "liittymissopimustiedustelu) ajantasaisen tilannekuvan ylläpitämiseksi sekä varmistamaan, ettei kantaverkon siirtokykyä ylitetä ja että kantaverkon liityntäkapasiteettia jaetaan tasapuolisesti."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "Liittymissopimushakemus tulee tehdä sähköisesti Fingridille, kun liittyjä on halukas tekemään liittymissopimuksen ja liitettävä hanke täyttää sitä varten määritetyt edellytykset."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "1.6.2026 alkaen liittymissopimusten hakemusmenettely laajennetaan kattamaan myös teollisen kokoluokan sähköntuotantohankkeet."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "Samassa yhteydessä päivitetään tehorajoja siitä, minkä kokoluokan liityntä edellyttää liittymissopimushakemuksen tekemisen."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "030 395 5282 Sähköpostiosoitteet ovat muotoa etunimi.sukunimi@fingrid.fi Lisätietoa liittymissopimusten hakemusmenettelystä myös Fingridin sivuilla: fingrid.fi/liittymissopimus_hakemus Aiemmin tiedotettua aiheesta: 13.6.2025: Fingrid parantaa liityntäsuunnittelua ja tiedonkulkua 20.11."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "2025 Liittymissopimustiedustelumenettely laajenee Puhelin kaikki toimipaikat: 030 395 5000 Ota yhteyttä Anna palautetta Sivusto Sivuston käyttöehdot Evästeet Tietosuojaselosteet Saavutettavuusselosteet Ilmoittaminen väärinkäytöksestä Pysy ajan tasalla Tilaa Fingridin uutiskirje, Fingrid-lehti ja tie"
+  }
+ ],
+ "diag_pdf": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "pdf": "/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsauksen-porssitiedote-2026.pdf"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "pdf": "/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf"
   }
  ]
 }
