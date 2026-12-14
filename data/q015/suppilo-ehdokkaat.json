@@ -1,0 +1,649 @@
+{
+ "skeema": "q015-suppilo/0",
+ "aika_utc": "2026-12-14T15:11:34+00:00",
+ "lahteet": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2022/",
+   "tila": 200,
+   "sha256": "a94f81aa50035b7d3714f0a4c427b6a15b595408e75eb3d60efcbae630f2b6c3",
+   "tavut": 363115
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2021-vahva-taloudellinen-tulos--kaikkien-aikojen-investointisalkku/",
+   "tila": 200,
+   "sha256": "b83db1f93f18bf651ad76c0d16ef32bb8834ce2b2cedf9f34eb3841bfefc8a47",
+   "tavut": 369409
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "tila": 200,
+   "sha256": "900041fdd069b0221dfc2fe27088e2c2562614990627c17d34a0a538a0516329",
+   "tavut": 363285
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2022-yhtion-investointiohjelman-toteuttaminen-eteni-suunnitelmallisesti.-yritystalous-sailyi-vankkana-energiakriisin-keskella/",
+   "tila": 200,
+   "sha256": "5ad364466e81388c8276dcc0fb0107348b28ca0fd6e04714fc872f46ec284e8d",
+   "tavut": 380203
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "tila": 200,
+   "sha256": "aece093ea2637c5bdbad695d6bff924788a2b1aca80e495fc95a409be2a54e9f",
+   "tavut": 353800
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2023-puhdas-ja-korkealaatuinen-sahkojarjestelma-seka-historian-suurimmat-kantaverkkoinvestoinnit-loivat-edellytyksia-sahkon-kulutuksen-kasvulle/",
+   "tila": 200,
+   "sha256": "bdb9958a99e4649060a816fb638f2393c6fd001dd6c67dc519a86a1f370b2c30",
+   "tavut": 375138
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "tila": 200,
+   "sha256": "456bd3907b6ddd9ef35fe054a48a02ce7179c33ab0125334faaad6bd9e97f992",
+   "tavut": 343329
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "tila": 200,
+   "sha256": "db6b5280bccddd0c1df95dc021d722d255029f05d00eadd849583db4c76d0698",
+   "tavut": 348873
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/liittymissopimustiedustelumenettely-laajenee/",
+   "tila": 200,
+   "sha256": "a1b291e34cf2eaf6755667e748d1cb7397fe264f726b738ff2e11a7ad93bce12",
+   "tavut": 325010
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/uusi-ehdollinen-liittymissopimusmalli-tukemaan-suurten-teollisten-hankkeiden-verkkoliitynta--ja-investointipaatosprosesseja/",
+   "tila": 200,
+   "sha256": "1e1cef3318ac6bf448cfb67172dccf53128433d73021037664b5b8180fb0727c",
+   "tavut": 326689
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "tila": 200,
+   "sha256": "b1485027341d75137c02154aa9a0feb6ed5c939a0f2c0ec2a6d3d00cfa863cce",
+   "tavut": 343959
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "tila": 200,
+   "sha256": "b2b1c501f9fe556122cb752a2588f77f4550f55d4148116b79bc10f3b96f2e58",
+   "tavut": 345338
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "tila": 200,
+   "sha256": "0916300aecd5dc24c82537797247e07a9413e7ba68dfb0371d7d6a89d3c08e1b",
+   "tavut": 327014
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "tila": 200,
+   "sha256": "38778e22f60d67516cfdd7946cde0d225c210de525705bf4f854ff79e6b25362",
+   "tavut": 325643
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/pohjoismaiset-kantaverkkoyhtiot-sahkoverkon-liityntakyselyjen-voimakas-kasvu-edellyttaa-tiivista-yhteistyota-ja-uusia-ratkaisuja/",
+   "tila": 200,
+   "sha256": "9c8fa6f746161eb2d0de06de11e81e794babe9fa65df1f179060731006560625",
+   "tavut": 325744
+  }
+ ],
+ "ehdokkaat": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2022/",
+   "vuosi": "2022",
+   "luku": "170 000",
+   "yksikko": "megawattia",
+   "konteksti": "yselyiden määrä on kasvanut merkittävästi. Tuotannon liityntäkyselyiden kokonaiskapasiteetti on yli 170 000 megawattia. Pääosa liityntäkyselyistä liittyy tuulivoimatuotantoon, mu"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2022/",
+   "vuosi": "2022",
+   "luku": "13 767",
+   "yksikko": "megawattia",
+   "konteksti": "n kulutuksesta. Sähkönkulutuksen tämän vuoden kulutushuippu saavutettiin 11.1., jolloin kulutus oli 13 767 megawattia. Koko talvikauden kulutushuippu oli poikkeuksellisesti jo 8"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2021-vahva-taloudellinen-tulos--kaikkien-aikojen-investointisalkku/",
+   "vuosi": "2022",
+   "luku": "4 500",
+   "yksikko": "megawatin",
+   "konteksti": "än yli 50 sähköasemahanketta ja lukuisia voimajohtohankkeita. Nämä investoinnit mahdollistavat jopa 4 500 megawatin edestä tuulivoimaliityntöjä. Katsauskaudella tehtiin myös u"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2021-vahva-taloudellinen-tulos--kaikkien-aikojen-investointisalkku/",
+   "vuosi": "2022",
+   "luku": "50 000",
+   "yksikko": "megawatin",
+   "konteksti": "huomattavia määriä. Uusia tiedusteluja kantaverkkoon liittymisestä saapui noin 300, joka vastaa yli 50 000 megawatin tehoa. Yhteensä liittymäkyselyitä, lähinnä tuulivoimaan, on"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2021-vahva-taloudellinen-tulos--kaikkien-aikojen-investointisalkku/",
+   "vuosi": "2022",
+   "luku": "140 000",
+   "yksikko": "megawattia",
+   "konteksti": "tymäkyselyitä, lähinnä tuulivoimaan, on jo lähes tuhat kappaletta, ja niiden yhteenlaskettu teho on 140 000 megawattia. Uudentyyppisten sähkönkulutuskohteiden, kuten datakeskuste"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2021-vahva-taloudellinen-tulos--kaikkien-aikojen-investointisalkku/",
+   "vuosi": "2022",
+   "luku": "11 191",
+   "yksikko": "MW",
+   "konteksti": "ippu 14 267 (12 388) MWh/h, toteutui 18 helmikuuta tunnilla 9 - 10. Kotimainen tuotanto oli tällöin 11 191 MWh/h ja loput 3 076 MWh/h tuotiin ulkomailta. Vuorokausimarkk"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2022/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2021-vahva-taloudellinen-tulos--kaikkien-aikojen-investointisalkku/",
+   "vuosi": "2022",
+   "luku": "3 076",
+   "yksikko": "MW",
+   "konteksti": "Wh/h, toteutui 18 helmikuuta tunnilla 9 - 10. Kotimainen tuotanto oli tällöin 11 191 MWh/h ja loput 3 076 MWh/h tuotiin ulkomailta. Vuorokausimarkkinoiden sähkön Suomen"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "12 192",
+   "yksikko": "megawattia",
+   "konteksti": "us saavutettiin vasta maaliskuun yhdeksäntenä päivänä, jolloin huipputunnin kulutus oli keskimäärin 12 192 megawattia. Tämä on kaukana ennätystasosta 15 105 megawattia, joka saa"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "15 105",
+   "yksikko": "megawattia",
+   "konteksti": "änä, jolloin huipputunnin kulutus oli keskimäärin 12 192 megawattia. Tämä on kaukana ennätystasosta 15 105 megawattia, joka saavutettiin vuoden 2016 tammikuun kovilla pakkasilla"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "15 000",
+   "yksikko": "megawatin",
+   "konteksti": "sa sähkön kulutusta ja ulkomaisia investoijia. Sähkön kulutukseen liittyviä liityntäkyselyitä on jo 15 000 megawatin edestä. Luotettavat sähköverkot ovat yksi tärkeimmistä kans"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "280",
+   "yksikko": "GW",
+   "konteksti": "viime vuoden vastaavasta ajankohdasta kasvanut merkittävästi ja niiden kokonaiskapasiteetti on nyt 280 GW. Valtaosa kyselyistä, noin 160 GW, liittyy maatuulivoimaan,"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "160",
+   "yksikko": "GW",
+   "konteksti": "asta kasvanut merkittävästi ja niiden kokonaiskapasiteetti on nyt 280 GW. Valtaosa kyselyistä, noin 160 GW, liittyy maatuulivoimaan, mutta myös merituulivoiman ja aur"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "772",
+   "yksikko": "MW",
+   "konteksti": "kasvussa. Vuoden 2023 ensimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 772 MW (843 MW). Lisääntynyt puhtaan energian tuotanto ja varma sä"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "843",
+   "yksikko": "MW",
+   "konteksti": ". Vuoden 2023 ensimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 772 MW (843 MW). Lisääntynyt puhtaan energian tuotanto ja varma sähkön sii"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "15",
+   "yksikko": "GW",
+   "konteksti": "ikuttaneet merkittävästi myös teollisuuden kulutuskysyntään, jonka liityntäkyselyiden määrä on noin 15 GW. Eri puolilla Suomea on suunnitteilla ja käynnissä lukuisia"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "12 192",
+   "yksikko": "megawattia",
+   "konteksti": "viime talven kulutushuippu saavutettiin pakkaspäivän aamuna 9.3.2023 kello 8–9, jolloin kulutus oli 12 192 megawattia. Luku jää kauas kaikkien aikojen kulutushuipusta talvella 2"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "15 105",
+   "yksikko": "megawattia",
+   "konteksti": ". Luku jää kauas kaikkien aikojen kulutushuipusta talvella 2016, jolloin kulutus oli korkeimmillaan 15 105 megawattia. Suomessa tuotetun sähkön osuus kulutuksesta oli 11 240 meg"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2023/",
+   "vuosi": "2023",
+   "luku": "11 240",
+   "yksikko": "megawattia",
+   "konteksti": "lloin kulutus oli korkeimmillaan 15 105 megawattia. Suomessa tuotetun sähkön osuus kulutuksesta oli 11 240 megawattia ja loput tuotiin Ruotsista. Sähkön riittävyys ei ollut huip"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2022-yhtion-investointiohjelman-toteuttaminen-eteni-suunnitelmallisesti.-yritystalous-sailyi-vankkana-energiakriisin-keskella/",
+   "vuosi": "2023",
+   "luku": "80 000",
+   "yksikko": "megawattia",
+   "konteksti": "selyjen määrä kasvoi entisestään. Uusien liityntäkyselyjen yhteenlaskettu teho oli vuonna 2022 noin 80 000 megawattia, mikä vastaa lähes kuusinkertaista määrää Suomessa vuoden 2"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2022-yhtion-investointiohjelman-toteuttaminen-eteni-suunnitelmallisesti.-yritystalous-sailyi-vankkana-energiakriisin-keskella/",
+   "vuosi": "2023",
+   "luku": "11 215",
+   "yksikko": "MW",
+   "konteksti": "shuippu 13 767 (14 267) MWh/h, saavutettiin 11.1.2022 tunnilla 8-9. Kotimainen tuotanto oli tällöin 11 215 MWh/h ja loput 2 552 MWh/h tuotiin ulkomailta. Suomen ja Ruots"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2023/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2022-yhtion-investointiohjelman-toteuttaminen-eteni-suunnitelmallisesti.-yritystalous-sailyi-vankkana-energiakriisin-keskella/",
+   "vuosi": "2023",
+   "luku": "2 552",
+   "yksikko": "MW",
+   "konteksti": ") MWh/h, saavutettiin 11.1.2022 tunnilla 8-9. Kotimainen tuotanto oli tällöin 11 215 MWh/h ja loput 2 552 MWh/h tuotiin ulkomailta. Suomen ja Ruotsin välinen sähkönsiir"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "50",
+   "yksikko": "GW",
+   "konteksti": "tannon kantaverkon liityntäkyselyjen määrä kasvaa edelleen, ja alkuvuonna uusia kyselyitä tuli noin 50 GW. Investointeja on ollut jo pitkään käynnissä sähkön tuotant"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "411",
+   "yksikko": "GW",
+   "konteksti": "viime vuoden vastaavasta ajankohdasta kasvanut merkittävästi ja niiden kokonaiskapasiteetti on nyt 411 GW, josta katsauskaudella tulleita kyselyitä 49 GW. Valtaosa k"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "49",
+   "yksikko": "GW",
+   "konteksti": "erkittävästi ja niiden kokonaiskapasiteetti on nyt 411 GW, josta katsauskaudella tulleita kyselyitä 49 GW. Valtaosa kyselyistä liittyy maatuulivoimaan, mutta myös me"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "585",
+   "yksikko": "MW",
+   "konteksti": "kasvussa. Vuoden 2024 ensimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 585 MW (772 MW). Lisääntynyt puhtaan energian tuotanto ja varma sä"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "772",
+   "yksikko": "MW",
+   "konteksti": ". Vuoden 2024 ensimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 585 MW (772 MW). Lisääntynyt puhtaan energian tuotanto ja varma sähkön sii"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "14 993",
+   "yksikko": "MW",
+   "konteksti": "la tammikuussa keskiviikkona 3.1.2024 tunnilla 19–20. Sähkön kulutus oli tällä tunnilla keskimäärin 14 993 MWh. Talven tuotantohuippu, mikä oli myös Suomen kaikkien aiko"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "14 246",
+   "yksikko": "MW",
+   "konteksti": "ärin 14 993 MWh. Talven tuotantohuippu, mikä oli myös Suomen kaikkien aikojen sähköntuotantoennätys 14 246 MWh, mitattiin 26.1.2024 tunnilla 18–19. Talven tuotantohuipun"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2024/",
+   "vuosi": "2024",
+   "luku": "1 300",
+   "yksikko": "MW",
+   "konteksti": "hkömarkkinalain mukaisesti. Energiavirasto katsoo myös, että Fingridin liittymisehdoissa määritelty 1 300 MW:n tehoraja on perusteltu eikä Fingrid ole rajoittanut Olkil"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2023-puhdas-ja-korkealaatuinen-sahkojarjestelma-seka-historian-suurimmat-kantaverkkoinvestoinnit-loivat-edellytyksia-sahkon-kulutuksen-kasvulle/",
+   "vuosi": "2024",
+   "luku": "360 000",
+   "yksikko": "megawattia",
+   "konteksti": "eille jatkoivat kasvuaan. Uusien liityntäkyselyjen yhteenlaskettu teho oli vuoden 2023 lopussa noin 360 000 megawattia. Sähköistyminen etenee myös sähkön kulutuksen puolella, kun"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2023-puhdas-ja-korkealaatuinen-sahkojarjestelma-seka-historian-suurimmat-kantaverkkoinvestoinnit-loivat-edellytyksia-sahkon-kulutuksen-kasvulle/",
+   "vuosi": "2024",
+   "luku": "26 000",
+   "yksikko": "megawattia",
+   "konteksti": "aan kantaverkkoon ovat kasvaneet ja liityntäkyselyiden määrä oli vuoden 2023 lopulla kaikkiaan noin 26 000 megawattia. Sähkömarkkinapalvelut tarjoavat alan toimijoille yhtenäise"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2023-puhdas-ja-korkealaatuinen-sahkojarjestelma-seka-historian-suurimmat-kantaverkkoinvestoinnit-loivat-edellytyksia-sahkon-kulutuksen-kasvulle/",
+   "vuosi": "2024",
+   "luku": "11 240",
+   "yksikko": "megawattia",
+   "konteksti": "MWh/h saavutettiin torstaina 9.3.2023 tunnilla 8–9. Suomessa tuotetun sähkön osuus kulutuksesta oli 11 240 megawattia ja loput tuotiin Ruotsista. Tukkusähkön Suomen aluehinta ol"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2023-puhdas-ja-korkealaatuinen-sahkojarjestelma-seka-historian-suurimmat-kantaverkkoinvestoinnit-loivat-edellytyksia-sahkon-kulutuksen-kasvulle/",
+   "vuosi": "2024",
+   "luku": "13 210",
+   "yksikko": "MW",
+   "konteksti": "ukkusähkön Suomen aluehinta oli huippukulutustunnilla 158,09 €/MWh. Koko vuoden 2023 kulutushuippu, 13 210 MWh, saavutettiin 27.11. tunnilla 17–18. Sähköä tuotiin Ruotsi"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2024/fingrid-oyjn-tilinpaatostiedote-tammi-joulukuu-2023-puhdas-ja-korkealaatuinen-sahkojarjestelma-seka-historian-suurimmat-kantaverkkoinvestoinnit-loivat-edellytyksia-sahkon-kulutuksen-kasvulle/",
+   "vuosi": "2024",
+   "luku": "300",
+   "yksikko": "MW",
+   "konteksti": "kömarkkinalain mukaisesti. Energiavirasto katsoo myös, että Fingridin liittymisehdoissa määritelty 1300 MW:n tehoraja on perusteltu eikä Fingrid ole rajoittanut Olkil"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "30",
+   "yksikko": "gigawattiin",
+   "konteksti": "on noussut noin puoleen ja sähkövarastojen liityntäkyselyjen määrä on kasvanut nopeasti runsaaseen 30 gigawattiin. Sähkövarastot tuovat vaihtelevassa sähköjärjestelmässä tar"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "794",
+   "yksikko": "MW",
+   "konteksti": "tuksesta. Vuoden 2025 ensimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 794 MW (585 MW), josta 536 MW oli tuulivoimaa ja 258 MW oli aurink"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "585",
+   "yksikko": "MW",
+   "konteksti": ". Vuoden 2025 ensimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 794 MW (585 MW), josta 536 MW oli tuulivoimaa ja 258 MW oli aurinkovoimaa."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "536",
+   "yksikko": "MW",
+   "konteksti": "nsimmäisellä puoliskolla sähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 794 MW (585 MW), josta 536 MW oli tuulivoimaa ja 258 MW oli aurinkovoimaa. Fingridin vast"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "258",
+   "yksikko": "MW",
+   "konteksti": "ähköverkkoon liitettiin uutta uusiutuvaa tuotantoa 794 MW (585 MW), josta 536 MW oli tuulivoimaa ja 258 MW oli aurinkovoimaa. Fingridin vastaanottama uusien hankkeide"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "ttama uusien hankkeiden kantaverkon liityntäkyselyiden määrä on noussut sähkön tuotannon osalta yli 400 GW, sähkön kulutuksen noin 70 GW ja sähkövarastojen noin 30 GW"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "rkon liityntäkyselyiden määrä on noussut sähkön tuotannon osalta yli 400 GW, sähkön kulutuksen noin 70 GW ja sähkövarastojen noin 30 GW tasoille. Investoinnit kantav"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "30",
+   "yksikko": "GW",
+   "konteksti": "on noussut sähkön tuotannon osalta yli 400 GW, sähkön kulutuksen noin 70 GW ja sähkövarastojen noin 30 GW tasoille. Investoinnit kantaverkkoon ovat kasvaneet. Kantav"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "1 300",
+   "yksikko": "MW",
+   "konteksti": "ön 20.6.2025. Yhteys oli poissa käytöstä 25.12.2024 alkaen vaurioitumisen vuoksi. Olkiluoto 3:n yli 1 300 MW:n tuotantotehon mahdollistavan järjestelmäsuojan kohteet va"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-konsernin-puolivuosikatsaus-1.1.-30.6.2025/",
+   "vuosi": "2025",
+   "luku": "1 300",
+   "yksikko": "MW",
+   "konteksti": "hkömarkkinalain mukaisesti. Energiavirasto katsoo myös, että Fingridin liittymisehdoissa määritelty 1 300 MW:n tehoraja on perusteltu eikä Fingrid ole rajoittanut Olkil"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "vuosi": "2025",
+   "luku": "400",
+   "yksikko": "gigawattiin",
+   "konteksti": "sen investoinneille. Uusiutuvan sähkön tuotannon kantaverkon liityntäkyselyt nousivat kaikkiaan yli 400 gigawattiin ja sähkön kulutuksen liityntäkyselyt 60 gigawattiin, mikä v"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "vuosi": "2025",
+   "luku": "60",
+   "yksikko": "gigawattiin",
+   "konteksti": "averkon liityntäkyselyt nousivat kaikkiaan yli 400 gigawattiin ja sähkön kulutuksen liityntäkyselyt 60 gigawattiin, mikä vastaa määränä neljä kertaa Suomen nykyistä sähkönkul"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "vuosi": "2025",
+   "luku": "45",
+   "yksikko": "GW",
+   "konteksti": "a kasvoi. Fingrid sai vuonna 2024 liityntäkyselyitä kantaverkkoon sähkön tuotannon osalta kaikkiaan 45 GW, sähkön kulutuksen osalta noin 17 GW ja sähkövarastojen osa"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "vuosi": "2025",
+   "luku": "17",
+   "yksikko": "GW",
+   "konteksti": "tyntäkyselyitä kantaverkkoon sähkön tuotannon osalta kaikkiaan 45 GW, sähkön kulutuksen osalta noin 17 GW ja sähkövarastojen osalta noin 18 GW edestä. Fingridin ennu"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "vuosi": "2025",
+   "luku": "18",
+   "yksikko": "GW",
+   "konteksti": "uotannon osalta kaikkiaan 45 GW, sähkön kulutuksen osalta noin 17 GW ja sähkövarastojen osalta noin 18 GW edestä. Fingridin ennusteen mukaan, sähkön kulutuksen arvio"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2024-sahkon-siirron-ja-liittamisen-tarpeet-jatkoivat-nopeaa-kasvuaan---fingridin-investoinnit-sahkoverkkoon-nousivat-ennatystasolle/",
+   "vuosi": "2025",
+   "luku": "1 300",
+   "yksikko": "MW",
+   "konteksti": "hkömarkkinalain mukaisesti. Energiavirasto katsoo myös, että Fingridin liittymisehdoissa määritelty 1 300 MW:n tehoraja on perusteltu eikä Fingrid ole rajoittanut Olkil"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/liittymissopimustiedustelumenettely-laajenee/",
+   "vuosi": "2025",
+   "luku": "5",
+   "yksikko": "MW",
+   "konteksti": "oitteet ovat muotoa etunimi.sukunimi@fingrid.fi Tietoa aiheesta Fingridin sivuilla > *ei koske alle 5 MW sähkövarastoja ja alle 10 MW kulutuskohteita, paitsi Jyväsk"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/liittymissopimustiedustelumenettely-laajenee/",
+   "vuosi": "2025",
+   "luku": "10",
+   "yksikko": "MW",
+   "konteksti": "sukunimi@fingrid.fi Tietoa aiheesta Fingridin sivuilla > *ei koske alle 5 MW sähkövarastoja ja alle 10 MW kulutuskohteita, paitsi Jyväskylän, Tampereen ja Turun seud"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/liittymissopimustiedustelumenettely-laajenee/",
+   "vuosi": "2025",
+   "luku": "1",
+   "yksikko": "MW",
+   "konteksti": "rastoja ja alle 10 MW kulutuskohteita, paitsi Jyväskylän, Tampereen ja Turun seudulla ei koske alle 1 MW sähkövarastoja ja alle 2 MW kulutuskohteita Aiemmin tiedote"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/liittymissopimustiedustelumenettely-laajenee/",
+   "vuosi": "2025",
+   "luku": "2",
+   "yksikko": "MW",
+   "konteksti": "skohteita, paitsi Jyväskylän, Tampereen ja Turun seudulla ei koske alle 1 MW sähkövarastoja ja alle 2 MW kulutuskohteita Aiemmin tiedotettua aiheesta > Puhelin kaik"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/uusi-ehdollinen-liittymissopimusmalli-tukemaan-suurten-teollisten-hankkeiden-verkkoliitynta--ja-investointipaatosprosesseja/",
+   "vuosi": "2025",
+   "luku": "250",
+   "yksikko": "megawatin",
+   "konteksti": "teollisten hankkeiden verkkoliityntä- ja investointipäätösprosesseja, ja se koskee alkuun vähintään 250 megawatin suuruisia laajoja, luvitukseltaan pitkäkestoisia kulutushan"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/uusi-ehdollinen-liittymissopimusmalli-tukemaan-suurten-teollisten-hankkeiden-verkkoliitynta--ja-investointipaatosprosesseja/",
+   "vuosi": "2025",
+   "luku": "250",
+   "yksikko": "MW",
+   "konteksti": "imuksen rinnalle ehdollisen liittymissopimuksen . Menettely on tarkoitettu vain suurille, vähintään 250 MW teollisille kulutushankkeille, ja sitä kehitetään saatujen"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "vuosi": "2026",
+   "luku": "68",
+   "yksikko": "gigawatin",
+   "konteksti": "tasolla. Viimeisen 12 kuukauden aikana Fingrid sai liityntäkyselyitä sähkön kulutuksen osalta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osal"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "vuosi": "2026",
+   "luku": "13",
+   "yksikko": "gigawatin",
+   "konteksti": "ana Fingrid sai liityntäkyselyitä sähkön kulutuksen osalta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osalta noin 32 gigawatin edestä. Reservi"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "vuosi": "2026",
+   "luku": "32",
+   "yksikko": "gigawatin",
+   "konteksti": "utuksen osalta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osalta noin 32 gigawatin edestä. Reservikapasiteetin ennustettua alhaisempi kustannu"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "vuosi": "2026",
+   "luku": "100",
+   "yksikko": "gigawattiin",
+   "konteksti": "ksen osalta liityntäkyselyiden kasvu on ollut nopeaa ja niiden kumulatiivinen määrä on kohonnut yli 100 gigawattiin, josta yli puolet liittyy datakeskushankkeisiin. Liityntäky"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "vuosi": "2026",
+   "luku": "700",
+   "yksikko": "megawattia",
+   "konteksti": "rtoyhteys otettiin käyttöön marraskuussa 2025. Sähkönsiirtoyhteydet maiden välillä vahvistuvat noin 700 megawattia. Aurora Line tasoittaa sähkön hintavaihtelua, parantaa sähk"
+  }
+ ],
+ "diag_lauseet": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Kulutusnäkymiä kasvattavat nyt erityisesti datakeskus- ja sähkökattilahankkeet."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Kesäkuun loppuun mennessä liittymissopimusten tehneiden datakeskushankkeiden suunniteltu lopullinen kokonaislaajuus oli hanketoimijoiden ilmoittamien tietojen perusteella yhteensä yli kolme gigawattia."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Myös sähkövarastoista on solmittu runsaasti liittymissopimuksia ja jos kaikki hankkeet toteutuvat täysimääräisesti, niiden yhteenlaskettu teho kasvaa noin neljään gigawattiin."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Datakeskukset ja muut isot tasaisen sähkönkulutuksen toimijat – kuten myös koko Suomen sähköjärjestelmä – tarvitsevat lisäksi säävarmaa sähköntuotantokapasiteettia markkinaehtoisesti syntyvän jouston lisänä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Fingrid solmi noin 50 uutta liittymissopimusta viimeisen 12 kuukauden aikana."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Sopimuksista noin kolmannes koski datakeskuksia."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Fingridille taas päätöksen mukaan kohdistuvat kohteiden hankinnan ja sopimusten teon, järjestelmäsuojan hallinnoinnin ja siihen liittyvien laitosten koestusten kustannukset sekä järjestelmäsuojan mittaus- ja valvontajärjestelmän ylläpidosta Fingridin käytönvalvontajärjestelmään."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "lause": "Sopimus pohjautuu Energiaviraston 30.12.2024 antamaan päätökseen järjestelmäsuojan kustannuksista."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "lause": "Erityisesti kulutuksen osalta liityntäkyselyiden kasvu on ollut nopeaa ja niiden kumulatiivinen määrä on kohonnut yli 100 gigawattiin, josta yli puolet liittyy datakeskushankkeisiin."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "lause": "Fingridille taas päätöksen mukaan kohdistuvat kohteiden hankinnan ja sopimusten teon, järjestelmäsuojan hallinnoinnin ja siihen liittyvien laitosten koestusten kustannukset sekä järjestelmäsuojan mittaus- ja valvontajärjestelmän ylläpidosta Fingridin käytönvalvontajärjestelmään."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-oyjn-tilinpaatostiedote-tammijoulukuu-2025/",
+   "lause": "Sopimus pohjautuu Energiaviraston 30.12.2024 antamaan päätökseen järjestelmäsuojan kustannuksista."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Mikäli hankkeesta ei ole tehty sitovaa liittymissopimusta ennen lain voimaantuloa, sen käsittelyyn sovelletaan lakiluonnoksen mukaisesti etusijamenettelyä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Fingridiin on saapunut viime kuukausina huomattava määrä hakemuksia koskien erityisesti datakeskusten ja sähkövarastojen verkkoliityntöjä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Fingridin rajallinen käsittelykapasiteetti sekä nykyisen käsittelymallin aikaviiveet tarkoittavat, että merkittävään osaan saapuneista hakemuksista ei todennäköisesti ehditä vastata siten, että niistä voitaisiin tehdä sitova liittymissopimus ennen sähkömarkkinalain muutoksen aiottua voimaantuloa, va"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Ruuhkautuneesta tilanteesta huolimatta Fingrid jatkaa edelleen liittymissopimushakemusten käsittelyä parhaansa mukaan."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Tehtyjen liittymissopimusten määrä on jatkanut kasvuaan Suomen sähköjärjestelmään sovittujen verkosta otettua sähkötehoa kasvattavien liittymissopimusten määrä on jatkanut kasvuaan."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Lokakuun 2026 puoliväliin mennessä liittymissopimusten tehneiden datakeskushankkeiden suunniteltu lopullinen kokonaislaajuus on hanketoimijoiden ilmoittamien tietojen perusteella yhteensä yli viisi gigawattia, sisältäen jakeluverkkoihin liittyvät hankkeet."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Datakeskus- ja sähkökattilahankkeiden lisäksi liityntöjä hakevien joukossa on paljon sähkövarastohankkeita."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Sähkövarastoista tehtyjen liittymissopimusten määrä on jo lähes kuusi gigawattia."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Valmistelut jo käynnissä lakiesityksen pohjalta Fingrid valmistautuu aloittamaan liittymissopimushakemusten käsittelyn mahdollisimman nopeasti ja sujuvasti lakimuutoksen jälkeen."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimushakemusten-kasittely-ruuhkautunut/",
+   "lause": "Liittymissopimushakemusten käsittely on siirtymässä Oma Fingridiin, mikä sujuvoittaa käsittelyprosessia ja lisää läpinäkyvyyttä."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "Fingrid on ottanut asteittain käyttöön liittymissopimushakemukset (ent."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "liittymissopimustiedustelu) ajantasaisen tilannekuvan ylläpitämiseksi sekä varmistamaan, ettei kantaverkon siirtokykyä ylitetä ja että kantaverkon liityntäkapasiteettia jaetaan tasapuolisesti."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "Liittymissopimushakemus tulee tehdä sähköisesti Fingridille, kun liittyjä on halukas tekemään liittymissopimuksen ja liitettävä hanke täyttää sitä varten määritetyt edellytykset."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "1.6.2026 alkaen liittymissopimusten hakemusmenettely laajennetaan kattamaan myös teollisen kokoluokan sähköntuotantohankkeet."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "Samassa yhteydessä päivitetään tehorajoja siitä, minkä kokoluokan liityntä edellyttää liittymissopimushakemuksen tekemisen."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "030 395 5282 Sähköpostiosoitteet ovat muotoa etunimi.sukunimi@fingrid.fi Lisätietoa liittymissopimusten hakemusmenettelystä myös Fingridin sivuilla: fingrid.fi/liittymissopimus_hakemus Aiemmin tiedotettua aiheesta: 13.6.2025: Fingrid parantaa liityntäsuunnittelua ja tiedonkulkua 20.11."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/liittymissopimusten-hakemusmenettely-laajenee-sahkontuotantohankkeisiin-1.6.2026-alkaen/",
+   "lause": "2025 Liittymissopimustiedustelumenettely laajenee Puhelin kaikki toimipaikat: 030 395 5000 Ota yhteyttä Anna palautetta Sivusto Sivuston käyttöehdot Evästeet Tietosuojaselosteet Saavutettavuusselosteet Ilmoittaminen väärinkäytöksestä Pysy ajan tasalla Tilaa Fingridin uutiskirje, Fingrid-lehti ja tie"
+  }
+ ],
+ "diag_pdf": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "pdf": "/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsauksen-porssitiedote-2026.pdf"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2026/fingrid-konsernin-puolivuosikatsaus-1.1.30.62.2026/",
+   "pdf": "/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf"
+  }
+ ]
+}

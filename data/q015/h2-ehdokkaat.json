@@ -1,0 +1,1331 @@
+{
+ "skeema": "q015-h2/0",
+ "aika_utc": "2026-12-14T15:44:47+00:00",
+ "pyynnot": [
+  {
+   "url": "https://www.fingrid.fi/kantaverkko/kehittaminen/kehittamissuunnitelma/",
+   "tila": 200,
+   "tavut": 350284,
+   "sha256": "e3a058c3c2d61043fd63f853bee0fc1f378e8dd3c573b517e843f8dad87996c8"
+  },
+  {
+   "url": "https://www.fingrid.fi/kantaverkko/kehittaminen/kehittamissuunnitelma/kehittamissuunnitelma/",
+   "tila": 200,
+   "tavut": 351986,
+   "sha256": "9ceceee6ec77655155e71f162890457b59c807d63758f2b6d42f8eef7eb8085c"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-paivitetty-kantaverkon-vahvistaminen-luo-kasvun-edellytyksia-koko-maahan/",
+   "tila": 200,
+   "tavut": 327046,
+   "sha256": "db01cfd474238baf997cc8c790991449ff2e79a4b194622be4bca81f3f0a305f"
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-investoinnit-sahkonsiirtoyhteyksiin-kasvavat-edelleen/",
+   "tila": 200,
+   "tavut": 329579,
+   "sha256": "277958539ec0a2de15fcddb060af717d09b0b17a0252f26adbb3d867557147f4"
+  }
+ ],
+ "pdf": [
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "tila": 200,
+   "tavut": 4844128,
+   "sha256": "e7f4547fdb9c92d51f68e0e95e6b9808e9ea7d74e9eb90c0f1ff7e291a227e08",
+   "teksti_merkkeja": 49992
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid_kehittamissuunnitelma_loppuraportti_25-22-12-2025-paivitetty.pdf",
+   "tila": 200,
+   "tavut": 16594763,
+   "sha256": "80f0ebbd22944412c093f40c19e04458d8bd0d22404d1e0168860025a59a625a",
+   "teksti_merkkeja": 0
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid_kehittamissuunnitelma_a4_2.12_lr.pdf",
+   "tila": 200,
+   "tavut": 279235,
+   "sha256": "14600a8b83f51c8fb6ab870d3ebe940d94cfcdf780b7da5d2208b845d4b3a6db",
+   "teksti_merkkeja": 0
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "tila": 200,
+   "tavut": 151491,
+   "sha256": "a9878166b8e7c8abbe0440c66d255f9595f2b8f6b4375da2480158197fee6bc2",
+   "teksti_merkkeja": 19034
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "tila": 200,
+   "tavut": 12332346,
+   "sha256": "90732f66bc0c2af8ce5e9a3249691d199b56fcbf4bd46cb3e9678e12858da46f",
+   "teksti_merkkeja": 22303
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "tila": 200,
+   "tavut": 8189733,
+   "sha256": "8dcbd162266866cef2bbef9151221dc4caae010cf1469f423bf20575a831478f",
+   "teksti_merkkeja": 14375
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "tila": 200,
+   "tavut": 13631587,
+   "sha256": "a05ac6cb1b02ad9e7f6351511a17ee96e60e03aaf9b7f393b26a52cd614b80ea",
+   "teksti_merkkeja": 17164
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "tila": 200,
+   "tavut": 11548430,
+   "sha256": "4c3a780ba7a2cd6373a02b696888d6bea9f52477ae8aa4091d1c8a9509caf4d8",
+   "teksti_merkkeja": 15765
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/alva-sahkoverkko.pdf",
+   "tila": 200,
+   "tavut": 81679,
+   "sha256": "e497f79e3285f85ee6745fb8b68e1a94439bf910e29a357f1a1d594239bc2e5c",
+   "teksti_merkkeja": 943
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "tila": 200,
+   "tavut": 117585,
+   "sha256": "0fbd8ee9cd9c35b80f51b69fff47f232e8ad62f79006f67ecd706a3cf59a7100",
+   "teksti_merkkeja": 14443
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/elenia_verkko.pdf",
+   "tila": 200,
+   "tavut": 131844,
+   "sha256": "8b6f1ce975bb0d4064bad60846e16886ddcd6bd43cb846bb887355d7406e17a0",
+   "teksti_merkkeja": 7227
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/elinkeinoelaman-keskusliitto.pdf",
+   "tila": 200,
+   "tavut": 37264,
+   "sha256": "1baa173688bd7678e64beb4e88101e3540232ad38080204a52ad953e62fba390",
+   "teksti_merkkeja": 1
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiakaupungit.pdf",
+   "tila": 200,
+   "tavut": 199020,
+   "sha256": "0cb14b57d8d326b39d9ad70d75063ccd7d94fb875f475dcc3403d6b76447c490",
+   "teksti_merkkeja": 6051
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiateollisuus.pdf",
+   "tila": 200,
+   "tavut": 49303,
+   "sha256": "571bb5eeac38e401eb71cdc9d268358c7c7b91b6c845973738a0bbcb57aa466f",
+   "teksti_merkkeja": 2782
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiavirasto.pdf",
+   "tila": 200,
+   "tavut": 191683,
+   "sha256": "dd5b294f046a2ae63a90d9b82d23fbf2c961b06c56d6885a86a7bcfec942a5de",
+   "teksti_merkkeja": 3593
+  }
+ ],
+ "ehdokkaat": [
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-paivitetty-kantaverkon-vahvistaminen-luo-kasvun-edellytyksia-koko-maahan/",
+   "laji": "html",
+   "lause": "Suomen kantaverkkoa vahvistetaan tällä hetkellä enemmän kuin koskaan aiemmin, ja tahti kiihtyy edelleen: pelkästään vuosina 2025-2028 investoinnit kohoavat 2,0 miljardiin euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-paivitetty-kantaverkon-vahvistaminen-luo-kasvun-edellytyksia-koko-maahan/",
+   "laji": "html",
+   "lause": "Vuoteen 2035 asti katsottaessa investointien kokonaissumma kohoaa yhtiön arvion mukaan 5,2 miljardiin euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-investoinnit-sahkonsiirtoyhteyksiin-kasvavat-edelleen/",
+   "laji": "html",
+   "lause": "« Takaisin listaukseen 4.9.2025 09.57 Ajankohtaista, Lehdistötiedotteet, Sähköjärjestelmä Kantaverkon kehittämissuunnitelma: investoinnit sähkönsiirtoyhteyksiin kasvavat edelleen."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-investoinnit-sahkonsiirtoyhteyksiin-kasvavat-edelleen/",
+   "laji": "html",
+   "lause": "Suomen kantaverkkoa vahvistetaan tällä hetkellä enemmän kuin koskaan aiemmin, ja tahti kiihtyy edelleen: pelkästään vuosina 2025-2028 investoinnit kohoavat 1,7 miljardiin euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin liikevaihto kasvoi 688 (572) miljoonaan euroon ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkkosegmentin liikevaihto oli 355 ( 325 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tuotot kantaverkkomaksuista kasvoivat 277 (241) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tasepalvelut - segmentin liikevaihto oli 345 ( 264 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Suomen ja Ruotsin, Suomen ja Viron sekä Suomen ja Norjan rajasiirtoyhteyksiltä Fingridille kertyneet puollonkaulatulot olivat 153 ( 143 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Suomen ja Viron rajalta myönnetyistä siirto - oikeustuotteista kertyi Fingridille 37 ( 25 ) miljoonaa euroa tu loa ja siirto - oikeuksien haltijoille tuloutettu pullonkaulatulo oli 29 ( 42 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Pullonkaulatuloja kohdistettiin liikevaihtoon 9 (40) miljoonaa euroa kattamaan liiketoiminnan kustannuksia, liiketoiminnan muihin tuottoihin 44 ( 77 ) miljoonaa euroa kattamaan siirto - oikeustuotteiden ja sähkön siirron rajakapasiteetin kustannuksia sekä rajasiirtokapasiteettia parantaviin investointeihin 28 (6) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Fingridin taseeseen kertyneiden pullonkaulatulojen määrä oli kauden lopussa 905 (887) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin kulut ilman hyödykejohdannaisten arvonmuutosta olivat 571 ( 510 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tasesähkön hankinnan kulut kasvoivat 259 (125) miljoonaan euroon korkeamman tasesähkön hinnan vuoksi."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Häviösähkön hankintakustannus kasvoi 53 (41) miljoonaan euroon, mikä johtui kasvaneesta sähkön siirrosta kantaverkossa ja korkeammasta sähkön hinnasta ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon käyttövarmuutta ja tehotasapainoa varmistavien reservien kulut laskivat 31 (110) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kunnonhallintakulut laskivat 11 (32) miljoonaan euroon ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Henkilöstökulut kasvoivat 29 (26) miljoonaan euroon, mikä johtuu pääosin toiminnan laajenemisen ja sähköjärjestelmän monimutkaistumisen myötä kasvaneesta h enkilöstömäärästä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Yhtiön mittavan investointiohjelman etenemisen myötä poistot kasvoivat 72 (66) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Liiketoiminnan muut kulut kasvoivat 77 (58) miljoonaan euroon johtuen pääosin sähköjärjestelmän hallintaan liittyvien kulujen kasvusta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Bruttoinvestoinnit katsauskaudella olivat 198 (227) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Yhtiö arvioi vuosien 2026 2029 bruttoinvestointien olevan noin kaksi miljardia euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Investointisitoumukset 30.6.2026 olivat 550 (630) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin liiketulos ilman johdannaisten käyvän arvon muutosta oli 165 (140) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin tulos ennen veroja oli 183 (134) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "7 .20 2 6 miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Rahoitusjohdannaisten käyvän arvon muutos oli 1 miljoonaa euroa negatiivinen ( 5 miljoonaa euroa positiivinen )."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Korolliset lainat olivat 1 534 (31.12.202 5 : 1 817) miljoonaa euroa, joista pitkäaikaisia lainoja oli 1 501 (1 514) miljoonaa euroa ja lyhytaikaisia lainoja 33 (30 3 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Rahavarat ja muut rahoitusvarat olivat 30.6.2026 yhteensä 469 (31.12.202 5 : 610) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "7 .20 2 6 Sallitusta tuotosta katetaan yhtiön velanhoitokustannukset ja verot."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Myös kantaverkon liittymismaksuja korotettiin vuoden 2026 alusta vastaamaan toteutunutta kustannuskehitystä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Fingrid laski tasevastaavien tasepalvelumaksuja 1.3.2026 alkaen 1,35 eurosta 1,05 euroon megawattitunnilta ja 1.5.2026 alkaen 1,05 eurosta 0,65 euroon megawattitunnilta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Lisäksi Fingrid ilmoitti toukokuussa 202 6 laskevansa tasepalvelumaksuja 1.7.2026 alkaen 0,65 eurosta 0,40 euroon megawattitunnilta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Vuoden 2026 ensimmäisellä puoliskolla Fingrid käytti vastakauppaan 1 (0) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Vuoden 2026 alkupuoliskolla Fingridille kertyneet Suomen ja Ruotsin tarjousalueiden väliset pullonkaulatulot olivat 106 (106) miljoona euroa , Suomen ja Viron tarjousalueiden väliset 45 (38) miljoonaa euroa ja Suomen ja Norjan tarjousalueiden väliset 2 (0) miljoonaa euroa ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Eurooppalaisen sähkön vuorokausimarkkinan alin sallittu hinta ( - keväällä 2026 kahdesti, 25.4."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "ja 1.5.), useilla tarjousalueilla Keski - Euroopassa samanaikaisesti."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tämän seurauksena EU:n markkinasääntöihin perustuva automaattinen mekanismi laski vuorokausimarkkinan lattiahinnan - 600 euroon/MWh, mikä tuli voimaan 28.5.2026 alkaen."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Fingrid valitti markkinaoikeuden päätöksestä korkeimpaan hallinto - oikeuteen 27.10.2025, sillä yhtiön kannan mukaan Olkiluoto 3:n järjestelmäsuojan toteuttamis - ja ylläpitovastuu kustannuks ineen eivät kuulu miltään osin Fingridin järjestelmävastuuseen, eikä järjestelmäsuojan ehtoja tai maksujen määräytymisperusteita tarvitse saattaa Energiaviras"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Sopimus pohjautuu Energiaviraston 30.12.2024 antamaan päätökseen järjestelmäsuojan kustannuksista."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Hallituksen saaman valtuutuksen perusteella toinen osinkoerä, 18 088,71 euroa A - sarjan osakkeelta ja 6 617,11 euroa B - sarjan osakkeelta, yhteensä 45 841 984,12 euroa osinkoa maksetaan 2 8 .7.202 6 ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "7 .20 2 6 Tammi kesäkuussa kantaverkko - segmentin liikevaihto nousi 355,1 (324,5) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Pullonkaulatu lo ja kirjattiin liikevaihtoon 9,3 ( 40,0 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Liike tulos kasvoi 125,9 (109,9) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "TASEPALVELUT - SEGMENTTI, MEUR 1 - 6/2026 1 - 6/2025 1 - 12/2025 Liikevaihto 344,6 263,9 505,6 Liiketulos 44,4 30,6 36,8 Tammi - kesäkuussa tasepalvelun liikevaihto nousi 344,6 (263,9) miljoonaan euroon , mikä johtuu edellisvuotta korkeammasta säätösähkön hinnasta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tasepalvelumaksuja laskettiin maalis kuun alussa tasolle 1, 05 ja uudelleen touko kuun alussa tasolle 0 ,6 5 Tasepalvelun liiketulos oli 44,4 (30,6) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Bruttoinvestoinnit BRUTTOINVESTOINNIT, MEUR 1 - 6/2026 1 - 6/2025 1 - 12/2025 Aineellisten ja aineettomien hyödykkeiden lisäykset ja ennakkomaksujen siirrot aineellisiin ja aineettomiin hyödykkeisiin* 167,2 221,7 295,7 Investointeihin kirjatut pullonkaulatulot 28,5 5,8 170,4 Investointeihin kirjatut tuet 2,3 - 19,1 Bruttoinvestoinnit 197,9 227,4 48"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Vastuusitoumukset ja investointisitoumukset VASTUUSITOUMUKSET, MEUR 30.6.2026 30.6.2025 31.12.2025 Pantatut rahavarat 0,3 0,3 0,4 Varavoimalaitosten käyttöoikeussopimukset 12,2 17,5 14,8 Luotonvarausprovisiot 1,4 1,9 1,6 Yhteensä 13,8 19,7 16,8 Investointisitoumukset 549,9 629,8 604,1 5."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Korolliset lainat ja nettovelat Korolliset lainat olivat 1 534,2 ( 31.12.202 5 : 1 817,4 ) miljoonaa euroa, joista pitkäaikaisia lainoja oli 1 501,0 ( 1 514,4 ) miljoonaa euroa ja lyhytaikaisia lainoja 33,3 ( 302,9 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Korko - ja valuuttajohdannaisten käypä nettoarvo oli - 12,4 (31.12.202 5 : - 12,3) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Mallin mukaan Fingridin korkokulut tulevat 95 prosentin todennäköisyydellä olemaan enintään 40 , 9 miljoonaa euroa seuraavan 12 kuukauden aikana."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "luku": "68",
+   "yksikko": "gigawatin",
+   "konteksti": " määrä on säilynyt korkealla tasolla ja erityisesti kulutuksen osalta kysel yiden määrä on kasvanut nopeasti. Viimeisen 12 kuukauden aikana Fingrid sai liityntäkyselyitä sähkön kulutuksen osalta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osalta noin 32 gigawatin"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "luku": "13",
+   "yksikko": "gigawatin",
+   "konteksti": " ja erityisesti kulutuksen osalta kysel yiden määrä on kasvanut nopeasti. Viimeisen 12 kuukauden aikana Fingrid sai liityntäkyselyitä sähkön kulutuksen osalta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osalta noin 32 gigawatin edestä. Sähkön kulutuksen kapasitee"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "luku": "32",
+   "yksikko": "gigawatin",
+   "konteksti": "n määrä on kasvanut nopeasti. Viimeisen 12 kuukauden aikana Fingrid sai liityntäkyselyitä sähkön kulutuksen osalta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osalta noin 32 gigawatin edestä. Sähkön kulutuksen kapasiteettia lisäävien liityntäkyselyiden kumulatiiv"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "luku": "145",
+   "yksikko": "gigawattia",
+   "konteksti": "alta noin 68 gigawatin, tuotannon osalta noin 13 gigawatin ja sähkövarastojen osalta noin 32 gigawatin edestä. Sähkön kulutuksen kapasiteettia lisäävien liityntäkyselyiden kumulatiivinen määrä on yli 145 gigawattia, josta datakeskushankkeisiin liittyy noin 100 gigawattia. Suomen sähköjärjestel"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "gigawattia",
+   "konteksti": "n ja sähkövarastojen osalta noin 32 gigawatin edestä. Sähkön kulutuksen kapasiteettia lisäävien liityntäkyselyiden kumulatiivinen määrä on yli 145 gigawattia, josta datakeskushankkeisiin liittyy noin 100 gigawattia. Suomen sähköjärjestelmän koko huippukulutuksella mitattuna on tällä hetkellä n"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "luku": "16",
+   "yksikko": "gigawattia",
+   "konteksti": "ityntäkyselyiden kumulatiivinen määrä on yli 145 gigawattia, josta datakeskushankkeisiin liittyy noin 100 gigawattia. Suomen sähköjärjestelmän koko huippukulutuksella mitattuna on tällä hetkellä noin 16 gigawattia, johon suhteutettuna liityntäkyselyiden määrä on moninkertainen. Liityntäkysely"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Luonnoksessa ei käsitelty tarkemmin yksittäis ten tuotanto - ja kulutushankkeiden vaatimia investointeja tai parasta arviota sellaisiksi , sillä Fingrid ei voi 1.12.2025 2 ( 7 ) julkisesti arvioida asiakashankkeiden toteutumisen todennäköisyyttä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Näissä kartoissa esitetään: Hankkeet, joille investointipäätös on tehty Perusparannustarpeet Voimajohdot, joiden ympäristöselvitykset ovat käynnissä / valmistu nut Mahdolliset ja rakenteilla olevat uudet sähköasemat 1.12.2025 3 ( 7 ) 2.3 Inertia Palautteissa tuotiin esiin huoli sähköjärjestelmän inertian riittävyydestä tulevaisuudessa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Lähivuosien muutokset sähköjärjestelmässä ovat olleet erittäin suuria ja nopeita , mihin Fingrid vastaa 5,2 m iljardin euron investointi suunnite lmallaan ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "1.12.2025 4 ( 7 ) Tilanne helpottuu vaiheittain, kun kantaverkkoa vahvistavat investoinnit valmistuvat vuosina 2027 2031 ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Ratkaisuna Fingrid toteuttaa merkittäviä investointeja: uusia voimajohtoja valmistuu 2027 2029 (Lakeuslinja, Kristiinankaupunki - Nokia) ja suuntaajakäyttöisen tuotannon stabiiliutta parantava synkronikompensaattori ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Fingrid on invest oinut ja investoimassa merkittävästi pääkaupunkiseutua syöttävään 400 kV verkkoon sähkönsaannin turvaamiseksi ja arvioi yhdessä alueen toimijoiden kanssa tulevia investointitarpeita kulutuksen jatkaessa kasv uaan ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Itä - Suomen a lueella 110 kV kantaverkossa on toteutettu viime vuo sina useita merkittäviä investointeja, joilla on parannettu verkon toimintavarmuutta ja tu ettu alueen sähköjärjestelmän kehitystä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "1.12.2025 6 ( 7 ) 2.7 Merituulivoima Palautteessa nostettiin esiin merituulivoiman vaativien verkkoinvestointien ja liityntäpisteiden puuttuminen kehittämissuunnitelmasta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Lisäks i toivottiin u usien kytkinlaitosten ja erotinasemien lisäämistä 110 kV voimajohdoille kohtuullisemmin kustannuksin."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 17.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle Sähkön kysyntää lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Useita 400 kV liityntäjohtoja suunnitteilla teollisten investointien liittämiseksi sähkömarkkinalain päivittyessä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "KELLARIJÄNKÄ MELTAUS ISONIEMI KUOLAJÄRVI KOKKOSNIVA PIRTTIKOSKI VUENNONKOSKI VALAJASKOSKI PETÄJÄSKOSKI OSSAUSKOSKI VAJUKOSKI KELLARIJÄNKÄ Kellarijängän uusi 220/110 kV sähköasema (2023) Isoniemen laajentaminen ja toinen muunto (2022) Viimeaikaiset investoinnit Vajukosken sähköaseman perusparannus (2024) Meltauksen sähköaseman perusparannus ja sammu"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "TUOMELA ASMUNTI SIMOJOKI KEMINMAA RAASAKKA ISOHAARA ISOKANGAS PIKKARALA TAIVALKOSKI PIRTTIKOSKI OSSAUSKOSKI VUENNONKOSKI VALAJASKOSKI PETÄJÄSKOSKI KUKKOLANKOSKI LEVÄSUO PYHÄNSELKÄ Viimeaikaiset investoinnit 110 kV Leväsuo - Isokangas C - voimajohto (2025) 220 kV Ossauskoski Taivalkoski - voimajohto poistui kantaverkon käytöstä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "380 km pituinen Aurora Line on vuosikymmenen merkittävin investointi Suomen kantaverkkoon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Erityisesti vuosina 2026 ja 2027 Ruotsissa toteutettavat verkkoinvestoinnit helpottavat valmistuessaan siirtoyhteyksien pullonkauloja ja parantavat Aurora Linen käytettävyyttä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Petäjäskosken 400 kV laajennus ja toisiouusinta (2033) Petäjäskosken päämuuntaja 2:en uusiminen (2033) Meri - Lappi !"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös *Saunakummun 400 kV sähköasema ISOMA A Takajärvi erotinuusinta (2026) Kantaverkon kehittäminen Kainuussa Kainuu Yleiset nostot suunnittelun näkökulmasta 1."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Pyhänselkä Nuojuankangas johdon käyttöönotto 400 kV jännitteellä (2026) (Rakennettu jo vuonna 2022) Leppikosken 110 kV sähköaseman uusiminen (2028) Vuolijoki Tihisenniemi A 110 kV johdon uusiminen sekä Vuolijoki Tihisenniemi C johdon rakentaminen (2028 - 2029) Fingrid Oyj Läkkisepän"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "dyntäen. Vahvistamme sähköjärjestelmän turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "ahvistamme sähköjärjestelmän turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakenta"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": " turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasva"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "TWh",
+   "konteksti": "isuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpe"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "85",
+   "yksikko": "TWh",
+   "konteksti": "ta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpeisiin TWh Maatuul"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "vuajurit Sähkön tuotantomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! 0 50 100 150 200 250 2025 2030 203"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "ntomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! 0 50 100 150 200 250 2025 2030 2035 2040 Fingrid varau"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": " kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! 0 50 100 150 200 250 2025 2030 2035 2040 Fingrid varautuu sähkön kulutuksen me"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "040",
+   "yksikko": "TWh",
+   "konteksti": "ttävään kasvuun Suurin kasvupotentiaali teollisessa sähkönkulutuksessa kyky houkutella investointeja ratkaisevaa kasvun kannalta Kohtalainen kilpailukyky Verkon kehittämissuunnitelma 2025 2035 Visio 2040 TWh Pitkällä aikavälillä varaudutaan erilaisiin skenaarioihin Sähköjärjestelmävisio"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "antaverkon kehittämissuunnitelma 2026 - 2035 17.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle Sähkön kysyntää lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoai"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoainehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Säh"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "ehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Sähkön tuotantohankkeiden liityntäkyselyitä vastaanotettu 400 GW Suuri osa kyselyistä alkuvaiheen aihioita Tuotannon kasvu riippuu kulutuksen ka"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "4 96 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Rakennusten lämmitys Liikenne Muu kulutus ja häviöt Teollisuus ja datakeskukset"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "teutuu täysimääräisesti Kohtalainen kilpailukyky - skenaario Ainoastaan hyvin pitkälle edenneet kysyntähankkeet toteutuvat Muut investoinnit menetetään muihin maihin Sähkön kulutuksen kasvu pysähtyy ~100 TWh tasolle Fingrid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsest"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "rid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "50",
+   "yksikko": "TWh",
+   "konteksti": "omen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotanno"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "96",
+   "yksikko": "TWh",
+   "konteksti": " itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "40",
+   "yksikko": "TWh",
+   "konteksti": "ys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "3 95 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Ydinvoima Vesivoima Muu lämpövoima Aurinkovoima Tuulivoima Sähkön tuotannon kas"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "n kasvun mahdollistaja: Kysyntäinvestoinnit voivat toteutua vain, jos sähköntuotantoa voidaan rakentaa lisää kilpailukykyiseen hintaan Sähkön kulutuksen kaksinkertaistuminen vaatii toteutuakseen 30 - 35 GW maatuulivoimaa Järjestelmä sekä kasvaa että muuttuu samanaikaisesti: Sääriippuv"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "lisäksi tarvitaan tasapainottavia sähkövarastoja ja säätövoimaa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "110",
+   "yksikko": "TWh",
+   "konteksti": "aa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "luku": "25",
+   "yksikko": "TWh",
+   "konteksti": "rinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Takana jo suuri murros kohti puhdasta sähköjärjestelmää Laajempi ja puhtaampi tuotantopohja Enemmän kotimaista tuotantoa Tuonti Venäjältä korvattu Lämmityksen sähköistyminen kaupungeissa Sähkön hinta samalla tasolla kuin vuonna 2019 (moni muu EU - maa kokenut 100 % kasvua) Mitä on tehty 2020 - 2024 Investoinnit kantaverkkoon 400 kV voimajohtoja Säh"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Investoinneistamme 80% perustuu asiakastarpeisiin Suunnitelmassa korostetaan joustavuutta kaikki esitetyt hankkeet eivät välttämättä toteudu ja niiden tarpeeseen liittyy paljon epävarmuuksia."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma Visiossa tunnistetaan trendejä, jotka vaikuttavat vahvistusten tarpeeseen Fingrid ja Gasgrid valmistelemassa yhteistä selvitystä teollisten vetyinvestointien edellyttämästä energiainfrastruktuurista Kantaverkon kehittämissuunnitelma 2026 - 2035 17.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle t"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös KONKAPELTO Yllikkälä - Vuoksi 400 kV käyttöönotto* Konkapellon 110 kV sähköaseman uusiminen (2030) ( Änkilä ) Tainionkosken 110 kV sähköaseman uusiminen (2031) Aikataulut ovat alustavia ja täsmentyvät lähempänä toteutusajankohtaa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Särkivaaran 110 kV sähköaseman perusparannus (2027) Aikataulut ovat alustavia ja täsmentyvät lähempänä toteutusajankohtaa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "teittain verkkovahvistusten valmistuessa Itä - Suomessa paikoin paremmin tilaa miljoonaa euroa 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~ 400 TWh Nykyinen ~85 TWh Ja potentiaali"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "erkkovahvistusten valmistuessa Itä - Suomessa paikoin paremmin tilaa miljoonaa euroa 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~ 400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakent"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "sa Itä - Suomessa paikoin paremmin tilaa miljoonaa euroa 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~ 400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasv"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "TWh",
+   "konteksti": "Suomessa paikoin paremmin tilaa miljoonaa euroa 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~ 400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpe"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "85",
+   "yksikko": "TWh",
+   "konteksti": "aremmin tilaa miljoonaa euroa 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~ 400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpeisiin TWh Maatuul"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "040",
+   "yksikko": "TWh",
+   "konteksti": "ttävään kasvuun Suurin kasvupotentiaali teollisessa sähkönkulutuksessa kyky houkutella investointeja ratkaisevaa kasvun kannalta Kohtalainen kilpailukyky Verkon kehittämissuunnitelma 2025 2035 Visio 2040 TWh Pitkällä aikavälillä varaudutaan erilaisiin skenaarioihin Sähköjärjestelmävisio"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "vuajurit Sähkön tuotantomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! Investoinneistamme 80% perustuu as"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "ntomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! Investoinneistamme 80% perustuu asiakastarpeisiin Suun"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": " kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! Investoinneistamme 80% perustuu asiakastarpeisiin Suunnitelmassa korostetaan j"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "antaverkon kehittämissuunnitelma 2026 - 2035 17.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle Sähkön kysyntää lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoai"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoainehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Säh"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "ehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Sähkön tuotantohankkeiden liityntäkyselyitä vastaanotettu 400 GW Suuri osa kyselyistä alkuvaiheen aihioita Tuotannon kasvu riippuu kulutuksen ka"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "4 96 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Rakennusten lämmitys Liikenne Muu kulutus ja häviöt Teollisuus ja datakeskukset"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "teutuu täysimääräisesti Kohtalainen kilpailukyky - skenaario Ainoastaan hyvin pitkälle edenneet kysyntähankkeet toteutuvat Muut investoinnit menetetään muihin maihin Sähkön kulutuksen kasvu pysähtyy ~100 TWh tasolle Fingrid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsest"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "rid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "50",
+   "yksikko": "TWh",
+   "konteksti": "omen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotanno"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "96",
+   "yksikko": "TWh",
+   "konteksti": " itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "40",
+   "yksikko": "TWh",
+   "konteksti": "ys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "3 95 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Ydinvoima Vesivoima Muu lämpövoima Aurinkovoima Tuulivoima Sähkön tuotannon kas"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "än kasvun mahdollistaja Kysyntäinvestoinnit voivat toteutua vain, jos sähköntuotantoa voidaan rakentaa lisää kilpailukykyiseen hintaan Sähkön kulutuksen kaksinkertaistuminen vaatii toteutuakseen 30 - 35 GW maatuulivoimaa Järjestelmä sekä kasvaa että muuttuu samanaikaisesti Sääriippuva"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "lisäksi tarvitaan tasapainottavia sähkövarastoja ja säätövoimaa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "110",
+   "yksikko": "TWh",
+   "konteksti": "aa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "25",
+   "yksikko": "TWh",
+   "konteksti": "rinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid - selvittaa - kantaverkkomaksurakenteen - uudistamista - verkon - kayton - tehostamiseksi/ Viisi ehdotusta kustannusvastaavimmiksi kantaverkkopalvelumaksuiksi Kantaverkon kehittämissuunnitelma 2026 - 2035 24.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Fingrid Oyj Läkkisepäntie 21 00620 Helsinki PL 530, 00101 Helsinki Puh."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "issuunnitelma 2026 - 2035 Kantaverkon kehittäminen Etelä - Suomessa 2 Ajankohtaiset 24.11.2025 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "lma 2026 - 2035 Kantaverkon kehittäminen Etelä - Suomessa 2 Ajankohtaiset 24.11.2025 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakenta"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "kehittäminen Etelä - Suomessa 2 Ajankohtaiset 24.11.2025 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasva"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "TWh",
+   "konteksti": "inen Etelä - Suomessa 2 Ajankohtaiset 24.11.2025 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpe"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "85",
+   "yksikko": "TWh",
+   "konteksti": "ssa 2 Ajankohtaiset 24.11.2025 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpeisiin TWh Maatuul"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "vuajurit Sähkön tuotantomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! Verkon kehityksessä tulee varautua"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "ntomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! Verkon kehityksessä tulee varautua epävarmuuksiin Epäv"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": " kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! Verkon kehityksessä tulee varautua epävarmuuksiin Epävarmuutena suurten kokolu"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "040",
+   "yksikko": "TWh",
+   "konteksti": "ttävään kasvuun Suurin kasvupotentiaali teollisessa sähkönkulutuksessa kyky houkutella investointeja ratkaisevaa kasvun kannalta Kohtalainen kilpailukyky Verkon kehittämissuunnitelma 2025 2035 Visio 2040 TWh Pitkällä aikavälillä varaudutaan erilaisiin skenaarioihin Sähköjärjestelmävisio"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "antaverkon kehittämissuunnitelma 2026 - 2035 24.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle Sähkön kysyntää lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoai"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoainehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Säh"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "ehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Sähkön tuotantohankkeiden liityntäkyselyitä vastaanotettu 400 GW Suuri osa kyselyistä alkuvaiheen aihioita Tuotannon kasvu riippuu kulutuksen ka"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "4 96 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Rakennusten lämmitys Liikenne Muu kulutus ja häviöt Teollisuus ja datakeskukset"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "teutuu täysimääräisesti Kohtalainen kilpailukyky - skenaario Ainoastaan hyvin pitkälle edenneet kysyntähankkeet toteutuvat Muut investoinnit menetetään muihin maihin Sähkön kulutuksen kasvu pysähtyy ~100 TWh tasolle Fingrid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsest"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "rid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "50",
+   "yksikko": "TWh",
+   "konteksti": "omen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotanno"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "96",
+   "yksikko": "TWh",
+   "konteksti": " itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "40",
+   "yksikko": "TWh",
+   "konteksti": "ys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh ) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "3 95 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Ydinvoima Vesivoima Muu lämpövoima Aurinkovoima Tuulivoima Sähkön tuotannon kas"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "n kasvun mahdollistaja: Kysyntäinvestoinnit voivat toteutua vain, jos sähköntuotantoa voidaan rakentaa lisää kilpailukykyiseen hintaan Sähkön kulutuksen kaksinkertaistuminen vaatii toteutuakseen 30 - 35 GW maatuulivoimaa Järjestelmä sekä kasvaa että muuttuu samanaikaisesti: Sääriippuv"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "lisäksi tarvitaan tasapainottavia sähkövarastoja ja säätövoimaa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "110",
+   "yksikko": "TWh",
+   "konteksti": "aa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "25",
+   "yksikko": "TWh",
+   "konteksti": "rinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "2",
+   "yksikko": "GW",
+   "konteksti": "Suurimpia sähkön kuluttajia alueella ovat puunjalostusteollisuus, metalli - kemianteollisuus, datakeskukset, kaukolämmitys sekä suurimmat taajamat. Alueella on rakentumassa tai rakentunut yhteensä n. 2 GW sähkökattiloita, sekä n. 2 GW uusia datakeskus - tai teollisuushankkeita. Jo va"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "2",
+   "yksikko": "GW",
+   "konteksti": "ueella ovat puunjalostusteollisuus, metalli - kemianteollisuus, datakeskukset, kaukolämmitys sekä suurimmat taajamat. Alueella on rakentumassa tai rakentunut yhteensä n. 2 GW sähkökattiloita, sekä n. 2 GW uusia datakeskus - tai teollisuushankkeita. Jo varmistettujen hankkeiden lisäks"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "2,6",
+   "yksikko": "GW",
+   "konteksti": " GW uusia datakeskus - tai teollisuushankkeita. Jo varmistettujen hankkeiden lisäksi alueelle on suunnitteilla suuri määrä teollisen kokoluokan kulutushankkeita. Tuotannon osalta alueella on yhteensä 2,6 GW ydinvoimaa, ~1,4 GW CHP - tuotantoa, 0,5 GW tuulivoimaa, ~0,2 GW aurinkovoimaa "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "1,4",
+   "yksikko": "GW",
+   "konteksti": " - tai teollisuushankkeita. Jo varmistettujen hankkeiden lisäksi alueelle on suunnitteilla suuri määrä teollisen kokoluokan kulutushankkeita. Tuotannon osalta alueella on yhteensä 2,6 GW ydinvoimaa, ~1,4 GW CHP - tuotantoa, 0,5 GW tuulivoimaa, ~0,2 GW aurinkovoimaa ja ~0,2 GW sähkövara"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "0,5",
+   "yksikko": "GW",
+   "konteksti": "ta. Jo varmistettujen hankkeiden lisäksi alueelle on suunnitteilla suuri määrä teollisen kokoluokan kulutushankkeita. Tuotannon osalta alueella on yhteensä 2,6 GW ydinvoimaa, ~1,4 GW CHP - tuotantoa, 0,5 GW tuulivoimaa, ~0,2 GW aurinkovoimaa ja ~0,2 GW sähkövarastoja. Alueelta on poist"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "0,2",
+   "yksikko": "GW",
+   "konteksti": " hankkeiden lisäksi alueelle on suunnitteilla suuri määrä teollisen kokoluokan kulutushankkeita. Tuotannon osalta alueella on yhteensä 2,6 GW ydinvoimaa, ~1,4 GW CHP - tuotantoa, 0,5 GW tuulivoimaa, ~0,2 GW aurinkovoimaa ja ~0,2 GW sähkövarastoja. Alueelta on poistunut yhteensä n. 0,8 "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "0,2",
+   "yksikko": "GW",
+   "konteksti": "lle on suunnitteilla suuri määrä teollisen kokoluokan kulutushankkeita. Tuotannon osalta alueella on yhteensä 2,6 GW ydinvoimaa, ~1,4 GW CHP - tuotantoa, 0,5 GW tuulivoimaa, ~0,2 GW aurinkovoimaa ja ~0,2 GW sähkövarastoja. Alueelta on poistunut yhteensä n. 0,8 GW CHP - tuotantoa 2020 -"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "0,8",
+   "yksikko": "GW",
+   "konteksti": "utushankkeita. Tuotannon osalta alueella on yhteensä 2,6 GW ydinvoimaa, ~1,4 GW CHP - tuotantoa, 0,5 GW tuulivoimaa, ~0,2 GW aurinkovoimaa ja ~0,2 GW sähkövarastoja. Alueelta on poistunut yhteensä n. 0,8 GW CHP - tuotantoa 2020 - luvulla. -2000 -1000 0 1000 2000 3000 4000 5000 Etelä - "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid - selvittaa - kantaverkkomaksurakenteen - uudistamista - verkon - kayton - tehostamiseksi/ Viisi ehdotusta kustannusvastaavimmiksi kantaverkkopalvelumaksuiksi Kantaverkon kehittämissuunnitelma 2026 - 2035 26.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "dyntäen. Vahvistamme sähköjärjestelmän turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "ahvistamme sähköjärjestelmän turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakenta"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": " turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasva"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "TWh",
+   "konteksti": "isuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpe"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "85",
+   "yksikko": "TWh",
+   "konteksti": "ta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia on rakentaa lisää teollisuuden kasvaviin tarpeisiin TWh Maatuul"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "vuajurit Sähkön tuotantomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! 0 50 100 150 200 250 2025 2030 203"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "ntomahdollisuudet Suomen kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! 0 50 100 150 200 250 2025 2030 2035 2040 Fingrid varau"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": " kilpailukyky Muut lähtötiedot ja oletukset Mallinnus ja analyysi 1. Verkon siirtotarpeet 2. Kantaverkon vahvistustarpeet 3. Liityntäkyselyitä tuotannolle 400 GW, kulutukselle 70 GW, sähkövarastoille 35 GW! 0 50 100 150 200 250 2025 2030 2035 2040 Fingrid varautuu sähkön kulutuksen me"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "040",
+   "yksikko": "TWh",
+   "konteksti": "ttävään kasvuun Suurin kasvupotentiaali teollisessa sähkönkulutuksessa kyky houkutella investointeja ratkaisevaa kasvun kannalta Kohtalainen kilpailukyky Verkon kehittämissuunnitelma 2025 2035 Visio 2040 TWh Pitkällä aikavälillä varaudutaan erilaisiin skenaarioihin Sähköjärjestelmävisio"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "70",
+   "yksikko": "GW",
+   "konteksti": "antaverkon kehittämissuunnitelma 2026 - 2035 26.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle Sähkön kysyntää lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoai"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm. vety - ja sähköpolttoainehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Säh"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "400",
+   "yksikko": "GW",
+   "konteksti": "ehankkeita, teollisuushankkeita ja sähkökattiloita Lisäksi ~35 GW sähkövarasto liityntäkyselyitä Kova kansainvälinen kilpailu investoinneista Sähkön tuotantohankkeiden liityntäkyselyitä vastaanotettu 400 GW Suuri osa kyselyistä alkuvaiheen aihioita Tuotannon kasvu riippuu kulutuksen ka"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "4 96 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Rakennusten lämmitys Liikenne Muu kulutus ja häviöt Teollisuus ja datakeskukset"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "100",
+   "yksikko": "TWh",
+   "konteksti": "teutuu täysimääräisesti Kohtalainen kilpailukyky - skenaario Ainoastaan hyvin pitkälle edenneet kysyntähankkeet toteutuvat Muut investoinnit menetetään muihin maihin Sähkön kulutuksen kasvu pysähtyy ~100 TWh tasolle Fingrid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsest"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "rid varautuu Suomen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh) * Sä"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "50",
+   "yksikko": "TWh",
+   "konteksti": "omen menestykseen menestys ei ole varmaa eikä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh) * Sähkön tuotannon "
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "96",
+   "yksikko": "TWh",
+   "konteksti": "ä itsestäänselvyys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https:"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "40",
+   "yksikko": "TWh",
+   "konteksti": "yys Sähkön kulutuksen kasvunäkymä on lupaava Suomen kilpailukyky ratkaisee toteutuuko se Ei - teollinen sähkönkulutus: 2035: ~60 TWh (2025: ~50 TWh) Teollinen sähkönkulutus: 2035: 44 - 96 TWh (2025: <40 TWh) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid.f"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "035",
+   "yksikko": "TWh",
+   "konteksti": "3 95 0 20 40 60 80 100 120 140 160 180 Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky Kohtalainen kilpailukyky Erinomainen kilpailukyky 2025 2030 2035 TWh Ydinvoima Vesivoima Muu lämpövoima Aurinkovoima Tuulivoima Sähkön tuotannon kas"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "35",
+   "yksikko": "GW",
+   "konteksti": "n kasvun mahdollistaja: Kysyntäinvestoinnit voivat toteutua vain, jos sähköntuotantoa voidaan rakentaa lisää kilpailukykyiseen hintaan Sähkön kulutuksen kaksinkertaistuminen vaatii toteutuakseen 30 - 35 GW maatuulivoimaa Järjestelmä sekä kasvaa että muuttuu samanaikaisesti: Sääriippuv"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "60",
+   "yksikko": "TWh",
+   "konteksti": "lisäksi tarvitaan tasapainottavia sähkövarastoja ja säätövoimaa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh) *"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "110",
+   "yksikko": "TWh",
+   "konteksti": "aa Suomessa on erinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https:"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "luku": "25",
+   "yksikko": "TWh",
+   "konteksti": "rinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid.f"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Huomioimalla 110 kV verkon lisäksi myös jakeluverkon asiakastarpeet , voidaan pienillä investoinneilla 110 kV verkossa säästyä suurilta investoinneilta muu- alla jakeluverkossa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Eh dotamme kahta periaatteellista muutosta kantaverkon kehittä- missuunnitelmaan: 1) Kantaverkon kehityshankkeet jaetaan kahteen kategoriaan: a) hankkeet, jotka Fingrid toteuttaa kantaverkon tai asiakastarpeiden vuoksi kaikissa skenaarioissa ja b) hankkeet, jotka ovat vaihtoehtoisia tai epävarmoja teknisen ratkaisun tai ajoituksen suhteen."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Kontiolahti Huutokoski 400 kV:n johto on nostettu kehittämissuunnitelmassa mah- dolliseksi tarpeeksi asiakastarpeen niin edellyttäessä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Näiden lisäksi Caruna odottaa kehittämistoimenpiteitä Uuden- kaupungin alueelle sekä investointipäätöstä Raision 400/110 kV kantaverkkoase- masta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Caruna esittää, että Fingrid lisää suunnitelmaansa kantaverkon kapasiteettia vahvistavia toimenpiteitä Bölen kanta- verkkoasemalle t ai harkitsee kantaverkon rajauksen muuttamista, jotta 110 KV verk- koa voidaan kehittää asiakastarpeiden mahdollistamiseen ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/elenia_verkko.pdf",
+   "laji": "pdf",
+   "lause": "I nvestoin titasot ja hankkeiden oikea - aikaisuus Fingrid on esittänyt kantaverkon kehittämissuunnitelmassa investoivansa kantaverkkoon 1,7 miljardia euroa vuosina 2025 2028 ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/elenia_verkko.pdf",
+   "laji": "pdf",
+   "lause": "Tämä tarkoittaa keskimäärin yli 400 miljoonan euron vuosittaisia investointeja."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiateollisuus.pdf",
+   "laji": "pdf",
+   "lause": "Vuoden 2024 alusta voimaan tulleet muutokset sähköverkkojen valvontamenetelmissä ovat merkittävästi vaikeuttaneet sähköverkkoihin tehtävien investointien toteuttamista."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiateollisuus.pdf",
+   "laji": "pdf",
+   "lause": "EU:n sähkömarkkina - asetusta on muutettu kesällä 2024 ja asetuksessa edellytetään, että kansallinen sääntelyviranomainen edistää ennakoivien verkkoinvestointien yleistä hyväksyttävyyttä ja käyttöä sekä kannustaa sähköverkkojen kehittämisen vauhdittamiseen u usiutuvan energian liittämiseksi."
+  }
+ ]
+}

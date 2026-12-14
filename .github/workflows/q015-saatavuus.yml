@@ -1,0 +1,38 @@
+name: q015-saatavuus
+
+# Q-015 saatavuuskoe: fingrid.fi Actionsista. Ei sisältöä, vain tila/koko/sha256 ja URL-osumat.
+# Ajo haaralla push-tapahtumasta (workflow ei ole vielä mainissa).
+
+on:
+  push:
+    branches: [q015-verkko-ennakko]
+    paths: ["tools/q015_saatavuus.py", "tools/q015_suppilo.py", "tools/q015_h2.py", ".github/workflows/q015-saatavuus.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  koe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Saatavuus (vain jos koetta ei ole)
+        run: test -f data/q015/saatavuus.json || python3 tools/q015_saatavuus.py --out data/q015
+      - name: Suppilo (vain jos ei ole)
+        run: test -f data/q015/suppilo-ehdokkaat.json || python3 tools/q015_suppilo.py --out data/q015
+      - name: H2-aineisto (kehittämissuunnitelma, puolivuosikatsauksen PDF)
+        run: python3 tools/q015_h2.py --out data/q015
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name  "ogas3-q015"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/q015/
+          git commit -m "q015: saatavuuskoe $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]" || { echo "ei muutoksia"; exit 0; }
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
