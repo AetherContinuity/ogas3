@@ -1,6 +1,6 @@
 {
  "skeema": "q015-h2/0",
- "aika_utc": "2026-12-14T15:39:57+00:00",
+ "aika_utc": "2026-12-14T15:44:47+00:00",
  "pyynnot": [
   {
    "url": "https://www.fingrid.fi/kantaverkko/kehittaminen/kehittamissuunnitelma/",
@@ -136,6 +136,261 @@
  ],
  "ehdokkaat": [
   {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-paivitetty-kantaverkon-vahvistaminen-luo-kasvun-edellytyksia-koko-maahan/",
+   "laji": "html",
+   "lause": "Suomen kantaverkkoa vahvistetaan tällä hetkellä enemmän kuin koskaan aiemmin, ja tahti kiihtyy edelleen: pelkästään vuosina 2025-2028 investoinnit kohoavat 2,0 miljardiin euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-paivitetty-kantaverkon-vahvistaminen-luo-kasvun-edellytyksia-koko-maahan/",
+   "laji": "html",
+   "lause": "Vuoteen 2035 asti katsottaessa investointien kokonaissumma kohoaa yhtiön arvion mukaan 5,2 miljardiin euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-investoinnit-sahkonsiirtoyhteyksiin-kasvavat-edelleen/",
+   "laji": "html",
+   "lause": "« Takaisin listaukseen 4.9.2025 09.57 Ajankohtaista, Lehdistötiedotteet, Sähköjärjestelmä Kantaverkon kehittämissuunnitelma: investoinnit sähkönsiirtoyhteyksiin kasvavat edelleen."
+  },
+  {
+   "url": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/kantaverkon-kehittamissuunnitelma-investoinnit-sahkonsiirtoyhteyksiin-kasvavat-edelleen/",
+   "laji": "html",
+   "lause": "Suomen kantaverkkoa vahvistetaan tällä hetkellä enemmän kuin koskaan aiemmin, ja tahti kiihtyy edelleen: pelkästään vuosina 2025-2028 investoinnit kohoavat 1,7 miljardiin euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin liikevaihto kasvoi 688 (572) miljoonaan euroon ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkkosegmentin liikevaihto oli 355 ( 325 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tuotot kantaverkkomaksuista kasvoivat 277 (241) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tasepalvelut - segmentin liikevaihto oli 345 ( 264 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Suomen ja Ruotsin, Suomen ja Viron sekä Suomen ja Norjan rajasiirtoyhteyksiltä Fingridille kertyneet puollonkaulatulot olivat 153 ( 143 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Suomen ja Viron rajalta myönnetyistä siirto - oikeustuotteista kertyi Fingridille 37 ( 25 ) miljoonaa euroa tu loa ja siirto - oikeuksien haltijoille tuloutettu pullonkaulatulo oli 29 ( 42 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Pullonkaulatuloja kohdistettiin liikevaihtoon 9 (40) miljoonaa euroa kattamaan liiketoiminnan kustannuksia, liiketoiminnan muihin tuottoihin 44 ( 77 ) miljoonaa euroa kattamaan siirto - oikeustuotteiden ja sähkön siirron rajakapasiteetin kustannuksia sekä rajasiirtokapasiteettia parantaviin investointeihin 28 (6) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Fingridin taseeseen kertyneiden pullonkaulatulojen määrä oli kauden lopussa 905 (887) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin kulut ilman hyödykejohdannaisten arvonmuutosta olivat 571 ( 510 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tasesähkön hankinnan kulut kasvoivat 259 (125) miljoonaan euroon korkeamman tasesähkön hinnan vuoksi."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Häviösähkön hankintakustannus kasvoi 53 (41) miljoonaan euroon, mikä johtui kasvaneesta sähkön siirrosta kantaverkossa ja korkeammasta sähkön hinnasta ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon käyttövarmuutta ja tehotasapainoa varmistavien reservien kulut laskivat 31 (110) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kunnonhallintakulut laskivat 11 (32) miljoonaan euroon ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Henkilöstökulut kasvoivat 29 (26) miljoonaan euroon, mikä johtuu pääosin toiminnan laajenemisen ja sähköjärjestelmän monimutkaistumisen myötä kasvaneesta h enkilöstömäärästä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Yhtiön mittavan investointiohjelman etenemisen myötä poistot kasvoivat 72 (66) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Liiketoiminnan muut kulut kasvoivat 77 (58) miljoonaan euroon johtuen pääosin sähköjärjestelmän hallintaan liittyvien kulujen kasvusta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Bruttoinvestoinnit katsauskaudella olivat 198 (227) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Yhtiö arvioi vuosien 2026 2029 bruttoinvestointien olevan noin kaksi miljardia euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Investointisitoumukset 30.6.2026 olivat 550 (630) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin liiketulos ilman johdannaisten käyvän arvon muutosta oli 165 (140) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Konsernin tulos ennen veroja oli 183 (134) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "7 .20 2 6 miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Rahoitusjohdannaisten käyvän arvon muutos oli 1 miljoonaa euroa negatiivinen ( 5 miljoonaa euroa positiivinen )."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Korolliset lainat olivat 1 534 (31.12.202 5 : 1 817) miljoonaa euroa, joista pitkäaikaisia lainoja oli 1 501 (1 514) miljoonaa euroa ja lyhytaikaisia lainoja 33 (30 3 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Rahavarat ja muut rahoitusvarat olivat 30.6.2026 yhteensä 469 (31.12.202 5 : 610) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "7 .20 2 6 Sallitusta tuotosta katetaan yhtiön velanhoitokustannukset ja verot."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Myös kantaverkon liittymismaksuja korotettiin vuoden 2026 alusta vastaamaan toteutunutta kustannuskehitystä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Fingrid laski tasevastaavien tasepalvelumaksuja 1.3.2026 alkaen 1,35 eurosta 1,05 euroon megawattitunnilta ja 1.5.2026 alkaen 1,05 eurosta 0,65 euroon megawattitunnilta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Lisäksi Fingrid ilmoitti toukokuussa 202 6 laskevansa tasepalvelumaksuja 1.7.2026 alkaen 0,65 eurosta 0,40 euroon megawattitunnilta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Vuoden 2026 ensimmäisellä puoliskolla Fingrid käytti vastakauppaan 1 (0) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Vuoden 2026 alkupuoliskolla Fingridille kertyneet Suomen ja Ruotsin tarjousalueiden väliset pullonkaulatulot olivat 106 (106) miljoona euroa , Suomen ja Viron tarjousalueiden väliset 45 (38) miljoonaa euroa ja Suomen ja Norjan tarjousalueiden väliset 2 (0) miljoonaa euroa ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Eurooppalaisen sähkön vuorokausimarkkinan alin sallittu hinta ( - keväällä 2026 kahdesti, 25.4."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "ja 1.5.), useilla tarjousalueilla Keski - Euroopassa samanaikaisesti."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tämän seurauksena EU:n markkinasääntöihin perustuva automaattinen mekanismi laski vuorokausimarkkinan lattiahinnan - 600 euroon/MWh, mikä tuli voimaan 28.5.2026 alkaen."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Fingrid valitti markkinaoikeuden päätöksestä korkeimpaan hallinto - oikeuteen 27.10.2025, sillä yhtiön kannan mukaan Olkiluoto 3:n järjestelmäsuojan toteuttamis - ja ylläpitovastuu kustannuks ineen eivät kuulu miltään osin Fingridin järjestelmävastuuseen, eikä järjestelmäsuojan ehtoja tai maksujen määräytymisperusteita tarvitse saattaa Energiaviras"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Sopimus pohjautuu Energiaviraston 30.12.2024 antamaan päätökseen järjestelmäsuojan kustannuksista."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Hallituksen saaman valtuutuksen perusteella toinen osinkoerä, 18 088,71 euroa A - sarjan osakkeelta ja 6 617,11 euroa B - sarjan osakkeelta, yhteensä 45 841 984,12 euroa osinkoa maksetaan 2 8 .7.202 6 ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "7 .20 2 6 Tammi kesäkuussa kantaverkko - segmentin liikevaihto nousi 355,1 (324,5) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Pullonkaulatu lo ja kirjattiin liikevaihtoon 9,3 ( 40,0 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Liike tulos kasvoi 125,9 (109,9) miljoonaan euroon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "TASEPALVELUT - SEGMENTTI, MEUR 1 - 6/2026 1 - 6/2025 1 - 12/2025 Liikevaihto 344,6 263,9 505,6 Liiketulos 44,4 30,6 36,8 Tammi - kesäkuussa tasepalvelun liikevaihto nousi 344,6 (263,9) miljoonaan euroon , mikä johtuu edellisvuotta korkeammasta säätösähkön hinnasta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Tasepalvelumaksuja laskettiin maalis kuun alussa tasolle 1, 05 ja uudelleen touko kuun alussa tasolle 0 ,6 5 Tasepalvelun liiketulos oli 44,4 (30,6) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Bruttoinvestoinnit BRUTTOINVESTOINNIT, MEUR 1 - 6/2026 1 - 6/2025 1 - 12/2025 Aineellisten ja aineettomien hyödykkeiden lisäykset ja ennakkomaksujen siirrot aineellisiin ja aineettomiin hyödykkeisiin* 167,2 221,7 295,7 Investointeihin kirjatut pullonkaulatulot 28,5 5,8 170,4 Investointeihin kirjatut tuet 2,3 - 19,1 Bruttoinvestoinnit 197,9 227,4 48"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Vastuusitoumukset ja investointisitoumukset VASTUUSITOUMUKSET, MEUR 30.6.2026 30.6.2025 31.12.2025 Pantatut rahavarat 0,3 0,3 0,4 Varavoimalaitosten käyttöoikeussopimukset 12,2 17,5 14,8 Luotonvarausprovisiot 1,4 1,9 1,6 Yhteensä 13,8 19,7 16,8 Investointisitoumukset 549,9 629,8 604,1 5."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Korolliset lainat ja nettovelat Korolliset lainat olivat 1 534,2 ( 31.12.202 5 : 1 817,4 ) miljoonaa euroa, joista pitkäaikaisia lainoja oli 1 501,0 ( 1 514,4 ) miljoonaa euroa ja lyhytaikaisia lainoja 33,3 ( 302,9 ) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Korko - ja valuuttajohdannaisten käypä nettoarvo oli - 12,4 (31.12.202 5 : - 12,3) miljoonaa euroa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
+   "laji": "pdf",
+   "lause": "Mallin mukaan Fingridin korkokulut tulevat 95 prosentin todennäköisyydellä olemaan enintään 40 , 9 miljoonaa euroa seuraavan 12 kuukauden aikana."
+  },
+  {
    "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/sijoittajat/taloudelliset-julkaisut/2026/fingrid-oyj---puolivuosikatsaus-2026.pdf",
    "laji": "pdf",
    "luku": "68",
@@ -176,6 +431,101 @@
    "luku": "16",
    "yksikko": "gigawattia",
    "konteksti": "ityntäkyselyiden kumulatiivinen määrä on yli 145 gigawattia, josta datakeskushankkeisiin liittyy noin 100 gigawattia. Suomen sähköjärjestelmän koko huippukulutuksella mitattuna on tällä hetkellä noin 16 gigawattia, johon suhteutettuna liityntäkyselyiden määrä on moninkertainen. Liityntäkysely"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Luonnoksessa ei käsitelty tarkemmin yksittäis ten tuotanto - ja kulutushankkeiden vaatimia investointeja tai parasta arviota sellaisiksi , sillä Fingrid ei voi 1.12.2025 2 ( 7 ) julkisesti arvioida asiakashankkeiden toteutumisen todennäköisyyttä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Näissä kartoissa esitetään: Hankkeet, joille investointipäätös on tehty Perusparannustarpeet Voimajohdot, joiden ympäristöselvitykset ovat käynnissä / valmistu nut Mahdolliset ja rakenteilla olevat uudet sähköasemat 1.12.2025 3 ( 7 ) 2.3 Inertia Palautteissa tuotiin esiin huoli sähköjärjestelmän inertian riittävyydestä tulevaisuudessa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Lähivuosien muutokset sähköjärjestelmässä ovat olleet erittäin suuria ja nopeita , mihin Fingrid vastaa 5,2 m iljardin euron investointi suunnite lmallaan ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "1.12.2025 4 ( 7 ) Tilanne helpottuu vaiheittain, kun kantaverkkoa vahvistavat investoinnit valmistuvat vuosina 2027 2031 ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Ratkaisuna Fingrid toteuttaa merkittäviä investointeja: uusia voimajohtoja valmistuu 2027 2029 (Lakeuslinja, Kristiinankaupunki - Nokia) ja suuntaajakäyttöisen tuotannon stabiiliutta parantava synkronikompensaattori ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Fingrid on invest oinut ja investoimassa merkittävästi pääkaupunkiseutua syöttävään 400 kV verkkoon sähkönsaannin turvaamiseksi ja arvioi yhdessä alueen toimijoiden kanssa tulevia investointitarpeita kulutuksen jatkaessa kasv uaan ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Itä - Suomen a lueella 110 kV kantaverkossa on toteutettu viime vuo sina useita merkittäviä investointeja, joilla on parannettu verkon toimintavarmuutta ja tu ettu alueen sähköjärjestelmän kehitystä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "1.12.2025 6 ( 7 ) 2.7 Merituulivoima Palautteessa nostettiin esiin merituulivoiman vaativien verkkoinvestointien ja liityntäpisteiden puuttuminen kehittämissuunnitelmasta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/fingrid-vastine-kantaverkon-kehittamissuunnitelma-2026-2035.pdf",
+   "laji": "pdf",
+   "lause": "Lisäks i toivottiin u usien kytkinlaitosten ja erotinasemien lisäämistä 110 kV voimajohdoille kohtuullisemmin kustannuksin."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 17.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle Sähkön kysyntää lisäävien hankkeiden liityntäkyselyitä vastaanotettu ~70 GW Hieman alle puolet kyselyistä datakeskuksia Lisäksi mm."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Useita 400 kV liityntäjohtoja suunnitteilla teollisten investointien liittämiseksi sähkömarkkinalain päivittyessä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "KELLARIJÄNKÄ MELTAUS ISONIEMI KUOLAJÄRVI KOKKOSNIVA PIRTTIKOSKI VUENNONKOSKI VALAJASKOSKI PETÄJÄSKOSKI OSSAUSKOSKI VAJUKOSKI KELLARIJÄNKÄ Kellarijängän uusi 220/110 kV sähköasema (2023) Isoniemen laajentaminen ja toinen muunto (2022) Viimeaikaiset investoinnit Vajukosken sähköaseman perusparannus (2024) Meltauksen sähköaseman perusparannus ja sammu"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "TUOMELA ASMUNTI SIMOJOKI KEMINMAA RAASAKKA ISOHAARA ISOKANGAS PIKKARALA TAIVALKOSKI PIRTTIKOSKI OSSAUSKOSKI VUENNONKOSKI VALAJASKOSKI PETÄJÄSKOSKI KUKKOLANKOSKI LEVÄSUO PYHÄNSELKÄ Viimeaikaiset investoinnit 110 kV Leväsuo - Isokangas C - voimajohto (2025) 220 kV Ossauskoski Taivalkoski - voimajohto poistui kantaverkon käytöstä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "380 km pituinen Aurora Line on vuosikymmenen merkittävin investointi Suomen kantaverkkoon."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Erityisesti vuosina 2026 ja 2027 Ruotsissa toteutettavat verkkoinvestoinnit helpottavat valmistuessaan siirtoyhteyksien pullonkauloja ja parantavat Aurora Linen käytettävyyttä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Petäjäskosken 400 kV laajennus ja toisiouusinta (2033) Petäjäskosken päämuuntaja 2:en uusiminen (2033) Meri - Lappi !"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös *Saunakummun 400 kV sähköasema ISOMA A Takajärvi erotinuusinta (2026) Kantaverkon kehittäminen Kainuussa Kainuu Yleiset nostot suunnittelun näkökulmasta 1."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Pyhänselkä Nuojuankangas johdon käyttöönotto 400 kV jännitteellä (2026) (Rakennettu jo vuonna 2022) Leppikosken 110 kV sähköaseman uusiminen (2028) Vuolijoki Tihisenniemi A 110 kV johdon uusiminen sekä Vuolijoki Tihisenniemi C johdon rakentaminen (2028 - 2029) Fingrid Oyj Läkkisepän"
   },
   {
    "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittaminen_pohjois-suomen-aluetilaisuus-2025.pdf",
@@ -341,6 +691,36 @@
   {
    "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
    "laji": "pdf",
+   "lause": "Takana jo suuri murros kohti puhdasta sähköjärjestelmää Laajempi ja puhtaampi tuotantopohja Enemmän kotimaista tuotantoa Tuonti Venäjältä korvattu Lämmityksen sähköistyminen kaupungeissa Sähkön hinta samalla tasolla kuin vuonna 2019 (moni muu EU - maa kokenut 100 % kasvua) Mitä on tehty 2020 - 2024 Investoinnit kantaverkkoon 400 kV voimajohtoja Säh"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Investoinneistamme 80% perustuu asiakastarpeisiin Suunnitelmassa korostetaan joustavuutta kaikki esitetyt hankkeet eivät välttämättä toteudu ja niiden tarpeeseen liittyy paljon epävarmuuksia."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma Visiossa tunnistetaan trendejä, jotka vaikuttavat vahvistusten tarpeeseen Fingrid ja Gasgrid valmistelemassa yhteistä selvitystä teollisten vetyinvestointien edellyttämästä energiainfrastruktuurista Kantaverkon kehittämissuunnitelma 2026 - 2035 17.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle t"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös KONKAPELTO Yllikkälä - Vuoksi 400 kV käyttöönotto* Konkapellon 110 kV sähköaseman uusiminen (2030) ( Änkilä ) Tainionkosken 110 kV sähköaseman uusiminen (2031) Aikataulut ovat alustavia ja täsmentyvät lähempänä toteutusajankohtaa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Särkivaaran 110 kV sähköaseman perusparannus (2027) Aikataulut ovat alustavia ja täsmentyvät lähempänä toteutusajankohtaa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/joensuu_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
    "luku": "400",
    "yksikko": "GW",
    "konteksti": "teittain verkkovahvistusten valmistuessa Itä - Suomessa paikoin paremmin tilaa miljoonaa euroa 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~ 400 TWh Nykyinen ~85 TWh Ja potentiaali"
@@ -498,6 +878,21 @@
    "luku": "25",
    "yksikko": "TWh",
    "konteksti": "rinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh ) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid - selvittaa - kantaverkkomaksurakenteen - uudistamista - verkon - kayton - tehostamiseksi/ Viisi ehdotusta kustannusvastaavimmiksi kantaverkkopalvelumaksuiksi Kantaverkon kehittämissuunnitelma 2026 - 2035 24.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Pinkki väri tarkoittaa, että hankkeesta on tehty investointipäätös Fingrid Oyj Läkkisepäntie 21 00620 Helsinki PL 530, 00101 Helsinki Puh."
   },
   {
    "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/etela-suomen_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
@@ -719,6 +1114,16 @@
   {
    "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
    "laji": "pdf",
+   "lause": "https://www.fingrid.fi/ajankohtaista/tiedotteet/2025/fingrid - selvittaa - kantaverkkomaksurakenteen - uudistamista - verkon - kayton - tehostamiseksi/ Viisi ehdotusta kustannusvastaavimmiksi kantaverkkopalvelumaksuiksi Kantaverkon kehittämissuunnitelma 2026 - 2035 26.11.2025 Suomi on kiinnostava investointikohde sähköintensiiviselle teollisuudelle"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
+   "lause": "Kantaverkon kehittämissuunnitelma 2026 - 2035 Rakenteilla Investointipäätös YVA käynnissä/ valmis YVA käynnissä Paljon kiitosta yhteistyötä ja Fingridin ratkaisunhakuisisuudesta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/lansi-suomi_materiaali_fingrid-kantaverkon-kehittamissuunnitelma-2026--2035.pdf",
+   "laji": "pdf",
    "luku": "400",
    "yksikko": "GW",
    "konteksti": "dyntäen. Vahvistamme sähköjärjestelmän turvallisuutta ja varmuutta. Sähköllä kasvua. Varmasti. 0 100 200 300 400 500 Suomen näkymät lupaavat puhdas sähkö houkuttelee sähköintensiivistä teollisuutta! ~400 GW* ~1100 TWh Liityntä - kyselyt ~70 GW* ~400 TWh Nykyinen ~85 TWh Ja potentiaalia"
@@ -876,6 +1281,51 @@
    "luku": "25",
    "yksikko": "TWh",
    "konteksti": "rinomaiset edellytykset lisätä merkittävästi kilpailukykyistä sähköntuotantoa Synkroni - kytketty perus - ja säätövoima: ~ 60 TWh Suuntaaja - kytketty sääriippuva tuotanto: 2035: 60 - 110 TWh (2025: ~25 TWh) * Sähkön tuotannon ja kulutuksen kehitysnäkymät Q3/2025. https://www.fingrid.f"
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Huomioimalla 110 kV verkon lisäksi myös jakeluverkon asiakastarpeet , voidaan pienillä investoinneilla 110 kV verkossa säästyä suurilta investoinneilta muu- alla jakeluverkossa."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Eh dotamme kahta periaatteellista muutosta kantaverkon kehittä- missuunnitelmaan: 1) Kantaverkon kehityshankkeet jaetaan kahteen kategoriaan: a) hankkeet, jotka Fingrid toteuttaa kantaverkon tai asiakastarpeiden vuoksi kaikissa skenaarioissa ja b) hankkeet, jotka ovat vaihtoehtoisia tai epävarmoja teknisen ratkaisun tai ajoituksen suhteen."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Kontiolahti Huutokoski 400 kV:n johto on nostettu kehittämissuunnitelmassa mah- dolliseksi tarpeeksi asiakastarpeen niin edellyttäessä."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Näiden lisäksi Caruna odottaa kehittämistoimenpiteitä Uuden- kaupungin alueelle sekä investointipäätöstä Raision 400/110 kV kantaverkkoase- masta."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/caruna.pdf",
+   "laji": "pdf",
+   "lause": "Caruna esittää, että Fingrid lisää suunnitelmaansa kantaverkon kapasiteettia vahvistavia toimenpiteitä Bölen kanta- verkkoasemalle t ai harkitsee kantaverkon rajauksen muuttamista, jotta 110 KV verk- koa voidaan kehittää asiakastarpeiden mahdollistamiseen ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/elenia_verkko.pdf",
+   "laji": "pdf",
+   "lause": "I nvestoin titasot ja hankkeiden oikea - aikaisuus Fingrid on esittänyt kantaverkon kehittämissuunnitelmassa investoivansa kantaverkkoon 1,7 miljardia euroa vuosina 2025 2028 ."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/elenia_verkko.pdf",
+   "laji": "pdf",
+   "lause": "Tämä tarkoittaa keskimäärin yli 400 miljoonan euron vuosittaisia investointeja."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiateollisuus.pdf",
+   "laji": "pdf",
+   "lause": "Vuoden 2024 alusta voimaan tulleet muutokset sähköverkkojen valvontamenetelmissä ovat merkittävästi vaikeuttaneet sähköverkkoihin tehtävien investointien toteuttamista."
+  },
+  {
+   "url": "https://www.fingrid.fi/globalassets/dokumentit/fi/kantaverkko/kantaverkon-kehittaminen/kantaverkon-kehittamissuunnitelma-2026-2035/energiateollisuus.pdf",
+   "laji": "pdf",
+   "lause": "EU:n sähkömarkkina - asetusta on muutettu kesällä 2024 ja asetuksessa edellytetään, että kansallinen sääntelyviranomainen edistää ennakoivien verkkoinvestointien yleistä hyväksyttävyyttä ja käyttöä sekä kannustaa sähköverkkojen kehittämisen vauhdittamiseen u usiutuvan energian liittämiseksi."
   }
  ]
 }
