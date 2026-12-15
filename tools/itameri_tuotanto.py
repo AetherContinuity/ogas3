@@ -111,7 +111,7 @@ def main():
                 if s.get("direction") != "generation":
                     continue
                 tyypit[z].setdefault(s["psrType"], {}).update(tunneittain(s["points"]))
-            time.sleep(1)
+            time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
 
     # Kapasiteetti: jokainen vuosi jakson alusta kuluvaan.
     kap = vanha.get("kapasiteetti_mw", {})
@@ -130,7 +130,7 @@ def main():
                 if s.get("psrType") in TUULI + AURINKO and s.get("points"):
                     rivi[s["psrType"]] = s["points"][0].get("quantity")
             kap.setdefault(z, {})[str(v)] = rivi
-            time.sleep(1)
+            time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
 
     def vanhat(ryhma, z):
         t, v = vanha.get("tunnit", []), vanha.get(ryhma, {}).get(z, [])
