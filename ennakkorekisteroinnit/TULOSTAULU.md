@@ -40,7 +40,7 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 | Q-012 | Tuleeko Virosta sähköä kylmimpinä tunteina? | ennuste | sisällä | 1.12. 10:43 | 0 | — | aikaisintaan 6.4.2027 |
 | Q-013 | Tuulivoimalat ja metsäpeura-alueet | jälkikäteinen | ulkona | 2.12. 04:58 | 1, ennen tulosta | `peura-tuuli/tulos.md` (2.12. 05:18) | — |
 | Q-014 | Voimajohdot ja metsäpeuran vaellusalueet | jälkikäteinen | ulkona | 2.12. 05:32 | 1, ennen tulosta | `peura-johdot/tulos.md` (2.12. 07:03) | — |
-| Q-015 | Kuka maksaa ennakoivasti rakennetun verkon? | ennuste (H1), kuvaileva (H2) | sisällä | 14.12. 16:12 | 0 | H2 laskettu: 54–205 M€/v | H1 2/2027 ja 8/2027 |
+| Q-015 | Kuka maksaa ennakoivasti rakennetun verkon? | ennuste (H1), kuvaileva (H2) | sisällä | 14.12. 16:12 | 1, ennen tulosta | H2 laskettu: 54–205 M€/v | H1 2/2027 ja 8/2027 |
 | SYNAPSI-1 | Ehdokassynapsit, talvi 2026–2027 | ennuste (menetelmä) | sisällä (työkalu) | 27.11. 22:16 | 2, ennen ajoa | — | aikaisintaan 2.4.2027 |
 | stance | Lausuntojen kanta-luokittelija | työkalu | sisällä (työkalu) | 12.11. 20:32 | 2 | Kimi low valittu (`stance/tila.md`) | ennen tuotantoa kehikko v0.2 |
 
