@@ -81,7 +81,7 @@ def sivut(polku, params):
         if not d.get("next_offset"):
             return out, True
         offset = d["next_offset"]
-        time.sleep(1)
+        time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
 
 
 def tunneittain(alku_iso, loppu_iso):
@@ -111,7 +111,7 @@ def main():
                 puutteet.append(f"A80 {z} {x}–{y}")
             for o in rivit:
                 tuotanto[(o["document_mrid"], o.get("start"), o.get("end"))] = (z, o)
-            time.sleep(1)
+            time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
         for s, t in RAJAT:
             for f, g in ((s, t), (t, s)):
                 rivit, ok = sivut("transmission-unavailability", {"from": f, "to": g, **ps})
@@ -119,7 +119,7 @@ def main():
                     puutteet.append(f"A78 {f}>{g} {x}–{y}")
                 for o in rivit:
                     siirto[(o["document_mrid"], f, g, o.get("start"))] = (f"{f}>{g}", o)
-                time.sleep(1)
+                time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
 
     # Sama dokumentti voi tulla usealta jaksolta: avain (mrid, alku, ...) poistaa
     # kaksoiskappaleet; proxy on jo pitänyt kustakin dokumentista uusimman revision.

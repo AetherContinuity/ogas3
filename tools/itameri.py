@@ -78,14 +78,14 @@ def keraa(alku, loppu):
         for z in ALUEET:
             d = hae("day-ahead-price", {"bzn": z, **ps})
             hinta[z].update(tunneittain(d))
-            time.sleep(1)
+            time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
         for x, y in RAJAT:
             d = hae("cross-border-flow", {"from": x, "to": y, **ps})
             if d:
                 xy, yx = tunneittain(d.get(f"{x}_to_{y}")), tunneittain(d.get(f"{y}_to_{x}"))
                 for h in set(xy) | set(yx):
                     virta[f"{x}-{y}"][h] = xy.get(h, 0.0) - yx.get(h, 0.0)
-            time.sleep(1)
+            time.sleep(2.5)  # proxyn IP-raja 30 / 60 s (aci-entsoe-proxy 0.3.0)
     return hinta, virta
 
 
