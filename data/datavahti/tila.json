@@ -1,5 +1,5 @@
 {
- "ajettu": "2026-12-17T12:56:53+00:00",
+ "ajettu": "2026-12-18T12:37:47+00:00",
  "tilat": {
   "FG-244": {
    "tila": "OK",
@@ -22,34 +22,44 @@
    "syyt": []
   },
   "FG-188": {
-   "tila": "OK",
-   "syyt": []
-  },
-  "FG-191": {
-   "tila": "OK",
-   "syyt": []
-  },
-  "FG-201": {
-   "tila": "OK",
-   "syyt": []
-  },
-  "FG-202": {
-   "tila": "OK",
-   "syyt": []
-  },
-  "FG-371": {
    "tila": "AUKKO",
    "syyt": [
-    "1 aukkoa ikkunassa"
+    "3 aukkoa ikkunassa"
    ]
   },
-  "FG-398": {
+  "FG-191": {
+   "tila": "AUKKO",
+   "syyt": [
+    "3 aukkoa ikkunassa"
+   ]
+  },
+  "FG-201": {
+   "tila": "AUKKO",
+   "syyt": [
+    "3 aukkoa ikkunassa"
+   ]
+  },
+  "FG-202": {
+   "tila": "AUKKO",
+   "syyt": [
+    "3 aukkoa ikkunassa"
+   ]
+  },
+  "FG-371": {
    "tila": "OK",
    "syyt": []
   },
+  "FG-398": {
+   "tila": "AUKKO",
+   "syyt": [
+    "3 aukkoa ikkunassa"
+   ]
+  },
   "FG-399": {
-   "tila": "OK",
-   "syyt": []
+   "tila": "AUKKO",
+   "syyt": [
+    "3 aukkoa ikkunassa"
+   ]
   },
   "FG-RAJAPINTA": {
    "tila": "OK",
