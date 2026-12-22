@@ -1,6 +1,6 @@
 # Tulostaulu ja mittauskalenteri
 
-Päivitetty 14.12.2026 (main `3c878c8`). Lähteet: kunkin kysymyksen `q*.md`, poikkeamat, tulostiedostot ja
+Päivitetty 14.12.2026 (main `3c878c8`), Q-001 23.12.2026. Lähteet: kunkin kysymyksen `q*.md`, poikkeamat, tulostiedostot ja
 main-historian lisäyshetket (`TZ=UTC git log --diff-filter=A --date=format-local`; ilman UTC-muunnosta aikaleimat sekoittuvat, koska commitit on tehty eri aikavyöhykkeillä). Tämä tiedosto on hakemisto, ei lukittu:
 ristiriidassa lukittu tiedosto voittaa.
 
@@ -26,7 +26,7 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
 
 | Q | Kysymys | Laji | Rajaus | Lukittu (UTC) | Poikkeamat | Tulos | Seuraava mittaus |
 |---|---|---|---|---|---|---|---|
-| Q-001 | Näkyykö datakeskuskuorma lainsäädännössä? | ennuste | sisällä | 30.9.2026 06:03 | 3, kaikki ennen tulosta | H1 tuettu, H1b tuettu, H2 kumottu (2.12.2026) | H3 3/2027; H4 snapshotit 11/2026–4/2027 |
+| Q-001 | Näkyykö datakeskuskuorma lainsäädännössä? | ennuste | sisällä | 30.9.2026 06:03 | 4: kolme ennen tulosta, yksi jälkeen (23.12.) | H1 tuettu, H1b tuettu, H2 kumottu (2.12.2026); poikkeama 4 ei muuta | H3 3/2027; H4 snapshotit 11/2026–4/2027 |
 | Q-002 | Kuluuko Suomen tuotantopohja? | jälkikäteinen (H1–H3), ennuste (H4 kuvaileva) | ulkona | 28.11. 10:45 | 1, ennen tulosta | H1 tuettu (poikkeaman sarjalla), H2 kumoutui, H3 kumoutui (28.11.) | H4 kuvaileva, noin 2/2029 |
 | Q-003 | Siirtyikö tuontikiellon kustannus maidontuottajille? | jälkikäteinen | ulkona | 28.11. 11:31 | 0 | H1–H3 tuettu (28.11. 11:49) | — |
 | Q-004 | Kasvattaako datakeskusinvestointi BKT:ta enemmän kuin kansantuloa? | ennuste | ulkona | 28.11. 11:45 | 1, ennen tulosta | — | noin 12/2030 |
@@ -62,6 +62,8 @@ Q-001 H3 3/2027, Q-011 ja Q-012 4/2027) on tehty. Poikkeus vain Markon päätök
    `q015.md`:n merkinnän ja yhdistämishetken mukainen; otsikko on virheellinen, sisältö ei.
 3. **Q-009** hylättiin ennen mittausta. Lukittu `q009.md` ja `q009.py` jäävät ennalleen todisteeksi siitä, mitä
    olisi mitattu; workflow `q009` on poistettu käytöstä (GitHubin workflow-asetus), jotta ajoa ei tehdä vahingossa.
+4. **Q-001 poikkeama 4** on kirjattu tulosten jälkeen: traceista puuttui 9 + 1 lausuntoa, joiden nimi ei ollut
+   suomeksi. Tulokset eivät muutu (H1 5 → 6, H1b 8 → 9, H2 20 → 20–21).
 
 ## Kalenteri
 

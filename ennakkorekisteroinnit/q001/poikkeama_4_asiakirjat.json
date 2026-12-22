@@ -1,0 +1,191 @@
+{
+ "_kuvaus": "LAUSUNTO-asiakirjat, jotka puuttuvat 2.12.2026 traceista, koska nimi ei ollut suomeksi. Metatiedot Hankeikkunasta sellaisinaan.",
+ "lahde": "api.hankeikkuna.fi/api/v2/kohteet/haku (aci-policy-proxy)",
+ "haettu": "2026-12-22T23:08:08+00:00",
+ "asiakirjat": {
+  "TEM040:00/2026": [
+   {
+    "uuid": "bf9c540b-6f75-4897-a38d-b523253fcdfc",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": "Ålands Landskapsregering; Utlåtande",
+     "en": null
+    },
+    "laatija": {
+     "fi": null,
+     "sv": "Ålands landskapsregering",
+     "en": null
+    },
+    "laatimispaiva": "2026-10-01",
+    "luotu": "2026-10-01T12:39:25",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/9b06f18b-f0c2-41ad-88df-ee18d32760eb/bf9c540b-6f75-4897-a38d-b523253fcdfc/LAUSUNTO_20261001123925.PDF"
+   }
+  ],
+  "TEM043:00/2026": [
+   {
+    "uuid": "1f5a6cec-c036-4977-be33-854b74f46efd",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": "Ålands landskapsregering; utlåtande",
+     "en": null
+    },
+    "laatija": {
+     "fi": null,
+     "sv": "Ålands landskapsregering",
+     "en": null
+    },
+    "laatimispaiva": "2026-10-08",
+    "luotu": "2026-10-08T08:07:35",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/1f5a6cec-c036-4977-be33-854b74f46efd/LAUSUNTO_20261008080735.PDF"
+   },
+   {
+    "uuid": "edcc0f4a-fb18-4c2e-bc14-590ec4978857",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": null,
+     "en": "Blackstone ja QTS; lausunto"
+    },
+    "laatija": {
+     "fi": null,
+     "sv": null,
+     "en": "Blackstone and QTS"
+    },
+    "laatimispaiva": "2026-10-08",
+    "luotu": "2026-10-09T06:47:59",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/edcc0f4a-fb18-4c2e-bc14-590ec4978857/LAUSUNTO_20261009064759.PDF"
+   },
+   {
+    "uuid": "0ccb7d95-fab3-42fc-a720-2ffb79a92e18",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": null,
+     "en": "XTX Market; lausunto"
+    },
+    "laatija": {
+     "fi": null,
+     "sv": null,
+     "en": "XTX Finland Oy"
+    },
+    "laatimispaiva": "2026-10-09",
+    "luotu": "2026-10-09T10:06:47",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/0ccb7d95-fab3-42fc-a720-2ffb79a92e18/LAUSUNTO_20261009100647.PDF"
+   },
+   {
+    "uuid": "ba3162ab-bf7e-4f2f-9f39-bca5ad0fc5f4",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": null,
+     "en": "Microsoft; statement\n"
+    },
+    "laatija": {
+     "fi": null,
+     "sv": null,
+     "en": "Microsoft "
+    },
+    "laatimispaiva": "2026-10-09",
+    "luotu": "2026-10-12T06:35:33",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/ba3162ab-bf7e-4f2f-9f39-bca5ad0fc5f4/LAUSUNTO_20261012063533.PDF"
+   },
+   {
+    "uuid": "1090ac45-07be-405a-ac56-804f47c55269",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": "Sesterce Group; Utlåtande",
+     "en": null
+    },
+    "laatija": {
+     "fi": null,
+     "sv": "Sesterce SAS",
+     "en": null
+    },
+    "laatimispaiva": "2026-10-12",
+    "luotu": "2026-10-13T05:38:09",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/1090ac45-07be-405a-ac56-804f47c55269/LAUSUNTO_20261013053809.PDF"
+   },
+   {
+    "uuid": "d72ca794-d0ca-480c-962b-f972fa815d0f",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": null,
+     "en": "Centrica Energy Trading A/S; statement\n"
+    },
+    "laatija": {
+     "fi": null,
+     "sv": null,
+     "en": "Centrica Energy Trading A/S"
+    },
+    "laatimispaiva": "2026-10-14",
+    "luotu": "2026-10-14T11:37:36",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/d72ca794-d0ca-480c-962b-f972fa815d0f/LAUSUNTO_20261014113736.PDF"
+   },
+   {
+    "uuid": "2ec08d64-6e12-45f1-a165-f8ec5c8da0b1",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": "Arcem; Utlåtande",
+     "en": null
+    },
+    "laatija": {
+     "fi": null,
+     "sv": "Arcem AS",
+     "en": null
+    },
+    "laatimispaiva": "2026-10-14",
+    "luotu": "2026-10-15T06:30:17",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/2ec08d64-6e12-45f1-a165-f8ec5c8da0b1/LAUSUNTO_20261015063017.PDF"
+   },
+   {
+    "uuid": "aa8ca234-7a22-404d-8553-decf96bf47dd",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": "Eurowind Energy Oy; Utlåtande",
+     "en": null
+    },
+    "laatija": {
+     "fi": null,
+     "sv": "Eurowind Energy Oy",
+     "en": null
+    },
+    "laatimispaiva": "2026-10-15",
+    "luotu": "2026-10-15T12:15:29",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/aa8ca234-7a22-404d-8553-decf96bf47dd/LAUSUNTO_20261015121529.PDF"
+   },
+   {
+    "uuid": "dba59033-0643-4f36-8033-57b510384945",
+    "tyyppi": "LAUSUNTO",
+    "nimi": {
+     "fi": null,
+     "sv": "Freija Clean Fuels; Utlåtande",
+     "en": null
+    },
+    "laatija": {
+     "fi": null,
+     "sv": "Freija Group Oy",
+     "en": null
+    },
+    "laatimispaiva": "2026-10-15",
+    "luotu": "2026-10-16T05:48:06",
+    "nakyvyys": "TIEDOSTO_JA_VIITETIEDOT",
+    "url": "https://api.hankeikkuna.fi/asiakirjat/cd699943-ca7e-452a-b324-bd6e28d3aace/dba59033-0643-4f36-8033-57b510384945/LAUSUNTO_20261016054806.PDF"
+   }
+  ]
+ }
+}

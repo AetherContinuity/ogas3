@@ -52,6 +52,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from fetchers import kielikentta
+
 PROXY = "https://aci-policy-proxy.ruotsalainen-marko.workers.dev"
 SCHEMA = "aci/decision-trace/v0.1"
 
@@ -115,7 +117,7 @@ def nodes_from_kohde(kohde: dict, retrieved_at: str) -> list[dict]:
         "retrieved_at": retrieved_at,
         "source": "Hankeikkuna kohteet/haku",
         "evidence": [{
-            "quote": (kohde.get("nimi") or {}).get("fi") or kohde.get("tunnus"),
+            "quote": kielikentta(kohde.get("nimi"))[0] or kohde.get("tunnus"),
             "location": f"kohde {kohde.get('tunnus')}",
             "source_url": "https://api.hankeikkuna.fi/api/v2/kohteet/haku",
             "retrieved_at": retrieved_at,
@@ -171,14 +173,24 @@ def nodes_from_etapit(etapit: list, retrieved_at: str, today: str) -> list[dict]
     return out
 
 
+def ohituksen_syy(x: dict) -> str | None:
+    """Miksi asiakirjasta ei tule solmua. None = tulee."""
+    if not x.get("uuid"):
+        return "uuid puuttuu"
+    if not x.get("laatimispaiva"):
+        return "laatimispaiva puuttuu"
+    if not kielikentta(x.get("nimi"))[0]:
+        return "nimi puuttuu kaikilla kielilla"
+    return None
+
+
 def nodes_from_asiakirjat(asiakirjat: list, retrieved_at: str) -> list[dict]:
+    """Ohitetut kirjataan tilaan (`asiakirjat_ohitettu`), ei pudoteta hiljaa."""
     out = []
     for x in asiakirjat or []:
-        if not x.get("laatimispaiva") or not x.get("uuid"):
+        if ohituksen_syy(x):
             continue
-        nimi = (x.get("nimi") or {}).get("fi")
-        if not nimi:            # nimetön duplikaatti — ohitetaan
-            continue
+        nimi, kieli = kielikentta(x.get("nimi"))
         out.append({
             "node_id": f"asiakirja-{x['uuid'][:8]}",
             "kind": "observed",
@@ -193,7 +205,8 @@ def nodes_from_asiakirjat(asiakirjat: list, retrieved_at: str) -> list[dict]:
                 "source_url": x.get("url") or "",
                 "retrieved_at": retrieved_at,
             }],
-            "_derived": {"laatija": (x.get("laatija") or {}).get("fi")},
+            "_derived": {"laatija": kielikentta(x.get("laatija"))[0],
+                         **({"nimen_kieli": kieli} if kieli != "fi" else {})},
         })
     return out
 
@@ -245,6 +258,9 @@ def derive_state(kohde: dict, etapit: list, asiakirjat: list,
         "tila": kohde.get("tila"),
         "asiakirjat_yhteensa": len(asiakirjat or []),
         "asiakirjat_tyypeittain": tyypit,
+        "asiakirjat_ohitettu": [
+            {"uuid": x.get("uuid"), "tyyppi": x.get("tyyppi"), "syy": s}
+            for x in asiakirjat or [] if (s := ohituksen_syy(x))],
         "lausuntoja_hankeikkunassa": tyypit.get("LAUSUNTO", 0),
         "lausuntokierros_tila": kierros_tila,
         "lausuntokierros_kesto_vrk": kesto_vrk,
@@ -316,7 +332,7 @@ def make_snapshot(tunnus: str, outdir: str | Path,
         "subject": {
             "tunnus": kohde.get("tunnus"),
             "asianumero": (kohde.get("asianumerot") or [None])[0],
-            "nimi": (kohde.get("nimi") or {}).get("fi"),
+            "nimi": kielikentta(kohde.get("nimi"))[0],
             **(subject_extra or {}),
         },
         "_state": derive_state(kohde, etapit, asiakirjat, today),
