@@ -1,0 +1,2038 @@
+Tehtävä: katselmoi ACI:n TN-025-raportti "Kuopion kaukolämpöjärjestelmä: lämpövarasto, Haapaniemi 2, SMR ja PtX" (repo AetherContinuity/ACI-Geno, commit bbeb84c, hakemisto tn-025-scenario-lab/). Raportti, sen kokeiden kuvaukset ja keskeinen koodi ovat alla kokonaan rivinumeroineen. Sinulla ei ole verkkoa eikä repoa; kaikki tarvittava on tässä.
+
+Mitä raportti tekee: vertaa Kuopion kaukolämpöjärjestelmää kahdella mallilla samoilla syötteillä (vuosi 2024). Oma malli (s1_annual_buffer.py, vain vakiokirjasto) ohjaa sääntöpohjaisesti ilman ennakkotietoa ja antaa raportin mukaan alarajan. IRENA FlexTool 4.8.0 (lineaarinen optimointi, täydellinen ennakkotieto) antaa ylärajan; sen syöttötietokanta rakennetaan tiedostolla build_kuopio.py (spinedb_api). Kokeiden numerot ovat kokeiden kuvauksissa; raakatulostiedostoja (JSON) ei ole liitetty. Parametri- ja säädösrekisteriä (rekisteri-v0.1.json, saantely-v0.1.json) ei ole liitetty; säädösten vaikutukset ovat raportin luvussa 4 ja kokeissa; build_kuopio.py ja muut lukevat sen arvoja reg.get-kutsuilla, ja käytetyt arvot näkyvät kokeiden kuvauksissa.
+
+Kysymykset tärkeysjärjestyksessä:
+1. Johtopäätökset (raportin luku 5): kantaako kokeiden aineisto ne? Missä raportti sanoo enemmän kuin kokeet näyttävät, tai jättää pois ehdon, joka kokeissa on?
+2. Lukujen johdonmukaisuus: täsmäävätkö raportin luvut ja kuvien tiedot (kuvat.py) kokeiden kuvausten lukuihin? Ilmoita jokainen ristiriita.
+3. Johdetut rajat: SMR:n kannattavuusraja (S1-flextool-smr-suotuisa: lineaarinen arvio) ja PtX:n kannattavuusrajat talteenoton kanssa ja ilman (S1-flextool-rfnbo-hinnat). Ovatko laskut oikein ja perusteltuja annetuilla luvuilla?
+4. FlexTool-mallin rakenne (build_kuopio.py): vastapaine-CHP:n rajoite ja kapasiteetti, varaston lataus- ja purkurajat, SMR- ja biokattilainvestoinnit, PtX:n lämpösuhde, VolagHy, hinnat (myös CH4 255 €/MWh -johto), annuiteettien yksiköt. Mikä voisi tuottaa väärän tuloksen?
+5. Oma malli (s1_annual_buffer.py): sähkökattilan kustannussääntö ja 22.12. purkutehokorjaus (rivit merkitty kommentein). Onko niissä virhe, joka muuttaisi raportin lukuja?
+6. Puuttuvat vastahypoteesit tai vaihtoehdot, jotka muuttaisivat johtopäätöksen (esim. lämpöpumput, eri SMR-ajotapa, VolagHyn joustava lämpö), mutta vain jos ne käyvät ilmi aineistosta.
+
+Säännöt:
+- Viittaa tiedostoon ja rivinumeroihin. Jokaiseen löydökseen: tiedosto:rivi(t), mikä on väärin tai puuttuu, miksi (näyttö aineistosta), vakavuus (A = väärä luku tai johtopäätös raportissa, B = väärä tulos mahdollinen tietyillä parametreilla, C = dokumentaatio/ristiriita/kosmeettinen).
+- Älä arvaa. Jos jokin ei käy ilmi aineistosta, sano se.
+- Älä arvioi Kuopion tai minkään laitoksen todellisia lukuja, säädöksiä tai hintoja, koska sinulla ei ole verkkoa.
+- Älä ehdota lukittujen rajojen tai ennakkorekisteröintien muuttamista.
+- Enintään 40 löydöstä, vakavimmat ensin. Ei yleisiä tyyliohjeita eikä refaktorointiehdotuksia.
+
+
+
+
+TIEDOSTO raportti/TN-025-KUOPION-LAMPOJARJESTELMA-2026-12-22.md (rivinumero: sisältö)
+    1: # Kuopion kaukolämpöjärjestelmä: lämpövarasto, Haapaniemi 2, SMR ja PtX
+    2: 
+    3: **TN-025 tekninen raportti, 22.12.2026.** Laatija: Claude (ACI). Aineisto ja ajot: ACI-Geno, `tn-025-scenario-lab/`.
+    4: Mallitulos, ei investointisuositus. Kaikki luvut ovat toistettavissa repon ajoista (liite).
+    5: 
+    6: ## 1. Kysymys
+    7: 
+    8: Lähtöhypoteesi (17.12.2026): suuri lämpövarasto irrottaa tuotannon kulutuksesta, jolloin CHP voi ajaa sähkön hinnan
+    9: mukaan, sähkökattilat ladata halvoilla tunneilla ja tasaisesti ajava SMR (LDR-50) mahtuu järjestelmään. Hypoteesin
+   10: taustalla on aiempi K-PÄÄTÖS-arvio: Haapaniemi 2:n (HP2) jatko on järjestelmän runko, SMR ei kannata ja PtX kannattaa
+   11: vain erillisen yhtiön kautta.
+   12: 
+   13: Raportti vastaa neljään kysymykseen:
+   14: 1. Mikä on lämpövaraston arvo Kuopiossa ja minkä kokoinen varasto kannattaa?
+   15: 2. Ratkaiseeko varasto tasaisen lähteen (SMR, VolagHy) kesäylijäämän?
+   16: 3. Millä ehdoilla SMR kannattaa?
+   17: 4. Millä ehdoilla PtX (e-metaani) kannattaa?
+   18: 
+   19: ## 2. Menetelmä
+   20: 
+   21: **Kaksi mallia samoilla syötteillä.**
+   22: - *Oma malli* (`malli/s1_annual_buffer.py`, vain Pythonin vakiokirjasto): tunneittainen tase, sääntöpohjainen ohjaus
+   23:   ilman ennakkotietoa (hintapersentiilit, kausitavoite, reservi). Antaa alarajan sille, mitä todellinen ohjaus saavuttaa.
+   24: - *IRENA FlexTool 4.8.0* (avoin, HiGHS-ratkaisija, `vertailu/flextool/`): lineaarinen kustannusminimointi koko vuoden
+   25:   yli täydellisellä ennakkotiedolla. Antaa ylärajan. Ajetaan GitHub Actionsissa kiinnitetyllä versiolla.
+   26: 
+   27: Todellinen arvo on näiden välissä. Mallien yhtäpitävyys ei ole todiste; ero kertoo ohjauksen kehittämisvaran.
+   28: 
+   29: **Syötteet.** Kuopio 2024: FMI Savilahti -lämpötila (kysyntä kalibroitu 1 015,6 GWh/v), spot FI 2024, Haapaniemi
+   30: 300 MW lämpöä (vastapaine, sähkö 0,199 × lämpö, hyötysuhde 0,9), lämpökeskukset 362 MW öljyllä, sähkökattila 60 MW,
+   31: nykyinen akku 0,8 GWh. Talvi 2025–2026 huipputehon testiin. Luvut ovat parametrirekisterissä
+   32: (`parametrit/rekisteri-v0.1.json`) lähteineen ja luokkineen (O toteutunut, A lähteistetty arvio, H hypoteesi, ? avoin).
+   33: 
+   34: **Säädökset.** Säädösrekisteri (`parametrit/saantely-v0.1.json`, 15 merkintää) kytkee kustannuksiin sähköveron
+   35: (luokat I ja II), verkkomaksun, puun nollaluokituksen päästökaupassa, RFNBO-säännöt ja jakeluvelvoitteen. Finlex-muutokset
+   36: tarkistetaan kuukausittain (`saantely-finlex`). Sähkömarkkinan säännöt ovat WEM-seurannassa.
+   37: 
+   38: ## 3. Tulokset
+   39: 
+   40: ### 3.1 Lämpövarasto
+   41: 
+   42: Varasto nostaa CHP-sähkön arvoa, siirtää sähköntuotantoa kalliille tunneille ja korvaa öljylämpökeskukset. Käyttökulun
+   43: säästö nykyiseen akkuun verrattuna on omalla mallilla enintään noin 1,5 M€/v ja optimissa noin 2,4 M€/v, ja se tasaantuu
+   44: 12–15 GWh:n jälkeen.
+   45: 
+   46: Investointi ratkaisee koon. Kuopiossa ei tunneta valmista sopivaa luolaa (Savilahden varikkoluola on Luola-
+   47: liikuntakeskus ja väestönsuoja, Verotoimiston luola noin 0,1–0,2 GWh), joten uusi louhinta (Varanto 3,3 M€/GWh) on
+   48: lähtökohta; vanha luola (Mustikkamaa 1,3 M€/GWh) on alaraja.
+   49: 
+   50: ![Kuva 1](kuvat/kuva1-varasto.svg)
+   51: 
+   52: | | Uusi louhinta | Vanha luola |
+   53: |---|---|---|
+   54: | Oma malli | 1,5–2,5 GWh, netto alle 0,15 M€/v | 6–12,5 GWh, enintään 0,5 M€/v |
+   55: | Optimi (FlexTool) | 4,3 GWh, netto 0,9 M€/v | 6,6 GWh, 1,4 M€/v |
+   56: | Optimi, VolagHy rakentuu | 2,0 GWh, 0,2 M€/v | 4,0 GWh, 0,4 M€/v |
+   57: 
+   58: Huipputehon arvo on pieni: kun mitoittavana on Haapaniemen yksikön vika pakkasella (100 MW 72 h), 12,5 GWh korvaa noin
+   59: 74 MW lämpökeskustehoa, arvoltaan 0,46 M€/v, koska kaukolämpökattila maksaa vain noin 60 000 €/MW.
+   60: 
+   61: ### 3.2 Ohjaus painaa enemmän kuin varasto
+   62: 
+   63: Optimi ajoi sähkökattilaa noin 4 400 h/v, aina kun spot oli alle noin 27–29 €/MWh, eli CHP-lämmön rajakustannusta
+   64: halvemmalla. Oman mallin persentiilisääntö jätti noin 100 GWh tästä käyttämättä. Kustannusvertailuun perustuva sääntö
+   65: (kattila käy, kun spot + vero + verkkomaksu alittaa CHP-lämmön rajakustannuksen) kurotti puolet erosta ilman
+   66: ennakkotietoa. Loppu on varaston ja CHP:n ajoitusta sekä ennakkotiedon arvoa.
+   67: 
+   68: ![Kuva 2](kuvat/kuva2-ohjaus.svg)
+   69: 
+   70: ### 3.3 Tasaiset lähteet: kesäylijäämä ei ratkea varastolla
+   71: 
+   72: Kesän kuorma on 35–67 MW. Tasainen 95 MW:n SMR (2 × LDR-50) jättää käyttämättä 143–182 GWh/v, eikä 90 GWh:n
+   73: varastokaan muuta tätä olennaisesti. VolagHyn hukkalämpö (640 GWh/v, noin 73 MW tasaisesti) jättää 30–40 % käyttämättä
+   74: lämmön hinnasta riippuen. Molempien kanssa käyttämätöntä lämpöä on noin 620 GWh/v.
+   75: 
+   76: ![Kuva 3](kuvat/kuva3-hukka.svg)
+   77: 
+   78: VolagHy puolittaa Haapaniemen lämmön (752 → 365–405 GWh) ja sähkön (149 → 73–80 GWh) ja laskee järjestelmän käyttökulua
+   79: 5–14 M€/v lämmön hinnasta (5–25 €/MWh) riippuen.
+   80: 
+   81: ### 3.4 SMR
+   82: 
+   83: 95 MW:n SMR ei sovi Kuopioon (3.3). SMR:lle suotuisin tila on: HP2 suljetaan (HP3 100 MWth jää), VolagHyta ei tule, ja
+   84: optimi saa valita yhden LDR-50:n (enintään 50 MW), biomassalämpökattilan ja varaston. Silloin optimi rakentaa SMR:n aina,
+   85: kun se on vaihtoehtona, ja ajaa sitä 6 100–6 600 h/v. 50 MW mahtuu kesän kuormaan.
+   86: 
+   87: ![Kuva 5](kuvat/kuva5-smr.svg)
+   88: 
+   89: Kannattavuusraja biokattilaratkaisuun nähden on noin 100–130 M€ reaktorilta, kun puu on nollaluokiteltu, ja noin
+   90: 210–250 M€, jos ei ole. Rekisterissä sarjayksikkö maksaa 75–150 M€ ja ensimmäinen laitos 200–360 M€. Ensimmäinen laitos
+   91: ei siis kannata nykyisellä sääntelyllä.
+   92: 
+   93: ### 3.5 PtX
+   94: 
+   95: Alkuperäinen käyttötapaus on e-metaani omaan käyttöön moottorivoimalassa varmuuden vuoksi; sen tulos on K-PÄÄTÖKSESSÄ:
+   96: varmuus maksaa ostokaasuun nähden noin 0–2 M€/v avustuksella ja 1,5–4,7 M€/v ilman. Tämä raportti tarkasteli lisäksi
+   97: myyntiä liikenteeseen.
+   98: 
+   99: ![Kuva 4](kuvat/kuva4-ptx.svg)
+  100: 
+  101: - Omassa käytössä e-metaanin arvo on korvattu maakaasu päästöoikeuksineen, noin 70 €/MWh. 20 MWe:n PtX:n käyttökate on
+  102:   2,0 M€/v, alle investoinnin annuiteetin (3,4–4,9 M€/v ilman talteenottoa, 4,8–8,4 M€/v sen kanssa).
+  103: - Liikenteessä arvon yläraja on jakeluvelvoitteen RFNBO-vähimmäisosuuden seuraamusmaksu 0,055 €/MJ (198 €/MWh, 2028 alkaen)
+  104:   korvattavan kaasun päälle, noin 255 €/MWh. Käyttökate on silloin 11–15 M€/v. Lähin markkinahavainto, Saksan liikenne-
+  105:   biometaani noin 200 €/MWh, antaa 7–10 M€/v.
+  106: - Kannattavuusraja talteenoton kanssa on noin 120–171 €/MWh (sähköveroluokka II) ja 162–215 €/MWh (luokka I). Luokka
+  107:   riippuu toimialaluokittelusta (vety TOL 20.11 vs. kaasunjakeluun tuotettu kaasu TOL 35.21) [H].
+  108: - Kannattavuus edellyttää RFNBO-statusta: Suomessa (uusiutuvan osuus 57 %) se vaatii uusiutuvan sähkön ostosopimuksen ja
+  109:   ajallisen vastaavuuden. Kuopio ei ole kaasun siirtoverkossa, joten myynti vaatii nesteytyksen. Haapaniemen biogeenisestä
+  110:   CO2:sta kilpailee VolagHy.
+  111: 
+  112: ## 4. Säädöskehys
+  113: 
+  114: | Säädös | Vaikutus |
+  115: |---|---|
+  116: | Puun nollaluokitus päästökaupassa (dir. 2003/87/EY, 2023/959; asetus 2024/2493) | Suurin kustannusriski: ilman sitä CHP-polttoaine 36 → 62 €/MWh, noin +30 M€/v. Komission ehdotus COM(2026) 616 säilyttää luokituksen. |
+  117: | 95 %:n sääntö | Haapaniemi pysyy päästökaupassa; ei kustannusvaikutusta kestävälle puulle. |
+  118: | Sähkövero (1260/1996) | Kaukolämmön sähkökattila luokassa II (1,35 €/MWh 1.4.2026 alkaen); elektrolyysin luokka avoin. |
+  119: | RFNBO (2023/1184, 2023/1185) | Sähkön alkuperä ja CO2-lähde; biogeeninen CO2 kelpaa ilman määräaikaa. |
+  120: | Jakeluvelvoite (446/2007, muutos 841/2024) | RFNBO-osuus 1,5 pp 2028–2029, 4,0 pp 2030–; seuraamusmaksu antaa liikennearvon katon. |
+  121: | ETS2 | Alkaa 2028; ei mallivaikutusta. |
+  122: 
+  123: ## 5. Johtopäätös
+  124: 
+  125: Alkuperäinen johtopäätös pysyy ehdoin:
+  126: 
+  127: 1. **Haapaniemi 2:n jatko** on järjestelmän runko ilman VolagHyta. Suurin riski on puun nollaluokitus. Jos VolagHy
+  128:    rakentuu, HP2:n tuotanto puolittuu ja sen jatkon peruste muuttuu energiasta varmuudeksi: vakuutukseksi siltä, että
+  129:    VolagHy lopettaa (K-PÄÄTÖS: 5–31 M€/v riski).
+  130: 2. **SMR** ei kannata, jos HP2:n käyttöikää jatketaan, VolagHy rakentuu tai reaktori on ensimmäinen laatuaan. Kun HP2
+  131:    suljetaan ilman VolagHyta, yksi 50 MW:n SMR sarjahintaan voittaa biokattilan. Päätöspiste on HP2:n käyttöiän loppu
+  132:    noin 2035.
+  133: 3. **PtX** ei kannata omassa käytössä. Kannattava reitti on erillisen yhtiön RFNBO-myynti liikenteeseen, mikä vaatii
+  134:    ostosopimussähkön, talteenoton ja nesteytyksen.
+  135: 4. **Lämpövarasto** on hyödyllinen mutta pieni tekijä (noin 2–7 GWh, enintään noin 1,4 M€/v optimissa). Se ei ratkaise
+  136:    suuren tasaisen lähteen kesäylijäämää. Sähkökattilan oikea ohjaus on arvoltaan suurempi (noin 3 M€/v).
+  137: 
+  138: ## 6. Rajat
+  139: 
+  140: - Yksi vuosi (2024); ei monivuotista eikä kylmän tyynen jakson stressiä lukuun ottamatta huipputehon testiä.
+  141: - Optimi tietää hinnat etukäteen; oma malli on yksinkertainen sääntö. Todellinen ohjaus on välissä.
+  142: - Kiinteät kulut puuttuvat olemassa olevilta yksiköiltä (HP2, HP3); HP2:n jatkon kustannus on K-PÄÄTÖKSESSÄ.
+  143: - SMR: käyttökulu rekisterin alaraja, ei lupa-, sijoitus- eikä aikatauluriskiä.
+  144: - PtX: koko kiinteä 20 MWe, ei O&M:ää, pinon vaihtoa, sertifiointia, nesteytyksen pääomaa eikä ostosopimusrajoitetta.
+  145: - VolagHyn lämpö tasainen ja hinta arvaus (5–25 €/MWh).
+  146: - Varaston investointi lineaarinen GWh:n mukaan; lämpötilatasoja ja verkon siirtorajoja ei mallinneta.
+  147: 
+  148: ## Liite: toistettavuus
+  149: 
+  150: | Koe | Tiedosto (`experiments/`) | Ajo |
+  151: |---|---|---|
+  152: | Kokosarja | S1-buffer-sweep-2024 | Actions 51022859045 |
+  153: | Häviöherkkyys | S1-buffer-loss-2024 | työtila, commit 4466343 |
+  154: | Kokoiterointi | S1-buffer-size-2024 | työtila |
+  155: | Huipputeho | S1-buffer-capacity-2024 | työtila |
+  156: | FlexTool-vertailu | S1-flextool-vertailu-2024 | työtila; toisto Actions 51067705099 |
+  157: | Kattilan kustannussääntö | S1-buffer-size-cost-rule-2024 | työtila |
+  158: | SMR + PtX | S1-flextool-smr-ptx-2024 | Actions 51072716373 |
+  159: | RFNBO | S1-flextool-rfnbo-2024, S1-flextool-rfnbo-hinnat-2024 | Actions 51079639081, 51081615625 |
+  160: | VolagHy | S1-flextool-volaghy-2024 | Actions 51088253436 |
+  161: | SMR suotuisa | S1-flextool-smr-suotuisa-2024 | Actions 51096615676 |
+  162: 
+  163: Kuvat: `raportti/kuvat.py` (vakiokirjasto) piirtää ne tulostiedostoista. Lähteet: kokeiden tiedostot,
+  164: `tieto/loki/verkkoluennat.jsonl` ja rekisterien `source`/`lahde`-kentät.
+
+
+TIEDOSTO experiments/S1-buffer-sweep-2024.md (rivinumero: sisältö)
+    1: # Lämpövaraston kokosarja, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Ajo 51022859045 (`tn025-buffer-sweep.yml`, commit af74b47), tulos `S1-buffer-sweep-2024-result.json` (stdout, sha256 kirjattu).
+    4: Malli `malli/s1_annual_buffer.py`: hintaohjaus (168 h persentiilit 70/30), kausitavoite (1.9.→1.12. täyteen, täysi
+    5: vuodenvaihteeseen), CHP:n polttoainesääntö, kevättyhjennys SMR-tapauksissa, tasapainotila (alku = loppu, 2 kierrosta,
+    6: kaikki konvergoivat). Sää FMI Savilahti 2024, spot FI 2024. Lataus 120 MW, purku 200 MW, sähkökattila 60 MW, reservi 25 %,
+    7: häviö 0. Taustalla OGAS3 `katselmoinnit/tn025-malli-kasittely-2026-12-22.md`.
+    8: 
+    9: ## Tulokset (hake 36,2 €/MWh)
+   10: 
+   11: Ilman SMR:ää (A):
+   12: 
+   13: | Varasto | Lämpökeskukset GWh | CHP MW kalleimmalla desiilillä / keskim. | CHP-sähkön arvo M€ | Purku GWh |
+   14: |---|---|---|---|---|
+   15: | 0,8 GWh | 5,6 | 35 / 19 | 12,2 | 119 |
+   16: | 15 GWh | 1,1 | 40 / 19 | 13,3 | 222 |
+   17: | 30 GWh | 0,5 | 41 / 19 | 13,4 | 237 |
+   18: | 90 GWh | 0,1 | 41 / 19 | 13,1 | 286 |
+   19: 
+   20: SMR 95 MW (B, 2 × LDR-50, verkko-osuus 0,95):
+   21: 
+   22: | Varasto | SMR-lämpö varastoon GWh | SMR-lämpö hukkaan GWh | CHP-sähkö GWh | Sähkökattila GWh | CHP-polttoaine M€ |
+   23: |---|---|---|---|---|---|
+   24: | 0,8 GWh | 1,1 | 172 | 55,8 | 72 | 13,5 |
+   25: | 15 GWh | 4,9 | 168 | 52,3 | 86 | 12,7 |
+   26: | 30 GWh | 11,6 | 161 | 50,3 | 89 | 12,2 |
+   27: | 90 GWh | 30,1 | 143 | 46,0 | 92 | 11,2 |
+   28: 
+   29: Lämpövajetta ei synny missään tapauksessa; vuositaseen jäännös 0. Vuodenvaihteessa varasto on kaikissa täynnä.
+   30: 
+   31: ## Havainnot
+   32: 
+   33: 1. Ilman SMR:ää varaston hyöty on CHP-sähkön siirtyminen kalliille tunneille ja öljykäyttöisten lämpökeskusten
+   34:    korvautuminen. Suurin osa hyödystä saavutetaan 15–30 GWh:lla; 90 GWh ei lisää CHP-sähkön arvoa.
+   35: 2. SMR:n kanssa varasto toimii kausivarastona: varastoitu SMR-lämpö kasvaa varaston mukana, mutta 95 MW:n tasainen SMR
+   36:    tuottaa kesällä niin paljon yli 35–67 MW:n kysynnän, että 90 GWh:kin jättää 143 GWh hukkaan.
+   37: 3. SMR:n kanssa CHP:n sähköntuotanto pienenee varaston kasvaessa (55,8 → 46,0 GWh) ja sähkökattilan kulutus kasvaa
+   38:    (72 → 92 GWh): varasto siirtää Kuopiota sähkön tuottajasta kohti sähkön käyttäjää.
+   39: 4. Polttoaineen hinta (C, D: 66,0 €/MWh) ei muuta ajoa ilman SMR:ää, koska CHP-lämpöä tarvitaan joka tapauksessa ja
+   40:    sääntö vain siirtää sitä ajassa; SMR:n kanssa estettyjä CHP-lataustunteja tulee hieman lisää (177 → 202).
+   41: 
+   42: ## Tulkintarajat
+   43: 
+   44: - Kausaalinen sääntö, ei optimointi; tulokset ovat sääntöehtoisia, eivät varaston teknistaloudellinen potentiaali.
+   45: - CHP-sähkö vakiosuhteella 0,199; kokonaishyötysuhde 0,9 [H]; ei osakuormaa, minimikuormaa eikä menoveden lämpötilaa.
+   46: - Haapaniemen tarjous 300 MW ja lämpökeskukset 362 MW ovat nimellisiä ylärajoja. Lämpökeskusten polttoainekustannus puuttuu,
+   47:   joten öljyn korvautumisen arvo ei näy euroina.
+   48: - Varaston häviö 0 ja hyötysuhde 1: suurella kausivarastolla tämä yliarvioi hyödyn.
+   49: - Investointikustannuksia (varasto, SMR, sähkökattila) ei ole; luvut eivät kerro kannattavuutta.
+   50: - Yksi sää- ja hintavuosi (2024). Sähkökattilan kulutus vaikuttaa sähkön hintaan, jota malli ei huomioi.
+
+
+TIEDOSTO experiments/S1-buffer-loss-2024.md (rivinumero: sisältö)
+    1: # Lämpövaraston häviöherkkyys, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Työtila-ajo, commit 4466343, `malli/run_buffer_2024.py --smr {0,95} --loss-per-h {0, 1e-5, 5e-5}`. Tulos
+    4: `S1-buffer-loss-2024-result.json` (jokaisen ajon sha256). Muut asetukset kuten kokosarjassa `S1-buffer-sweep-2024.md`;
+    5: ilman häviötä luvut toistuvat sellaisinaan. Ajo on deterministinen ja kestää sekunteja, siksi työtilassa.
+    6: 
+    7: Häviöarvot ovat herkkyyspisteitä [H], eivät arvioita Kuopion varastosta: 1e-5/h ≈ 0,7 % ja 5e-5/h ≈ 3,6 % täyden
+    8: varaston sisällöstä kuukaudessa. Häviö lasketaan varaston sisällöstä joka tunti.
+    9: 
+   10: ## Ilman SMR:ää (hake 36,2 €/MWh)
+   11: 
+   12: | Varasto | Häviö GWh (0 / 1e-5 / 5e-5) | CHP-polttoaine M€ (0 / 5e-5) | Lämpökeskukset GWh |
+   13: |---|---|---|---|
+   14: | 0,8 GWh | 0 / 0,0 / 0,2 | 41,24 / 41,24 | 5,6 |
+   15: | 15 GWh | 0 / 0,9 / 4,6 | 41,36 / 41,55 | 1,1 |
+   16: | 30 GWh | 0 / 1,8 / 8,8 | 41,37 / 41,73 | 0,5 |
+   17: | 90 GWh | 0 / 4,8 / 23,8 | 41,19 / 42,25 | 0,1 |
+   18: 
+   19: CHP-sähkön arvo ei laske häviöiden myötä (13,3–13,4 M€ 15–90 GWh:lla), koska CHP kattaa häviön lisälatauksella;
+   20: häviö näkyy polttoainekuluna. Lämpökeskusten korvautuminen ei muutu.
+   21: 
+   22: ## SMR 95 MW
+   23: 
+   24: | Varasto | Häviö GWh (0 / 5e-5) | SMR-lämpö varastoon GWh (0 / 5e-5) | SMR-lämpö hukkaan GWh (0 / 5e-5) |
+   25: |---|---|---|---|
+   26: | 0,8 GWh | 0 / 0,3 | 1,1 / 1,2 | 172 / 172 |
+   27: | 15 GWh | 0 / 5,3 | 4,9 / 7,6 | 168 / 165 |
+   28: | 30 GWh | 0 / 10,6 | 11,6 / 17,4 | 161 / 155 |
+   29: | 90 GWh | 0 / 33,6 | 30,1 / 47,7 | 143 / 125 |
+   30: 
+   31: Häviö kasvattaa SMR-lämmön virtausta varastoon, mutta lisäys on suurimmaksi osaksi häviötä: 90 GWh:lla varastoon menee
+   32: 17,6 GWh enemmän ja häviötä tulee 33,6 GWh. Hukkalämmön väheneminen ei siis ole hyötykäyttöä.
+   33: 
+   34: Kaikissa 24 ajossa: ei lämpövajetta, tasapainotila saavutettu, vuodenvaihteessa varasto täynnä.
+   35: 
+   36: ## Johtopäätös kokosarjan havaintoihin
+   37: 
+   38: - Havainto 1 (hyöty saavutetaan 15–30 GWh:lla) pysyy. Häviöt tekevät suuremmasta varastosta huonomman: 90 GWh:n
+   39:   lisähyöty CHP-sähkön arvossa on nolla, häviö 5–24 GWh vuodessa.
+   40: - Havainto 2 (tasainen 95 MW:n SMR jättää kesällä suuren osan lämmöstä käyttämättä) pysyy kaikilla häviöarvoilla.
+   41: - Rajat: yksi vuosi, idealisoitu ajojärjestys, ei investointikustannusta, häviö vakio-osuus ilman lämpötilariippuvuutta.
+
+
+TIEDOSTO experiments/S1-buffer-size-2024.md (rivinumero: sisältö)
+    1: # Lämpövaraston kokoiterointi, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Työtila-ajo, commit a4908ba + tämä PR, `malli/run_buffer_size_2024.py` (71 s, 48 ajoa). Tulos
+    4: `S1-buffer-size-2024-result.json` (sha256 `89f534d773df516d67aef32ed081b4f902390961a29ccb3275303625a511e622`), sisältää parametri- ja säädösrekisterin snapshotit.
+    5: 
+    6: **Kysymys.** Kuopiossa ei tunneta valmista luolaa, johon 15 GWh:n varasto mahtuisi (Savilahden varikkoluola on
+    7: Luola-liikuntakeskus ja väestönsuoja; Verotoimiston luola on noin 0,1–0,2 GWh ja pohjaveden täyttämä). Mikä koko
+    8: kannattaa, kun investointi otetaan mukaan?
+    9: 
+   10: **Menetelmä.** Jokainen koko ajetaan kuten kokosarjassa (hintaohjaus, kausitavoite, tasapainotila), säädöstermit
+   11: mukana. Vuosikäyttökulu = CHP-polttoaine (hake 36,2 €/MWh) + lämpökeskusten öljy (141,5 €/MWh lämpöä: kevyt polttoöljy
+   12: 110,05 €/MWh + EUA 64,8 × 0,2668 t/MWh, hyötysuhde 0,9) + sähkökattilan sähkö (spot + vero + verkkomaksu) − CHP-sähkön
+   13: arvo. Säästö verrataan nykyiseen 0,8 GWh:n akkuun. Lisäkapasiteetin investointi `cavern_tes_capex_eur_per_gwh`:
+   14: low 1,29 M€/GWh (Mustikkamaa, vanhat öljyluolat, toteutunut 2018) ja high 3,33 M€/GWh (Varanto, uusi louhinta, arvio);
+   15: annuiteetti 40 v [H], korko 3 / 5 / 8 % [H]. Häviö 1e-5/h ja 5e-5/h [H].
+   16: 
+   17: ## Tulokset ilman SMR:ää, häviö 1e-5/h, korko 5 %
+   18: 
+   19: | Koko GWh | Säästö M€/v | Netto, vanha luola M€/v | Netto, uusi louhinta M€/v | Lämpökeskukset GWh |
+   20: |---|---|---|---|---|
+   21: | 1,5 | 0,26 | 0,21 | 0,13 | 5,1 |
+   22: | 2,5 | 0,45 | 0,32 | 0,12 | 4,9 |
+   23: | 6 | 0,86 | 0,47 | −0,15 | 4,7 |
+   24: | 12,5 | 1,41 | 0,53 | −0,86 | 1,6 |
+   25: | 15 | 1,48 | 0,41 | −1,28 | 1,1 |
+   26: | 20 | 1,54 | 0,10 | −2,19 | 0,5 |
+   27: | 30 | 1,62 | −0,57 | −4,04 | 0,5 |
+   28: 
+   29: Paras koko (kaikki korot ja häviöt):
+   30: 
+   31: | Tapaus | Vanha luola | Uusi louhinta |
+   32: |---|---|---|
+   33: | Ei SMR:ää | 6–12,5 GWh (netto ≤ 0,5 M€/v) | 1,5–2,5 GWh (netto ≤ 0,13 M€/v) |
+   34: | SMR 95 MW | 1,5–2,5 GWh (netto ≤ 0,08 M€/v) | 0,8 GWh eli nykyinen akku |
+   35: 
+   36: Lämpövajetta ei synny; kaikki ajot konvergoivat.
+   37: 
+   38: ## Havainnot
+   39: 
+   40: 1. Säästö kasvaa noin 1,5 M€:on vuodessa 12,5–15 GWh:iin asti ja tasaantuu sen jälkeen. Säästöstä valtaosa tulee
+   41:    lämpökeskusten öljystä ja CHP-sähkön ajoituksesta.
+   42: 2. Uudella louhinnalla investointi ylittää säästön jo noin 4 GWh:sta alkaen. Nettohyöty jää alle 0,15 M€:n vuodessa
+   43:    kaikilla koilla. Valmiin luolan hinnalla 6–12,5 GWh on kannattava, mutta nettohyöty on enintään noin 0,5 M€ vuodessa
+   44:    ja käyrä on loiva.
+   45: 3. SMR:n kanssa varaston arvo pienenee, koska SMR kattaa jo talven huipun ilman lämpökeskuksia. Kesän SMR-ylijäämän
+   46:    siirtäminen talveen ei maksa investointia takaisin millään tutkitulla koolla.
+   47: 4. Häviöarvo ei muuta parasta kokoa.
+   48: 
+   49: ## Rajat
+   50: 
+   51: Yksi vuosi (2024, ei kylmää tyyntä stressijaksoa), idealisoitu ajojärjestys, varaston käyttö- ja kunnossapitokulu
+   52: puuttuu, investointi skaalataan lineaarisesti (pieni luola on todellisuudessa kalliimpi per GWh, mikä siirtää parasta
+   53: kokoa ylöspäin tai tekee pienistä kannattamattomia), lataus- ja purkuteho kiinteät (120 / 200 MW) ja sähkökattila
+   54: 60 MW. Huipputehon arvoa (vältetyt lämpökeskusinvestoinnit tai niiden korvaaminen) ei lasketa: Kuopiossa on
+   55: 362 MW lämpökeskuksia, joten arvo syntyy vasta, jos niitä poistetaan. Toimitusvarmuuden arvo kylmäjaksolla puuttuu.
+
+
+TIEDOSTO experiments/S1-buffer-capacity-2024.md (rivinumero: sisältö)
+    1: # Lämpövaraston huipputehon arvo, Kuopio 2024 ja talvi 2025–2026 (22.12.2026)
+    2: 
+    3: Työtila-ajo, `malli/run_buffer_capacity.py` (105 s). Tulos `S1-buffer-capacity-2024-result.json` (sha256 `e33d0d1ad9840a5caffb95ec5c6960832d4a27f539a0b2e61c7e8d3b6dd4deba`),
+    4: sisältää rekisterien snapshotit ja talven täydennetyt tunnit (29 h, aukot enintään 2 h, lineaarinen).
+    5: 
+    6: **Kysymys.** Kuinka paljon Kuopion 362 MW:n lämpökeskustehosta varasto voi korvata ilman lämpövajetta, ja mitä se on
+    7: euroina?
+    8: 
+    9: **Menetelmä.** Jokaiselle koolle haetaan pienin lämpökeskusten teho (1 MW:n tarkkuus), jolla vajetta ei synny:
+   10: - N0: normaali käyttö. 2024 koko vuosi (alkutila täysi) ja talvi 1.10.2025–30.4.2026 (alkutila = reservi 25 %).
+   11: - N1: Haapaniemen tarjous 100 MW:iin 72 tunniksi suurimman 72 h:n kysynnän ajaksi (HP2:n 200 MWth menetys [H]):
+   12:   2024 alkaen 3.1. klo 20 ja talvella alkaen 31.1.2026 klo 8 (pakkasjakso).
+   13: - Sähkökattila 60 MW, purku 200 MW, lataus 120 MW, häviö 1e-5/h. Kysynnän huippu 375 MW (2024) ja 331 MW (talvi).
+   14: 
+   15: Korvatun tehon arvo 6 207 €/MW vuodessa = kiinteä kulu 1 950 €/MW/v + uusimisinvestoinnin annuiteetti
+   16: (60 000 €/MW, 25 v, 5 %), DEA:n kaukolämpökattila (`dh_boiler_*`). Jos kattilat ovat jo maksettuja eikä niitä uusita,
+   17: arvo on vain kiinteä kulu.
+   18: 
+   19: ## Tulokset
+   20: 
+   21: | Koko GWh | Tarve N0 MW | Tarve N1 MW | Korvattava (N1) MW | Lisä nykyiseen MW | Arvo M€/v (uusiminen / vain kiinteä) |
+   22: |---|---|---|---|---|---|
+   23: | 0,8 | 62 | 262 | 100 | 0 | 0 / 0 |
+   24: | 2,5 | 50 | 250 | 112 | 11 | 0,07 / 0,02 |
+   25: | 6 | 34 | 233 | 129 | 28 | 0,18 / 0,06 |
+   26: | 12,5 | 0 | 187 | 175 | 74 | 0,46 / 0,14 |
+   27: | 30 | 0 | 75 | 287 | 187 | 1,16 / 0,36 |
+   28: 
+   29: N1 ratkaisee mitoituksen kaikilla koilla; talven 2025–2026 pakkasjakso ei ollut 2024:ää vaativampi (normaalikäytössä
+   30: talvi ei tarvitse lämpökeskuksia lainkaan).
+   31: 
+   32: Yhdistettynä kokoiterointiin (`S1-buffer-size-2024.md`, ei SMR:ää, häviö 1e-5/h, korko 5 %), nettohyöty M€/v
+   33: käyttökulun säästö − varaston annuiteetti + huipputehon arvo (uusiminen):
+   34: 
+   35: | Koko GWh | Vanha luola | Uusi louhinta |
+   36: |---|---|---|
+   37: | 2,5 | 0,39 | 0,19 |
+   38: | 6 | 0,65 | 0,03 |
+   39: | 12,5 | 0,99 | −0,40 |
+   40: | 30 | 0,59 | −2,89 |
+   41: 
+   42: ## Havainnot
+   43: 
+   44: 1. Huipputehon arvo nostaa valmiin luolan hinnalla parhaan koon noin 12,5 GWh:iin (noin 1 M€/v). Uudella louhinnalla
+   45:    paras koko pysyy 2,5 GWh:ssa ja nettohyöty noin 0,2 M€:ssa vuodessa.
+   46: 2. Arvo on pieni, koska kaukolämpökattila on halpa (60 000 €/MW). Varaston gigawattitunti maksaa 1,3–3,3 M€;
+   47:    sillä saa 20–55 MW kattilatehoa.
+   48: 3. Jos nykyiset kattilat ovat maksettuja eikä niitä tarvitse uusia, huipputehon arvo on noin kolmannes taulukon arvosta.
+   49: 
+   50: ## Mallikorjaus
+   51: 
+   52: Ajon aikana löytyi virhe: syrjäytys ei vähentänyt purkutehosta sitä osaa, jonka varasto jo antoi vajeeseen, ja
+   53: saattoi jättää lämpövajetta (12,5 GWh tarvitsi 74 MW enemmän kuin 6 GWh). Korjattu `s1_annual_buffer.py`:ssä,
+   54: regressiotesti lisätty. Kokosarjan (51022859045), häviöherkkyyden ja kokoiteroinnin tulokset tarkistettiin
+   55: uudelleenajolla: ei eroja, koska niissä lämpökeskuksia oli 362 MW eikä vajetta syntynyt.
+   56: 
+   57: ## Rajat
+   58: 
+   59: N1:n kesto (72 h) ja jäljelle jäävä teho (100 MW) ovat hypoteeseja; pidempi vika vaatii enemmän. Talven alkutila
+   60: on varovainen. Kattilahinta on DEA:n uuden kaasukattilan arvo, ei Kuopion öljykattiloiden. Kattiloiden
+   61: sijainti verkossa (paine- ja siirtorajat) puuttuu: korvattava teho on tehotaseen yläraja.
+
+
+TIEDOSTO experiments/S1-flextool-vertailu-2024.md (rivinumero: sisältö)
+    1: # FlexTool-vertailu: optimaalinen ajo vs. oma ohjaussääntö, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Ajot `vertailu/flextool/` (FlexTool 4.8.0, HiGHS 1.15.1), tulos `S1-flextool-vertailu-2024-result.json`. Oma malli:
+    4: `S1-buffer-size-2024-result.json` (ei SMR:ää, häviö 1e-5/h). Käyttökulu = polttoaineet + sähkökattilan sähkö ja vero/verkko
+    5: − CHP-sähkön myynti, M€/v.
+    6: 
+    7: | Varasto | Käyttökulu, FlexTool | Käyttökulu, oma malli | Ero | Sähkökattilan lämpö GWh, FlexTool / oma |
+    8: |---|---|---|---|---|
+    9: | 0,8 GWh | 27,46 | 33,18 | 5,7 | 259 / noin 155 |
+   10: | 2,5 GWh | 26,37 | 32,74 | 6,4 | 257 |
+   11: | 6 GWh | 25,73 | 32,32 | 6,6 | 253 |
+   12: | 12,5 GWh | 25,42 | 31,77 | 6,4 | 254 |
+   13: | 30 GWh | 25,10 | 31,56 | 6,5 | 264 |
+   14: 
+   15: Varaston säästö 0,8 GWh:iin verrattuna:
+   16: 
+   17: | Varasto | FlexTool M€/v | Oma malli M€/v |
+   18: |---|---|---|
+   19: | 2,5 GWh | 1,09 | 0,44 |
+   20: | 6 GWh | 1,73 | 0,86 |
+   21: | 12,5 GWh | 2,04 | 1,41 |
+   22: | 30 GWh | 2,36 | 1,62 |
+   23: 
+   24: Investointioptimi (varasto 0,8 GWh + investointi, 40 v, 5 %):
+   25: 
+   26: | Hinta | Optimikoko | Nettohyöty M€/v | Oma malli (kokoiterointi) |
+   27: |---|---|---|---|
+   28: | Uusi louhinta 3,33 M€/GWh | 4,3 GWh | 0,90 | 1,5–2,5 GWh, alle 0,15 |
+   29: | Vanha luola 1,29 M€/GWh | 6,6 GWh | 1,37 | 6–12,5 GWh, enintään 0,53 |
+   30: 
+   31: Lämpövajetta ei synny missään ajossa.
+   32: 
+   33: ## Havainnot
+   34: 
+   35: 1. Suurin ero ei ole varastossa vaan sähkökattilan ohjauksessa: optimi ajaa sähkökattilaa noin 4 400 tuntia, kun spot on
+   36:    alle noin 27–29 €/MWh (CHP-lämmön rajakustannus miinus vero ja verkkomaksu), ja tuottaa sillä noin 100 GWh enemmän
+   37:    lämpöä kuin oma sääntö (168 h:n liukuva 30 %:n persentiili). Ero on noin 6 M€ vuodessa kaikilla varastokoilla.
+   38: 2. Optimaalisella ohjauksella varaston arvo on 1,5–2,5-kertainen oman säännön arvoon pienillä koilla. Uudellakin
+   39:    louhinnalla noin 4 GWh:n varasto kannattaa (netto noin 0,9 M€/v), kun oma malli antoi alle 0,15 M€/v.
+   40: 3. Täydellinen ennakkotieto yliarvioi todellisen arvon; todellinen ohjaus on näiden kahden välissä. Väli on suuri,
+   41:    joten aiempien kokeiden johtopäätös "uudella louhinnalla vain pieni varasto kannattaa" riippuu ohjaussäännöstä.
+   42: 
+   43: ## Rajat
+   44: 
+   45: FlexTool-ajossa ei ole varaston reserviä eikä kausitavoitetta (ennakkotieto tekee ne tarpeettomiksi), ei huipputehon
+   46: arvoa eikä N1-tilannetta. Sama kysyntä, hinnat ja kattilat kuin omassa mallissa; CHP:n rakenne on yksinkertaistettu
+   47: vastapaineeksi kiinteällä sähkö/lämpö-suhteella molemmissa.
+
+
+TIEDOSTO experiments/S1-buffer-size-cost-rule-2024.md (rivinumero: sisältö)
+    1: # Sähkökattilan kustannussääntö ja FlexTool-optimi, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Työtila-ajo, `malli/run_buffer_size_2024.py --eb-rule cost --loss-per-h 1e-5` (29 s). Tulos
+    4: `S1-buffer-size-cost-rule-2024-result.json` (sha256 `1ad053850d2561a90d39e835775f5a15c948fa396d0f41c150af42f1dd459a29`). Vertailu: oma persentiilisääntö
+    5: (`S1-buffer-size-2024-result.json`) ja FlexTool-optimi (`S1-flextool-vertailu-2024-result.json`, toistettu ajossa 51067705099).
+    6: 
+    7: **Sääntö.** Sähkökattila ajetaan ensimmäisenä aina, kun spot + vero + verkkomaksu on pienempi kuin CHP-lämmön
+    8: rajakustannus (hake × (1 + r) / 0,9 − r × spot, r = 0,199). Ei ennakkotietoa. Varaston ohjaus ennallaan.
+    9: 
+   10: ## Käyttökulu M€/v, ei SMR:ää
+   11: 
+   12: | Varasto | Persentiilisääntö | Kustannussääntö | FlexTool-optimi | Kurottu osuus erosta |
+   13: |---|---|---|---|---|
+   14: | 0,8 GWh | 33,18 | 29,95 | 27,46 | 56 % |
+   15: | 2,5 GWh | 32,74 | 29,61 | 26,37 | 49 % |
+   16: | 6 GWh | 32,32 | 29,21 | 25,73 | 47 % |
+   17: | 12,5 GWh | 31,77 | 28,67 | 25,42 | 49 % |
+   18: | 30 GWh | 31,56 | 28,46 | 25,10 | 48 % |
+   19: 
+   20: Sähkökattilan lämpö nousee noin 155:stä 254–260 GWh:iin (FlexTool 253–264 GWh). SMR 95 MW: käyttökulu laskee
+   21: 1,4–1,5 M€/v kaikilla koilla.
+   22: 
+   23: ## Havainnot
+   24: 
+   25: 1. Kustannussääntö kuroo noin puolet (3,1–3,2 M€/v) optimin ja oman mallin välisestä erosta. Sähkökattilan
+   26:    ajomäärä vastaa nyt optimia.
+   27: 2. Jäljelle jäävä 2,5–3,4 M€/v ero johtuu varaston ja CHP:n ajoituksesta: optimi tietää hinnat ja kysynnän etukäteen,
+   28:    eikä se tarvitse reserviä eikä kausitavoitetta. Osa erosta on ennakkotiedon arvoa, jota mikään kausaalinen sääntö
+   29:    ei saavuta.
+   30: 3. Varaston säästö pienenee kustannussäännöllä (12,5 GWh: 1,41 → 1,28 M€/v), koska halpa sähkö korvaa CHP-lämmön
+   31:    suoraan sähkökattilalla eikä varaston kautta. Uudella louhinnalla paras koko on edelleen pieni (1,5 GWh, netto
+   32:    0,05 M€/v); vanhalla luolalla 12,5 GWh (netto 0,40 M€/v). FlexTool-optimissa vastaavat ovat 4,3 ja 6,6 GWh.
+   33: 4. Kustannussääntö on parempi oletus kuin persentiilisääntö. Se ei ole mallin oletus, jotta aiemmat kokeet toistuvat;
+   34:    uudet ajot käyttävät valintaa `electric_boiler_rule="cost"`.
+
+
+TIEDOSTO experiments/S1-flextool-smr-ptx-2024.md (rivinumero: sisältö)
+    1: # FlexTool: SMR ja PtX optimaalisessa ajossa, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Actions-ajo 51072716373 (`tn025-flextool`, haara tn025-flextool-smr-ptx, FlexTool 4.8.0). Tulos
+    4: `S1-flextool-smr-ptx-2024-result.json` (myös haarassa flextool-vertailu). Rakenne kuten `S1-flextool-vertailu-2024.md`,
+    5: lisäksi:
+    6: - SMR 95 MW (2 × LDR-50, verkko-osuus 0,95), muuttuva kustannus 0 kuten omassa mallissa; käyttämätön teho = hylätty lämpö.
+    7: - PtX 20 MWe (`satama_electrolysis_mw` [H]): CH4 0,505 ja reaktiolämpö 0,083 MWh sähkö-MWh:ta kohti (kiinteä suhde),
+    8:   sähkö spot + vero + verkkomaksu (elektrolyysin veroluokka varmentamatta [H]). CH4 myydään hinnalla 60 / 100 / 140 /
+    9:   200 €/MWh: herkkyys, koska tuotteen hinta on rekisterissä avoin [?]. Matalalämpö (60 °C) ei mukana.
+   10: 
+   11: ## Tulokset, varasto 0,8 GWh (GWh/v, käyttökulu M€/v)
+   12: 
+   13: | Tapaus | Käyttökulu | CHP-lämpö | Sähkökattila | SMR-lämpö | SMR käyttämättä | PtX-sähkö | CH4 | PtX-lämpö |
+   14: |---|---|---|---|---|---|---|---|---|
+   15: | Perus | 27,46 | 752 | 259 | – | – | – | – | – |
+   16: | PtX, 60 €/MWh | 25,95 | 748 | 256 | – | – | 85 | 43 | 7,0 |
+   17: | PtX, 100 €/MWh | 23,89 | 746 | 255 | – | – | 115 | 58 | 9,6 |
+   18: | PtX, 140 €/MWh | 21,36 | 744 | 255 | – | – | 134 | 68 | 11,1 |
+   19: | PtX, 200 €/MWh | 16,97 | 743 | 255 | – | – | 153 | 77 | 12,7 |
+   20: | SMR | 7,06 | 273 | 88 | 652 | 182 | – | – | – |
+   21: | SMR + PtX 100 €/MWh | 3,68 | 270 | 86 | 648 | 187 | 115 | 58 | 9,5 |
+   22: 
+   23: 6 GWh:n varastolla SMR:n käyttämätön teho on 177 GWh (0,8 GWh: 182); PtX:n ajo ei muutu. Lämpövajetta ei synny.
+   24: 
+   25: ## Havainnot
+   26: 
+   27: 1. Tasainen 95 MW:n SMR jättää optimaalisessakin ajossa 177–182 GWh vuodessa käyttämättä. Oman mallin havainto
+   28:    (143–172 GWh) ei siis johdu ohjaussäännöstä. Osa käyttämättömyydestä on optimin valinta: kalliilla tunneilla CHP:n
+   29:    sähköntuotanto kannattaa, vaikka SMR-lämpöä olisi tarjolla.
+   30: 2. PtX käy 4 250 h (60 €/MWh) – 7 650 h (200 €/MWh) vuodessa. Se ei juuri kilpaile sähkökattilan kanssa (kattila
+   31:    259 → 255 GWh) eikä hyödynnä SMR:n ylijäämälämpöä, koska se on sähkön käyttäjä. Reaktiolämpö on 7–13 GWh/v,
+   32:    noin 1 % lämmön tarpeesta.
+   33: 3. PtX:n käyttökate perustapaukseen verrattuna on 1,5 / 3,6 / 6,1 / 10,5 M€/v hinnoilla 60 / 100 / 140 / 200 €/MWh.
+   34:    Investointi (elektrolyysi 1 900–2 300 €/kWe, metanointi 400–1 500 €/kW CH4, rekisteri) on 42–61 M€, annuiteetti
+   35:    3,4–4,9 M€/v (20 v, 5 %). Kannattavuusraja on siis noin 96–121 €/MWh CH4 ennen käyttö- ja kunnossapitokuluja ja
+   36:    pinon vaihtoa.
+   37: 
+   38: ## Rajat
+   39: 
+   40: Yksi vuosi, täydellinen ennakkotieto (yläraja), PtX:n kapasiteetti kiinteä 20 MWe eikä optimoitu, ei CO2-lähteen
+   41: hintaa eikä saatavuutta (RFNBO-säännöt: säädösrekisteri `rfnbo_hiilidioksidin_alkupera`), ei vetyvarastoa, SMR:n
+   42: kustannus 0.
+
+
+TIEDOSTO experiments/S1-flextool-rfnbo-2024.md (rivinumero: sisältö)
+    1: # FlexTool: PtX:n kaksi arvoa ja veroluokka, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Actions-ajo 51079639081 (`tn025-flextool`, haara tn025-rfnbo), tulos `S1-flextool-rfnbo-2024-result.json`. Rakenne kuten
+    4: `S1-flextool-smr-ptx-2024.md` (PtX 20 MWe, varasto 0,8 GWh). Säädösperusta: säädösrekisterin `rfnbo_sahkon_alkupera`,
+    5: `rfnbo_ets_nollaus`, `jakeluvelvoite_rfnbo`, `sahkovero_elektrolyysi`.
+    6: 
+    7: **Kaksi arvoa e-metaanille.**
+    8: - Oma käyttö: korvaa maakaasun päästöoikeuksineen, 57,44 + 64,8 × 0,2016 = 70,5 €/MWh (rekisteri, 2024). Edellyttää
+    9:   RFNBO-statusta, jotta päästökauppa nollaa sen.
+   10: - Liikenne: RFNBO-metaani jakeluvelvoitteen vähimmäisosuuteen (1,5 pp 2028–2029, 4,0 pp 2030–); markkinahinta avoin [?],
+   11:   herkkyys 140 ja 200 €/MWh.
+   12: 
+   13: ## Tulokset (käyttökate perustapaukseen verrattuna, M€/v)
+   14: 
+   15: | Tapaus | Käyttökate | PtX-tunnit | CH4 GWh |
+   16: |---|---|---|---|
+   17: | Oma käyttö 70,5 €/MWh, veroluokka II | 1,99 | 4 730 | 48 |
+   18: | Oma käyttö + SMR 95 MW | 1,81 | 4 590 | 46 |
+   19: | Liikenne 140 €/MWh, veroluokka II | 6,10 | 6 720 | 68 |
+   20: | Liikenne 140 €/MWh, veroluokka I | 3,38 | 5 680 | 57 |
+   21: | Liikenne 200 €/MWh, veroluokka II | 10,49 | 7 660 | 77 |
+   22: | Liikenne 200 €/MWh, veroluokka I | 7,26 | 7 030 | 71 |
+   23: 
+   24: Investoinnin annuiteetti 3,4–4,9 M€/v (rekisteri; 20 v, 5 %).
+   25: 
+   26: ## Havainnot
+   27: 
+   28: 1. Omassa käytössä PtX ei kata investointia (käyttökate 2,0 M€/v vs. annuiteetti 3,4–4,9 M€/v). Sama tulos kuin
+   29:    K-PÄÄTÖKSESSÄ (p8).
+   30: 2. Kannattavuus edellyttää myyntiä liikenteeseen RFNBO-polttoaineena: kannattavuusraja on noin 96–121 €/MWh
+   31:    veroluokassa II ja noin 140–164 €/MWh veroluokassa I. Veroluokka siirtää rajaa noin 40 €/MWh.
+   32: 3. Tuntimäärät ovat ylärajoja: ajo valitaan spot-hinnalla, mutta RFNBO-sähkön alkuperä vaatii Suomessa uusiutuvan
+   33:    sähkön ostosopimuksen ja ajallisen vastaavuuden (uusiutuvan osuus 57 % < 90 %). PPA-rajoitetta ei ole mallissa.
+   34: 4. Elektrolyysin veroluokka riippuu luokittelusta: vety on TOL 20.11 (teollisuus, luokka II), kaasunjakeluun tuotettu
+   35:    kaasu TOL 35.21 (luokka I) [H]. Luokittelu kannattaa varmistaa ennen kuin kannattavuusrajaa käytetään.
+   36: 
+   37: ## Rajat
+   38: 
+   39: Kuten edellisissä FlexTool-ajoissa: yksi vuosi, täydellinen ennakkotieto, PtX-koko kiinteä, ei O&M:ää eikä pinon vaihtoa,
+   40: ei CO2:n hintaa eikä vetyvarastoa.
+
+
+TIEDOSTO experiments/S1-flextool-rfnbo-hinnat-2024.md (rivinumero: sisältö)
+    1: # PtX: liikenteen RFNBO-arvo ja veroluokat, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Actions-ajot 51079639081 ja 51081615625 (`tn025-flextool`), tulokset `S1-flextool-rfnbo-2024-result.json` ja
+    4: `S1-flextool-rfnbo-hinnat-2024-result.json`. PtX 20 MWe, varasto 0,8 GWh, ei SMR:ää.
+    5: 
+    6: ## Hinnat
+    7: 
+    8: - **Oma käyttö 70,5 €/MWh:** maakaasu 2024 + päästöoikeus (rekisteri).
+    9: - **Liikenne Suomessa 255 €/MWh:** jakelijan vaihtoehto RFNBO-metaanille on maksaa vähimmäisosuusvelvoitteen
+   10:   seuraamusmaksu 0,055 €/MJ = 198 €/MWh (laki 446/2007, 11 § 1 mom 3 k, muutos 841/2024, sovelletaan 2028 alkaen).
+   11:   Arvo = korvattava maakaasu 57,44 + 198. Tämä on katto, ei toteutunut kauppahinta.
+   12: - **Liikenne 450 €/MWh [H]:** jos jakelu-, lisä- ja vähimmäisosuusvelvoitteen maksut (0,04 + 0,03 + 0,055 €/MJ)
+   13:   kertyvät samasta vajeesta. Lain tekstistä tämä ei selvinnyt.
+   14: - **Markkinahavainnot (ei mallissa):** Saksassa liikenteeseen myytävän biometaanin hinta kaasuun yhdistettynä ylitti
+   15:   200 €/MWh lokakuussa 2026 (Quantum). Ren-Gasin (osapuoli) arvio Saksan RFNBO-arvosta on yli 600 €/MWh vuoteen 2030.
+   16:   P2X Solutionsin Harjavallan 20 MW:n e-metaani myydään 10 vuoden sopimuksella Saksan raskaaseen liikenteeseen; hinta
+   17:   ei ole julkinen.
+   18: 
+   19: ## Käyttökate perustapaukseen verrattuna (M€/v)
+   20: 
+   21: | CH4-arvo | Veroluokka II | Veroluokka I | Käyttötunnit (II / I) |
+   22: |---|---|---|---|
+   23: | 70,5 (oma käyttö) | 1,99 | – | 4 730 / – |
+   24: | 140 | 6,10 | 3,38 | 6 720 / 5 680 |
+   25: | 200 | 10,49 | 7,26 | 7 660 / 7 030 |
+   26: | 255 (Suomen seuraamusmaksu) | 14,89 | 11,40 | 8 110 / 7 810 |
+   27: | 450 [H] | 31,55 | 27,78 | 8 620 / 8 570 |
+   28: 
+   29: Investoinnin annuiteetti 3,4–4,9 M€/v (elektrolyysi ja metanointi). Kannattavuusraja ennen O&M:ää ja ilman
+   30: talteenottoa: noin 96–121 €/MWh (luokka II), noin 140–164 €/MWh (luokka I).
+   31: 
+   32: **Talteenotto (lisätty 22.12.2026).** PtX tarvitsee 13–16 kt CO2/v (CH4 68–82 GWh ≈ 4 900–5 900 t × 44/16).
+   33: Rekisterin `co2_capture_capex_eur` 18–43 M€ koskee 10 kt/v laitosta [H], joten se on alaraja. Annuiteetti 1,4–3,5 M€/v
+   34: (20 v, 5 %), yhteensä 4,8–8,4 M€/v. Kannattavuusraja talteenoton kanssa: noin 120–171 €/MWh (luokka II) ja noin
+   35: 162–215 €/MWh (luokka I). Suomen seuraamusmaksuun perustuva katto 255 €/MWh ylittää molemmat; Saksan
+   36: biometaanin noin 200 €/MWh riittää luokassa II, luokassa I vain rajan alapäässä.
+   37: 
+   38: ## Suhde alkuperäiseen käyttötapaukseen
+   39: 
+   40: E-metaani oli alun perin tarkoitettu omaan käyttöön moottorivoimalassa varmuuden vuoksi (K-PÄÄTÖS P7, Light 1). Se on
+   41: analysoitu `K-PAATOS-tulokset-p8.md`:ssä: rajoite on metaanin määrä, ei hinta, ja varmuuden hinta ostokaasuun nähden
+   42: on noin 0–2 M€/v 60 %:n avustuksella ja 1,5–4,7 M€/v ilman. Tämä koe ei muuta sitä. Liikennemyynti on rinnalla
+   43: tarkasteltu vaihtoehto: sama laitos voisi myydä RFNBO-metaania normaalioloissa ja rahoittaa sillä varmuuden, mutta
+   44: myynti ja moottorien varmuusvarasto kilpailevat samasta metaanista, ja myynti vaatii nesteytyksen (Kuopio ei ole
+   45: kaasun siirtoverkossa, K-PAATOS-poikkeama-10).
+   46: 
+   47: ## Havainnot
+   48: 
+   49: 1. Suomen RFNBO-seuraamusmaksun antama arvo (255 €/MWh) ylittää kannattavuusrajan selvästi molemmissa veroluokissa:
+   50:    käyttökate 11–15 M€/v vs. annuiteetti 3,4–4,9 M€/v. Ero riittää kattamaan myös käyttö- ja kunnossapitokulut, joita
+   51:    mallissa ei ole.
+   52: 2. Kannattavuus ei siis ratkea veroluokassa vaan siinä, saako tuote RFNBO-statuksen ja myydäänkö se liikenteeseen.
+   53:    Omassa käytössä PtX ei kannata.
+   54: 3. 255 €/MWh on katto. Kun RFNBO-tarjonta kasvaa, hinta painuu alle katon; Saksan biometaanin noin 200 €/MWh on
+   55:    lähin markkinahavainto. Senkin hinnalla käyttökate (7–10 M€/v) ylittää annuiteetin.
+   56: 4. Käyttötunnit ovat ylärajoja: RFNBO vaatii uusiutuvan sähkön ostosopimuksen ja ajallisen vastaavuuden, jota malli
+   57:    ei rajoita.
+   58: 
+   59: ## Rajat
+   60: 
+   61: Yksi vuosi (2024 hinnat; velvoite alkaa 2028), täydellinen ennakkotieto, PtX-koko kiinteä, ei O&M:ää, pinon vaihtoa,
+   62: sertifiointikuluja eikä nesteytystä/kuljetusta liikenteeseen; talteenoton kustannus vain annuiteettina rajoissa, ei ajossa.
+
+
+TIEDOSTO experiments/S1-flextool-volaghy-2024.md (rivinumero: sisältö)
+    1: # FlexTool: VolagHy-tila, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Actions-ajo 51088253436 (`tn025-flextool`, haara tn025-flextool-volaghy), tulos `S1-flextool-volaghy-2024-result.json`.
+    4: VolagHyn hukkalämpö 640 GWh/v (`volaghy_heat_mwh`, S) tasaisena 72,9 MW:n tehona, hinta 5 / 15 / 25 €/MWh
+    5: (`volaghy_heat_price_guess_eur_mwh` [H]); käyttämätön lämpö jäähdytetään pois. Muuten kuten `S1-flextool-vertailu-2024.md`.
+    6: 
+    7: ## Tulokset (GWh/v, käyttökulu M€/v; VolagHy 15 €/MWh ellei toisin mainita)
+    8: 
+    9: | Tapaus | Käyttökulu | CHP-lämpö | CHP-sähkö | Sähkökattila | VolagHy käytetty / käyttämättä | SMR käyttämättä |
+   10: |---|---|---|---|---|---|---|
+   11: | Ei VolagHyta, varasto 0,8 | 27,46 | 752 | 149 | 259 | – | – |
+   12: | VolagHy, varasto 0,8 | 17,98 | 374 | 74 | 194 | 444 / 196 | – |
+   13: | VolagHy, varasto 6 | 17,21 | 373 | 74 | 192 | 448 / 192 | – |
+   14: | VolagHy + SMR 95 MW, varasto 0,8 | 3,95 | 105 | 21 | 52 | 203 / 437 | 182 |
+   15: | VolagHy 5 €/MWh | 13,21 | 365 | 73 | 124 | 524 / 116 | – |
+   16: | VolagHy 25 €/MWh | 22,15 | 405 | 80 | 220 | 389 / 251 | – |
+   17: 
+   18: Varaston investointioptimi (40 v, 5 %):
+   19: 
+   20: | | Uusi louhinta | Vanha luola |
+   21: |---|---|---|
+   22: | Ei VolagHyta | 4,3 GWh, netto 0,90 M€/v | 6,6 GWh, netto 1,37 M€/v |
+   23: | VolagHy 15 €/MWh | 2,0 GWh, netto 0,21 M€/v | 4,0 GWh, netto 0,42 M€/v |
+   24: 
+   25: Lämpövajetta ei synny missään tapauksessa.
+   26: 
+   27: ## Havainnot
+   28: 
+   29: 1. **Haapaniemi:** VolagHy puolittaa CHP:n lämmön (752 → 365–405 GWh) ja sähkön (149 → 73–80 GWh). CHP:n rooli
+   30:    siirtyy perustuotannosta talveen ja huippuihin. Kiinteitä kuluja ei ole mallissa, joten jatkon kannattavuutta tämä
+   31:    ei ratkaise, mutta sen tuotto-oletus pitää tarkistaa VolagHy-tilassa (K-PÄÄTÖS).
+   32: 2. **SMR:** VolagHyn kanssa SMR on selvästi liikaa: käyttämätöntä lämpöä jää yhteensä noin 620 GWh/v, ja CHP:lle jää
+   33:    105 GWh. Ilmainen SMR-lämpö syrjäyttää maksullisen VolagHy-lämmön, joten käyttämätön osa näkyy VolagHyllä.
+   34: 3. **VolagHy itse:** 30–40 % sen lämmöstä jää käyttämättä hinnasta riippuen (116–251 GWh/v), koska tasainen 73 MW
+   35:    ylittää kesän kuorman. Varasto ei muuta tätä (6 GWh: 196 → 192 GWh). Samasta syystä varasto ei ratkaissut SMR:n
+   36:    ylijäämää.
+   37: 4. **Varasto:** VolagHy-tilassa optimikoko puolittuu ja nettohyöty laskee neljäsosaan (uusi louhinta 2,0 GWh,
+   38:    0,21 M€/v).
+   39: 5. **Järjestelmän säästö:** VolagHy laskee käyttökulua 5,3–14,3 M€/v (25–5 €/MWh). Lämmön hinta ratkaisee, kuka
+   40:    säästön saa.
+   41: 
+   42: ## Rajat
+   43: 
+   44: Yksi vuosi, täydellinen ennakkotieto, VolagHyn lämpö tasainen (ei käyttökatkoja eikä kausivaihtelua), hinta arvaus,
+   45: lämmön lämpötilataso ja siirtoyhteys Sorsasalosta verkkoon oletettu riittäviksi, ei kiinteitä kuluja.
+
+
+TIEDOSTO experiments/S1-flextool-smr-suotuisa-2024.md (rivinumero: sisältö)
+    1: # FlexTool: yksi LDR-50 SMR:lle suotuisimmassa tilassa, Kuopio 2024 (22.12.2026)
+    2: 
+    3: Actions-ajo 51096615676 (`tn025-flextool`, haara tn025-smr-suotuisa), tulos `S1-flextool-smr-suotuisa-2024-result.json`.
+    4: 
+    5: **Tila.** HP2 suljettu (jäljelle HP3 100 MWth / 50 MWe), ei VolagHyta, lämpökeskukset 362 MW ja sähkökattila 60 MW
+    6: ennallaan. Optimi valitsee investoinnit: yksi LDR-50 (enintään 50 MW; sarjayksikön alaraja 75 M€ = 1 500 €/kW tai
+    7: FOAK-alaraja 200 M€ = 4 000 €/kW; käyttökulu 19 €/MWh, alaraja), biomassalämpökattila (440 €/kW, kiinteä 34,6 €/kW/v,
+    8: hyötysuhde 1,149) ja lämpövarasto (uusi louhinta). 40 v SMR / 25 v kattila, 5 %. Puu joko nollaluokiteltu (36,2 €/MWh)
+    9: tai päästökaupassa (62,3 €/MWh).
+   10: 
+   11: ## Tulokset (kokonaiskulu = käyttö + investointien annuiteetti + kiinteät, M€/v)
+   12: 
+   13: | Tapaus | Kokonaiskulu | SMR | Biokattila | Varasto | SMR-lämpö |
+   14: |---|---|---|---|---|---|
+   15: | Puu päästökaupassa, SMR 1 500 €/kW | 41,72 | 50 MW | 54 MW | 6,9 GWh | 332 GWh |
+   16: | Puu päästökaupassa, SMR 4 000 €/kW (FOAK) | 48,66 | 50 MW | 54 MW | 6,9 GWh | 332 GWh |
+   17: | Puu päästökaupassa, ei SMR-vaihtoehtoa | 51,74 | – | 104 MW | 6,3 GWh | – |
+   18: | Puu nollaluokiteltu, SMR 1 500 €/kW | 28,03 | 50 MW | 47 MW | 11,1 GWh | 307 GWh |
+   19: | Puu nollaluokiteltu, ei SMR-vaihtoehtoa | 31,36 | – | 98 MW | 10,5 GWh | – |
+   20: 
+   21: Optimi rakentaa SMR:n aina, kun se on vaihtoehtona, ja ajaa sitä 6 100–6 600 h/v.
+   22: 
+   23: ## Kannattavuusraja (johdettu ajoista)
+   24: 
+   25: SMR:n säästö verrattuna biokattilaratkaisuun 1 500 €/kW:lla: 3,3 M€/v (puu nollaluokiteltu) ja 10,0 M€/v (puu
+   26: päästökaupassa). 1 000 €/kW lisää annuiteettia 2,9 M€/v (50 MW, 40 v, 5 %). Ajo ei muutu investointikustannuksen
+   27: mukana, joten raja on lineaarinen arvio:
+   28: 
+   29: | Puu | Käyttökulu 19 €/MWh | Käyttökulu 25 €/MWh |
+   30: |---|---|---|
+   31: | Nollaluokiteltu (nykyinen ja ehdotettu sääntely) | noin 2 600 €/kW ≈ 130 M€ / reaktori | noin 2 000 €/kW ≈ 100 M€ |
+   32: | Päästökaupassa | noin 4 900 €/kW ≈ 250 M€ | noin 4 200 €/kW ≈ 210 M€ |
+   33: 
+   34: Rekisterissä sarjayksikkö 75–150 M€ / reaktori ja ensimmäinen laitos 200–360 M€.
+   35: 
+   36: ## Havainnot
+   37: 
+   38: 1. Kun HP2 suljetaan eikä VolagHyta tule, 50 MW:n SMR on optimin valinta biokattilan ja varaston rinnalla, jos
+   39:    reaktori maksaa sarjahinnan alapään. Kesäylijäämää ei synny, koska 50 MW mahtuu kesän kuormaan paremmin kuin 95 MW.
+   40: 2. Nykyisellä sääntelyllä (puu nollaluokiteltu) raja on noin 100–130 M€ reaktorilta, siis rekisterin
+   41:    sarjahintojen (75–150) alaosa. Ensimmäinen laitos (200–360 M€) ei kannata.
+   42: 3. Jos puu menettää nollaluokituksen, raja nousee noin 210–250 M€:oon, ja ensimmäisenkin laitoksen alapää on rajalla.
+   43: 4. Johtopäätös "SMR ei kannata" pitää siis, jos HP2:n käyttöikää jatketaan, VolagHy rakentuu tai reaktori on
+   44:    ensimmäinen laatuaan. Se ei pidä tilassa, jossa HP2 suljetaan ilman VolagHyta ja reaktori saadaan sarjahintaan.
+   45: 
+   46: ## Rajat
+   47: 
+   48: Yksi vuosi, täydellinen ennakkotieto, SMR:n käyttökulu sisältää polttoaineen ja jätehuollon (rekisteri), ei erillisiä
+   49: kiinteitä kuluja, lupa-, sijoitus- eikä aikatauluriskiä, SMR-investointi jatkuva 0–50 MW. HP2:n jatkon vaihtoehto
+   50: (30–80 M€) ei ole tässä ajossa; se on K-PÄÄTÖKSESSÄ.
+
+
+TIEDOSTO vertailu/flextool/build_kuopio.py (rivinumero: sisältö)
+    1: """Rakentaa Kuopio 2024 -FlexTool-tietokannan TN-025-mallin syötteistä (vertailuajo).
+    2: 
+    3: EI OSA MALLIA eikä vakiokirjaston piirissä: ajetaan erillisessä FlexTool-ympäristössä (pip install flextool==4.8.0,
+    4: tuo spinedb_api:n). Käyttö: python build_kuopio.py <tyhjä_flextool.sqlite> <tulos.sqlite>
+    5: Tyhjä tietokanta: python -m flextool.cli.cmd_extensions new <tyhjä_flextool.sqlite>
+    6: """
+    7: import sys, shutil
+    8: from pathlib import Path
+    9: MALLI = Path(__file__).resolve().parents[2] / "malli"
+   10: sys.path.insert(0, str(MALLI)); sys.path.insert(0, str(MALLI / "../parametrit"))
+   11: from demand.temperature_demand import calibrate_demand, calculate_demand
+   12: from run_buffer_2024 import FMI, SPOT, read_spot
+   13: from test_s1_annual_integration import read_fmi_inputs
+   14: from resolveri import Registry
+   15: from saantely import Saantely
+   16: from spinedb_api import DatabaseMapping, Map, Array, to_database
+   17: 
+   18: reg, sa = Registry(), Saantely()
+   19: yi = read_fmi_inputs(FMI); year = calculate_demand(yi, calibrate_demand(yi)); spot = read_spot(SPOT, year)
+   20: adder = sa.sahkokattila_lisa([p.step.start_utc for p in year], verkko_talviarkipaiva_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "high"),
+   21:                              verkko_muu_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "low"))
+   22: N = len(year); T = [f"t{i+1:04d}" for i in range(N)]
+   23: from s1_annual_buffer import HAAPANIEMI_POWER_TO_HEAT_2024 as R
+   24: oil_fuel_price = reg.get("lfo_eur_mwh_2024") + reg.get("eua_eur_t_2024") * reg.get("lfo_co2_t_per_mwh")
+   25: SIZES = [0.8, 2.5, 6, 12.5, 30]
+   26: SMR_MW = 95.0                      # 2 × LDR-50, verkko-osuus 0,95 (kuten run_buffer_2024 --smr 95)
+   27: PTX_PRICES = [60, 100, 140, 200]   # €/MWh CH4, herkkyys: tuotteen hinta on rekisterissä avoin [?]
+   28: # Liikenteen RFNBO-arvo Suomessa (laki 446/2007, 11 § 1 mom 3 k, muutos 841/2024): vähimmäisosuusvelvoitteen
+   29: # seuraamusmaksu 0,055 €/MJ = 198 €/MWh. 255 = maakaasu 2024 (57,44) + 198. 450 = jos jakelu-, lisä- ja
+   30: # vähimmäisosuusvelvoitteen maksut (0,04 + 0,03 + 0,055 €/MJ) kertyvät samasta vajeesta [H].
+   31: PTX_PRICES_LIIKENNE = [255, 450]
+   32: # VolagHy: hukkalämpö 640 GWh/v tasaisena tehona (rekisteri, S), hinta-arvaus 15 €/MWh (5–25) [H]
+   33: VH_MW = reg.get("volaghy_heat_mwh") / N
+   34: VH_PRICES = {"vh5": reg.get("volaghy_heat_price_guess_eur_mwh", "low"), "vh15": reg.get("volaghy_heat_price_guess_eur_mwh"),
+   35:              "vh25": reg.get("volaghy_heat_price_guess_eur_mwh", "high")}
+   36: PTX_EL_MW = reg.get("satama_electrolysis_mw")
+   37: PTX_CH4 = reg.get("ptx_chain_eff_ch4_per_el")
+   38: PTX_HEAT = reg.get("methanation_heat_per_el")
+   39: # Oma käyttö: e-metaani korvaa maakaasun päästöoikeuksineen (RFNBO nollataan päästökaupassa, säädösrekisteri rfnbo_ets_nollaus)
+   40: CH4_OWN_USE = reg.get("natural_gas_eur_mwh_2024") + reg.get("eua_eur_t_2024") * reg.get("natural_gas_co2_t_per_mwh")
+   41: 
+   42: out = Path(sys.argv[2]); shutil.copy(sys.argv[1], out)
+   43: db = DatabaseMapping(f"sqlite:///{out}")
+   44: 
+   45: def ent(cls, name=None, byname=None):
+   46:     if byname: db.add_entity(entity_class_name=cls, entity_byname=byname)
+   47:     else: db.add_entity(entity_class_name=cls, name=name)
+   48: 
+   49: def pv(alt, cls, byname, param, value):
+   50:     v, t = to_database(value)
+   51:     db.add_parameter_value(entity_class_name=cls, entity_byname=byname if isinstance(byname, tuple) else (byname,),
+   52:                            parameter_definition_name=param, alternative_name=alt, value=v, type=t)
+   53: 
+   54: def active(alt, cls, byname):
+   55:     db.add_entity_alternative(entity_class_name=cls, entity_byname=byname if isinstance(byname, tuple) else (byname,),
+   56:                               alternative_name=alt, active=True)
+   57: 
+   58: def tmap(vals, name="time"):
+   59:     return Map(T, [float(x) for x in vals], index_name=name)
+   60: 
+   61: alts = (["kuopio"] + [f"varasto_{s:g}" for s in SIZES] + ["invest_uusi", "invest_vanha", "smr", "ptx"]
+   62:         + [f"ch4_{p}" for p in PTX_PRICES + PTX_PRICES_LIIKENNE] + ["ch4_kaasu", "ptx_luokka_i", "volaghy"] + list(VH_PRICES)
+   63:         + ["ilman_hp2", "puu_ets", "smr_inv", "smr_foak", "hob_inv"])
+   64: for a in alts: db.add_alternative(name=a)
+   65: A = "kuopio"
+   66: # aika
+   67: ent("model", "flexTool"); pv(A, "model", "flexTool", "solves", Array(["kuopio_2024"], index_name="sequence_index"))
+   68: ent("timeline", "y2024"); pv(A, "timeline", "y2024", "timestep_duration", Map(T, [1.0] * N, index_name="timestep"))
+   69: ent("timeset", "full"); pv(A, "timeset", "full", "timeline", "y2024"); pv(A, "timeset", "full", "timeset_duration", Map(["t0001"], [float(N)], index_name="x"))
+   70: ent("solve", "kuopio_2024")
+   71: pv(A, "solve", "kuopio_2024", "solve_mode", "single_solve")
+   72: pv(A, "solve", "kuopio_2024", "period_timeset", Map(["p2024"], ["full"], index_name="period"))
+   73: pv(A, "solve", "kuopio_2024", "realized_periods", Array(["p2024"], index_name="period"))
+   74: for a in ("invest_uusi", "invest_vanha"):
+   75:     pv(a, "solve", "kuopio_2024", "invest_periods", Array(["p2024"], index_name="period"))
+   76:     pv(a, "solve", "kuopio_2024", "realized_invest_periods", Array(["p2024"], index_name="period"))
+   77: # solmut ja hyödykkeet
+   78: for n, typ in (("heat", "balance"), ("elec", "commodity"), ("wood", "commodity"), ("oil", "commodity")):
+   79:     ent("node", n); active(A, "node", n); pv(A, "node", n, "node_type", typ)
+   80: pv(A, "node", "heat", "inflow", tmap([-p.heat_demand_mwth for p in year]))
+   81: pv(A, "node", "heat", "penalty_up", 10000.0); pv(A, "node", "heat", "penalty_down", 10000.0)
+   82: for c, n, price in (("electricity", "elec", tmap(spot)), ("woodchip", "wood", reg.get("woodchip_eur_mwh_2024")), ("lfo", "oil", oil_fuel_price)):
+   83:     ent("commodity", c); pv(A, "commodity", c, "price", price); ent("commodity__node", byname=(c, n))
+   84: # yksiköt
+   85: def unit(name, ins, outs, eff, cap):
+   86:     ent("unit", name); active(A, "unit", name)
+   87:     pv(A, "unit", name, "conversion_method", "constant_efficiency"); pv(A, "unit", name, "efficiency", eff); pv(A, "unit", name, "existing", cap)
+   88:     for i in ins: ent("unit__inputNode", byname=(name, i))
+   89:     for o in outs: ent("unit__outputNode", byname=(name, o))
+   90: unit("haapaniemi", ["wood"], ["heat", "elec"], 0.9, 300.0 * (1 + R))
+   91: unit("lampokeskukset", ["oil"], ["heat"], reg.get("reserve_boiler_eff"), reg.get("reserve_boilers_mwth"))
+   92: unit("sahkokattila", ["elec"], ["heat"], 1.0, reg.get("electric_boiler_mw"))
+   93: pv(A, "unit__inputNode", ("sahkokattila", "elec"), "other_operational_cost", tmap(adder))
+   94: ent("constraint", "vastapaine"); pv(A, "constraint", "vastapaine", "sense", "equal"); pv(A, "constraint", "vastapaine", "constant", 0.0)
+   95: pv(A, "unit__outputNode", ("haapaniemi", "elec"), "constraint_flow_coeff", Map(["vastapaine"], [1.0], index_name="constraint"))
+   96: pv(A, "unit__outputNode", ("haapaniemi", "heat"), "constraint_flow_coeff", Map(["vastapaine"], [-R], index_name="constraint"))
+   97: # varasto (sisäänrakennettu): purku 200 MW, lataus enintään 120 MW
+   98: ent("storage", "lampovarasto"); active(A, "storage", "lampovarasto"); ent("storage__node", byname=("lampovarasto", "heat"))
+   99: S = ("lampovarasto",)
+  100: pv(A, "storage", S, "storage_method", "round_trip_combined_limit"); pv(A, "storage", S, "efficiency", 1.0)
+  101: pv(A, "storage", S, "unit_size_flow", 200.0)
+  102: pv(A, "storage", S, "self_discharge_loss", 1e-5)
+  103: pv(A, "storage", S, "storage_binding_method", "bind_within_period"); pv(A, "storage", S, "storage_start_end_method", "fix_nothing")
+  104: ent("constraint", "lataus_max"); pv(A, "constraint", "lataus_max", "sense", "less_than"); pv(A, "constraint", "lataus_max", "constant", 120.0)
+  105: pv(A, "storage", S, "constraint_charge_coeff", Map(["lataus_max"], [1.0], index_name="constraint"))
+  106: for s in SIZES:
+  107:     pv(f"varasto_{s:g}", "storage", S, "unit_size_energy", s * 1000.0)
+  108:     pv(f"varasto_{s:g}", "storage", S, "number_of_existing_storages", 1.0)
+  109: for a, capex in (("invest_uusi", reg.get("cavern_tes_capex_eur_per_gwh", "high")), ("invest_vanha", reg.get("cavern_tes_capex_eur_per_gwh", "low"))):
+  110:     pv(a, "storage", S, "invest_method", "invest_no_limit"); pv(a, "storage", S, "invest_cost_energy", capex / 1e6)  # €/kWh
+  111:     pv(a, "storage", S, "lifetime_technical", float(reg.get("cavern_tes_lifetime_y"))); pv(a, "storage", S, "discount_rate", reg.get("discount_rate"))
+  112:     pv(a, "storage", S, "lifetime_method", "reinvest_automatic"); pv(a, "storage", S, "number_of_existing_storages", 0.8)
+  113:     pv(a, "storage", S, "tie_energy_power_ratio_method", "not_tied"); pv(a, "storage", S, "unit_size_energy", 1000.0)
+  114:     pv(a, "storage", S, "constraint_flow_capacity_coeff", Map(["purku_max"], [1.0], index_name="constraint"))
+  115: ent("constraint", "purku_max")
+  116: for a in ("invest_uusi", "invest_vanha"):
+  117:     pv(a, "constraint", "purku_max", "sense", "less_than"); pv(a, "constraint", "purku_max", "constant", 200.0)
+  118: # SMR: tasainen 95 MW lämpöä ilman muuttuvaa kustannusta; käyttämätön teho = oman mallin "hylätty" lämpö
+  119: ent("node", "smr_fuel"); active("smr", "node", "smr_fuel"); pv("smr", "node", "smr_fuel", "node_type", "commodity")
+  120: ent("commodity", "smr_heat"); pv("smr", "commodity", "smr_heat", "price", 0.0); ent("commodity__node", byname=("smr_heat", "smr_fuel"))
+  121: ent("unit", "smr"); active("smr", "unit", "smr")
+  122: pv("smr", "unit", "smr", "conversion_method", "constant_efficiency"); pv("smr", "unit", "smr", "efficiency", 1.0)
+  123: pv("smr", "unit", "smr", "existing", SMR_MW)
+  124: ent("unit__inputNode", byname=("smr", "smr_fuel")); ent("unit__outputNode", byname=("smr", "heat"))
+  125: # VolagHy: hukkalämpö ostetaan hinnalla h; käyttämätön lämpö jäähdytetään pois (myyjän vaihtoehto)
+  126: ent("node", "vh_source"); active("volaghy", "node", "vh_source"); pv("volaghy", "node", "vh_source", "node_type", "commodity")
+  127: ent("commodity", "volaghy_heat"); ent("commodity__node", byname=("volaghy_heat", "vh_source"))
+  128: for a, h in VH_PRICES.items():
+  129:     pv(a, "commodity", "volaghy_heat", "price", float(h))
+  130: ent("unit", "volaghy"); active("volaghy", "unit", "volaghy")
+  131: pv("volaghy", "unit", "volaghy", "conversion_method", "constant_efficiency"); pv("volaghy", "unit", "volaghy", "efficiency", 1.0)
+  132: pv("volaghy", "unit", "volaghy", "existing", VH_MW)
+  133: ent("unit__inputNode", byname=("volaghy", "vh_source")); ent("unit__outputNode", byname=("volaghy", "heat"))
+  134: # PtX: elektrolyysi + metanointi yhtenä yksikkönä; CH4 myydään hinnalla p, reaktiolämpö verkkoon (kiinteä suhde)
+  135: ent("node", "ch4"); active("ptx", "node", "ch4"); pv("ptx", "node", "ch4", "node_type", "commodity")
+  136: ent("commodity", "biomethane"); ent("commodity__node", byname=("biomethane", "ch4"))
+  137: for p in PTX_PRICES:
+  138:     pv(f"ch4_{p}", "commodity", "biomethane", "price", float(p))
+  139: pv("ch4_kaasu", "commodity", "biomethane", "price", CH4_OWN_USE)
+  140: for p in PTX_PRICES_LIIKENNE:
+  141:     pv(f"ch4_{p}", "commodity", "biomethane", "price", float(p))
+  142: ent("unit", "ptx"); active("ptx", "unit", "ptx")
+  143: pv("ptx", "unit", "ptx", "conversion_method", "constant_efficiency"); pv("ptx", "unit", "ptx", "efficiency", PTX_CH4 + PTX_HEAT)
+  144: pv("ptx", "unit", "ptx", "existing", PTX_EL_MW * (PTX_CH4 + PTX_HEAT))  # kapasiteetti = lähtöjen summa
+  145: ent("unit__inputNode", byname=("ptx", "elec")); ent("unit__outputNode", byname=("ptx", "ch4")); ent("unit__outputNode", byname=("ptx", "heat"))
+  146: pv("ptx", "unit__inputNode", ("ptx", "elec"), "other_operational_cost", tmap(adder))  # veroluokka II (säädösrekisteri sahkovero_elektrolyysi [H])
+  147: adder_i = sa.sahkokattila_lisa([p.step.start_utc for p in year], verkko_talviarkipaiva_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "high"),
+  148:                                verkko_muu_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "low"), luokka_i=True)
+  149: pv("ptx_luokka_i", "unit__inputNode", ("ptx", "elec"), "other_operational_cost", tmap(adder_i))
+  150: ent("constraint", "ptx_lampo"); pv("ptx", "constraint", "ptx_lampo", "sense", "equal"); pv("ptx", "constraint", "ptx_lampo", "constant", 0.0)
+  151: pv("ptx", "unit__outputNode", ("ptx", "heat"), "constraint_flow_coeff", Map(["ptx_lampo"], [1.0], index_name="constraint"))
+  152: pv("ptx", "unit__outputNode", ("ptx", "ch4"), "constraint_flow_coeff", Map(["ptx_lampo"], [-PTX_HEAT / PTX_CH4], index_name="constraint"))
+  153: # skenaariot
+  154: for s in SIZES:
+  155:     db.add_scenario(name=f"koko_{s:g}")
+  156:     for r, a in enumerate((A, f"varasto_{s:g}"), 1): db.add_scenario_alternative(scenario_name=f"koko_{s:g}", alternative_name=a, rank=r)
+  157: for a in ("invest_uusi", "invest_vanha"):
+  158:     db.add_scenario(name=a)
+  159:     for r, x in enumerate((A, a), 1): db.add_scenario_alternative(scenario_name=a, alternative_name=x, rank=r)
+  160: # yhdistelmät: varasto 0,8 / 6 GWh × SMR 0 / 95 × PtX ei / hinnat
+  161: for v in (0.8, 6):
+  162:     for smr in (False, True):
+  163:         for p in [None] + PTX_PRICES:
+  164:             name = f"v{v:g}_s{95 if smr else 0}_p{p or 0}"
+  165:             chain = [A, f"varasto_{v:g}"] + (["smr"] if smr else []) + (["ptx", f"ch4_{p}"] if p else [])
+  166:             if name in ("v0.8_s0_p0", "v6_s0_p0"):
+  167:                 continue  # = koko_0.8 / koko_6
+  168:             db.add_scenario(name=name)
+  169:             for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
+  170: for name, chain in (("v0.8_s0_pkaasu", [A, "varasto_0.8", "ptx", "ch4_kaasu"]),
+  171:                     ("v0.8_s95_pkaasu", [A, "varasto_0.8", "smr", "ptx", "ch4_kaasu"]),
+  172:                     ("v0.8_s0_p140_tI", [A, "varasto_0.8", "ptx", "ch4_140", "ptx_luokka_i"]),
+  173:                     ("v0.8_s0_p200_tI", [A, "varasto_0.8", "ptx", "ch4_200", "ptx_luokka_i"]),
+  174:                     ("v0.8_s0_p255", [A, "varasto_0.8", "ptx", "ch4_255"]),
+  175:                     ("v0.8_s0_p255_tI", [A, "varasto_0.8", "ptx", "ch4_255", "ptx_luokka_i"]),
+  176:                     ("v0.8_s0_p450", [A, "varasto_0.8", "ptx", "ch4_450"]),
+  177:                     ("v0.8_s0_p450_tI", [A, "varasto_0.8", "ptx", "ch4_450", "ptx_luokka_i"])):
+  178:     db.add_scenario(name=name)
+  179:     for r, a in enumerate(chain, 1): db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
+  180: for vh in VH_PRICES:
+  181:     combos = [("v0.8_s0", ["varasto_0.8"]), ("invest_uusi", ["invest_uusi"])]
+  182:     if vh == "vh15":
+  183:         combos += [("v6_s0", ["varasto_6"]), ("v0.8_s95", ["varasto_0.8", "smr"]), ("v6_s95", ["varasto_6", "smr"]),
+  184:                    ("invest_vanha", ["invest_vanha"])]
+  185:     for tag, chain in combos:
+  186:         name = f"{vh}_{tag}"
+  187:         db.add_scenario(name=name)
+  188:         for r, a in enumerate([A] + chain + ["volaghy", vh], 1):
+  189:             db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=r)
+  190: # SMR:lle suotuisin tila: HP2 suljettu (jäljelle HP3 100 MWth / 50 MWe), puun nollaluokitus pois, ei VolagHyta.
+  191: # Investointivaihtoehdot: yksi LDR-50 (enintään 50 MW), biomassalämpökattila, lämpövarasto (uusi louhinta).
+  192: HP3_HEAT, HP3_EL, HP3_FUEL = reg.get("hp3_rated_heat_mwth"), reg.get("hp3_rated_electric_mw"), reg.get("hp3_rated_fuel_mw")
+  193: pv("ilman_hp2", "unit", "haapaniemi", "existing", HP3_HEAT + HP3_EL)
+  194: pv("ilman_hp2", "unit", "haapaniemi", "efficiency", (HP3_HEAT + HP3_EL) / HP3_FUEL)
+  195: pv("ilman_hp2", "unit__outputNode", ("haapaniemi", "heat"), "constraint_flow_coeff",
+  196:    Map(["vastapaine"], [-HP3_EL / HP3_HEAT], index_name="constraint"))
+  197: pv("puu_ets", "commodity", "woodchip", "price",
+  198:    sa.chp_polttoaine(reg.get("woodchip_eur_mwh_2024"), nollaluokitus_pois=True, eua_eur_t=reg.get("eua_eur_t_2024"),
+  199:                      puu_co2_t_per_mwh=reg.get("wood_co2_t_per_mwh_fuel")))
+  200: r, life_smr = reg.get("discount_rate"), float(reg.get("smr_lifetime_y"))
+  201: pv("smr_inv", "unit", "smr", "existing", 0.0)
+  202: pv("smr_inv", "unit", "smr", "invest_method", "invest_total"); pv("smr_inv", "unit", "smr", "invest_max_total", 50.0)
+  203: pv("smr_inv", "unit", "smr", "invest_cost", reg.get("smr_series_capex_eur", "low") / 50e3)  # €/kW, sarjayksikön alaraja
+  204: pv("smr_inv", "unit", "smr", "lifetime_technical", life_smr); pv("smr_inv", "unit", "smr", "discount_rate", r)
+  205: pv("smr_inv", "unit", "smr", "lifetime_method", "reinvest_automatic")
+  206: pv("smr_inv", "unit__outputNode", ("smr", "heat"), "other_operational_cost", reg.get("smr_om_eur_mwh", "low"))
+  207: pv("smr_foak", "unit", "smr", "invest_cost", reg.get("smr_foak_capex_eur", "low") / 50e3)
+  208: ent("unit", "hob"); active("hob_inv", "unit", "hob")
+  209: ent("unit__inputNode", byname=("hob", "wood")); ent("unit__outputNode", byname=("hob", "heat"))
+  210: pv("hob_inv", "unit", "hob", "conversion_method", "constant_efficiency"); pv("hob_inv", "unit", "hob", "efficiency", reg.get("biomass_hob_eff"))
+  211: pv("hob_inv", "unit", "hob", "existing", 0.0); pv("hob_inv", "unit", "hob", "invest_method", "invest_no_limit")
+  212: pv("hob_inv", "unit", "hob", "invest_cost", reg.get("biomass_hob_capex_eur_per_mwth") / 1e3)
+  213: pv("hob_inv", "unit", "hob", "fixed_cost", reg.get("biomass_hob_fom_eur_per_mwth_y") / 1e3)
+  214: pv("hob_inv", "unit", "hob", "lifetime_technical", float(reg.get("chp_lifetime_y"))); pv("hob_inv", "unit", "hob", "discount_rate", r)
+  215: pv("hob_inv", "unit", "hob", "lifetime_method", "reinvest_automatic")
+  216: pv("hob_inv", "unit__outputNode", ("hob", "heat"), "other_operational_cost", reg.get("biomass_hob_vom_eur_mwh"))
+  217: base_chain = [A, "invest_uusi", "ilman_hp2", "hob_inv"]
+  218: for name, extra in (("smr50_suotuisa", ["smr", "smr_inv", "puu_ets"]),
+  219:                     ("smr50_suotuisa_foak", ["smr", "smr_inv", "smr_foak", "puu_ets"]),
+  220:                     ("smr50_nollaluok", ["smr", "smr_inv"]),
+  221:                     ("ilman_smr_puu_ets", ["puu_ets"]),
+  222:                     ("ilman_smr_nollaluok", [])):
+  223:     db.add_scenario(name=name)
+  224:     for rr, a in enumerate(base_chain + extra, 1):
+  225:         db.add_scenario_alternative(scenario_name=name, alternative_name=a, rank=rr)
+  226: db.commit_session("Kuopio 2024 TN-025 vertailu"); db.close()
+  227: print("ok", N, "tuntia; öljy", round(oil_fuel_price, 2), "€/MWh polttoainetta; r", R, "; CH4 oma käyttö", round(CH4_OWN_USE, 2))
+
+
+TIEDOSTO malli/s1_annual_buffer.py (rivinumero: sisältö)
+    1: """S1-vuosiajo suuren lämpövaraston tarkasteluun (22.12.2026).
+    2: 
+    3: Laajennettu kopio s1_annual.run_annual_s1:stä. Alkuperäinen tiedosto on lukittu
+    4: koemanifesteihin (git blob), joten sitä ei muuteta. Oletusparametreilla tämä
+    5: toistaa run_annual_s1:n tulokset (testi test_s1_annual_buffer).
+    6: Taustalla OGAS3 katselmoinnit/tn025-malli-kasittely-2026-12-22.md.
+    7: """
+    8: from __future__ import annotations
+    9: 
+   10: from dataclasses import asdict, dataclass, replace
+   11: import math
+   12: from typing import Sequence
+   13: from zoneinfo import ZoneInfo
+   14: 
+   15: from core.types import HeatOffer, ParameterValue, Provenance
+   16: from demand.temperature_demand import DemandPoint
+   17: from s1_hourly import (
+   18:     HAAPANIEMI_SOURCE,
+   19:     ELECTRIC_BOILER_SOURCE,
+   20:     HEAT_CENTRES_SOURCE,
+   21:     KUOPIO_PRIORITY,
+   22:     balance_s1_hour,
+   23:     kuopio_storage_config,
+   24:     kuopio_upper_bound_offers,
+   25: )
+   26: 
+   27: SMR_SOURCE = "smr_lampo"
+   28: # Haapaniemen sähkö / lämpö 2024: Kuopion Energian sähköntuotanto 195,7 GWh / Haapaniemen
+   29: # kaukolämpö 985 GWh (vuosikertomus 2024, TN-025 rekisteri L22). Vakio suhde on yksinkertaistus:
+   30: # yksiköiden välinen jako, osakuorma ja menoveden lämpötila eivät ole mukana (katselmointi 22.12.2026, löydös 14).
+   31: HAAPANIEMI_POWER_TO_HEAT_2024 = 195.7 / 985.0
+   32: # Metsähake käyttöpaikalla 2024, Tilastokeskus 12gb (parametrit/rekisteri-v0.1.json woodchip_eur_mwh_2024, O).
+   33: WOODCHIP_EUR_MWH_2024 = 36.2
+   34: # CHP:n kokonaishyötysuhde (lämpö + sähkö) / polttoaine; oletus [H], ei Haapaniemen mitattu arvo.
+   35: CHP_TOTAL_EFFICIENCY_ASSUMED = 0.9
+   36: 
+   37: 
+   38: KUOPIO_TIMEZONE = ZoneInfo("Europe/Helsinki")
+   39: 
+   40: 
+   41: @dataclass(frozen=True)
+   42: class AnnualBufferSummary:
+   43:     interval_count: int
+   44:     annual_heat_demand_mwhth: float
+   45:     peak_demand_mwth: float
+   46:     peak_timestamp_utc: str
+   47:     haapaniemi_heat_mwhth: float
+   48:     heat_centres_heat_mwhth: float
+   49:     heat_centres_active_hours: int
+   50:     heat_centres_peak_mwth: float
+   51:     unmet_heat_mwhth: float
+   52:     unmet_heat_hours: int
+   53:     peak_unmet_mwth: float
+   54:     storage_charge_mwhth: float
+   55:     storage_discharge_mwhth: float
+   56:     storage_charge_hours: int
+   57:     storage_charge_peak_mwth: float
+   58:     storage_discharge_hours: int
+   59:     storage_max_soc_mwhth: float
+   60:     storage_final_soc_mwhth: float
+   61:     # 22.12.2026 lisäykset (katselmointi tn025-malli): vuositase ja CHP-sähkö.
+   62:     # haapaniemi_heat_mwhth yllä on SUORA toimitus kysyntään; kokonaislämpö = suora + lataus.
+   63:     haapaniemi_charge_mwhth: float = 0.0
+   64:     haapaniemi_total_heat_mwhth: float = 0.0
+   65:     chp_electricity_mwhe: float = 0.0
+   66:     chp_power_to_heat: float = 0.0
+   67:     smr_delivered_mwhth: float = 0.0
+   68:     smr_charge_mwhth: float = 0.0
+   69:     smr_rejected_mwhth: float = 0.0
+   70:     # Käyttämätön tarjottu kapasiteetti kaikista lähteistä; fyysistä hukkaa on vain smr_rejected_mwhth.
+   71:     rejected_heat_mwhth: float = 0.0
+   72:     storage_loss_mwhth: float = 0.0
+   73:     storage_opening_soc_mwhth: float = 0.0
+   74:     storage_displacement_mwhth: float = 0.0
+   75:     storage_min_soc_mwhth: float = 0.0
+   76:     annual_balance_residual_mwhth: float = 0.0
+   77:     # Hintaohjaus (22.12.2026): kenttiä käytetään vain, kun hintasarja annetaan.
+   78:     price_controlled: bool = False
+   79:     # Halpojen tuntien CHP-vähennys; korvaajana varasto tai, jos sähkökattila on päällä, kattila.
+   80:     haapaniemi_displaced_mwhth: float = 0.0
+   81:     electric_boiler_heat_mwhth: float = 0.0
+   82:     electric_boiler_electricity_mwhe: float = 0.0
+   83:     chp_electricity_value_eur: float = 0.0
+   84:     electric_boiler_cost_eur: float = 0.0
+   85:     high_price_hours: int = 0
+   86:     low_price_hours: int = 0
+   87:     top_decile_price_eur_mwh: float = 0.0
+   88:     chp_mean_mw_top_decile: float = 0.0
+   89:     chp_mean_mw_all: float = 0.0
+   90:     storage_discharge_top_decile_mwhth: float = 0.0
+   91:     seasonal_target: bool = False
+   92:     chp_fuel_eur_mwh: float = 0.0
+   93:     chp_breakeven_charge_hours: int = 0
+   94:     chp_charge_blocked_hours: int = 0
+   95:     chp_fuel_cost_eur: float = 0.0
+   96:     target_charge_mwhth: float = 0.0
+   97:     soc_on_target_date_mwhth: float = 0.0
+   98:     # Säädöstermit (22.12.2026, parametrit/saantely.py): vero + verkkomaksu sähkökattilan sähkölle.
+   99:     electric_boiler_adder_cost_eur: float = 0.0
+  100:     electric_boiler_cheap_hours: int = 0
+  101: 
+  102:     def to_dict(self) -> dict[str, object]:
+  103:         return asdict(self)
+  104: 
+  105: 
+  106: def _nonnegative_finite(name: str, value: float | None) -> float | None:
+  107:     if value is None:
+  108:         return None
+  109:     if isinstance(value, bool) or not isinstance(value, (int, float)):
+  110:         raise ValueError(f"{name} must be a finite non-negative number")
+  111:     number = float(value)
+  112:     if not math.isfinite(number) or number < 0:
+  113:         raise ValueError(f"{name} must be a finite non-negative number")
+  114:     return number
+  115: 
+  116: 
+  117: def _validate_local_charge_hours(
+  118:     hours: Sequence[int] | None,
+  119: ) -> frozenset[int] | None:
+  120:     if hours is None:
+  121:         return None
+  122:     selected = tuple(hours)
+  123:     if any(
+  124:         isinstance(hour, bool) or not isinstance(hour, int) or not 0 <= hour <= 23
+  125:         for hour in selected
+  126:     ):
+  127:         raise ValueError("storage_charge_allowed_hours_local must contain integers 0..23")
+  128:     return frozenset(selected)
+  129: 
+  130: 
+  131: def run_annual_s1_buffer(
+  132:     demand_points: Sequence[DemandPoint],
+  133:     *,
+  134:     charge_surplus_from_haapaniemi: bool = False,
+  135:     haapaniemi_offer_mwth: float | None = None,
+  136:     heat_centres_offer_mwth: float | None = None,
+  137:     storage_charge_power_mwth: float | None = None,
+  138:     storage_charge_energy_limit_mwhth: float | None = None,
+  139:     storage_charge_allowed_hours_local: Sequence[int] | None = None,
+  140:     haapaniemi_surplus_available_mwth: float | None = None,
+  141:     storage_energy_capacity_mwhth: float | None = None,
+  142:     storage_discharge_power_mwth: float | None = None,
+  143:     storage_standing_loss_per_h: float | None = None,
+  144:     opening_storage_mwhth: float = 0.0,
+  145:     smr_offer_mwth: float = 0.0,
+  146:     charge_from_smr: bool = True,
+  147:     displace_heat_centres_from_storage: bool = False,
+  148:     storage_reserve_mwhth: float = 0.0,
+  149:     chp_power_to_heat: float = HAAPANIEMI_POWER_TO_HEAT_2024,
+  150:     electricity_price_eur_mwh: Sequence[float] | None = None,
+  151:     price_high_eur_mwh: float | None = None,
+  152:     price_low_eur_mwh: float | None = None,
+  153:     price_window_h: int = 168,
+  154:     electric_boiler_mwth: float = 0.0,
+  155:     seasonal_target: bool = False,
+  156:     target_ramp_start_month: int = 9,
+  157:     target_full_month: int = 12,
+  158:     chp_fuel_eur_mwh: float | None = None,
+  159:     chp_total_efficiency: float = CHP_TOTAL_EFFICIENCY_ASSUMED,
+  160:     spring_drain_month: int | None = None,
+  161:     electric_boiler_adder_eur_mwh: float | Sequence[float] | None = None,
+  162:     haapaniemi_offer_series_mwth: Sequence[float] | None = None,
+  163:     electric_boiler_rule: str = "percentile",
+  164: ) -> AnnualBufferSummary:
+  165:     """Run sequential intervals; carry each closing store state into the next.
+  166: 
+  167:     Surplus charging is an idealized opportunity. Optional charge-power,
+  168:     cumulative-charge-energy and local-clock charging-window limits are
+  169:     explicit hypothetical [A] constraints. The local-clock window uses
+  170:     Europe/Helsinki, including daylight-saving transitions.
+  171: 
+  172:     22.12.2026 additions (all default to the previous behaviour):
+  173:     - opening_storage_mwhth: explicit opening state of charge.
+  174:     - smr_offer_mwth: flat heat-only SMR offer, first in dispatch order. Its
+  175:       surplus charges the store when charge_from_smr is True; the remainder is
+  176:       reported as rejected SMR heat.
+  177:     - displace_heat_centres_from_storage: the store also discharges to replace
+  178:       heat-centre production, but only down to storage_reserve_mwhth. A true
+  179:       heat deficit may still use the whole store; the reserve is held back from
+  180:       cost displacement, not from supply security.
+  181:     - chp_power_to_heat: CHP electricity = (direct + charged Haapaniemi heat)
+  182:       x ratio. Default is the 2024 operator ratio; a constant-ratio simplification.
+  183:     - electricity_price_eur_mwh (one value per interval) switches on a causal
+  184:       price rule. High price: Haapaniemi CHP charges its surplus into the store
+  185:       (more CHP electricity). Other prices: the store displaces Haapaniemi direct
+  186:       heat down to the reserve (less CHP electricity). Low price: an electric
+  187:       boiler of electric_boiler_mwth also runs; as the last dispatch source it
+  188:       covers displaced heat before the store does, and charges the store. Thresholds are fixed when
+  189:       given; otherwise the 70th / 30th percentiles of the previous
+  190:       price_window_h prices (no look-ahead; no action before 24 h of history).
+  191:       Heat-centre displacement, when enabled, is served before Haapaniemi.
+  192:     - seasonal_target: calendar fill target (known in advance, not a forecast).
+  193:       From the 1st of target_ramp_start_month the target rises linearly to a
+  194:       full store on the 1st of target_full_month (local time). Below target,
+  195:       Haapaniemi CHP charges in all but low-price intervals, and the target
+  196:       acts as the reserve for cost displacement. The target stays at a full
+  197:       store until 31 December; from 1 January to the ramp start there is no
+  198:       target. A true heat deficit may always use the store. Requires prices.
+  199:     - chp_fuel_eur_mwh: CHP fuel price. When given, high-price CHP charging
+  200:       (not seasonal-target charging) is allowed only if
+  201:       r*price + V >= fuel*(1+r)/eta, where r = chp_power_to_heat, eta =
+  202:       chp_total_efficiency and V is the value of the stored heat: 0 if SMR heat
+  203:       was rejected during the previous price_window_h intervals (the store would
+  204:       then crowd out free SMR heat), otherwise the net cost of CHP heat at the
+  205:       median price of the same window (the store displaces later CHP heat).
+  206:     - spring_drain_month: calendar ceiling on high-price CHP charging, for
+  207:       scenarios where summer heat (e.g. a flat SMR) should fill the store.
+  208:       From 1 February the ceiling falls linearly from a full store to the
+  209:       reserve on the 1st of spring_drain_month and stays at the reserve until
+  210:       the seasonal target ramp starts. Above the ceiling CHP does not charge
+  211:       at high prices; SMR and target charging are not affected.
+  212:     - electric_boiler_adder_eur_mwh: electricity tax and grid energy fee on
+  213:       top of spot, one value or one per interval (parametrit/saantely.py
+  214:       sahkokattila_lisa). Cost accounting only: it does not change dispatch,
+  215:       which follows spot price percentiles. Reported separately in
+  216:       electric_boiler_adder_cost_eur; electric_boiler_cost_eur stays spot only.
+  217:     - haapaniemi_offer_series_mwth: per-interval ceiling on the Haapaniemi
+  218:       offer (e.g. a unit outage for an N-1 test). The interval offer is the
+  219:       minimum of this value and the ordinary offer.
+  220:     - electric_boiler_rule: "percentile" (default, previous behaviour: the
+  221:       boiler runs in low-price intervals of the rolling window) or "cost": the
+  222:       boiler runs first in dispatch order whenever spot + adder is below the
+  223:       marginal cost of CHP heat, fuel*(1+r)/eta - r*spot. Causal, no
+  224:       foresight. Requires chp_fuel_eur_mwh. Store control is unchanged.
+  225:     """
+  226:     if not demand_points:
+  227:         raise ValueError("demand_points must not be empty")
+  228:     haapaniemi_offer_mwth = _nonnegative_finite(
+  229:         "haapaniemi_offer_mwth", haapaniemi_offer_mwth
+  230:     )
+  231:     heat_centres_offer_mwth = _nonnegative_finite(
+  232:         "heat_centres_offer_mwth", heat_centres_offer_mwth
+  233:     )
+  234:     storage_charge_power_mwth = _nonnegative_finite(
+  235:         "storage_charge_power_mwth", storage_charge_power_mwth
+  236:     )
+  237:     storage_charge_energy_limit_mwhth = _nonnegative_finite(
+  238:         "storage_charge_energy_limit_mwhth", storage_charge_energy_limit_mwhth
+  239:     )
+  240:     haapaniemi_surplus_available_mwth = _nonnegative_finite(
+  241:         "haapaniemi_surplus_available_mwth", haapaniemi_surplus_available_mwth
+  242:     )
+  243:     storage_energy_capacity_mwhth = _nonnegative_finite(
+  244:         "storage_energy_capacity_mwhth", storage_energy_capacity_mwhth
+  245:     )
+  246:     storage_discharge_power_mwth = _nonnegative_finite(
+  247:         "storage_discharge_power_mwth", storage_discharge_power_mwth
+  248:     )
+  249:     storage_standing_loss_per_h = _nonnegative_finite(
+  250:         "storage_standing_loss_per_h", storage_standing_loss_per_h
+  251:     )
+  252:     allowed_charge_hours = _validate_local_charge_hours(
+  253:         storage_charge_allowed_hours_local
+  254:     )
+  255:     opening_storage_mwhth = _nonnegative_finite("opening_storage_mwhth", opening_storage_mwhth)
+  256:     smr_offer_mwth = _nonnegative_finite("smr_offer_mwth", smr_offer_mwth)
+  257:     storage_reserve_mwhth = _nonnegative_finite("storage_reserve_mwhth", storage_reserve_mwhth)
+  258:     chp_power_to_heat = _nonnegative_finite("chp_power_to_heat", chp_power_to_heat)
+  259:     if not isinstance(charge_from_smr, bool) or not isinstance(displace_heat_centres_from_storage, bool):
+  260:         raise ValueError("charge_from_smr and displace_heat_centres_from_storage must be booleans")
+  261:     electric_boiler_mwth = _nonnegative_finite("electric_boiler_mwth", electric_boiler_mwth)
+  262:     chp_fuel_eur_mwh = _nonnegative_finite("chp_fuel_eur_mwh", chp_fuel_eur_mwh)
+  263:     chp_total_efficiency = _nonnegative_finite("chp_total_efficiency", chp_total_efficiency)
+  264:     if chp_total_efficiency <= 0 or chp_total_efficiency > 1:
+  265:         raise ValueError("chp_total_efficiency must be in (0, 1]")
+  266:     if spring_drain_month is not None and not (
+  267:             isinstance(spring_drain_month, int) and 3 <= spring_drain_month < target_ramp_start_month):
+  268:         raise ValueError("spring_drain_month must be an integer in 3 .. target_ramp_start_month-1")
+  269:     if chp_fuel_eur_mwh is not None and electricity_price_eur_mwh is None:
+  270:         raise ValueError("chp_fuel_eur_mwh requires electricity_price_eur_mwh")
+  271:     prices = None
+  272:     if electricity_price_eur_mwh is not None:
+  273:         prices = [float(x) for x in electricity_price_eur_mwh]
+  274:         if len(prices) != len(demand_points) or not all(math.isfinite(x) for x in prices):
+  275:             raise ValueError("electricity_price_eur_mwh must be finite and match demand_points")
+  276:         if (price_high_eur_mwh is None) != (price_low_eur_mwh is None):
+  277:             raise ValueError("give both price thresholds or neither")
+  278:         if price_high_eur_mwh is not None and price_low_eur_mwh > price_high_eur_mwh:
+  279:             raise ValueError("price_low_eur_mwh must not exceed price_high_eur_mwh")
+  280:         if isinstance(price_window_h, bool) or not isinstance(price_window_h, int) or price_window_h < 24:
+  281:             raise ValueError("price_window_h must be an integer >= 24")
+  282:     elif electric_boiler_mwth > 0:
+  283:         raise ValueError("electric_boiler_mwth requires electricity_price_eur_mwh")
+  284:     adders = None
+  285:     if electric_boiler_adder_eur_mwh is not None:
+  286:         if prices is None:
+  287:             raise ValueError("electric_boiler_adder_eur_mwh requires electricity_price_eur_mwh")
+  288:         if isinstance(electric_boiler_adder_eur_mwh, (int, float)) and not isinstance(electric_boiler_adder_eur_mwh, bool):
+  289:             adders = [float(electric_boiler_adder_eur_mwh)] * len(demand_points)
+  290:         else:
+  291:             adders = [float(x) for x in electric_boiler_adder_eur_mwh]
+  292:         if len(adders) != len(demand_points) or not all(math.isfinite(x) and x >= 0 for x in adders):
+  293:             raise ValueError("electric_boiler_adder_eur_mwh must be finite, non-negative and match demand_points")
+  294:     haap_series = None
+  295:     if haapaniemi_offer_series_mwth is not None:
+  296:         haap_series = [float(x) for x in haapaniemi_offer_series_mwth]
+  297:         if len(haap_series) != len(demand_points) or not all(math.isfinite(x) and x >= 0 for x in haap_series):
+  298:             raise ValueError("haapaniemi_offer_series_mwth must be finite, non-negative and match demand_points")
+  299:     if electric_boiler_rule not in ("percentile", "cost"):
+  300:         raise ValueError("electric_boiler_rule must be 'percentile' or 'cost'")
+  301:     if electric_boiler_rule == "cost" and (chp_fuel_eur_mwh is None or electric_boiler_mwth <= 0):
+  302:         raise ValueError("electric_boiler_rule 'cost' requires chp_fuel_eur_mwh and electric_boiler_mwth > 0")
+  303:     if not isinstance(seasonal_target, bool):
+  304:         raise ValueError("seasonal_target must be a boolean")
+  305:     if seasonal_target:
+  306:         if prices is None:
+  307:             raise ValueError("seasonal_target requires electricity_price_eur_mwh")
+  308:         if not (isinstance(target_ramp_start_month, int) and isinstance(target_full_month, int)
+  309:                 and 1 <= target_ramp_start_month < target_full_month <= 12):
+  310:             raise ValueError("target months must satisfy 1 <= ramp start < full <= 12")
+  311: 
+  312:     storage = kuopio_storage_config()
+  313:     if storage_energy_capacity_mwhth is not None:
+  314:         storage = replace(
+  315:             storage,
+  316:             energy_capacity=ParameterValue(
+  317:                 storage_energy_capacity_mwhth,
+  318:                 "MWhth",
+  319:                 Provenance(
+  320:                     "A",
+  321:                     f"Hypothetical annual scenario sets storage energy capacity to {storage_energy_capacity_mwhth:g} MWhth.",
+  322:                     uncertainty="Scenario value; usable physical capacity not independently verified.",
+  323:                 ),
+  324:             ),
+  325:         )
+  326:     if storage_discharge_power_mwth is not None:
+  327:         storage = replace(
+  328:             storage,
+  329:             max_discharge_power=ParameterValue(
+  330:                 storage_discharge_power_mwth,
+  331:                 "MWth",
+  332:                 Provenance(
+  333:                     "A",
+  334:                     f"Hypothetical annual scenario limits storage discharge power to {storage_discharge_power_mwth:g} MWth.",
+  335:                     uncertainty="Scenario cap only; no verified operational discharge profile.",
+  336:                 ),
+  337:             ),
+  338:         )
+  339:     if storage_standing_loss_per_h is not None:
+  340:         storage = replace(
+  341:             storage,
+  342:             standing_loss_rate=ParameterValue(
+  343:                 storage_standing_loss_per_h,
+  344:                 "1/h",
+  345:                 Provenance(
+  346:                     "A",
+  347:                     f"Hypothetical annual scenario sets storage standing loss to {storage_standing_loss_per_h:g} per hour.",
+  348:                     uncertainty="Scenario simplification; measured loss rate is not supplied.",
+  349:                 ),
+  350:             ),
+  351:         )
+  352:     if storage_charge_power_mwth is not None:
+  353:         storage = replace(
+  354:             storage,
+  355:             max_charge_power=ParameterValue(
+  356:                 storage_charge_power_mwth,
+  357:                 "MWth",
+  358:                 Provenance(
+  359:                     "A",
+  360:                     f"Hypothetical annual scenario limits storage charge power to {storage_charge_power_mwth:g} MWth.",
+  361:                     uncertainty="Scenario cap only; no verified operational charge-power profile.",
+  362:                 ),
+  363:             ),
+  364:         )
+  365:     if opening_storage_mwhth > storage.energy_capacity.value + 1e-9:
+  366:         raise ValueError("opening_storage_mwhth exceeds storage energy capacity")
+  367:     if storage_reserve_mwhth > storage.energy_capacity.value + 1e-9:
+  368:         raise ValueError("storage_reserve_mwhth exceeds storage energy capacity")
+  369:     offers = None
+  370:     priority = KUOPIO_PRIORITY
+  371:     if smr_offer_mwth > 0 or electric_boiler_mwth > 0:
+  372:         offers = kuopio_upper_bound_offers()
+  373:     if smr_offer_mwth > 0:
+  374:         offers = (
+  375:             HeatOffer(
+  376:                 source=SMR_SOURCE,
+  377:                 available_mwth=smr_offer_mwth,
+  378:                 provenance=Provenance(
+  379:                     "A",
+  380:                     f"Hypothetical flat heat-only SMR offer {smr_offer_mwth:g} MWth, first in dispatch order.",
+  381:                     uncertainty="Scenario value; availability, outages and ramping not modelled.",
+  382:                 ),
+  383:             ),
+  384:         ) + offers
+  385:         priority = (SMR_SOURCE,) + tuple(KUOPIO_PRIORITY)
+  386:     def _boiler_offers(mwth):
+  387:         return tuple(replace(o, available_mwth=mwth, provenance=Provenance(
+  388:             "A", f"Hypothetical electric boiler {mwth:g} MWth in low-price intervals only.",
+  389:             uncertainty="Scenario value; commissioning and hourly availability not verified."))
+  390:             if o.source == ELECTRIC_BOILER_SOURCE else o for o in offers)
+  391:     boiler_on_offers = _boiler_offers(electric_boiler_mwth) if electric_boiler_mwth > 0 else offers
+  392:     eb_first_priority = tuple(x for x in priority if x != HAAPANIEMI_SOURCE and x != ELECTRIC_BOILER_SOURCE)
+  393:     eb_first_priority = (
+  394:         ((SMR_SOURCE,) if SMR_SOURCE in eb_first_priority else ())
+  395:         + (ELECTRIC_BOILER_SOURCE, HAAPANIEMI_SOURCE)
+  396:         + tuple(x for x in eb_first_priority if x != SMR_SOURCE)
+  397:     )
+  398:     eb_cheap_hours = 0
+  399:     charge_priority = (
+  400:         ((SMR_SOURCE,) if smr_offer_mwth > 0 and charge_from_smr else ())
+  401:         + ((HAAPANIEMI_SOURCE,) if charge_surplus_from_haapaniemi else ())
+  402:     )
+  403:     remaining_charge_budget = storage_charge_energy_limit_mwhth
+  404:     opening_soc = opening_storage_mwhth
+  405:     min_soc = opening_soc
+  406:     extra = {k: 0.0 for k in ("haapaniemi_charge", "smr_delivered", "smr_charge", "smr_rejected",
+  407:                                "rejected", "loss", "displacement", "haap_displaced", "eb_heat",
+  408:                                "eb_el", "chp_value", "eb_cost", "eb_direct", "eb_adder")}
+  409:     hourly = []  # (price, chp_mw, discharge_mw, duration) for ex-post price-decile reporting
+  410:     target_charge = 0.0
+  411:     soc_on_target = None
+  412:     smr_rejected_flags = []  # per interval: SMR heat rejected (causal window for heat value)
+  413:     breakeven_hours = blocked_hours = 0
+  414:     fuel_cost = 0.0
+  415: 
+  416:     def _ceiling_mwh(start_utc):
+  417:         cap = storage.energy_capacity.value
+  418:         if spring_drain_month is None:
+  419:             return cap
+  420:         local = start_utc.astimezone(KUOPIO_TIMEZONE)
+  421:         feb = local.replace(month=2, day=1, hour=0, minute=0, second=0, microsecond=0)
+  422:         drain = local.replace(month=spring_drain_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+  423:         ramp = local.replace(month=target_ramp_start_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+  424:         if local < feb or local >= ramp:
+  425:             return cap
+  426:         if local >= drain:
+  427:             return storage_reserve_mwhth
+  428:         return cap - (cap - storage_reserve_mwhth) * (local - feb) / (drain - feb)
+  429: 
+  430:     def _target_mwh(start_utc):
+  431:         if not seasonal_target:
+  432:             return 0.0
+  433:         local = start_utc.astimezone(KUOPIO_TIMEZONE)
+  434:         ramp0 = local.replace(month=target_ramp_start_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+  435:         ramp1 = local.replace(month=target_full_month, day=1, hour=0, minute=0, second=0, microsecond=0)
+  436:         if local < ramp0:
+  437:             return 0.0
+  438:         if local >= ramp1:  # held full until the year turns: cold spells usually start around New Year
+  439:             return storage.energy_capacity.value
+  440:         return storage.energy_capacity.value * (local - ramp0) / (ramp1 - ramp0)
+  441:     high_hours = low_hours = 0
+  442:     totals = {
+  443:         "demand": 0.0,
+  444:         "haapaniemi": 0.0,
+  445:         "heat_centres": 0.0,
+  446:         "unmet": 0.0,
+  447:         "charge": 0.0,
+  448:         "discharge": 0.0,
+  449:     }
+  450:     active_heat_centre_hours = 0
+  451:     unmet_hours = 0
+  452:     charge_hours = 0
+  453:     peak_charge_power = 0.0
+  454:     discharge_hours = 0
+  455:     peak_demand = -1.0
+  456:     peak_timestamp = ""
+  457:     peak_unmet = 0.0
+  458:     peak_heat_centres = 0.0
+  459:     max_soc = opening_soc
+  460: 
+  461:     for index, point in enumerate(demand_points):
+  462:         duration = point.step.duration_h
+  463:         interval_storage = storage
+  464:         interval_charge_priority = charge_priority
+  465:         interval_priority = priority
+  466:         interval_offers = offers
+  467:         price = prices[index] if prices is not None else None
+  468:         is_high = is_low = False
+  469:         hi_known = False
+  470:         target = _target_mwh(point.step.start_utc)
+  471:         below_target = opening_soc < target - 1e-9
+  472:         reserve_eff = max(storage_reserve_mwhth, target)
+  473:         if seasonal_target and soc_on_target is None:
+  474:             local = point.step.start_utc.astimezone(KUOPIO_TIMEZONE)
+  475:             if local.month == target_full_month:
+  476:                 soc_on_target = opening_soc
+  477:         if price is not None:
+  478:             if price_high_eur_mwh is not None:
+  479:                 hi, lo = price_high_eur_mwh, price_low_eur_mwh
+  480:             else:
+  481:                 history = sorted(prices[max(0, index - price_window_h):index])
+  482:                 hi = lo = None
+  483:                 if len(history) >= 24:
+  484:                     hi = history[int(0.7 * (len(history) - 1))]
+  485:                     lo = history[int(0.3 * (len(history) - 1))]
+  486:             if hi is not None:
+  487:                 hi_known = True
+  488:                 is_high = price >= hi and price > lo
+  489:                 is_low = price <= lo and not is_high
+  490:             chp_ok = opening_soc < _ceiling_mwh(point.step.start_utc) - 1e-9
+  491:             if is_high and chp_ok and chp_fuel_eur_mwh is not None:
+  492:                 r = chp_power_to_heat
+  493:                 window = slice(max(0, index - price_window_h), index)
+  494:                 if any(smr_rejected_flags[window]):
+  495:                     heat_value = 0.0
+  496:                 else:
+  497:                     past = sorted(prices[window]) or [price]
+  498:                     median = past[len(past) // 2]
+  499:                     heat_value = max(0.0, chp_fuel_eur_mwh * (1 + r) / chp_total_efficiency - r * median)
+  500:                 chp_ok = r * price + heat_value >= chp_fuel_eur_mwh * (1 + r) / chp_total_efficiency
+  501:                 if chp_ok:
+  502:                     breakeven_hours += 1
+  503:                 else:
+  504:                     blocked_hours += 1
+  505:             if is_high:
+  506:                 high_hours += 1
+  507:                 if chp_ok and HAAPANIEMI_SOURCE not in interval_charge_priority:
+  508:                     interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
+  509:             elif is_low:
+  510:                 low_hours += 1
+  511:                 if electric_boiler_mwth > 0 and electric_boiler_rule == "percentile":
+  512:                     interval_offers = boiler_on_offers
+  513:                     interval_charge_priority = tuple(interval_charge_priority) + (ELECTRIC_BOILER_SOURCE,)
+  514:             if electric_boiler_rule == "cost":
+  515:                 r = chp_power_to_heat
+  516:                 eb_cost = price + (adders[index] if adders is not None else 0.0)
+  517:                 if eb_cost < chp_fuel_eur_mwh * (1 + r) / chp_total_efficiency - r * price:
+  518:                     eb_cheap_hours += 1
+  519:                     interval_offers = boiler_on_offers
+  520:                     interval_priority = eb_first_priority
+  521:                     if ELECTRIC_BOILER_SOURCE not in interval_charge_priority:
+  522:                         interval_charge_priority = tuple(interval_charge_priority) + (ELECTRIC_BOILER_SOURCE,)
+  523:             if below_target and not is_low and HAAPANIEMI_SOURCE not in interval_charge_priority:
+  524:                 interval_charge_priority = tuple(interval_charge_priority) + (HAAPANIEMI_SOURCE,)
+  525:                 target_flag = True
+  526:             else:
+  527:                 target_flag = False
+  528:         else:
+  529:             target_flag = False
+  530:         if allowed_charge_hours is not None:
+  531:             local_hour = point.step.start_utc.astimezone(
+  532:                 KUOPIO_TIMEZONE
+  533:             ).hour
+  534:             if local_hour not in allowed_charge_hours:
+  535:                 interval_charge_priority = ()
+  536:         if remaining_charge_budget is not None:
+  537:             if remaining_charge_budget <= 1e-12:
+  538:                 interval_charge_priority = ()
+  539:             else:
+  540:                 budget_power = remaining_charge_budget / duration
+  541:                 effective_power = min(
+  542:                     storage.max_charge_power.value, budget_power
+  543:                 )
+  544:                 interval_storage = replace(
+  545:                     storage,
+  546:                     max_charge_power=ParameterValue(
+  547:                         effective_power,
+  548:                         "MWth",
+  549:                         Provenance(
+  550:                             "A",
+  551:                             "Per-interval charge power is capped by the remaining cumulative annual charging-energy budget.",
+  552:                             uncertainty="Bookkeeping constraint for the hypothetical scenario.",
+  553:                         ),
+  554:                     ),
+  555:                 )
+  556:         # Source-side surplus availability is independent of storage-side
+  557:         # acceptance power. Cap the Haapaniemi offer at direct demand plus
+  558:         # the explicitly assumed surplus available for charging.
+  559:         interval_haapaniemi_offer = haapaniemi_offer_mwth
+  560:         if haapaniemi_surplus_available_mwth is not None:
+  561:             base_haapaniemi_offer = (
+  562:                 300.0 if haapaniemi_offer_mwth is None
+  563:                 else haapaniemi_offer_mwth
+  564:             )
+  565:             interval_haapaniemi_offer = min(
+  566:                 base_haapaniemi_offer,
+  567:                 point.heat_demand_mwth + haapaniemi_surplus_available_mwth,
+  568:             )
+  569:         if haap_series is not None:
+  570:             interval_haapaniemi_offer = min(
+  571:                 300.0 if interval_haapaniemi_offer is None else interval_haapaniemi_offer,
+  572:                 haap_series[index],
+  573:             )
+  574:         def _run(centres_cap, haap_cap=interval_haapaniemi_offer):
+  575:             return balance_s1_hour(
+  576:                 point,
+  577:                 offers=interval_offers,
+  578:                 priority=interval_priority,
+  579:                 opening_storage_mwhth=opening_soc,
+  580:                 storage=interval_storage,
+  581:                 storage_charge_priority=interval_charge_priority,
+  582:                 haapaniemi_offer_mwth=haap_cap,
+  583:                 heat_centres_offer_mwth=centres_cap,
+  584:             )
+  585:         result = _run(heat_centres_offer_mwth)
+  586:         displaced = haap_displaced = 0.0
+  587:         # 22.12.2026 korjaus: varasto syrjäyttää CHP:tä kaikilla muilla kuin kalliilla tunneilla
+  588:         # (aiemmin vain halvoilla, jolloin sähkökattila hoiti syrjäytyksen ja varasto jäi täyteen).
+  589:         displace_haap = prices is not None and hi_known and not is_high
+  590:         if displace_heat_centres_from_storage or displace_haap:
+  591:             loss_rate = interval_storage.standing_loss_rate.value
+  592:             after_loss = opening_soc * (1.0 - loss_rate * duration)
+  593:             # 22.12.2026 korjaus: vähennä purku, jonka varasto jo antaa vajeeseen ensimmäisessä ajossa.
+  594:             # Ilman tätä syrjäytys saattoi ylittää purkutehon ja jättää lämpövajetta (havaittu N0-2024, 12,5 GWh).
+  595:             already = result.storage_discharge_mwth
+  596:             room = min(
+  597:                 interval_storage.max_discharge_power.value - already,
+  598:                 max(0.0, after_loss - already * duration - reserve_eff) / duration,
+  599:             )
+  600:             room = max(0.0, room)
+  601:             centres_first = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
+  602:             haap_first = result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
+  603:             if displace_heat_centres_from_storage:
+  604:                 displaced = min(centres_first, room)
+  605:             if displace_haap:
+  606:                 haap_displaced = min(haap_first, room - displaced)
+  607:             if displaced + haap_displaced > 1e-9:
+  608:                 result = _run(centres_first - displaced,
+  609:                               haap_first - haap_displaced if haap_displaced > 1e-9 else interval_haapaniemi_offer)
+  610:         extra["displacement"] += displaced * duration
+  611:         extra["haap_displaced"] += haap_displaced * duration
+  612:         if target_flag:
+  613:             target_charge += result.charge_by_source_mwth.get(HAAPANIEMI_SOURCE, 0.0) * duration
+  614:         totals["demand"] += point.heat_demand_mwth * duration
+  615:         totals["haapaniemi"] += (
+  616:             result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE] * duration
+  617:         )
+  618:         centre_power = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
+  619:         totals["heat_centres"] += centre_power * duration
+  620:         if centre_power > 1e-9:
+  621:             active_heat_centre_hours += 1
+  622:         peak_heat_centres = max(peak_heat_centres, centre_power)
+  623: 
+  624:         totals["unmet"] += result.unmet_heat_mwth * duration
+  625:         if result.unmet_heat_mwth > 1e-9:
+  626:             unmet_hours += 1
+  627:         peak_unmet = max(peak_unmet, result.unmet_heat_mwth)
+  628: 
+  629:         charged_power = sum(result.charge_by_source_mwth.values())
+  630:         charged_energy = charged_power * duration
+  631:         totals["charge"] += charged_energy
+  632:         if charged_power > 1e-9:
+  633:             charge_hours += 1
+  634:         peak_charge_power = max(peak_charge_power, charged_power)
+  635:         if remaining_charge_budget is not None:
+  636:             remaining_charge_budget = max(
+  637:                 0.0, remaining_charge_budget - charged_energy
+  638:             )
+  639:         totals["discharge"] += result.storage_discharge_mwth * duration
+  640:         if result.storage_discharge_mwth > 1e-9:
+  641:             discharge_hours += 1
+  642: 
+  643:         if result.storage is None:
+  644:             raise AssertionError("S1 annual run requires an enabled storage ledger")
+  645:         extra["haapaniemi_charge"] += result.charge_by_source_mwth.get(HAAPANIEMI_SOURCE, 0.0) * duration
+  646:         extra["smr_delivered"] += result.base.delivered_by_source_mwth.get(SMR_SOURCE, 0.0) * duration
+  647:         extra["smr_charge"] += result.charge_by_source_mwth.get(SMR_SOURCE, 0.0) * duration
+  648:         extra["smr_rejected"] += result.rejected_by_source_mwth.get(SMR_SOURCE, 0.0) * duration
+  649:         extra["rejected"] += sum(result.rejected_by_source_mwth.values()) * duration
+  650:         extra["loss"] += result.storage.standing_loss_mwhth
+  651:         haap_mw = (result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE]
+  652:                    + result.charge_by_source_mwth.get(HAAPANIEMI_SOURCE, 0.0))
+  653:         eb_mw = (result.base.delivered_by_source_mwth.get(ELECTRIC_BOILER_SOURCE, 0.0)
+  654:                  + result.charge_by_source_mwth.get(ELECTRIC_BOILER_SOURCE, 0.0))
+  655:         extra["eb_heat"] += eb_mw * duration
+  656:         extra["eb_direct"] += result.base.delivered_by_source_mwth.get(ELECTRIC_BOILER_SOURCE, 0.0) * duration
+  657:         extra["eb_el"] += eb_mw * duration  # 1 MWe per MWth (s1_hourly register)
+  658:         if price is not None:
+  659:             extra["chp_value"] += haap_mw * chp_power_to_heat * duration * price
+  660:             extra["eb_cost"] += eb_mw * duration * price
+  661:             if adders is not None:
+  662:                 extra["eb_adder"] += eb_mw * duration * adders[index]
+  663:             hourly.append((price, haap_mw * chp_power_to_heat, result.storage_discharge_mwth, duration))
+  664:             if chp_fuel_eur_mwh is not None:
+  665:                 fuel_cost += haap_mw * (1 + chp_power_to_heat) / chp_total_efficiency * duration * chp_fuel_eur_mwh
+  666:         smr_rejected_flags.append(result.rejected_by_source_mwth.get(SMR_SOURCE, 0.0) > 1e-9)
+  667:         opening_soc = result.storage.closing_mwhth
+  668:         max_soc = max(max_soc, opening_soc)
+  669:         min_soc = min(min_soc, opening_soc)
+  670: 
+  671:         if point.heat_demand_mwth > peak_demand:
+  672:             peak_demand = point.heat_demand_mwth
+  673:             peak_timestamp = point.step.start_utc.isoformat()
+  674: 
+  675:     haapaniemi_total = totals["haapaniemi"] + extra["haapaniemi_charge"]
+  676:     top_price = chp_top = chp_all = discharge_top = 0.0
+  677:     if hourly:
+  678:         ranked = sorted(hourly, key=lambda r: r[0], reverse=True)
+  679:         top = ranked[:max(1, len(ranked) // 10)]
+  680:         top_price = top[-1][0]
+  681:         chp_top = sum(r[1] * r[3] for r in top) / sum(r[3] for r in top)
+  682:         chp_all = sum(r[1] * r[3] for r in hourly) / sum(r[3] for r in hourly)
+  683:         discharge_top = sum(r[2] * r[3] for r in top)
+  684:     # Annual closure: demand = direct deliveries + discharge + unmet; store: opening + charge - loss - discharge = closing.
+  685:     direct = totals["haapaniemi"] + totals["heat_centres"] + extra["smr_delivered"] + extra["eb_direct"]
+  686:     residual_demand = totals["demand"] - (direct + totals["discharge"] + totals["unmet"])
+  687:     residual_store = opening_storage_mwhth + totals["charge"] - extra["loss"] - totals["discharge"] - opening_soc
+  688:     residual = max(abs(residual_demand), abs(residual_store))
+  689:     return AnnualBufferSummary(
+  690:         interval_count=len(demand_points),
+  691:         annual_heat_demand_mwhth=totals["demand"],
+  692:         peak_demand_mwth=peak_demand,
+  693:         peak_timestamp_utc=peak_timestamp,
+  694:         haapaniemi_heat_mwhth=totals["haapaniemi"],
+  695:         heat_centres_heat_mwhth=totals["heat_centres"],
+  696:         heat_centres_active_hours=active_heat_centre_hours,
+  697:         heat_centres_peak_mwth=peak_heat_centres,
+  698:         unmet_heat_mwhth=totals["unmet"],
+  699:         unmet_heat_hours=unmet_hours,
+  700:         peak_unmet_mwth=peak_unmet,
+  701:         storage_charge_mwhth=totals["charge"],
+  702:         storage_discharge_mwhth=totals["discharge"],
+  703:         storage_charge_hours=charge_hours,
+  704:         storage_charge_peak_mwth=peak_charge_power,
+  705:         storage_discharge_hours=discharge_hours,
+  706:         storage_max_soc_mwhth=max_soc,
+  707:         storage_final_soc_mwhth=opening_soc,
+  708:         haapaniemi_charge_mwhth=extra["haapaniemi_charge"],
+  709:         haapaniemi_total_heat_mwhth=haapaniemi_total,
+  710:         chp_electricity_mwhe=haapaniemi_total * chp_power_to_heat,
+  711:         chp_power_to_heat=chp_power_to_heat,
+  712:         smr_delivered_mwhth=extra["smr_delivered"],
+  713:         smr_charge_mwhth=extra["smr_charge"],
+  714:         smr_rejected_mwhth=extra["smr_rejected"],
+  715:         rejected_heat_mwhth=extra["rejected"],
+  716:         storage_loss_mwhth=extra["loss"],
+  717:         storage_opening_soc_mwhth=opening_storage_mwhth,
+  718:         storage_displacement_mwhth=extra["displacement"],
+  719:         storage_min_soc_mwhth=min_soc,
+  720:         annual_balance_residual_mwhth=residual,
+  721:         price_controlled=prices is not None,
+  722:         haapaniemi_displaced_mwhth=extra["haap_displaced"],
+  723:         electric_boiler_heat_mwhth=extra["eb_heat"],
+  724:         electric_boiler_electricity_mwhe=extra["eb_el"],
+  725:         chp_electricity_value_eur=extra["chp_value"],
+  726:         electric_boiler_cost_eur=extra["eb_cost"],
+  727:         high_price_hours=high_hours,
+  728:         low_price_hours=low_hours,
+  729:         top_decile_price_eur_mwh=top_price,
+  730:         chp_mean_mw_top_decile=chp_top,
+  731:         chp_mean_mw_all=chp_all,
+  732:         storage_discharge_top_decile_mwhth=discharge_top,
+  733:         seasonal_target=seasonal_target,
+  734:         chp_fuel_eur_mwh=chp_fuel_eur_mwh or 0.0,
+  735:         chp_breakeven_charge_hours=breakeven_hours,
+  736:         chp_charge_blocked_hours=blocked_hours,
+  737:         chp_fuel_cost_eur=fuel_cost,
+  738:         target_charge_mwhth=target_charge,
+  739:         soc_on_target_date_mwhth=soc_on_target if soc_on_target is not None else 0.0,
+  740:         electric_boiler_adder_cost_eur=extra["eb_adder"],
+  741:         electric_boiler_cheap_hours=eb_cheap_hours,
+  742:     )
+
+
+TIEDOSTO malli/run_buffer_size_2024.py (rivinumero: sisältö)
+    1: """Lämpövaraston kokoiterointi, Kuopio 2024: käyttökulun säästö vs. annuiteetti.
+    2: 
+    3: Käyttö: python3 run_buffer_size_2024.py <tulos.json> [--sizes GWh ...] [--smr MW ...] [--loss-per-h ...]
+    4: 
+    5: Jokainen koko ajetaan kuten run_buffer_2024.py (hintaohjaus, kausitavoite, tasapainotila) säädöstermien kanssa.
+    6: Vuosikäyttökulu = CHP-polttoaine + lämpökeskusten öljy (polttoaine / hyötysuhde × (öljyn hinta + EUA × päästökerroin))
+    7: + sähkökattilan sähkö (spot + vero + verkkomaksu) − CHP-sähkön arvo spot-hinnalla.
+    8: Säästö lasketaan nykyisestä 0,8 GWh:n akusta, jolle ei lasketa investointia. Lisäkapasiteetin investointi on
+    9: (koko − 0,8 GWh) × cavern_tes_capex_eur_per_gwh (low = vanha luola, high = uusi louhinta), annuiteetti
+   10: discount_rate (low/base/high) ja cavern_tes_lifetime_y. Varaston käyttö- ja kunnossapitokulu puuttuu.
+   11: Kaikki luvut parametrirekisteristä; tulokseen tallennetaan rekisterien snapshot.
+   12: """
+   13: from __future__ import annotations
+   14: 
+   15: import argparse
+   16: import json
+   17: import sys
+   18: from datetime import date
+   19: from pathlib import Path
+   20: 
+   21: from demand.temperature_demand import calibrate_demand, calculate_demand
+   22: from run_buffer_2024 import FMI, SPOT, read_spot
+   23: from s1_annual_buffer import run_annual_s1_buffer
+   24: from test_s1_annual_integration import read_fmi_inputs
+   25: 
+   26: HERE = Path(__file__).resolve().parent
+   27: sys.path.insert(0, str(HERE / "../parametrit"))
+   28: from resolveri import Registry  # noqa: E402
+   29: from saantely import Saantely  # noqa: E402
+   30: 
+   31: BASE_GWH = 0.8  # Haapaniemen nykyinen akku 800 MWh
+   32: 
+   33: 
+   34: def annuity(rate: float, years: float) -> float:
+   35:     return rate / (1 - (1 + rate) ** -years)
+   36: 
+   37: 
+   38: def steady_run(year, prices, cap, smr, loss, adder, chp_fuel, charge_mw, discharge_mw, boiler_mw, reserve,
+   39:                eb_rule="percentile"):
+   40:     opening = cap / 2
+   41:     for rounds in range(1, 9):
+   42:         s = run_annual_s1_buffer(
+   43:             year, storage_energy_capacity_mwhth=cap, opening_storage_mwhth=opening,
+   44:             storage_charge_power_mwth=charge_mw, storage_discharge_power_mwth=discharge_mw,
+   45:             storage_standing_loss_per_h=loss, storage_reserve_mwhth=cap * reserve,
+   46:             smr_offer_mwth=smr, displace_heat_centres_from_storage=True,
+   47:             electricity_price_eur_mwh=prices, electric_boiler_mwth=boiler_mw, seasonal_target=True,
+   48:             chp_fuel_eur_mwh=chp_fuel, spring_drain_month=5 if smr > 0 else None,
+   49:             electric_boiler_adder_eur_mwh=adder, electric_boiler_rule=eb_rule)
+   50:         if abs(s.storage_final_soc_mwhth - opening) <= 0.005 * cap:
+   51:             return s, rounds, True
+   52:         opening = s.storage_final_soc_mwhth
+   53:     return s, rounds, False
+   54: 
+   55: 
+   56: def main() -> None:
+   57:     a = argparse.ArgumentParser()
+   58:     a.add_argument("output")
+   59:     a.add_argument("--sizes", type=float, nargs="+",
+   60:                    default=[0.8, 1.5, 2.5, 4, 6, 8, 10, 12.5, 15, 20, 25, 30])
+   61:     a.add_argument("--smr", type=float, nargs="+", default=[0.0, 95.0])
+   62:     a.add_argument("--loss-per-h", type=float, nargs="+", default=[1e-5, 5e-5])
+   63:     a.add_argument("--charge-mw", type=float, default=120.0)
+   64:     a.add_argument("--discharge-mw", type=float, default=200.0)
+   65:     a.add_argument("--boiler-mw", type=float, default=60.0)
+   66:     a.add_argument("--reserve-fraction", type=float, default=0.25)
+   67:     a.add_argument("--eb-rule", choices=("percentile", "cost"), default="percentile",
+   68:                    help="sähkökattilan ohjaus (cost = spot + vero/verkko vs CHP-lämmön rajakustannus)")
+   69:     args = a.parse_args()
+   70: 
+   71:     reg, sa = Registry(), Saantely()
+   72:     inputs = read_fmi_inputs(FMI)
+   73:     year = calculate_demand(inputs, calibrate_demand(inputs))
+   74:     prices = read_spot(SPOT, year)
+   75:     adder = sa.sahkokattila_lisa([p.step.start_utc for p in year],
+   76:                                  verkko_talviarkipaiva_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "high"),
+   77:                                  verkko_muu_eur_mwh=reg.get("grid_energy_fee_eur_mwh", "low"))
+   78:     chp_fuel = sa.chp_polttoaine(reg.get("woodchip_eur_mwh_2024"))
+   79:     eua = reg.get("eua_eur_t_2024")
+   80:     oil_per_heat = (reg.get("lfo_eur_mwh_2024") + eua * reg.get("lfo_co2_t_per_mwh")) / reg.get("reserve_boiler_eff")
+   81:     capex = {v: reg.get("cavern_tes_capex_eur_per_gwh", v) for v in ("low", "high")}
+   82:     life = reg.get("cavern_tes_lifetime_y")
+   83:     rates = {v: reg.get("discount_rate", v) for v in ("low", "base", "high")}
+   84: 
+   85:     def opex(s) -> float:
+   86:         return (s.chp_fuel_cost_eur + s.heat_centres_heat_mwhth * oil_per_heat + s.electric_boiler_cost_eur
+   87:                 + s.electric_boiler_adder_cost_eur - s.chp_electricity_value_eur)
+   88: 
+   89:     series = {}
+   90:     for smr in args.smr:
+   91:         for loss in args.loss_per_h:
+   92:             rows = []
+   93:             for gwh in sorted(set(args.sizes) | {BASE_GWH}):
+   94:                 s, rounds, ok = steady_run(year, prices, gwh * 1000, smr, loss, adder, chp_fuel,
+   95:                                            args.charge_mw, args.discharge_mw, args.boiler_mw, args.reserve_fraction,
+   96:                                            args.eb_rule)
+   97:                 rows.append(dict(gwh=gwh, opex_eur=opex(s), rounds=rounds, converged=ok,
+   98:                                  unmet_mwhth=s.unmet_heat_mwhth, heat_centres_mwhth=s.heat_centres_heat_mwhth,
+   99:                                  storage_loss_mwhth=s.storage_loss_mwhth, smr_rejected_mwhth=s.smr_rejected_mwhth,
+  100:                                  chp_fuel_cost_eur=s.chp_fuel_cost_eur, chp_electricity_value_eur=s.chp_electricity_value_eur,
+  101:                                  electric_boiler_cost_eur=s.electric_boiler_cost_eur + s.electric_boiler_adder_cost_eur,
+  102:                                  electric_boiler_heat_mwhth=s.electric_boiler_heat_mwhth))
+  103:             base = next(r for r in rows if r["gwh"] == BASE_GWH)["opex_eur"]
+  104:             for r in rows:
+  105:                 r["saving_eur"] = base - r["opex_eur"]
+  106:                 extra = max(0.0, r["gwh"] - BASE_GWH)
+  107:                 r["net_eur"] = {f"{c}_{q}": r["saving_eur"] - extra * capex[c] * annuity(rates[q], life)
+  108:                                 for c in capex for q in rates}
+  109:             best = {k: max(rows, key=lambda r: r["net_eur"][k])["gwh"] for k in rows[0]["net_eur"]}
+  110:             series[f"smr{smr:g}_loss{loss:g}"] = dict(smr_mw=smr, loss_per_h=loss, rows=rows, best_gwh=best)
+  111: 
+  112:     used = reg.snapshot()
+  113:     report = dict(inputs=dict(fmi=FMI.name, spot=SPOT.name), parameters=vars(args),
+  114:                   oil_eur_per_mwh_heat=oil_per_heat, chp_fuel_eur_mwh=chp_fuel,
+  115:                   annuity=dict(life_y=life, rates=rates, capex_eur_per_gwh=capex),
+  116:                   rekisteri=used, saantely=sa.tila(date(2024, 12, 31)), series=series)
+  117:     Path(args.output).write_text(json.dumps(report, indent=1, ensure_ascii=False))
+  118: 
+  119: 
+  120: if __name__ == "__main__":
+  121:     main()
+
+
+TIEDOSTO raportti/kuvat.py (rivinumero: sisältö)
+    1: """Raportin kuvat SVG:nä kokeiden tulostiedostoista (vain vakiokirjasto).
+    2: 
+    3: Käyttö: python3 kuvat.py   (kirjoittaa kuvat/-hakemistoon)
+    4: """
+    5: from __future__ import annotations
+    6: 
+    7: import json
+    8: from pathlib import Path
+    9: 
+   10: HERE = Path(__file__).resolve().parent
+   11: EXP = HERE.parent / "experiments"
+   12: OUT = HERE / "kuvat"
+   13: W, H, ML, MR, MT, MB = 900, 400, 70, 300, 46, 56
+   14: VARIT = ["#1f5fa8", "#d9822b", "#3a9a4a", "#b03a48", "#6b5ca5", "#7a7a7a"]
+   15: 
+   16: 
+   17: def lue(nimi):
+   18:     return json.loads((EXP / nimi).read_text(encoding="utf-8"))
+   19: 
+   20: 
+   21: def annuiteetti(r, n):
+   22:     return r / (1 - (1 + r) ** -n)
+   23: 
+   24: 
+   25: def esc(s):
+   26:     return str(s).replace("&", "&amp;").replace("<", "&lt;")
+   27: 
+   28: 
+   29: def fi(x, d=1):
+   30:     return f"{x:.{d}f}".replace(".", ",").replace("-", "−")
+   31: 
+   32: 
+   33: class Kuva:
+   34:     def __init__(self, otsikko, xnimi, ynimi, xmin, xmax, ymin, ymax, xtikit, ytikit):
+   35:         self.o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+   36:                   'font-family="Helvetica,Arial,sans-serif" font-size="12">',
+   37:                   '<rect width="100%" height="100%" fill="white"/>',
+   38:                   f'<text x="{ML}" y="24" font-size="15" font-weight="bold">{esc(otsikko)}</text>']
+   39:         self.x0, self.x1, self.y0, self.y1 = xmin, xmax, ymin, ymax
+   40:         pw, ph = W - ML - MR, H - MT - MB
+   41:         for t in ytikit:
+   42:             y = self.Y(t)
+   43:             self.o.append(f'<line x1="{ML}" x2="{ML + pw}" y1="{y:.1f}" y2="{y:.1f}" stroke="#e3e3e3"/>')
+   44:             self.o.append(f'<text x="{ML - 6}" y="{y + 4:.1f}" text-anchor="end">{esc(fi(t, 0) if t == int(t) else fi(t))}</text>')
+   45:         for t, lab in xtikit:
+   46:             x = self.X(t)
+   47:             self.o.append(f'<text x="{x:.1f}" y="{MT + ph + 18}" text-anchor="middle">{esc(lab)}</text>')
+   48:         self.o.append(f'<line x1="{ML}" x2="{ML}" y1="{MT}" y2="{MT + ph}" stroke="#555"/>')
+   49:         self.o.append(f'<line x1="{ML}" x2="{ML + pw}" y1="{self.Y(max(ymin, min(0, ymax)) if ymin < 0 else ymin):.1f}" '
+   50:                       f'y2="{self.Y(max(ymin, min(0, ymax)) if ymin < 0 else ymin):.1f}" stroke="#555"/>')
+   51:         self.o.append(f'<text x="{ML + pw / 2}" y="{H - 12}" text-anchor="middle">{esc(xnimi)}</text>')
+   52:         self.o.append(f'<text x="16" y="{MT + ph / 2}" text-anchor="middle" transform="rotate(-90 16 {MT + ph / 2})">{esc(ynimi)}</text>')
+   53:         self.selite = 0
+   54: 
+   55:     def X(self, v):
+   56:         return ML + (v - self.x0) / (self.x1 - self.x0) * (W - ML - MR)
+   57: 
+   58:     def Y(self, v):
+   59:         return MT + (self.y1 - v) / (self.y1 - self.y0) * (H - MT - MB)
+   60: 
+   61:     def legenda(self, vari, teksti, viiva=True):
+   62:         y = MT + 8 + self.selite * 20
+   63:         x = W - MR + 14
+   64:         if viiva:
+   65:             self.o.append(f'<line x1="{x}" x2="{x + 22}" y1="{y}" y2="{y}" stroke="{vari}" stroke-width="3"/>')
+   66:         else:
+   67:             self.o.append(f'<rect x="{x}" y="{y - 7}" width="22" height="14" fill="{vari}"/>')
+   68:         self.o.append(f'<text x="{x + 28}" y="{y + 4}">{esc(teksti)}</text>')
+   69:         self.selite += 1
+   70: 
+   71:     def viiva(self, pts, vari, teksti, katko=False):
+   72:         d = " ".join(f"{self.X(x):.1f},{self.Y(y):.1f}" for x, y in pts)
+   73:         dash = ' stroke-dasharray="6 4"' if katko else ""
+   74:         self.o.append(f'<polyline points="{d}" fill="none" stroke="{vari}" stroke-width="2.5"{dash}/>')
+   75:         for x, y in pts:
+   76:             self.o.append(f'<circle cx="{self.X(x):.1f}" cy="{self.Y(y):.1f}" r="3.5" fill="{vari}"/>')
+   77:         self.legenda(vari, teksti)
+   78: 
+   79:     def kaista(self, y0, y1, vari, teksti):
+   80:         pw = W - ML - MR
+   81:         self.o.append(f'<rect x="{ML}" y="{self.Y(y1):.1f}" width="{pw}" height="{self.Y(y0) - self.Y(y1):.1f}" '
+   82:                       f'fill="{vari}" opacity="0.18"/>')
+   83:         self.legenda(vari, teksti, viiva=False)
+   84: 
+   85:     def pylvas(self, x, leveys, arvo, vari, nimi=None, arvoteksti=True):
+   86:         y0, y1 = self.Y(0), self.Y(arvo)
+   87:         self.o.append(f'<rect x="{self.X(x) - leveys / 2:.1f}" y="{min(y0, y1):.1f}" width="{leveys}" '
+   88:                       f'height="{abs(y0 - y1):.1f}" fill="{vari}"/>')
+   89:         if arvoteksti:
+   90:             self.o.append(f'<text x="{self.X(x):.1f}" y="{min(y0, y1) - 5:.1f}" text-anchor="middle">{esc(fi(arvo))}</text>')
+   91: 
+   92:     def tallenna(self, nimi):
+   93:         OUT.mkdir(exist_ok=True)
+   94:         (OUT / nimi).write_text("\n".join(self.o + ["</svg>"]) + "\n", encoding="utf-8")
+   95: 
+   96: 
+   97: def k1_varasto():
+   98:     """Varaston nettohyöty koon mukaan, uusi louhinta, korko 5 %, 40 v."""
+   99:     capex = 3.33e6 * annuiteetti(0.05, 40)
+  100:     oma = {r["gwh"]: r for r in lue("S1-buffer-size-2024-result.json")["series"]["smr0_loss1e-05"]["rows"]}
+  101:     kus = {r["gwh"]: r for r in lue("S1-buffer-size-cost-rule-2024-result.json")["series"]["smr0_loss1e-05"]["rows"]}
+  102:     ft = lue("S1-flextool-vertailu-2024-result.json")["skenaariot"]
+  103: 
+  104:     def ftk(s):
+  105:         k = ft[s]["kustannukset_meur_v"]
+  106:         return k["commodity_cost"] + k["commodity_sales"] + k["other operational"]
+  107:     base = ftk("koko_0.8")
+  108:     koot = [0.8, 2.5, 6, 12.5, 30]
+  109:     k = Kuva("Kuva 1. Lämpövaraston nettohyöty koon mukaan (uusi louhinta, ei SMR:ää, ei VolagHyta)",
+  110:              "varaston koko, GWh", "M€ vuodessa", 0, 31, -4.5, 1.5,
+  111:              [(x, fi(x, 1).rstrip("0").rstrip(",")) for x in koot], [-4, -3, -2, -1, 0, 1])
+  112:     k.viiva([(g, oma[g]["net_eur"]["high_base"] / 1e6) for g in koot], VARIT[0], "oma malli, vanha kattilasääntö")
+  113:     k.viiva([(g, kus[g]["net_eur"]["high_base"] / 1e6) for g in koot], VARIT[1], "oma malli, kustannussääntö")
+  114:     k.viiva([(g, base - ftk(f"koko_{g:g}") - (g - 0.8) * capex / 1e6) for g in koot], VARIT[2],
+  115:             "FlexTool-optimi", katko=True)
+  116:     k.tallenna("kuva1-varasto.svg")
+  117: 
+  118: 
+  119: def k2_ohjaus():
+  120:     oma = lue("S1-buffer-size-2024-result.json")["series"]["smr0_loss1e-05"]["rows"][0]["opex_eur"] / 1e6
+  121:     kus = lue("S1-buffer-size-cost-rule-2024-result.json")["series"]["smr0_loss1e-05"]["rows"][0]["opex_eur"] / 1e6
+  122:     f = lue("S1-flextool-vertailu-2024-result.json")["skenaariot"]["koko_0.8"]["kustannukset_meur_v"]
+  123:     opt = f["commodity_cost"] + f["commodity_sales"] + f["other operational"]
+  124:     k = Kuva("Kuva 2. Käyttökulu ohjaustavan mukaan (varasto 0,8 GWh)", "", "M€ vuodessa", 0, 4, 0, 36,
+  125:              [(1, "vanha kattilasääntö"), (2, "kustannussääntö"), (3, "optimi (FlexTool)")], [0, 10, 20, 30])
+  126:     for i, (v, c) in enumerate([(oma, VARIT[0]), (kus, VARIT[1]), (opt, VARIT[2])], 1):
+  127:         k.pylvas(i, 70, v, c)
+  128:     k.tallenna("kuva2-ohjaus.svg")
+  129: 
+  130: 
+  131: def k3_hukka():
+  132:     vh = lue("S1-flextool-volaghy-2024-result.json")["skenaariot"]
+  133:     smr = lue("S1-flextool-smr-ptx-2024-result.json")["skenaariot"]
+  134:     H = 8784
+  135:     sarjat = [
+  136:         ("SMR 95 MW, oma malli", 171.6, VARIT[0]),
+  137:         ("SMR 95 MW + 90 GWh, oma malli", 142.6, VARIT[0]),
+  138:         ("SMR 95 MW, optimi", 95 * H / 1e3 - smr["v0.8_s95_p0"]["lampo_mwh"]["smr:heat"] / 1e3, VARIT[2]),
+  139:         ("VolagHy, optimi", 640 - vh["vh15_v0.8_s0"]["lampo_mwh"]["volaghy:heat"] / 1e3, VARIT[3]),
+  140:         ("SMR 95 + VolagHy, optimi", 95 * H / 1e3 - vh["vh15_v0.8_s95"]["lampo_mwh"]["smr:heat"] / 1e3
+  141:          + 640 - vh["vh15_v0.8_s95"]["lampo_mwh"]["volaghy:heat"] / 1e3, VARIT[4]),
+  142:     ]
+  143:     k = Kuva("Kuva 3. Käyttämätön lämpö tasaisista lähteistä", "", "GWh vuodessa", 0, 6, 0, 700,
+  144:              [(i, str(i)) for i in range(1, 6)], [0, 200, 400, 600])
+  145:     for i, (nimi, v, c) in enumerate(sarjat, 1):
+  146:         k.pylvas(i, 56, v, c)
+  147:         k.legenda(c, f"{i}: {nimi}", viiva=False)
+  148:     k.tallenna("kuva3-hukka.svg")
+  149: 
+  150: 
+  151: def k4_ptx():
+  152:     a = lue("S1-flextool-rfnbo-2024-result.json")["skenaariot"]
+  153:     b = lue("S1-flextool-rfnbo-hinnat-2024-result.json")["skenaariot"]
+  154:     c = lue("S1-flextool-smr-ptx-2024-result.json")["skenaariot"]
+  155:     base = a["koko_0.8"]["kayttokulu_meur_v"]
+  156: 
+  157:     def kate(d, s):
+  158:         return base - d[s]["kayttokulu_meur_v"]
+  159:     ii = [(70.5, kate(a, "v0.8_s0_pkaasu")), (100, kate(c, "v0.8_s0_p100")), (140, kate(a, "v0.8_s0_p140")),
+  160:           (200, kate(a, "v0.8_s0_p200")), (255, kate(b, "v0.8_s0_p255"))]
+  161:     i1 = [(140, kate(a, "v0.8_s0_p140_tI")), (200, kate(a, "v0.8_s0_p200_tI")), (255, kate(b, "v0.8_s0_p255_tI"))]
+  162:     k = Kuva("Kuva 4. PtX (20 MWe): käyttökate e-metaanin arvon mukaan", "e-metaanin arvo, €/MWh", "M€ vuodessa",
+  163:              50, 270, 0, 16, [(70.5, "70 oma"), (100, "100"), (140, "140"), (200, "200"), (255, "255")],
+  164:              [0, 4, 8, 12, 16])
+  165:     k.kaista(3.4, 4.9, VARIT[5], "annuiteetti ilman talteenottoa")
+  166:     k.kaista(4.8, 8.4, VARIT[3], "annuiteetti talteenoton kanssa")
+  167:     k.viiva(ii, VARIT[0], "veroluokka II")
+  168:     k.viiva(i1, VARIT[1], "veroluokka I", katko=True)
+  169:     k.tallenna("kuva4-ptx.svg")
+  170: 
+  171: 
+  172: def k5_smr():
+  173:     k = Kuva("Kuva 5. Yhden LDR-50:n kannattavuusraja (HP2 suljettu, ei VolagHyta)", "", "M€ / reaktori",
+  174:              0, 5, 0, 380, [(1, "raja A"), (2, "raja B"), (3.4, "sarja"), (4.4, "FOAK")], [0, 100, 200, 300])
+  175:     for x, lo, hi, c in ((1, 100, 130, VARIT[0]), (2, 210, 250, VARIT[1]), (3.4, 75, 150, VARIT[5]), (4.4, 200, 360, VARIT[3])):
+  176:         y0, y1 = k.Y(lo), k.Y(hi)
+  177:         k.o.append(f'<rect x="{k.X(x) - 30:.1f}" y="{y1:.1f}" width="60" height="{y0 - y1:.1f}" fill="{c}" opacity="0.85"/>')
+  178:         k.o.append(f'<text x="{k.X(x):.1f}" y="{y1 - 5:.1f}" text-anchor="middle">{lo}–{hi}</text>')
+  179:     k.legenda(VARIT[0], "A: raja, puu nollaluokiteltu", viiva=False)
+  180:     k.legenda(VARIT[1], "B: raja, puu päästökaupassa", viiva=False)
+  181:     k.legenda(VARIT[5], "rekisteri: sarjayksikkö", viiva=False)
+  182:     k.legenda(VARIT[3], "rekisteri: ensimmäinen laitos", viiva=False)
+  183:     k.tallenna("kuva5-smr.svg")
+  184: 
+  185: 
+  186: if __name__ == "__main__":
+  187:     k1_varasto(); k2_ohjaus(); k3_hukka(); k4_ptx(); k5_smr()
+  188:     print("ok", sorted(p.name for p in OUT.glob("*.svg")))
+
