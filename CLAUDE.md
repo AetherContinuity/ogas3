@@ -160,6 +160,8 @@ Aihe: **kenelle energiamurroksen riski siirtyy, ja näkyykö se maksajalle.** Ti
 - Dispatch toimii vain, jos workflow-tiedosto on mainissa; `ref=<haara>` ajaa haaran version:
   `gh api -X POST repos/AetherContinuity/ogas3/actions/workflows/katselmointi.yml/dispatches -f ref=<haara> -f 'inputs[pyynto]=katselmoinnit/<nimi>-pyynto.txt' -f 'inputs[effort]=max' -f 'inputs[katto]=48000'`
 - Ulkoisten mallien (ChatGPT, Gemini, DeepSeek) luennat käsitellään kuten Kimin lausunnot: jokainen luku tarkistetaan lähteestä ennen käyttöä (keksittyjä lukuja on löytynyt), lukitun tulkinnan muutos poikkeamana.
+- Eduskunnan rajapinnassa on kutsuraja (2.12.2026: kaksi täyttä kaappausta 37 min välein, jälkimmäinen katkesi).
+  `snapshot.py` odottaa 15 + 45 min ja jatkaa. Älä aja kuivaharjoitusta juuri ennen kaappausta.
 - Snapshotin lähdevirhe ei kaada kaappausta; katso `queries[].error`.
 - Aikaleimat: `git log` näyttää commitin oman aikavyöhykkeen. Lukitus- ja tulosjärjestys tarkistetaan UTC:nä (`TZ=UTC git log --date=format-local:…`), muuten järjestys voi näyttää väärältä. Työtilan klooni voi olla matala (`git rev-parse --is-shallow-repository`); vanhat commitit näkyvät vasta `git fetch --unshallow`:n jälkeen.
 

@@ -145,7 +145,8 @@ Snapshotin `chains`-kenttä kokoaa HE-kohtaisesti mitä ketjusta on
 havaittu. Lopputulos on vahvin havaittu tila: `säädös vahvistettu`,
 `eduskunta päättänyt` (vastaus annettu — voi olla hylkäävä), `äänestetty`,
 `eduskunnassa` tai `määrittämätön` — ei koskaan "hylätty" pelkän puuttuvan
-tiedon perusteella. Finlex-ikkuna on yksi kuukausi, joten vanhemmat lait
+tiedon perusteella. Tiivistelmä erottaa lisäksi tilan `haku epäonnistui`:
+Eduskunnan haku kaatui, joten tilaa ei tiedetä. Finlex-ikkuna on yksi kuukausi, joten vanhemmat lait
 tunnistetaan Eduskunnan vastauksesta, eivät säädöksestä.
 
 | Lähde | occurred_at | known_at |

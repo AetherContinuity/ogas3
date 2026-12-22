@@ -76,13 +76,14 @@
   "eduskunta päättänyt",
   "äänestetty",
   "eduskunnassa",
-  "määrittämätön"
+  "määrittämätön",
+  "haku epäonnistui"
  ],
  "chains_outcome": {
   "säädös vahvistettu": 16,
   "eduskunta päättänyt": 184,
   "eduskunnassa": 98,
-  "määrittämätön": 72
+  "haku epäonnistui": 72
  },
  "chains_derived_here": false,
  "chains": [
@@ -4781,7 +4782,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 5/2026",
@@ -4795,7 +4796,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 50/2022",
@@ -4809,7 +4810,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 50/2023",
@@ -4823,7 +4824,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 50/2024",
@@ -4837,7 +4838,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 50/2025",
@@ -4853,7 +4854,7 @@
    "vaikuttajat": [
     "Lääkärin sosiaalinen vastuu ry, Läkares sociala ansvar rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 50/2026",
@@ -4867,7 +4868,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 51/2023",
@@ -4881,7 +4882,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 52/2026",
@@ -4898,7 +4899,7 @@
     "Amnesty International Suomen osasto ry, Amnesty International Finländska sektionen rf",
     "Pakolaisneuvonta ry;Flyktingrådgivningen rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 53/2023",
@@ -4912,7 +4913,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 54/2025",
@@ -4928,7 +4929,7 @@
    "vaikuttajat": [
     "Suomen Yrittäjät ry, ruotsiksi Företagarna i Finland rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 54/2026",
@@ -4942,7 +4943,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 55/2024",
@@ -4956,7 +4957,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 57/2024",
@@ -4970,7 +4971,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 57/2025",
@@ -4984,7 +4985,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 57/2026",
@@ -4998,7 +4999,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 6/2026",
@@ -5014,7 +5015,7 @@
    "vaikuttajat": [
     "Finnwatch ry"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 62/2026",
@@ -5028,7 +5029,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 64/2026",
@@ -5045,7 +5046,7 @@
     "Amnesty International Suomen osasto ry, Amnesty International Finländska sektionen rf",
     "Keskinäinen työeläkevakuutusyhtiö Varma"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 65/2025",
@@ -5059,7 +5060,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 65/2026",
@@ -5076,7 +5077,7 @@
     "Jalkapallon Pelaajayhdistys ry",
     "Suomen Urheilijat ry"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 66/2025",
@@ -5090,7 +5091,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 67/2021",
@@ -5104,7 +5105,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 67/2026",
@@ -5118,7 +5119,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 69/2024",
@@ -5132,7 +5133,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 69/2026",
@@ -5146,7 +5147,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 7/2021",
@@ -5160,7 +5161,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 7/2023",
@@ -5174,7 +5175,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 70/2026",
@@ -5200,7 +5201,7 @@
     "Suomen uusiutuvat ry, Finlands förnybara rf",
     "Svenska lantbruksproducenternas centralförbund SLC rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 71/2021",
@@ -5214,7 +5215,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 71/2026",
@@ -5228,7 +5229,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 72/2023",
@@ -5242,7 +5243,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 72/2026",
@@ -5256,7 +5257,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 73/2021",
@@ -5270,7 +5271,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 73/2026",
@@ -5284,7 +5285,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 74/2022",
@@ -5298,7 +5299,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 74/2025",
@@ -5312,7 +5313,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 74/2026",
@@ -5328,7 +5329,7 @@
    "vaikuttajat": [
     "Amnesty International Suomen osasto ry, Amnesty International Finländska sektionen rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 75/2026",
@@ -5345,7 +5346,7 @@
     "Kemianteollisuus KT ry, ruotsiksi Kemiindustrin KI rf",
     "Maa- ja metsätaloustuottajain Keskusliitto MTK ry"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 77/2024",
@@ -5359,7 +5360,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 77/2025",
@@ -5376,7 +5377,7 @@
     "Maa- ja metsätaloustuottajain Keskusliitto MTK ry",
     "Päivittäistavarakauppa ry, ruotsiksi Finlands Dagligvaruhandel rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 78/2024",
@@ -5390,7 +5391,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 81/2026",
@@ -5406,7 +5407,7 @@
    "vaikuttajat": [
     "Suomen Syöpäyhdistys - Cancerföreningen i Finland ry"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 82/2025",
@@ -5420,7 +5421,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 82/2026",
@@ -5437,7 +5438,7 @@
     "Kaupan liitto ry, Finsk Handel rf",
     "Päivittäistavarakauppa ry, ruotsiksi Finlands Dagligvaruhandel rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 83/2020",
@@ -5451,7 +5452,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 83/2023",
@@ -5465,7 +5466,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 83/2026",
@@ -5487,7 +5488,7 @@
     "Suomen Yrittäjät ry, ruotsiksi Företagarna i Finland rf",
     "Sähköteknisen Kaupan Liitto ry, Elektrotekniska Handelsförbundet i Finland rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 84/2026",
@@ -5505,7 +5506,7 @@
     "Fortum Oyj",
     "Pienvesivoimayhdistys ry"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 85/2024",
@@ -5521,7 +5522,7 @@
    "vaikuttajat": [
     "Palvelualojen työnantajat PALTA ry, Arbetsgivarna för servicebrancherna PALTA rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 86/2024",
@@ -5535,7 +5536,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 89/2024",
@@ -5549,7 +5550,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 89/2025",
@@ -5565,7 +5566,7 @@
    "vaikuttajat": [
     "Suomen Yrittäjät ry, ruotsiksi Företagarna i Finland rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 90/2023",
@@ -5579,7 +5580,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 90/2024",
@@ -5593,7 +5594,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 90/2026",
@@ -5609,7 +5610,7 @@
    "vaikuttajat": [
     "Suomen Toimintaterapeuttiliitto ry, Finlands Ergoterapeutförbund rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 91/2019",
@@ -5623,7 +5624,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 91/2023",
@@ -5639,7 +5640,7 @@
    "vaikuttajat": [
     "Suomen Yrittäjät ry, ruotsiksi Företagarna i Finland rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 91/2026",
@@ -5656,7 +5657,7 @@
     "Kemianteollisuus KT ry, ruotsiksi Kemiindustrin KI rf",
     "Maa- ja metsätaloustuottajain Keskusliitto MTK ry"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 92/2023",
@@ -5670,7 +5671,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 92/2024",
@@ -5684,7 +5685,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 93/2025",
@@ -5701,7 +5702,7 @@
     "Kaupan liitto ry, Finsk Handel rf",
     "Päivittäistavarakauppa ry, ruotsiksi Finlands Dagligvaruhandel rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 93/2026",
@@ -5718,7 +5719,7 @@
     "Bildningsalliansen rf",
     "Kansalaisopistojen liitto KoL ry, Medborgarinstitutens förbund Mif rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 94/2026",
@@ -5732,7 +5733,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 95/2023",
@@ -5746,7 +5747,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 96/2024",
@@ -5760,7 +5761,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 96/2026",
@@ -5776,7 +5777,7 @@
    "vaikuttajat": [
     "Suomen Yrittäjät ry, ruotsiksi Företagarna i Finland rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 98/2022",
@@ -5792,7 +5793,7 @@
    "vaikuttajat": [
     "Elinkeinoelämän keskusliitto ry, Finlands näringsliv rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 98/2024",
@@ -5806,7 +5807,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 98/2025",
@@ -5823,7 +5824,7 @@
     "Päivittäistavarakauppa ry, ruotsiksi Finlands Dagligvaruhandel rf",
     "Vastuullinen Lahjoittaminen ry, Ansvarsfullt Donerande rf"
    ],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 98/2026",
@@ -5837,7 +5838,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   },
   {
    "he": "HE 99/2026",
@@ -5851,7 +5852,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   }
  ],
  "vaikuttaminen": {
@@ -5869,7 +5870,7 @@
     "nimeke": "Hallituksen esitys uudeksi alueidenkäyttölaiksi",
     "vaikuttajia": 11,
     "ilmoituksia": 19,
-    "outcome": "määrittämätön"
+    "outcome": "haku epäonnistui"
    },
    {
     "he": "HE 274/2026",
@@ -5918,7 +5919,7 @@
     "nimeke": "Hallituksen esitys laiksi rakentamislain muuttamisesta",
     "vaikuttajia": 7,
     "ilmoituksia": 7,
-    "outcome": "määrittämätön"
+    "outcome": "haku epäonnistui"
    },
    {
     "he": "HE 253/2026",

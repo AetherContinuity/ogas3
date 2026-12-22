@@ -335,10 +335,11 @@ def fetch_votes(he: str, get: Getter = _http_get) -> tuple[list[RawEvent], dict]
         raise ChainError(f"äänestykset {key}: ei JSON (HTTP {status})") from exc
     err = d.get("error") if isinstance(d, dict) else None
     if err:
-        if "404" in err:
+        code = HE_RE.sub("", str(err))      # HE 404/2026 ei ole HTTP 404
+        if "404" in code:
             return [], {"source": "Eduskunta äänestys", "tunnus": key, "status": "ei tietuetta", "n": 0}
-        if "429" in err:
-            raise ChainError(f"äänestykset {key}: 429 — lopetetaan")
+        if "429" in code:
+            raise ChainError(f"äänestykset {key}: HTTP 429")
         raise ChainError(f"äänestykset {key}: {err}")
     evs = vote_events(d, key, url, ts)
     return evs, {"source": "Eduskunta äänestys", "tunnus": key, "status": d.get("status"),

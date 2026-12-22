@@ -1,6 +1,6 @@
 {
  "_schema": "aci/ogas3-index/v0.1",
- "generated_at": "2026-12-02T03:19:05+00:00",
+ "generated_at": "2026-12-22T21:43:13+00:00",
  "months": [
   {
    "month": "2026-09",
@@ -59,7 +59,7 @@
     "eduskunta päättänyt": 353,
     "äänestetty": 8,
     "eduskunnassa": 107,
-    "määrittämätön": 1
+    "haku epäonnistui": 1
    },
    "summary_matches_snapshot": true
   },
@@ -79,7 +79,7 @@
     "säädös vahvistettu": 16,
     "eduskunta päättänyt": 184,
     "eduskunnassa": 98,
-    "määrittämätön": 72
+    "haku epäonnistui": 72
    },
    "summary_matches_snapshot": true
   }
