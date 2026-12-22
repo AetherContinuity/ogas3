@@ -988,6 +988,32 @@ def test_snapshot_ohittaa_nimettoman_asiakirjan():
     assert n[0]["doc_type"] == "LAUSUNTOPYYNTO"
 
 
+def test_trace_sailyttaa_ruotsin_ja_englannin():
+    """2026-12-23: vain fi luettiin, 9/211 lausuntoa putosi."""
+    from snapshot_trace import derive_state, nodes_from_asiakirjat
+    def a(u, **nimi):
+        return {"uuid": u, "tyyppi": "LAUSUNTO", "laatimispaiva": "2026-10-09",
+                "luotu": "2026-10-09T10:00:00", "nimi": {"fi": None, "sv": None, "en": None, **nimi},
+                "laatija": {"fi": None, "sv": None, "en": None, **nimi}}
+    xs = [a("aaaaaaaa", en="Microsoft "), a("bbbbbbbb", sv="Arcem AS"),
+          a("cccccccc", fi="Suomeksi", sv="På svenska"), a("dddddddd")]
+    n = nodes_from_asiakirjat(xs, "2026-12-23T00:00:00+00:00")
+    assert [x["_derived"]["laatija"] for x in n] == ["Microsoft", "Arcem AS", "Suomeksi"]
+    assert "nimen_kieli" not in n[2]["_derived"], "suomenkielinen solmu ei muutu"
+    ohi = derive_state(_KOHDE, _ETAPIT, xs, "2026-12-23")["asiakirjat_ohitettu"]
+    assert [o["uuid"] for o in ohi] == ["dddddddd"], "ohitettu kirjataan"
+
+
+def test_statements_laatija_muulla_kielella():
+    from fetchers import statements_from_kohde
+    row = {"kohde": {"tunnus": "T:1/2026"}, "asiakirjat": [{
+        "uuid": "u1", "tyyppi": "LAUSUNTO", "laatimispaiva": "2026-10-08", "luotu": "2026-10-09",
+        "url": "https://x", "nimi": {"fi": None, "en": "Microsoft; statement"},
+        "laatija": {"fi": None, "en": "Microsoft"}}]}
+    e = statements_from_kohde(row, "2026-12-23T00:00:00+00:00")[0]
+    assert e.parameters["actor"] == "Microsoft" and e.anomaly is None
+
+
 def test_snapshot_laskettu_tila_ei_ole_proosaa():
     """Jokainen arvo on funktio hakutuloksesta, ei tulkintaa."""
     from snapshot_trace import derive_state

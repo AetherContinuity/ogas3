@@ -80,6 +80,19 @@ def _get(url: str) -> dict:
         raise RuntimeError(f"HTTP {e.code}: {why or e.reason}") from e
 
 
+def kielikentta(d: Any) -> tuple[str | None, str | None]:
+    """Hankeikkunan {'fi','sv','en'}-kentästä (arvo, kieli). Järjestys fi, sv, en.
+
+    2026-12-23: vain 'fi' luettiin, ja ruotsiksi tai englanniksi kirjatut
+    lausunnot putosivat traceista merkinnättä (TEM043: 9/211, mm. Microsoft).
+    """
+    for k in ("fi", "sv", "en"):
+        v = ((d or {}).get(k) or "").strip()
+        if v:
+            return v, k
+    return None, None
+
+
 def _date_iso(v: Any) -> str | None:
     """Päivämäärä tai aikaleima -> ISO 8601 aikavyöhykkeellä.
 
@@ -182,7 +195,7 @@ def fetch_hankeikkuna(valmisteluvaihe: str | None = "EDUSKUNTAKASITTELY",
                            "Ei korjattu automaattisesti.")
         else:
             anomaly = "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
-        nimi = (k.get("nimi") or {}).get("fi") or ""
+        nimi = kielikentta(k.get("nimi"))[0] or ""
         out.append(RawEvent(
             event_id=f"HI:{tunnus}",
             occurred_at=occ, known_at=kn, retrieved_at=ret,
@@ -306,12 +319,12 @@ def statements_from_kohde(row: dict, ret: str) -> list[RawEvent]:
             continue
         occ = _date_iso(a.get("laatimispaiva"))
         kn = _date_iso(a.get("luotu"))
-        laatija = (a.get("laatija") or {}).get("fi")
+        laatija = kielikentta(a.get("laatija"))[0]
         actor_src = "laatija" if laatija else None
         if not laatija:
-            laatija = actor_from_title((a.get("nimi") or {}).get("fi"))
+            laatija = actor_from_title(kielikentta(a.get("nimi"))[0])
             actor_src = "nimeke" if laatija else None
-        nimi = (a.get("nimi") or {}).get("fi") or ""
+        nimi = kielikentta(a.get("nimi"))[0] or ""
         url = a.get("url")
 
         anomaly = None
