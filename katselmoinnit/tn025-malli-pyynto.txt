@@ -1,0 +1,2504 @@
+Tehtävä: katselmoi ACI:n TN-025-skenaariolaboratorion kaukolämpö- ja sähkömallin ydin (repo AetherContinuity/ACI-Geno, commit 0cfd672, hakemisto tn-025-scenario-lab/). Tiedostot ovat alla kokonaan rivinumeroineen, paitsi yksi ote merkitty erikseen. Sinulla ei ole verkkoa eikä repoa; kaikki tarvittava on tässä.
+
+Mikä malli on: Kuopion kaukolämpöjärjestelmän tuntitasemalli (Haapaniemen CHP-yksiköt, lämpökeskukset, sähkökattila, kaukolämpöakku, valinnainen lämpöä tuottava SMR) sekä sen sähkökytkentä. Malli on tutkimusväline, ei kalibroitu ajosuunnittelu. Vuoden 2024 kontrolliajo toistuu tällä commitilla täsmälleen (45/45 lukua, ajo 50997173435). Testit: 159 läpi. Testitiedostoja ei ole liitetty; niiden nimet: test_core_types, test_s1_tase, test_s1_hourly_integration, test_s1_annual_integration, test_chp_envelope, test_s1_chp_units, test_s1_smr, heat_balance/test_heat_balance.
+
+Tausta: 7.12.2026 S2-laajennukselle tehtiin katselmus (REVIEW-DISPOSITION alla). 21.12.2026 todennettiin lähteistä: Kuopion kaukolämpöakku 15 000 m³, 800 MWh, lataus ja purku 85 MW (75–98 °C); verkon vesitilavuus noin 15 000 m³, josta menoveden 10 K nostolla saisi noin 170 MWh. Mallissa akun seisontahäviö on nolla (s1_hourly.kuopio_storage_config) ja S2:n verkostopuskuri on komentoriviparametri (ajoissa käytetty 30,24 MWh, talvikuukausina puolitettu; ote alla).
+
+Kysymykset tärkeysjärjestyksessä:
+1. Lämpötase ja varaston logiikka (heat_balance/balance.py, s1_tase.py, s1_hourly.py, s1_annual.py, s1_control.py): vastaako koodi dokumentoitua menetelmää (README, CONTRACT)? Lataus- ja purkuehdot, varaston tilan rajat, energian säilyminen tunnista toiseen, aikaleimat ja tunnin pituus, etumerkit. Missä tulos riippuu oletuksesta, jota testit eivät kata?
+2. CHP:n lämpö–sähkö-kytkentä (chp_envelope.py, s1_chp_units.py): vastapainerajat, sähköteho lämpökuorman funktiona, menoveden lämpötilan vaikutus (jos mallinnettu; jos ei, sano se). Voiko malli tuottaa sähköä ilman vastaavaa lämpökuormaa tai päinvastoin?
+3. SMR-tarjous (s1_smr.py): miten se asettuu lämmön tuotantojärjestykseen CHP:n kanssa ja mitä se tekee CHP:n sähköntuotannolle.
+4. Suuri yhteinen lämpövarasto: jos akku olisi 15–90 GWh (vrt. Vantaan Varanto 90 GWh, purku 200 MW), tukeeko koodi sitä sellaisenaan (s1_annual: storage_energy_capacity_mwhth)? Mitkä oletukset (nollahäviö, latausehdot, tehorajat, ajohorisontti, ohjaussääntö ilman ennakointia) tekisivät kokosarjan tuloksista harhaanjohtavia? Mitä pitäisi muuttaa tai testata ennen kokosarjaa?
+5. 7.12. katselmuksen avoimet portit (REVIEW-DISPOSITION): mitkä niistä näkyvät tämän commitin koodissa toteutettuina, mitkä eivät? Vain se, mikä käy ilmi liitetystä koodista.
+6. Verkostopuskuri: onko 30,24 MWh (talvella puolitettu) johdonmukainen otteen logiikan kanssa, ja mitä ero noin 170 MWh:iin vaikuttaisi otteen perusteella?
+
+Säännöt:
+- Viittaa tiedostoon ja rivinumeroihin. Jokaiseen löydökseen: tiedosto:rivi(t), mikä on väärin tai puuttuu, miksi (näyttö koodista tai dokumentista), vakavuus (A = väärä tulos nykyisissä ajoissa, B = väärä tulos mahdollinen tietyillä parametreilla, kuten suurella varastolla, C = dokumentaatio/ristiriita/kosmeettinen).
+- Älä arvaa. Jos jokin ei käy ilmi aineistosta, sano se.
+- Älä arvioi Kuopion tai minkään laitoksen todellisia lukuja, koska sinulla ei ole verkkoa.
+- Enintään 40 löydöstä, vakavimmat ensin. Ei yleisiä tyyliohjeita eikä refaktorointiehdotuksia.
+
+
+
+TIEDOSTO malli/README.md (rivinumero: sisältö)
+    1: # S1-tuntitasemalli (v0.2)
+    2: 
+    3: **Rakentaja:** Kimi K3.1 Pro, kaksi kierrosta ogas3:n katselmointi-workflown kautta.
+    4: **Liaison ja tarkistus:** Claude-istunto. Koodi on Kimin raakatulos sellaisenaan.
+    5: 
+    6: - Pyynnöt, raakavastaukset ja käsittelyt: ogas3 `katselmoinnit/tn025-s1-malli-*` (PR #123).
+    7: - Vertailumallin testit: `python3 -m unittest test_s1_tase`.
+    8: - Vertailumallin ajo: `python3 s1_tase.py sarja.csv --skenaario S0|S1a|S1b|S1c [--saarto]`.
+    9:   CSV: `aika_utc, lampotila_c, hinta_eur_mwh`, tunti- tai 15 min resoluutio, koko vuosi.
+   10: 
+   11: ## Modulaarinen toteutus (TN-025 Modular Core)
+   12: 
+   13: S1 v0.2:n tiedostot ja tulokset säilytetään vertailupohjana. Modulaariset toteutukset ovat erillisiä, eikä vanhaa monoliittia korvata hiljaisesti.
+   14: 
+   15: ### Moduulien vastuut
+   16: 
+   17: | Moduuli | Tehtävä |
+   18: |---|---|
+   19: | `demand/temperature_demand.py` | Ulkolämpötilasta kalibroidut Kuopion kaukolämpö- ja sähkökuorman tuntiprofiilit |
+   20: | `heat/dispatch.py` | Lämpölähteiden prioriteettiperusteinen dispatch |
+   21: | `heat_balance/balance.py` | Lämpötase, varaston lataus/purkaus ja lähdekohtainen sähkönkulutus |
+   22: | `s1_hourly.py` | Kysyntäpisteen, Kuopion tuotantorekisterin skenaariotarjousten ja lämpötaseen yhdistävä yhden tunnin sovitin |
+   23: 
+   24: ### Ensimmäinen rekisteri-integraatio
+   25: 
+   26: - `s1_hourly.py` sisältää eksplisiittisen nimellistehojen ylärajaskenaarion: Haapaniemi 300 MW ja lämpökeskusten 362,1 MW.
+   27: - Lämpökeskusten summa ei ole tuntikohtainen käytettävyys. Haapaniemen 300 MW on laitosalueen ilmoitettu huipputeho, ei CHP-yksikön dispatch-raja.
+   28: - Pitkälahden uusi biokaasukattila ja Haapaniemen sähkökattila ovat integraation perustilassa pois käytöstä, koska niiden toteutunutta käyttöönottoa/tuntikäytettävyyttä ei ole tässä rekisterissä vahvistettu.
+   29: - Lämpövarasto käyttää ilmoitettuja 800 MWh / 85 MW rajoja. Alkutila annetaan aina eksplisiittisesti. Nollan seisontahäviö on yhden tunnin demonstraation oletus, ei fyysinen väite.
+   30: - Yhden keskusverkon tuntitase ei sisällä hydraulisia siirtorajoja eikä paikallisverkkoja.
+   31: 
+   32: ### Testaus
+   33: 
+   34: - `python3 -m unittest discover -v` suorittaa kaikki moduulitestit.
+   35: - `test_s1_hourly_integration.py` käyttää repossa olevaa Kuopion Savilahden FMI:n vuoden 2024 tuntisarjaa, kalibroi kysyntäprofiilin koko vuodelle ja laskee suurimman mallinnetun kysyntätunnin taseen.
+   36: - Integraatiotesti tulostaa tunnin ajan, lämpötilan, mallinnetun kysynnän, lähteittäin toimitetun lämmön ja varaston tilan.
+   37: - Tulos on mallinnettu tuntitase nimellistehojen ylärajaskenaariossa, ei mitattu kulutus eikä todellisen käytettävyyden osoitus.
+   38: 
+   39: Testin läpäisy osoittaa laskennan sisäisen taseyhtälön ja moduulien rajapintaintegraation. Se ei vahvista kaikkien tuotantoyksiköiden samanaikaista käytettävyyttä eikä mallin ennustetarkkuutta.
+   40: 
+   41: 
+   42: ### Koko vuoden tuntiajo (Kuopio 2024)
+   43: 
+   44: - `s1_annual.py` ajaa koko DemandPoint-sarjan tunti kerrallaan ja siirtää lämpövaraston sulkeutuvan varaustilan seuraavan tunnin alkutilaksi.
+   45: - `test_s1_annual_integration.py` ajaa 8 784 FMI-tuntia perustaseessa, idealisoidussa ylijäämälatauksessa sekä erillisissä Haapaniemen, lämpökeskusten ja varaston latausrajoitteiden herkkyyksissä.
+   46: - Perustaseessa varaston alkutila on 0 MWh eikä varastoa ladata. Ylijäämäskenaarion latausmahdollisuus on oletus, ei operaattorin ajotavan kuvaus.
+   47: - Kaikki nimellistehot ovat ylärajaskenaarioita, eivät vahvistettuja tuntikäytettävyyksiä.
+   48: - Seisontahäviö on asetettu nollaksi vain laskennan yksinkertaistamiseksi. Varaston 800 MWh ja 85 MW arvot ovat toissijaisesta lähteestä.
+   49: - Testitulokset raportoidaan tiedostossa `../S1-koko-vuoden-ajo-2024.md`. Tulokset ovat mallinnettuja, eivät mitattua tuotantoa tai käyttövarmuustodiste.
+   50: 
+   51: 
+   52: ### Haapaniemen tehon herkkyys
+   53: 
+   54: - `run_annual_s1(..., haapaniemi_offer_mwth=...)` sallii skenaariokohtaisen Haapaniemen tarjontarajan ilman tuotantorekisterin nimellisarvon muuttamista.
+   55: - Parametrin oletusarvo `None` säilyttää rekisterin 300 MW:n ylärajaskenaarion. Herkkyysparametrin arvot kirjataan mallissa luokkaan A: ne ovat hypoteettisia, eivät mitattuja käytettävyysarvoja.
+   56: - Koko vuoden integraatiotesti ajaa 250, 200 ja 150 MWth herkkyydet samalla 8 784 tunnin FMI-kysyntäsarjalla. Näissä ajoissa varaston lataus on pois päältä.
+   57: - Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 7.
+   58: 
+   59: 
+   60: ### Lämpökeskusten samanaikaisen käytettävyyden herkkyys
+   61: 
+   62: - `run_annual_s1(..., heat_centres_offer_mwth=...)` rajoittaa lämpökeskusten aggregoitua tarjontaa skenaariokohtaisesti muuttamatta lähderekisterin nimellisarvoa.
+   63: - Integraatiotesti ajaa 100, 75 ja 50 MWth skenaariot Haapaniemen 300 MWth ylärajan kanssa. Ylijäämälataus varastoon on kytketty päälle ja SOC siirtyy tuntien välillä.
+   64: - Rajat ovat hypoteettisia samanaikaisen käytettävyyden oletuksia, eivät yksikkökohtaisia saatavuusarvoja.
+   65: - Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 8.
+   66: 
+   67: 
+   68: ### Varaston latausrajoitteiden herkkyys
+   69: 
+   70: - `run_annual_s1(..., storage_charge_energy_limit_mwhth=...)` rajoittaa vuoden aikana varastoon syötettävän kokonaisenergian kumulatiivista määrää. Raja koskee latausenergiaa, ei varaston varaustilan kapasiteettia.
+   71: - `run_annual_s1(..., storage_charge_power_mwth=...)` rajoittaa latauksen hetkellistä enimmäistehoa.
+   72: - Integraatiotesti ajaa molemmat rajoitteet erikseen 50 MWth:n lämpökeskusten saatavuusskenaariossa.
+   73: - 400 MWh:n latausenergiabudjetti ja 42,5 MWth:n tehoraja ovat hypoteettisia [A]-rajoitteita, eivät operaattorin käyttöarvoja.
+   74: - Rajoitteet eivät kuvaa tuntikohtaista latausikkunaa tai todellista lämpövaraston ohjausta. Tulokset ja rajoitukset: `../S1-koko-vuoden-ajo-2024.md`, luku 9.
+   75: 
+   76: 
+   77: ### Latausikkunan ajoituksen herkkyys
+   78: 
+   79: - `run_annual_s1(..., storage_charge_allowed_hours_local=...)` rajoittaa varaston lataamisen sallittuihin paikallisen kellon tunteihin. Aikavyöhyke on `Europe/Helsinki`, joten kesä- ja talviajan vaihtelut käsitellään aikavyöhykkeen sääntöjen mukaan.
+   80: - Integraatiotesti vertaa kahta synteettistä [A]-profiilia 50 MWth:n lämpökeskusten saatavuusskenaariossa: lataus sallitaan klo 00–06 tai klo 10–16 paikallista aikaa.
+   81: - Kellonaikaikkunat ovat tarkoituksellisesti keinotekoisia falsifiointiskenaarioita. Ne eivät ole Kuopion Energian todellisia käyttöaikoja, sähkön hintaperusteisia ohjausikkunoita tai teknisiä rajoitteita.
+   82: - Testi tarkistaa latauksen rajoittumisen sallittuihin tuntimääriin, varaston kapasiteetin ja lataustehon. Tulkinnassa verrataan erityisesti latausenergiaa, purkua, lämpövajeen energiaa ja vajetunteja.
+   83: - Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 10. CI-ajo #47103373512 onnistui (68 mallin testiä, 78 tieto/FMI-testiä).
+   84: 
+   85: 
+   86: ### Lämmönlähteen ylijäämätarjonta vs. varaston vastaanottokyky
+   87: 
+   88: - `run_annual_s1(..., haapaniemi_surplus_available_mwth=...)` rajaa Haapaniemen suoran lämpökysynnän ylittävän, varastointiin tarjolla olevan lämpöylijäämän määrää. Raja on lähdepuolen hypoteettinen [A]-oletus; se ei muuta suoran lämmöntoimituksen prioriteettia.
+   89: - `run_annual_s1(..., storage_charge_power_mwth=...)` rajaa erikseen varaston vastaanottaman lataustehon. Se on varastopuolen hypoteettinen [A]-oletus.
+   90: - Integraatiotesti ajaa 4 × 3 herkkyysmatriisin: lähdepuolen ylijäämärajat 0/25/50/85 MWth ja varaston vastaanottotehorajat 25/50/85 MWth. Lämpökeskusten saatavuus pidetään samassa 50 MWth:n hypoteettisessa skenaariossa.
+   91: - Rajat ovat keinotekoisia falsifiointiparametreja, eivät mitattuja Haapaniemen tuotantoylijäämiä tai varaston todellisia latausrajoja.
+   92: - Tulokset ja tulkinnan rajat: `../S1-koko-vuoden-ajo-2024.md`, luku 11. CI-ajo [#47104972940](https://github.com/AetherContinuity/ACI-Geno/actions/runs/47104972940) onnistui (68 mallin testiä, 78 tieto/FMI-testiä). 0 MWth lähdeylijäämällä lataus jäi nollaan; 25 MWth lähderaja teki varaston 25–85 MWth vastaanottotehosta tuloksen kannalta sitomattoman; 50 MWth lähderajalla vastaanottotehon nosto 25:stä 50 MWth:iin paransi tulosta hieman.
+   93: 
+   94: 
+   95: ### Haapaniemen CHP:n lämpö–sähkö-kytkennän alustava rakenne
+   96: 
+   97: - `chp_envelope.py` erottaa Haapaniemi 2:n ja 3:n päivätyt nimellispisteet.
+   98: - Haapaniemi 2:n 200 MWth / 70 MWe vastapaineturbiinin piste erotetaan 50 MWth savukaasulämmön talteenotosta.
+   99: - Lineaarinen osakuormaskaalaus on vain [A]-skenaarioviiva, ei mitattu CHP-käyttöalue.
+  100: - Turbiinin ohitustila on mallinnettu vain sähkötehon nollana ja erikseen annetun hypoteettisen lämpötehorajan puitteissa. Polttoainekäyrää ei keksitä.
+  101: - Yksikkökohtaisia arvoja ei summata nykyiseksi Haapaniemen kapasiteetiksi: historiallisten nimellispisteiden summa ei täsmää myöhempään 300 MWth laitosalueen huipputehoilmoitukseen.
+  102: - CHP-rakenne ei vielä vaikuta vuotuiseen S1-dispatchiin. Ajantasainen käyttöalue, minimikuorma, turbiinin ohitusraja ja yksikkökohtainen saatavuus puuttuvat.
+  103: - Lähde- ja mallirajat on kirjattu raportin lukuun 12.
+  104: 
+  105: 
+  106: ### CHP-lähdevariantit ja epävarmuus
+  107: 
+  108: Haapaniemi 2:n julkaistut arvot eroavat lähteittäin: tammikuun 2016 kortti 245 MW polttoaineteho / 70 MW sähkö / 160 MW lämpö; lokakuun 2016 kortti 280 / 70 / 200; AVI:n 2019 päätöksen taulukko 245 / 70 / 200 + 50 MW savukaasulämpö. Samassa 2019 päätöksessä kuvataan HP1-turbiinille 29 MW vastapaineteho ja 34 MW lauhdeteho. Tämä ristiriita vaatii operaattorin teknisen vahvistuksen.
+  109: 
+  110: Haapaniemi 3:n polttoaineteho on 159 MW Kuopion Energian tietokortissa ja AVI:n 2019 päätöksessä, mutta 180 MW SaVE-raportissa. Nämä säilytetään eri lähdevariantteina.
+  111: 
+  112: Koodin `fuel_input_mw` ei oleta lähteissä yksilöimätöntä LHV-perustetta. Operaattorin ilmoittama Haapaniemen 300 MWth laitoshuippu pidetään erillään yksikkökohtaisten komponenttien summasta. Katso raportin luku 13.
+  113: 
+  114: AVI:n vuoden 2019 päätöksen käyttöaika-arviot: HP2 7 500 h/a, HP3 2 500–3 000 h/a. Nämä eivät ole vuoden 2024 tuntikohtaisia toteumia eivätkä osoita yksiköiden samanaikaista käytettävyyttä.
+
+
+TIEDOSTO malli/heat_balance/CONTRACT.md (rivinumero: sisältö)
+    1: # Lämpötasemoduuli — rajapinta v0.1
+    2: 
+    3: **Sopimus:** `malli/heat_balance/CONTRACT.md`  
+    4: **Arkkitehti:** Kimi, kierros 3  
+    5: **Rakentaja:** ChatGPT  
+    6: **Tarkastaja:** Claude  
+    7: **Fyysisten oletusten hyväksyjä:** Marko  
+    8: **Riippuvuudet:** `core.types`, `heat.dispatch_heat` ja Pythonin vakiokirjasto  
+    9: **Tila:** arkkitehtuuriehdotus; Kuopion fyysiset parametrit eivät ole vielä hyväksyttyjä
+   10: 
+   11: Integraation kohde on vasta PR #21:n korjattu, testattu, uusintatarkastettu ja yhdistetty runner. Alla viitataan haaran tilaan `4ff80db` vain osoittamaan kytkentäkohdat. Löydösten 1–7 sisältöä ei ole annettu, eikä niiden korjausta oleteta tässä tehdyksi.
+   12: 
+   13: ## 0. Rakentajan ehdotusten ratkaisut
+   14: 
+   15: | Ehdotus | Päätös |
+   16: |---|---|
+   17: | Varasto on tilallinen, ja tila siirtyy tunnilta seuraavalle | **Hyväksytään.** Tila on eksplisiittinen syöte ja tulos. Globaalia tai moduuliin piilotettua tilaa ei ole. |
+   18: | Lataus ja purku eivät ole samanaikaisia | **Hyväksytään.** Samalla aikavälillä vähintään toinen energioista `charge_input_mwhth` ja `discharge_output_mwhth` on täsmälleen nolla. |
+   19: | Häviöt, tehorajat ja energiakapasiteetti erillisinä suureina | **Hyväksytään.** Niitä ei saa tiivistää yhdeksi varaston ”kapasiteetiksi”. |
+   20: | Tunnit käsitellään aikajärjestyksessä, eikä tuntijärjestystä muuteta | **Hyväksytään.** Runner ei saa lajitella tai optimoida tunteja varaston hyödyntämiseksi. |
+   21: | Lähdedata ja mallisopimus kohtaavat vain eksplisiittisessä syötekerroksessa | **Hyväksytään.** Lähderekisterin muutos ei muuta laskentaa, eikä tämä sopimus täytä aineistoaukkoja. |
+   22: 
+   23: ## 1. Tehtävä ja rajaus
+   24: 
+   25: `heat_balance` ratkaisee yhden aikavälin:
+   26: 
+   27: 1. lämpölähteiden suoran toimituksen kysyntään;
+   28: 2. verkon kokonaisvastaanottorajan;
+   29: 3. muuten hylätyksi jäävän, toimituskelpoisen lämmön lataamisen lämpövarastoon;
+   30: 4. varaston purun jäljellä olevaan lämpövajeeseen;
+   31: 5. varaston seisontahäviön ja tilan aikavälin lopussa;
+   32: 6. lopullisen hylätyn lämmön ja lämpövajeen lähteittäin ja tunnilta;
+   33: 7. lämpöpumppujen ja muiden sähkösuhdetta käyttävien lähteiden sähkötehon vain toteutuneelle lämmölle.
+   34: 
+   35: Moduuli **ei**:
+   36: 
+   37: - muodosta tai kalibroi kysyntää; se saa `heat_demand_mwth`:n valmiina;
+   38: - määritä lähteiden kapasiteetteja, COP:ia, käytettävyyttä tai polttoainerajoitteita;
+   39: - kopioi `heat.dispatch_heat`:n prioriteettidispatchia, vaan kutsuu sitä;
+   40: - ratkaise sähkötaseen tuontia, vientiä tai vajetta;
+   41: - päivitä polttoainevarastoa tai käynnistä polttoainetoimituksia;
+   42: - optimoi hintaa, varaston arvoa tai tulevien tuntien käyttöä;
+   43: - mallinna lämpöverkon hydrauliikkaa, meno- ja paluulämpötiloja tai useita lämpötilatasoja;
+   44: - muuta hylättyä raakahukkalämpöä toimituskelpoiseksi lämmöksi;
+   45: - keksi Haapaniemen yksiköiden tai Kuopion lämpöakun teknisiä arvoja.
+   46: 
+   47: ### 1.1 Suhde muihin moduuleihin
+   48: 
+   49: | Moduuli | Vastuu ja rajapinta `heat_balance`:n kanssa |
+   50: |---|---|
+   51: | `demand` | Tuottaa lämpö- ja sähkökysynnän. `heat_balance` ei muuta kysyntäprofiilia eikä tulkitse puuttuvaa kysyntää nollaksi. |
+   52: | `heat` | Tuottaa toimituskelpoiset `HeatOffer`-syötteet ja suorittaa prioriteettidispatchin. `available_mwth` on edelleen verkolle tarjottava toimituskelpoinen teho, ei raaka hukkalämpövirta. |
+   53: | `fuel` | Huolehtii polttoainevarastoista. Lämpövaraston MWhth-tilaa ei saa sekoittaa `FuelState`:n MWh_LHV-tilaan; kyseessä ovat eri suureet (`core/types.py`:129–140). |
+   54: | `runner` | Antaa kysynnän, tarjoukset, prioriteetit, konfiguraation ja varaston alkutilan; kuljettaa lopputilan seuraavalle aikavälille; kirjaa sähkön ja CHP:n yhteistuotannon. |
+   55: | `power` / sähkötase | Käyttää `heat_balance`:n lähdekohtaista toteutunutta sähkötehoa. Hylätty lämpö ei saa aiheuttaa sähkönkysyntää. |
+   56: 
+   57: `HeatDispatch` on nykyään tehotason tulos (`core/types.py`:92–103), eikä `dispatch_heat` muuta tehotunneiksi energioita (`heat/dispatch.py`:78–83). Siksi kaikki varaston energiat ovat tässä sopimuksessa erikseen nimettyjä MWhth-kenttiä.
+   58: 
+   59: ## 2. Rajapinta ja tietorakenteet
+   60: 
+   61: Rakentaja ei muuta `core/types.py`:tä tämän sopimuksen nojalla. Konfiguraatio- ja tulostyypit sijoitetaan aluksi `heat_balance.types`:iin. Mahdollinen ydintyyppimuutos on erillinen ehdotus luvussa 9.
+   62: 
+   63: ### 2.1 Konfiguraatio
+   64: 
+   65: ```python
+   66: @dataclass(frozen=True)
+   67: class HeatStorageConfig:
+   68:     energy_capacity: ParameterValue          # MWhth
+   69:     max_charge_power: ParameterValue         # MWth
+   70:     max_discharge_power: ParameterValue      # MWth
+   71:     standing_loss_rate: ParameterValue       # 1/h
+   72: 
+   73: 
+   74: @dataclass(frozen=True)
+   75: class HeatBalanceConfig:
+   76:     # None = ominaisuus eksplisiittisesti pois käytöstä, ei tuntematon arvo.
+   77:     storage: Optional[HeatStorageConfig]
+   78:     network_acceptance_limit: Optional[ParameterValue]  # MWth
+   79:     storage_charge_priority: Tuple[str, ...] = ()
+   80: ```
+   81: 
+   82: Vaaditut yksiköt ovat täsmälleen `MWhth`, `MWth` ja `1/h`. `ParameterValue` itsessään tarkistaa vain yksikön oleellisuuden, ei suureen fysiikkaa tai äärellisyyttä (`core/types.py`:31–39), joten `heat_balance` validoi arvot erikseen.
+   83: 
+   84: `storage_charge_priority`:
+   85: 
+   86: - on osajoukko kyseisen aikavälin tarjottujen lähteiden tunnisteista;
+   87: - ei saa sisältää duplikaatteja tai tuntemattomia tunnisteita;
+   88: - määrää sekä lataukseen oikeutetut lähteet että niiden järjestyksen;
+   89: - voi olla tyhjä, jolloin varasto ei lataudu, mutta se voi silti purkautua;
+   90: - ei muuta suoran kysyntädispatchin `priority`-järjestystä.
+   91: 
+   92: ### 2.2 Pakollinen funktio
+   93: 
+   94: ```python
+   95: def step_heat_balance(
+   96:     heat_demand_mwth: float,
+   97:     offers: Sequence[HeatOffer],
+   98:     priority: Sequence[str],
+   99:     duration_h: float = 1.0,
+  100:     *,
+  101:     config: HeatBalanceConfig,
+  102:     opening_storage_mwhth: float,
+  103: ) -> HeatBalanceResult:
+  104:     ...
+  105: ```
+  106: 
+  107: Funktio on puhdas. Se ei mutatoidu syötteitä, lue kelloa tai säilytä tilaa kutsujen välillä.
+  108: 
+  109: `opening_storage_mwhth` on aina annettava eksplisiittisesti, myös nollana, kun varasto on pois käytöstä. Näin varaston käyttöönotossa alkutila ei voi muuttua vahingossa oletusnollaksi.
+  110: 
+  111: ### 2.3 Varaston tase ja tulos
+  112: 
+  113: ```python
+  114: @dataclass(frozen=True)
+  115: class HeatStorageLedger:
+  116:     opening_mwhth: float
+  117:     standing_loss_mwhth: float
+  118:     charge_input_mwhth: float
+  119:     discharge_output_mwhth: float
+  120:     closing_mwhth: float
+  121: 
+  122: 
+  123: @dataclass(frozen=True)
+  124: class HeatBalanceResult:
+  125:     duration_h: float
+  126: 
+  127:     # Suora dispatch ennen varaston latausta ja purkua.
+  128:     # base.unmet_heat_mwth on vaje ennen varaston purkua.
+  129:     # base.rejected_by_source_mwth on hylky ennen varaston latausta.
+  130:     base: HeatDispatch
+  131: 
+  132:     # Lopulliset, varaston jälkeiset tulokset.
+  133:     charge_by_source_mwth: Mapping[str, float]
+  134:     rejected_by_source_mwth: Mapping[str, float]
+  135:     storage_discharge_mwth: float
+  136:     unmet_heat_mwth: float
+  137: 
+  138:     # Sähkö suorasta toimituksesta JA varaston latauksesta.
+  139:     source_electricity_mw: Mapping[str, float]
+  140:     heat_pump_electricity_mw: float
+  141: 
+  142:     # Suora toimitus + lataus; ei sisällä varaston purkua.
+  143:     network_accepted_mwth: float
+  144: 
+  145:     storage: Optional[HeatStorageLedger]
+  146: ```
+  147: 
+  148: Tuloksesta johdetaan:
+  149: 
+  150: ```text
+  151: direct_i  = base.delivered_by_source_mwth[i]
+  152: utilized_i = direct_i + charge_by_source_mwth[i]
+  153: 
+  154: delivered_to_demand_mwth =
+  155:     sum(direct_i) + storage_discharge_mwth
+  156: ```
+  157: 
+  158: Kaikki lähdekartat sisältävät jokaisen tarjotun lähteen täsmälleen kerran, myös nolla-arvoisena. `storage` on `None` vain, kun varasto on konfiguraatiossa pois käytöstä. Varastottomassa vertailutilassa alkutilan on oltava nolla.
+  159: 
+  160: ### 2.4 Yksiköt ja aikaväli
+  161: 
+  162: - `heat_demand_mwth`, tarjoukset, toimitukset, hylky, vaje, verkko ja varaston tehot: **MWth**.
+  163: - Lämpöpumppujen ja sähkökattiloiden sähköteho: **MWe**, vaikka olemassa olevan rajapinnan kenttänimi on `heat_pump_electricity_mw`.
+  164: - Varaston tila, lataus, purku ja häviö: **MWhth**.
+  165: - Aikavälin keskiteho kerrotaan kestolla: `E_MWhth = P_MWth × duration_h`.
+  166: - `duration_h` on äärellinen ja positiivinen. `TimeStep`:n vastaava perusvalidointi on `core/types.py`:43–53.
+  167: - Varaston alkutila on aikavälin alun tila ja lopputila aikavälin lopun tila.
+  168: 
+  169: ## 3. Deterministinen laskentajärjestys ja varastofysiikka
+  170: 
+  171: Merkitään:
+  172: 
+  173: - `D` = lämpökysyntä, MWth;
+  174: - `A_i` = lähteen `i` tarjottu teho, MWth;
+  175: - `h` = `duration_h`;
+  176: - `L` = verkon vastaanottoraja, MWth; ominaisuuden ollessa pois `L = ∞` laskennallisena vertailukäsitteenä;
+  177: - `C` = varaston energiakapasiteetti, MWhth;
+  178: - `P_c`, `P_d` = lataus- ja purkutehon rajat, MWth;
+  179: - `λ` = seisontahäviönopeus, 1/h;
+  180: - `E_0` = varaston alkutila, MWhth.
+  181: 
+  182: ### 3.1 Suora toimitus kysyntään
+  183: 
+  184: Suoran dispatchin tehokuorma on:
+  185: 
+  186: ```text
+  187: D_direct_target = min(D, L)
+  188: ```
+  189: 
+  190: Tälle kutsutaan:
+  191: 
+  192: ```python
+  193: dispatch_heat(D_direct_target, offers, priority, duration_h)
+  194: ```
+  195: 
+  196: Näin saadaan `direct_i`. `heat_balance` ei toteuta toista prioriteettisilmukkaa.
+  197: 
+  198: Ennen varaston purkua:
+  199: 
+  200: ```text
+  201: unmet_before_storage = D − sum(direct_i)
+  202: base_rejected_i = A_i − direct_i
+  203: ```
+  204: 
+  205: `base`-kentässä `unmet_heat_mwth` on `unmet_before_storage`, ei pelkästään rajoitetun `D_direct_target`:n vaje. Näin `base` säilyttää nykyisen lämpödispatchin tuetarkastuksen:
+  206: 
+  207: ```text
+  208: D = sum(direct_i) + base.unmet_heat_mwth
+  209: A_i = direct_i + base_rejected_i
+  210: ```
+  211: 
+  212: ### 3.2 Seisontahäviö
+  213: 
+  214: v0.1 käyttää eksplisiittistä, tunnin alun varaustilaan perustuvaa lineaarista häviömallia **[A]**:
+  215: 
+  216: ```text
+  217: E_loss = E_0 × λ × h
+  218: E_pre  = E_0 − E_loss
+  219: ```
+  220: 
+  221: Ehdot:
+  222: 
+  223: ```text
+  224: 0 ≤ E_0 ≤ C
+  225: λ ≥ 0
+  226: λ × h ≤ 1
+  227: ```
+  228: 
+  229: Jos `λ × h > 1`, funktio antaa `ValueError`:n. Varastoa ei saa hiljaa leikata nollaan tai häviötä rajoittaa sopivammaksi.
+  230: 
+  231: Häviö lasketaan vain aikavälin alussa olleelle energialle. Samalla aikavälillä ladatulle energialle ei lasketa uutta häviötä ennen aikavälin loppua. Tämä laskentakonventio on hyväksytettävä fyysisenä yksinkertaistuksena; se ei ole lähteistetty Kuopion lämpöakun malli.
+  232: 
+  233: Lataus- ja purkuhyötysuhteet ovat v0.1:ssä yksi **[A]**. Näin ollen latausteho ja varastoon kirjattava energia sekä purkuteho ja varastosta otettava energia ovat samat rajapinnan sisällä. Jos näille halutaan hyötysuhteet, ne lisätään erillisiksi, provenienssillisia parametreja vaativiksi suureiksi.
+  234: 
+  235: ### 3.3 Lataus vain muuten hylättävästä tarjouksesta
+  236: 
+  237: Latausta varten käytettävissä oleva tehopyyntö on:
+  238: 
+  239: ```text
+  240: L_remaining = max(0, L − sum(direct_i))
+  241: headroom_power = (C − E_pre) / h
+  242: 
+  243: charge_request =
+  244:     min(P_c, headroom_power, L_remaining)
+  245: ```
+  246: 
+  247: Jos varasto tai latausprioriteetti on pois käytöstä, `charge_request = 0`.
+  248: 
+  249: Lataus kohdistetaan vain lähteisiin, jotka:
+  250: 
+  251: 1. ovat `storage_charge_priority`-listalla;
+  252: 2. ovat suoran dispatchin jälkeen jäljellä eli `A_i − direct_i > 0`;
+  253: 3. mahtuvat verkon jäljellä olevaan vastaanottorajaan ja varaston tehoon sekä kapasiteettiin.
+  254: 
+  255: Lataus jaetaan toisella `dispatch_heat`-kutsulla, jonka kysyntänä on `charge_request`, tarjouksina lataukseen oikeutettujen lähteiden jäljelle jääneet tehot ja prioriteettina `storage_charge_priority`. Jäännöstarjousten mahdolliset CHP- ja polttoainekentät skaalataan samalla lineaarisella osuudella kuin lämpötarjous; alkuperäisiä tarjouksia ei muuteta.
+  256: 
+  257: Tuloksena saadaan `charge_i`, ja:
+  258: 
+  259: ```text
+  260: E_charge = h × sum(charge_i)
+  261: ```
+  262: 
+  263: Varasto ei siis lataudu:
+  264: 
+  265: - kysyntämoduulin ulkopuolisesta oletetusta lämpönielusta;
+  266: - raakadatakeskuksen hukkalämmöstä;
+  267: - tarjouksen ylittävästä tuotannosta;
+  268: - tuntemattomasta verkosta tai ilmasta.
+  269: 
+  270: ### 3.4 Purku vasta suoran dispatchin jälkeen
+  271: 
+  272: Jos suoran toimituksen jälkeen jää vajetta, purku on:
+  273: 
+  274: ```text
+  275: storage_discharge_mwth =
+  276:     min(unmet_before_storage, P_d, E_pre / h)
+  277: ```
+  278: 
+  279: Purku tehdään vain `E_pre`:stä, ei samalla aikavälillä ladatusta energiasta.
+  280: 
+  281: Varaston lopputila on:
+  282: 
+  283: ```text
+  284: E_close = E_pre + E_charge − h × storage_discharge_mwth
+  285: ```
+  286: 
+  287: Suora dispatch → sallittu lataus → purku -järjestys takaa ilman optimointia, että latausta ja purkua ei esiinny samalla aikavälillä:
+  288: 
+  289: - jos suora kysyntä jäi vajaaksi tarjonnan puutteesta, latausjäännöstä ei ole;
+  290: - jos vaje johtuu verkon rajasta, verkon latauskapasiteettia ei ole jäljellä;
+  291: - jos latausta tapahtuu, suora kysyntä on jo katettu, eikä purkutarvetta ole.
+  292: 
+  293: Toteutus tarkistaa tämän myös lopputuloksesta. Mahdollinen ristiriita on ohjelmointivirhe, ei korjattava pyöristystilanne.
+  294: 
+  295: ### 3.5 Lopullinen hylky, vaje ja sähkö
+  296: 
+  297: ```text
+  298: rejected_i = A_i − direct_i − charge_i
+  299: 
+  300: unmet_heat_mwth =
+  301:     D − sum(direct_i) − storage_discharge_mwth
+  302: 
+  303: source_electricity_i =
+  304:     (direct_i + charge_i) × offers[i].electricity_mw_per_mwth
+  305: 
+  306: heat_pump_electricity_mw =
+  307:     sum(source_electricity_i)
+  308: ```
+  309: 
+  310: Hylätystä lämmöstä ei synny sähkönkulutusta. Varaston lataukseen todella käytetty lämpöpumpputeho sen sijaan aiheuttaa sähkönkulutuksen, ja runnerin on kirjattava se.
+  311: 
+  312: Varaston purun pumppu- tai muu apusähkö on v0.1:ssä nolla **[A]**. Tämä ei ole väite siitä, ettei todellisessa järjestelmässä olisi apusähköä.
+  313: 
+  314: CHP:n yhteissähkö ja mahdollinen polttoaine johdetaan runnerissa alkuperäisestä tarjouksesta ja kokonaiskäytetystä lämmöstä `direct_i + charge_i`. Lämpöä ja sähköä ei ratkaista toisistaan riippumatta.
+  315: 
+  316: ## 4. Verkon vastaanottorajan tarkka merkitys
+  317: 
+  318: v0.1:n yksi skalaarinen raja koskee **yhteen aggregoituun lämpöverkkoon tarjouksista vastaanotettua kokonaislämpötehoa** **[A]**:
+  319: 
+  320: ```text
+  321: network_accepted_mwth = sum(direct_i + charge_i) ≤ L
+  322: ```
+  323: 
+  324: Raja:
+  325: 
+  326: - koskee kaikkia lähteitä yhteensä, ei jokaista lähdettä erikseen;
+  327: - koskee sekä suoraan kysyntään toimitettua että varastoon ladattua lämpöä;
+  328: - voi olla pienempi kuin kysyntä, jolloin osa kysynnästä jää vajaaksi, ellei varasto voi purkautua;
+  329: - ei kasvata kysyntää;
+  330: - ei rajoita verkon sisällä olevasta varastosta tapahtuvaa purkua;
+  331: - ei ole lähdekohtainen tai lämpötilakohtainen tekninen liittymäraja;
+  332: - ei muuta COP:ia tai tarjouksen `available_mwth`:ta.
+  333: 
+  334: Tarjousten on jo ennen tätä moduulia oltava oikealla lämpötilatasolla toimituskelpoisia. Erillisiä verkkoja, lämpötilatasoja tai lähdekohtaisia liittymiä ei saa kuvata yhdellä skalaarilla ilman uutta hyväksyttyä mallia.
+  335: 
+  336: Jos `network_acceptance_limit` on `None`, raja on eksplisiittisesti pois käytöstä. Tuntematonta Kuopion verkkorajaa ei saa merkitä `None`:ksi ilman skenaarioon kirjattua oletusta, että rajoitetta ei mallinneta.
+  337: 
+  338: ## 5. Taseet ja hyväksymisehdot jokaiselle aikavälille
+  339: 
+  340: Kaikki seuraavat tarkistetaan jokaisessa tuloksessa.
+  341: 
+  342: ### 5.1 Kysynnän tase
+  343: 
+  344: Tehona:
+  345: 
+  346: ```text
+  347: D = delivered_to_demand_mwth + unmet_heat_mwth
+  348: ```
+  349: 
+  350: Energiana:
+  351: 
+  352: ```text
+  353: D × h =
+  354:     delivered_to_demand_mwth × h + unmet_heat_mwth × h
+  355: ```
+  356: 
+  357: ### 5.2 Tarjousten tase
+  358: 
+  359: Jokaiselle lähteelle:
+  360: 
+  361: ```text
+  362: A_i = direct_i + charge_i + rejected_i
+  363: 0 ≤ direct_i + charge_i ≤ A_i
+  364: ```
+  365: 
+  366: ### 5.3 Varaston tase
+  367: 
+  368: ```text
+  369: E_close = E_0 − E_loss + E_charge − E_discharge
+  370: 0 ≤ E_close ≤ C
+  371: E_charge ≤ P_c × h
+  372: E_discharge ≤ P_d × h
+  373: E_charge = 0 tai E_discharge = 0
+  374: ```
+  375: 
+  376: ### 5.4 Koko lämpöjärjestelmän energiatas.e
+  377: 
+  378: Käyttäen `ΔE = E_close − E_0`:
+  379: 
+  380: ```text
+  381: sum(A_i × h) =
+  382:     delivered_to_demand_mwth × h
+  383:     + ΔE
+  384:     + E_loss
+  385:     + sum(rejected_i × h)
+  386: ```
+  387: 
+  388: Yhtä pitkälle aikavälien sarjalle, jossa tila siirretään oikein:
+  389: 
+  390: ```text
+  391: alkuvarasto + kaikki tarjottu energia =
+  392:     kysyntään toimitettu energia
+  393:     + hylätty energia
+  394:     + seisontahäviöt
+  395:     + loppuvarasto
+  396: ```
+  397: 
+  398: Vaje ei ole hylkyä eikä varastohäviötä. Hylky ei ole toimitusta.
+  399: 
+  400: ### 5.5 Toleranssit
+  401: 
+  402: Synteettisissä moduulitesteissä:
+  403: 
+  404: ```text
+  405: math.isclose(actual, expected, rel_tol=0.0, abs_tol=1e-9)
+  406: ```
+  407: 
+  408: käytetään MWth-, MWhth- ja MWe-arvoihin. Tasejäännöstä ei pyöristetä pois. Determinismi- ja avainjoukot tarkistetaan täsmällisesti.
+  409: 
+  410: ## 6. Kytkentä runneriin
+  411: 
+  412: INTERFACE-CONTRACT §6:n tuntien aikajärjestys ei muutu. Muutos kohdistuu yhden aikavälin vaiheisiin 3, 4, 6, 7 ja 8:
+  413: 
+  414: 1. Kysyntä muodostetaan kuten ennen.
+  415: 2. Tarjoukset muodostetaan kuten ennen.
+  416: 3. `dispatch_heat`:n suoran kutsun tilalla käytetään `step_heat_balance`:a. Syötteenä on lämpövaraston alkutila.
+  417: 4. CHP:n käyttötila johdetaan kokonaiskäytetystä lämmöstä, mukaan lukien mahdollinen varaston lataus.
+  418: 5. Polttoainevaraston käsittely pysyy erillisenä eikä muutu tämän sopimuksen nojalla.
+  419: 6. Sähkötaseessa käytetään `source_electricity_mw`:tä, joka sisältää suoran toimituksen ja latauksen sähkön mutta ei hylätyn lämmön sähköä.
+  420: 7. Tarkistetaan sekä nykyinen suoran dispatchin tase että luvun 5 lopulliset taseet.
+  421: 8. Tallennetaan lopullinen hylky, vaje, verkko, varastotase ja lopputila.
+  422: 
+  423: Haaran `4ff80db` konkreettiset kytkentäkohdat:
+  424: 
+  425: - `runner/hour.py`:102: pelkkä `dispatch_heat`-kutsu ei riitä varastollisten tuntien lopputulokseksi.
+  426: - `runner/hour.py`:104–110: lähdekohtainen sähkö on laskettava `utilized_i`:stä, ei pelkästä suorasta toimituksesta.
+  427: - `runner/hour.py`:113–119: CHP:n kytkentä käyttää samaa `utilized_i`:tä.
+  428: - `runner/hour.py`:170–174: latauksen aiheuttama sähkö on sisällytettävä sähkönkysyntään.
+  429: - `runner/hour.py`:194–209: `HourResult` ja lämpöjäännös tarvitsevat laajennuksen lopullisille virtauksille.
+  430: - `runner/hour.py`:227–237: sarja-ajon on kannettava lämpövaraston tila erillään polttoainevarastojen `opening`- ja `closing`-kartoista.
+  431: 
+  432: Lämpötila ei saa muuttaa laskentaa skenaariokohtaisella haaralla. Sama funktio palvelee kaikkia skenaarioita konfiguraation kautta.
+  433: 
+  434: ## 7. Parametrit ja provenienssi
+  435: 
+  436: Kaikki testien numeeriset arvot ovat synteettisiä testifixtuureja **[A]**, eivät Kuopion estimaatteja.
+  437: 
+  438: | Suure tai oletus | Arvo tässä sopimuksessa | Luokka | Hyväksyttävä tai täydennettävä |
+  439: |---|---:|---|---|
+  440: | Kuopion varaston energiakapasiteetti `C` | Ei arvoa | **?** | Tarvitaan lähde ja paikannin tai Markon hyväksymä erikseen nimetty mallinnusoletus. |
+  441: | Latausteho `P_c` | Ei arvoa | **?** | Sama; kapasiteetista ei saa johtaa tehoa. |
+  442: | Purkuteho `P_d` | Ei arvoa | **?** | Sama. |
+  443: | Seisontahäviönopeus `λ` | Ei arvoa | **?** | Todellinen arvo puuttuu. Lineaarinen mallimuoto on **[A]**. |
+  444: | Alkuv varaustila `E_0` | Ei Kuopion arvoa | **?** | Hyväksyttävä alkutila tai alkutilasääntö; vuotta ei oleteta sykliseksi. |
+  445: | Lataus- ja purkuhyötysuhde | 1 | **A** | Marko hyväksyy yksinkertaistuksen tai vaatii erilliset parametrit. |
+  446: | Lataus ja purku eivät samanaikaisesti | Käytössä | **A** | Marko hyväksyy. |
+  447: | Suora dispatch → lataus → purku | Käytössä | **A** | Hyväksyttävä v0.1:n ei-optimoivaksi prioriteetiksi. |
+  448: | Häviö lasketaan alkutilasta ennen latausta/purkua | Käytössä | **A** | Marko hyväksyy laskentakonvention. |
+  449: | Latauslähteet ja niiden järjestys | Ei Kuopion listaa | **?** | Päätettävä, saako varastoa ladata myös lisää tuottavalla CHP:llä, sähkökattilalla tai lämpöpumpulla vai vain muuten pakko-hylättävällä lämmöllä. |
+  450: | Verkon kokonaisvastaanottoraja `L` | Ei arvoa | **?** | Tarvitaan fyysinen määritelmä, arvo, lähde ja paikannin tai hyväksytty skenaario-oletus. |
+  451: | Raja koskee suoraa toimitusta ja latausta, mutta ei varaston purkua | Käytössä | **A** | Marko hyväksyy verkon ja varaston sijoittumisen rajaan nähden. |
+  452: | Varaston purun apusähkö | 0 MWe | **A** | Ei Kuopion laitetieto; myöhemmin korvattava, jos olennainen. |
+  453: | Haapaniemi 2/3:n tuntikohtainen lämpötarjous ja CHP-käyttötila | Ei uusia arvoja | **?** | Kuuluvat tarjousten syötekerrokseen, eivät tähän moduuliin. |
+  454: | Haapaniemen sähkökattila | 60 MWe → 60 MWth, vain olemassa olevan syötteen välittämisenä | **O** | `[L38][L39]`; `heat_balance` ei muuta arvoa. |
+  455: | Kasvihuone | Oletuksena pois; ei kokoa eikä profiilia | **H** | Jos otetaan mukaan, sen lämpönielu on eksplisiittinen skenaariosyöte, ei automaattinen hylkynielu. |
+  456: | S1 v0.2 -vertailun varasto ja verkkoraja | Varasto pois / nolla, raja pois / ∞ | **A** | Pelkkä vertailukonfiguraatio, ei väite todellisesta Kuopiosta. |
+  457: 
+  458: ## 8. Hyväksymistestit
+  459: 
+  460: Testit sijoitetaan tiedostoon `malli/heat_balance/test_heat_balance.py` ja toteutetaan vakiokirjaston `unittest`- ja `math`-kirjastoilla.
+  461: 
+  462: Yhteinen merkintä:
+  463: 
+  464: - `OFF`: `storage=None`, `network_acceptance_limit=None`, `storage_charge_priority=()`, alkutila 0.
+  465: - `S(C, Pc, Pd, λ)`: varastokonfiguraatio; latauslähteet ilmoitetaan erikseen.
+  466: - `HPn`: lämpöpumppu, jonka `electricity_mw_per_mwth = 1/n`.
+  467: - Ellei toisin mainita, `h = 1 h`, jolloin teho MWth ja saman tunnin energia MWhth ovat numeerisesti yhtä suuret.
+  468: - Jokaisessa testissä tarkistetaan lisäksi kaikki luvun 5 taseet ja lähteiden avainjoukot.
+  469: 
+  470: | Testi | Syöte | Käsin lasketut välivaiheet | Odotus |
+  471: |---|---|---|---|
+  472: | **B-01 Kesätunti: uusi lähde ei tuo hyötyä pienellä kuormalla** | `OFF`. Kysyntä 5 MWth. Perustapauksessa vain lähde A, 5 MWth, sähkösuhde 0. Uudessa tapauksessa lisäksi HP3-lähde B, 60 MWth; prioriteetti `(A, B)`. | Perus: `direct_A=5`, vaje 0. Uusi: A täyttää koko kysynnän; `direct_B=0`, joten B:n koko tarjous jää hylkyyn. B:n sähkö `0 × 1/3 = 0`. | Perus: toimitus 5, vaje 0, hylky 0. Uusi: toimitus 5, vaje 0, `rejected_B=60`, HP-sähkö 0. Uuden lähteen hyöty samalla tunnilla: toimituksen muutos 0 ja vajeen muutos 0. Energiatas.e: `65 = 5 + 60`. |
+  473: | **B-02 Vuosienergia riittää, mutta aiempi pakkastunti ei; tyhjä varasto ei korvaa tehoa** | Synteettinen kaksituntinen ”vuosi”. `S(50, 50, 50, 0)`, latauslähteenä `src`, verkko pois. t1 pakkanen: `E0=0`, kysyntä 100, tarjous 40. t2 lämmin: kysyntä 10, tarjous 200. t2:n alkutilana t1:n lopputila. | t1: suora toimitus 40, vaje ennen varastoa 60. Häviö 0, latausjäännös 0. Purku `min(60,50,0)=0`, lopputila 0. t2: suora toimitus 10; lataus `min(50 MW,50 MWh/1 h)=50`; hylky `200−10−50=140`; lopputila 50. Vuosisummat: tarjous `40+200=240`, kysyntä `100+10=110`. | t1: toimitus 40, purku 0, vaje 60, lopputila 0. t2: toimitus 10, lataus 50, hylky 140, vaje 0, lopputila 50. Koko jakson energiatas.e: `240 = toimitus 50 + loppuvarasto 50 + hylky 140`. Kysyntätas.e: `110 = 50 + vaje 60`. Vuosienergian ylijäämä 130 MWhth ei poista t1:n 60 MWhth:n vajetta. |
+  474: | **B-03 Varasto siirtää ylijäämän seuraavalle tunnille ja häviö näkyy** | `S(100, 40, 40, 0.1 1/h)`, latauslähteenä `src`, verkko pois. t1: `E0=0`, kysyntä 20, tarjous 100. t2: kysyntä 50, tarjous 0; t2:n alkutilana t1:n lopputila. | t1: suora 20, häviö 0, lataus 40, hylky `100−20−40=40`, lopputila 40. t2: häviö `40×0.1×1=4`; häviön jälkeen 36. Purku `min(50,40,36/1)=36`; purkuenergia 36; lopputila `40−4−36=0`. | t1: toimitus 20, lataus 40, hylky 40, vaje 0, tase `100=20+40+40`. t2: toimitus 36, vaje 14, hylky 0, häviö 4, lopputila 0; tase `0=36+(0−40)+4`. Kahden tunnin summa: tarjottu 100 = toimitettu 56 + hylätty 40 + häviö 4. |
+  475: | **B-04 Verkon raja on kokonaisraja eikä hylätty HP-lämpö kuluta sähköä** | `OFF` paitsi `L=50 MWth`. Kysyntä 60. A: 40 MWth, sähkösuhde 0. HP4: 40 MWth, sähkösuhde 0,25. Prioriteetti `(A, HP4)`. | Suoran dispatchin tavoite `min(60,50)=50`. A toimittaa 40, HP4 täyttää verkon jäljellä olevan 10. HP4:n hylky `40−10=30`. HP-sähkö `10×0,25=2,5`. | A: toimitus 40, hylky 0. HP4: toimitus 10, hylky 30. Verkko 50, kokonaistoimitus 50, vaje 10, HP-sähkö 2,5 MWe. Hylätty 30 MWth ei lisää sähköä. Energiatas.e: `80=50+30`; kysyntätas.e `60=50+10`. |
+  476: | **B-05 Verkon raja koskee myös varaston latausta** | Kysyntä 10, HP4-tarjous 100, prioriteetti HP4. `L=30`. `S(100,50,20,0)`, `E0=0`, latauslähteenä HP4. | Suora toimitus 10. Verkkoon jää `30−10=20`. Latauspyyntö `min(50,100,20)=20`. Latausenergia 20, lopputila 20. Kokonaiskäytetty HP-teho 30; hylky `100−30=70`. | Toimitus kysyntään 10, vaje 0, verkko 30, lataus 20, lopputila 20, hylky 70. HP-sähkö `(10+20)×0,25=7,5 MWe`. Tase `100=10+20+70`. Jos latausta ei olisi laskettu verkkorajaan, verkko ja sähkö olisivat virheellisesti suuremmat. |
+  477: | **B-06 Virheelliset syötteet** | Erilliset kutsut: kysyntä −1, NaN tai ∞; `h` 0, −1, NaN tai ∞; tarjouksen arvo NaN tai ∞; duplikaattilähde; prioriteetti puutteellinen tai ylimääräinen; nollakokoinen CHP-tarjous, jolla yhteistuotanto; varaston negatiivinen parametri; väärä yksikkö; `E0<0` tai `E0>C`; `λh>1`; verkko −1 tai NaN; duplikaattinen tai tuntematon latauslähde; varasto pois, mutta alkutila ei-nolla tai latausprioriteetti ei-tyhjä. | Validointi tehdään ennen tuloksen hyväksymistä. Esimerkiksi `λ=0,75 1/h`, `h=2 h` antaa `λh=1,5`, joka ei ole sallittu. Verkkoraja 0 on sen sijaan kelvollinen. | Jokainen tapaus antaa selkeän `ValueError`:n. Ei paluuarvoa, osittaista tilaa, NaN-tulosta tai hiljaista leikkausta. Syötteet eivät muutu. Tuntematon todellinen parametri ei muutu nollaksi tai rajattomaksi. |
+  478: | **B-07 Tase ja `duration_h ≠ 1`** | `h=0,5 h`. `S(100,0,20,0,2 1/h)`, ei latauslähteitä, verkko pois, `E0=30 MWhth`. Kysyntä 50 MWth, yksi tarjous 10 MWth, sähkösuhde 0. | Häviö `30×0,2×0,5=3`; häviön jälkeen 27. Suora toimitus 10 MWth eli 5 MWhth. Vaje ennen purkua 40 MWth. Purku `min(40,20,27/0,5=54)=20 MWth`, energia 10 MWhth. Lopputila `27−10=17`. | Toimitus `10+20=30 MWth`, vaje 20 MWth. Toimitusenergia 15 MWhth, vaje-energia 10 MWhth, kysyntäenergia 25 MWhth. Lopputila 17 MWhth. `ΔE=17−30=−13`. Kokonaistas.e: tarjottu `5 = toimitettu 15 + ΔE −13 + häviö 3 + hylky 0`. |
+  479: | **B-08 Determinismi eikä piilotettua tilaa** | Suorita B-03:n kaksituntinen sarja kahdesti samoista syötteistä. Suorita lisäksi B-03:n t1 kahdesti erikseen samalla eksplisiittisellä `E0=0`. Suorita B-07 kahdesti. | Molemmissa sarjoissa tilaketju on t1 `0→40`, t2 `40→0`. Erilliset t1-kutsut saavat molemmat alkutilan 0, eivät toisen kutsun jäännöstilaa. | Kahden ajon tulokset, kartat, diagnostiikka ja tilat ovat täsmälleen samat. Molemmat erilliset t1-kutsut palauttavat lopputilan 40. B-07:n molemmat lopputilat ovat 17. Syöterakenteet ovat muuttumattomat. |
+  480: | **B-09 Varasto 0 ja raja ∞ palauttavat nykyisen `dispatch_heat`-käyttäytymisen** | `OFF`, alkutila 0. Aja samoilla syötteillä `step_heat_balance` ja `dispatch_heat` kaikille hyväksytyn lämpösopimuksen synteettisille H-01…H-05-fixtuureille. Käsin laskettu ankkuri H-02: kysyntä 100; CHP 50; HP3 60; prioriteetti CHP ensin. | Kaikissa: lataus 0, purku 0, häviö 0, alkutila = lopputila = 0, verkko ei rajoita. H-02: CHP 50, HP 50, HP:n hylky 10, HP-sähkö `50/3`. | Lähdekohtainen suora toimitus, lopullinen hylky, vaje ja HP-sähkö ovat samat kuin `dispatch_heat`:ssa 1e-9-toleranssilla. H-02: toimitus 100, vaje 0, hylky 10, HP-sähkö 16,666666667 MWe. Tämä ei tarkoita S1 v0.2:n tunnetun hylätyn lämmön sähkövirheen kopioimista. |
+  481: | **B-10 Latauslähteiden valinta ja järjestys ovat eksplisiittiset** | Kysyntä 0. A tarjoaa 50, B tarjoaa 50; molemmat sähköttömiä. Suora prioriteetti `(A,B)`. `S(100,40,0,0)`, `E0=0`, verkko pois, latausprioriteetti vain `(B,)`. | Suora toimitus 0. Latauspyyntö 40. A ei ole latausoikeutettu. B lataa 40. Lopputila 40. Hylky A: `50−0=50`; B: `50−40=10`. | `charge_A=0`, `charge_B=40`; hylky A 50 ja B 10; verkko 40; vaje 0; purku 0; lopputila 40. Tase `100 = toimitus 0 + varaston muutos 40 + hylky 60`. |
+  482: 
+  483: ## 8.1 S1 v0.2 -vertailtavuus
+  484: 
+  485: S1 v0.2 -vertailun canonical-konfiguraatio on:
+  486: 
+  487: ```text
+  488: storage = None
+  489: opening_storage_mwhth = 0
+  490: storage_charge_priority = ()
+  491: network_acceptance_limit = None
+  492: ```
+  493: 
+  494: Tämä vastaa käsitteellisesti:
+  495: 
+  496: ```text
+  497: energiakapasiteetti = 0 MWhth
+  498: lataus- ja purkuteho = 0 MWth
+  499: häviö = 0
+  500: alku- ja loppuvarasto = 0 MWhth
+  501: verkon raja = ∞
+  502: ```
+  503: 
+  504: B-09 on moduulitason pakollinen vertailutesti. Koko S1 v0.2 -sarjan vertailu tehdään edelleen erillisessä `malli/test_v02_vertailu.py`-testissä vasta, kun PR #21:n edellytykset ja polttoaine- sekä runner-integrointi ovat valmiit. Sen odotuksena on nykyisen runner-sopimuksen mukainen vertailu: lämpötoimitus, vaje, CHP- ja VE2-sähkö sekä LNG pysyvät vertailun kohteena, mutta modulaarinen lämpöpumpun sähkö saa olla pienempi kuin v0.2:ssa, koska v0.2:n hylättyyn lämpöön liittyvää virhettä ei kopioida.
+  505: 
+  506: ## 9. (a) INTERFACE-CONTRACT-muutosehdotukset
+  507: 
+  508: ### 9.1 §1 ja §5: tilallinen lämpövarasto
+  509: 
+  510: Lisätään:
+  511: 
+  512: > Lämpövarasto on aikaväleittäin päivittyvä tila. Alkutila annetaan eksplisiittisesti, lopputila palautetaan tuloksena ja runner siirtää sen vain kronologisesti seuraavalle aikavälille. Lämpövaraston MWhth-tila ja polttoainevaraston MWh_LHV-tila ovat eri suureita. Lataus ja purku eivät ole samanaikaisia v0.1:ssä.
+  513: 
+  514: `heat_balance` lisätään moduulitaulukkoon:
+  515: 
+  516: | Moduuli | Vastuu | Ei saa tehdä |
+  517: |---|---|---|
+  518: | `heat_balance` | suoran lämmön, verkon rajan ja lämpövaraston deterministinen yhden aikavälin tase | kysynnän muodostusta, sähkötaseen ratkaisua, polttoainevaraston päivitystä, hintaoptimointia tai lähteiden teknisten arvojen keksimistä |
+  519: 
+  520: ### 9.2 §6: yhden aikavälin järjestys
+  521: 
+  522: Vaihe 3 korvataan seuraavalla, kun `heat_balance` on käytössä:
+  523: 
+  524: > Muodosta suora dispatch kysyntään asti ja verkon vastaanottorajaan asti. Kohdista eksplisiittisesti sallittu ylijäämä varaston lataukseen. Purka varastoa vain jäljellä olevaan vajeeseen. Palauta lopullinen hylky, vaje, toteutunut lähdesähkö ja varaston lopputila.
+  525: 
+  526: Vaiheisiin 4, 6, 7 ja 8 lisätään:
+  527: 
+  528: - CHP:n käyttötila perustuu suoraan toimitukseen plus varaston lataukseen;
+  529: - lämpöpumpun tai sähkökattilan sähkö perustuu samaan kokonaiskäytettyyn lämpöön;
+  530: - hylätty lämpö ei aiheuta sähkönkulutusta;
+  531: - lämpöenergiatase sisältää varaston muutoksen ja häviön;
+  532: - tulos sisältää varaston lopputilan.
+  533: 
+  534: Tuntien kronologiaa ei muuteta, eikä uutta lämpö–sähkö-optimointi-iterointia oteta käyttöön.
+  535: 
+  536: ### 9.3 §7: uusi pakollinen lämpötase
+  537: 
+  538: Lisätään luvun 5.4 yhtälö:
+  539: 
+  540: ```text
+  541: tarjottu lämpöenergia =
+  542:     kysyntään toimitettu lämpöenergia
+  543:     + varaston energiamuutos
+  544:     + varaston häviö
+  545:     + hylätty lämpöenergia
+  546: ```
+  547: 
+  548: Lisäksi tarkistetaan kysyntä = toimitus + vaje, varaston rajat ja se, ettei lataus ja purku ole samanaikaisia.
+  549: 
+  550: ### 9.4 `HourResult`: perusteltu erillinen muutosehdotus
+  551: 
+  552: `HourResult` sisältää nyt vain `HeatDispatch`:n (`core/types.py`:143–151). Se ei voi yksin esittää varaston latausta, purkua, häviötä ja lopputilaa ilman olemassa olevien kenttien merkityksen rikkomista. Pelkät `diagnostics`-merkkijonot eivät riitä numeeriseen tasetarkastukseen.
+  553: 
+  554: Ehdotetaan:
+  555: 
+  556: 1. `HeatStorageLedger` ja laajennuksen tulostyyppi siirretään tai määritellään yhteisina jäädytettyinä tietorakenteina;
+  557: 2. `HourResult`:in loppuun lisätään oletusarvoinen kenttä:
+  558: 
+  559:    ```python
+  560:    heat_balance: Optional[HeatBalanceResult] = None
+  561:    ```
+  562: 
+  563: 3. kun laajennus on käytössä, kenttä on pakollinen;
+  564: 4. `HourResult.heat` säilyy suorana, ennen varastoa muodostettuna `base`-dispatchina, jonka nykyiset taseet pysyvät voimassa;
+  565: 5. `HourResult.heat_balance` on lopullisen hylkyn, vajeen, verkko- ja varastovirtojen auktoritatiivinen lähde.
+  566: 
+  567: Jos ydintyyppimuutosta ei hyväksytä, vastaava tulos on pakollisesti kannettava runnerin `HourOutcome`:ssa ja `SeriesResult`:ssa. Sitä ei saa tiivistää pelkästään diagnostiikkateksteihin.
+  568: 
+  569: ## 10. (b) [?]-kysymykset valvojalle
+  570: 
+  571: 1. **[?] Varaston olemassaolo ja luvut:** Mitkä ovat mallinnettavan Kuopion lämpövaraston energiakapasiteetti, latausteho, purkuteho, seisontahäviö ja alkutila? Jokaiselle tarvitaan lähde ja paikannin. Jos niitä ei saada, hyväksyykö Marko erilliset skenaariokohtaiset **[A]**-arvot ja herkkyystarkastelun?
+  572: 
+  573: 2. **[?] Häviö- ja hyötysuhde Malli:** Hyväksyykö Marko v0.1:n yksinkertaistuksen, jonka mukaan häviö lasketaan alkutilasta kaavalla `E0 × λ × h`, lataus- ja purkuhyötysuhteet ovat 1, eikä samalla aikavälillä ladattua energiaa voi purkaa samalla aikavälillä?
+  574: 
+  575: 3. **[?] Latauslähteet:** Saako varastoa ladata kaikilla eksplisiittisesti sallituilla tarjouksilla, myös lisää tuottavalla CHP:llä, sähkökattilalla tai lämpöpumpulla, vai ainoastaan muuten väistämättä hylättävällä hukkalämmöllä? Mikä on lähteiden latausprioriteetti?
+  576: 
+  577: 4. **[?] Käyttöprioriteetti:** Hyväksyykö Marko ei-optimoivan järjestyksen suora tarjousdispatch → sallittu lataus → varaston purku? Tällöin varasto ei syrjäytä tarjolla olevaa lähdettä eikä varaudu tulevaan hintaan tai pakkanseen.
+  578: 
+  579: 5. **[?] Verkon rajan fyysinen merkitys:** Onko olemassa perusteltu yksi MWth-raja koko aggregoidun verkon tarjouslämmön vastaanotolle? Mitä liittymää tai verkkoa se koskee, ja onko varasto rajapinnan sisäpuolella siten, että sen purku ei kuluta tätä vastaanottorajaa?
+  580: 
+  581: 6. **[?] Lämpötilatasot ja erilliset verkot:** Riittääkö v0.1:ssä, että tarjoukset ovat jo toimituskelpoisia, vai tarvitaanko lähde-, lämpötila- tai verkkokohtaisia rajoja ennen Kuopion fyysisiä johtopäätöksiä? Yhtä skalaaria ei pidä tulkita usean erillisen verkon kapasiteetiksi.
+  582: 
+  583: 7. **[?] Alkutila ja sarjan rajat:** Mikä alkutila hyväksytään vuoden alkuun? Hyväksytäänkö aukkoa tai katkosta sisältävän sarjan aloitus vain uudella eksplisiittisellä alkutilalla? Vuoden lopputilaa ei saa hiljaa pakottaa takaisin alkutilaan.
+  584: 
+  585: 8. **[?] Haapaniemen syötteet:** Kuka toimittaa Haapaniemi 2/3:n tuntikohtaiset tai skenaariokohtaiset lämpötarjoukset ja CHP:n käyttötilat? `heat_balance` ei käytä runnerin synteettisiä testilukuja, kuten 250 MWth CHP:ta, todellisina Haapaniemen arvoina.
+  586: 
+  587: 9. **[?] Purun apusähkö:** Hyväksyykö Marko v0.1:n nolla-oletuksen varaston purun apusähkölle, vai onko se jätettävä kokonaan pois fyysisistä sähkötasepäätelmistä, kunnes luku on lähteistetty?
+  588: 
+  589: 10. **[?] Kasvihuone:** Säilyykö kasvihuone oletuksena pois? Jos se aktivoidaan, hyväksytäänkö sen koko ja tuntiprofiili erilliseksi **[H]**-skenaariosyötteeksi, eikä sen anneta automaattisesti nielemään hylkyä tai ladata varastoa?
+  590: 
+  591: 11. **[?] Vertailun tulkinta:** Vahvistetaanko, että varasto 0 ja verkkoraja ∞ ovat vain S1 v0.2 -vertailun **[A]**-konfiguraatio, eivät väitteet siitä, ettei Kuopiossa olisi varastoa tai verkon teknisiä rajoitteita?
+
+
+TIEDOSTO s2/REVIEW-DISPOSITION-2026-12-07.md (rivinumero: sisältö)
+    1: # SYSTEM-REPORT v0.4 / protocol v0.2 — katselmoinnin käsittely
+    2: 7.12.2026 | Kuopio
+    3: Katselmoijan palaute käyttäjän välittämänä; ei riippumaton toistokoe. Säilytetään K00–K06 järjestys.
+    4: ## Ennen K01
+    5: 1. Tuntitalous: kustannukset ja tulot erikseen, null-propagaatio molemmille, tunnettu osasumma, varantoarvo ja vaihtoehtoiskustannus. Tunti -> vuosi aggregointi ilman puuttuvien arvojen nollaamista.
+    6: 2. Analyyttiset yhden tunnin, laitteen ja varaston testit sekä aiemman tuloksen regressio; nämä ovat eri testityyppejä.
+    7: 3. Pysyvä tuntiarkisto: varmennettu kirjoitus ja takaisinluku, hash, käyttöoikeudet ja aineistolisenssi. Ei oletettua R2/LFS-valmiutta eikä maksullista kapasiteettia ilman hyväksyntää.
+    8: 4. A kiinteä sääntö vs B hetkellinen nettokustannus samasta tilasta; C kausaalinen 24 h ennakointi seuraavana vertailuna. K01:n 72 h sisältää 24 h hintaan 5, 24 h hintaan 200 ja 24 h hintaan 10 EUR/MWh. Rakennetaan lämpökilpailu ja varastorajoite. Hypoteesi: toteuttamiskelpoisten vaihtoehtojen nettokustannusjärjestyksen kääntyminen voi vaihtaa B:n valintaa. Hylkäys: ennalta rakennettu tiukka kustannusero ei muuta valintaa, tai taseet/rajoitteet rikkoutuvat. Luonnollinen identtisyys ei itsessään ole virhe. Täydellinen tieto vain erikseen nimetty vertailu, ei automaattinen optimiraja.
+    9: ## Myöhemmät portit
+   10: K03: vuosikassavirta -> investointi-NPV, viides sopimuspolku, sama palvelu, rahoitus ja omistajariski. 60 vuoden reaalinen horisontti, 30 ja 40 vuoden herkkyydet. 750 EUR/kW on kalibroimaton tutkimusoletus. K05: jäännösvajeen mekanismi, useat häiriöt ja kestot, ei saariverkkoväitettä. K06: varautumisen kustannus ja maksaja; tapahtumatodennäköisyys vain perustellulla näytöllä tai herkkyytenä.
+   11: ## Tulkinnat
+   12: K00 85.36 EUR/MWh = ostosähkökustannuksen lisäys / CH4-loppuvaranto, ei tuotantokustannus. 50.2 % sähköhyötysuhteella noin 170 EUR/MWh sähköä ennen muita kustannuksia ja hyötyjä. Verkostopuskurin kustannuksen mekanismeja testataan erikseen: ajoitus, häviöt, CHP-syrjäytyminen. Analyyttiset testit eivät yksin osoita koko mallin regressiota.
+   13: Raportin ja protokollan versiot ovat erillisiä dokumenttikohtaisia kehityssarjoja. Katselmointi ei muuta aktiivisia parametreja eikä käynnistä K01:tä. Toteutuksen portit ovat avoinna.
+
+
+TIEDOSTO malli/core/types.py (rivinumero: sisältö)
+    1: """TN-025 modular core shared data contracts.
+    2: 
+    3: Only standard-library types. Power is MW, interval energy is MWh.
+    4: Timestamps are UTC interval starts.
+    5: """
+    6: from __future__ import annotations
+    7: 
+    8: import math
+    9: from dataclasses import dataclass, field
+   10: from datetime import datetime, timezone
+   11: from typing import Mapping, Optional, Tuple
+   12: 
+   13: 
+   14: VALID_CLASSES = {"O", "P", "S", "A", "H", "?"}
+   15: 
+   16: 
+   17: @dataclass(frozen=True)
+   18: class Provenance:
+   19:     state: str
+   20:     description: str
+   21:     source_url: Optional[str] = None
+   22:     locator: Optional[str] = None
+   23:     uncertainty: Optional[str] = None
+   24: 
+   25:     def __post_init__(self) -> None:
+   26:         if self.state not in VALID_CLASSES:
+   27:             raise ValueError(f"Unknown provenance state: {self.state}")
+   28:         if not self.description.strip():
+   29:             raise ValueError("Provenance description must not be empty")
+   30: 
+   31: 
+   32: @dataclass(frozen=True)
+   33: class ParameterValue:
+   34:     value: float
+   35:     unit: str
+   36:     provenance: Provenance
+   37: 
+   38:     def __post_init__(self) -> None:
+   39:         if not self.unit.strip():
+   40:             raise ValueError("Parameter unit must not be empty")
+   41: 
+   42: 
+   43: @dataclass(frozen=True)
+   44: class TimeStep:
+   45:     start_utc: datetime
+   46:     duration_h: float = 1.0
+   47: 
+   48:     def __post_init__(self) -> None:
+   49:         if self.start_utc.tzinfo is None or self.start_utc.utcoffset() is None:
+   50:             raise ValueError("start_utc must be timezone-aware")
+   51:         if self.start_utc.utcoffset().total_seconds() != 0:
+   52:             raise ValueError("start_utc must be expressed in UTC")
+   53:         if not math.isfinite(self.duration_h):
+   54:             raise ValueError("duration_h must be finite and positive")
+   55:         if self.duration_h <= 0:
+   56:             raise ValueError("duration_h must be finite and positive")
+   57: 
+   58: 
+   59: @dataclass(frozen=True)
+   60: class HourlyInput:
+   61:     step: TimeStep
+   62:     temperature_c: Optional[float]
+   63:     electricity_price_eur_mwh: Optional[float]
+   64:     external_constraints: Mapping[str, float] = field(default_factory=dict)
+   65: 
+   66: 
+   67: @dataclass(frozen=True)
+   68: class Demand:
+   69:     electricity_mw: float
+   70:     heat_mwth: float
+   71: 
+   72:     def __post_init__(self) -> None:
+   73:         if self.electricity_mw < 0 or self.heat_mwth < 0:
+   74:             raise ValueError("Demand cannot be negative")
+   75: 
+   76: 
+   77: @dataclass(frozen=True)
+   78: class HeatOffer:
+   79:     source: str
+   80:     available_mwth: float
+   81:     provenance: Provenance
+   82:     electricity_mw_per_mwth: float = 0.0
+   83:     coupled_electricity_mw: float = 0.0
+   84:     fuel_mw_lhv: float = 0.0
+   85: 
+   86:     def __post_init__(self) -> None:
+   87:         if not self.source.strip():
+   88:             raise ValueError("Heat source name must not be empty")
+   89:         if min(self.available_mwth, self.electricity_mw_per_mwth,
+   90:                self.coupled_electricity_mw, self.fuel_mw_lhv) < 0:
+   91:             raise ValueError("Offer values cannot be negative")
+   92: 
+   93: 
+   94: @dataclass(frozen=True)
+   95: class HeatDispatch:
+   96:     delivered_by_source_mwth: Mapping[str, float]
+   97:     rejected_by_source_mwth: Mapping[str, float]
+   98:     unmet_heat_mwth: float
+   99:     heat_pump_electricity_mw: float
+  100: 
+  101:     def __post_init__(self) -> None:
+  102:         values = list(self.delivered_by_source_mwth.values())
+  103:         values += list(self.rejected_by_source_mwth.values())
+  104:         if min(values + [self.unmet_heat_mwth,
+  105:                          self.heat_pump_electricity_mw]) < 0:
+  106:             raise ValueError("Dispatch values cannot be negative")
+  107: 
+  108: 
+  109: @dataclass(frozen=True)
+  110: class PowerLedger:
+  111:     generation_mw: Mapping[str, float]
+  112:     demand_mw: Mapping[str, float]
+  113:     imports_mw: float = 0.0
+  114:     exports_mw: float = 0.0
+  115:     unserved_mw: float = 0.0
+  116: 
+  117:     @property
+  118:     def generation_total_mw(self) -> float:
+  119:         return sum(self.generation_mw.values())
+  120: 
+  121:     @property
+  122:     def demand_total_mw(self) -> float:
+  123:         return sum(self.demand_mw.values())
+  124: 
+  125:     @property
+  126:     def residual_mw(self) -> float:
+  127:         return (self.generation_total_mw + self.imports_mw
+  128:                 - self.exports_mw - self.demand_total_mw
+  129:                 + self.unserved_mw)
+  130: 
+  131: 
+  132: @dataclass(frozen=True)
+  133: class FuelState:
+  134:     fuel_name: str
+  135:     opening_mwh_lhv: float
+  136:     deliveries_mwh_lhv: float
+  137:     consumption_mwh_lhv: float
+  138:     closing_mwh_lhv: float
+  139: 
+  140:     @property
+  141:     def residual_mwh(self) -> float:
+  142:         return (self.opening_mwh_lhv + self.deliveries_mwh_lhv
+  143:                 - self.consumption_mwh_lhv - self.closing_mwh_lhv)
+  144: 
+  145: 
+  146: @dataclass(frozen=True)
+  147: class HourResult:
+  148:     step: TimeStep
+  149:     demand: Demand
+  150:     heat: HeatDispatch
+  151:     power: PowerLedger
+  152:     fuel: Tuple[FuelState, ...] = ()
+  153:     co2_t: Mapping[str, float] = field(default_factory=dict)
+  154:     diagnostics: Tuple[str, ...] = ()
+
+
+TIEDOSTO malli/heat_balance/types.py (rivinumero: sisältö)
+    1: """Immutable configuration and result types for the heat-balance module."""
+    2: from __future__ import annotations
+    3: 
+    4: from dataclasses import dataclass
+    5: from typing import Mapping, Optional, Tuple
+    6: 
+    7: from core.types import HeatDispatch, ParameterValue
+    8: 
+    9: 
+   10: @dataclass(frozen=True)
+   11: class HeatStorageConfig:
+   12:     energy_capacity: ParameterValue
+   13:     max_charge_power: ParameterValue
+   14:     max_discharge_power: ParameterValue
+   15:     standing_loss_rate: ParameterValue
+   16: 
+   17: 
+   18: @dataclass(frozen=True)
+   19: class HeatBalanceConfig:
+   20:     # None means explicitly disabled, not unknown.
+   21:     storage: Optional[HeatStorageConfig]
+   22:     network_acceptance_limit: Optional[ParameterValue]
+   23:     storage_charge_priority: Tuple[str, ...] = ()
+   24: 
+   25: 
+   26: @dataclass(frozen=True)
+   27: class HeatStorageLedger:
+   28:     opening_mwhth: float
+   29:     standing_loss_mwhth: float
+   30:     charge_input_mwhth: float
+   31:     discharge_output_mwhth: float
+   32:     closing_mwhth: float
+   33: 
+   34: 
+   35: @dataclass(frozen=True)
+   36: class HeatBalanceResult:
+   37:     duration_h: float
+   38:     base: HeatDispatch
+   39:     charge_by_source_mwth: Mapping[str, float]
+   40:     rejected_by_source_mwth: Mapping[str, float]
+   41:     storage_discharge_mwth: float
+   42:     unmet_heat_mwth: float
+   43:     source_electricity_mw: Mapping[str, float]
+   44:     heat_pump_electricity_mw: float
+   45:     network_accepted_mwth: float
+   46:     storage: Optional[HeatStorageLedger]
+
+
+TIEDOSTO malli/heat_balance/balance.py (rivinumero: sisältö)
+    1: """Deterministic one-interval heat dispatch, optional charging and storage discharge."""
+    2: from __future__ import annotations
+    3: 
+    4: import math
+    5: from collections.abc import Sequence
+    6: 
+    7: from core.types import HeatDispatch, HeatOffer, ParameterValue, Provenance
+    8: from heat.dispatch import dispatch_heat
+    9: from heat_balance.types import (
+   10:     HeatBalanceConfig,
+   11:     HeatBalanceResult,
+   12:     HeatStorageConfig,
+   13:     HeatStorageLedger,
+   14: )
+   15: 
+   16: 
+   17: _TOL = 1e-9
+   18: 
+   19: 
+   20: def _finite_number(name: str, value: object, *, minimum: float = 0.0) -> float:
+   21:     if isinstance(value, bool) or not isinstance(value, (int, float)):
+   22:         raise ValueError(f"{name} must be a finite number")
+   23:     try:
+   24:         number = float(value)
+   25:     except (OverflowError, TypeError, ValueError):
+   26:         raise ValueError(f"{name} must be a finite number") from None
+   27:     if not math.isfinite(number) or number < minimum:
+   28:         raise ValueError(f"{name} must be finite and >= {minimum}")
+   29:     return number
+   30: 
+   31: 
+   32: def _parameter(name: str, parameter: object, unit: str) -> float:
+   33:     if not isinstance(parameter, ParameterValue):
+   34:         raise ValueError(f"{name} must be a ParameterValue")
+   35:     if parameter.unit != unit:
+   36:         raise ValueError(f"{name} must use unit {unit}")
+   37:     if not isinstance(parameter.provenance, Provenance):
+   38:         raise ValueError(f"{name} must have provenance")
+   39:     return _finite_number(name, parameter.value)
+   40: 
+   41: 
+   42: def _validate_offer(offer: object) -> HeatOffer:
+   43:     if not isinstance(offer, HeatOffer):
+   44:         raise ValueError("offers must contain HeatOffer values")
+   45:     if not isinstance(offer.source, str) or not offer.source.strip():
+   46:         raise ValueError("heat offer source must be a non-empty string")
+   47:     for field, value in (
+   48:         ("available_mwth", offer.available_mwth),
+   49:         ("electricity_mw_per_mwth", offer.electricity_mw_per_mwth),
+   50:         ("coupled_electricity_mw", offer.coupled_electricity_mw),
+   51:         ("fuel_mw_lhv", offer.fuel_mw_lhv),
+   52:     ):
+   53:         _finite_number(f"{offer.source}.{field}", value)
+   54:     if not isinstance(offer.provenance, Provenance):
+   55:         raise ValueError(f"{offer.source} must have provenance")
+   56:     if offer.available_mwth == 0 and (
+   57:         offer.coupled_electricity_mw > 0 or offer.fuel_mw_lhv > 0
+   58:     ):
+   59:         raise ValueError("zero-sized CHP offer cannot have coupled output")
+   60:     return offer
+   61: 
+   62: 
+   63: def _zero_within_tolerance(name: str, value: float) -> float:
+   64:     """Treat numerical residue within the contract tolerance as exact zero."""
+   65:     if abs(value) <= _TOL:
+   66:         return 0.0
+   67:     return _finite_number(name, value)
+   68: 
+   69: 
+   70: def _assert_close(name: str, actual: float, expected: float) -> None:
+   71:     if not math.isfinite(actual) or not math.isfinite(expected):
+   72:         raise ValueError(f"{name} must remain finite")
+   73:     if not math.isclose(actual, expected, rel_tol=0.0, abs_tol=_TOL):
+   74:         raise ValueError(f"{name} residual exceeds tolerance")
+   75: 
+   76: 
+   77: def _validate_config(config: object) -> tuple[float, float, float, float, float]:
+   78:     if not isinstance(config, HeatBalanceConfig):
+   79:         raise ValueError("config must be HeatBalanceConfig")
+   80: 
+   81:     if config.storage is None:
+   82:         if config.storage_charge_priority != ():
+   83:             raise ValueError("storage charge priority must be empty when storage is disabled")
+   84:         capacity = charge_power = discharge_power = loss_rate = 0.0
+   85:     else:
+   86:         if not isinstance(config.storage, HeatStorageConfig):
+   87:             raise ValueError("storage must be HeatStorageConfig")
+   88:         capacity = _parameter("energy_capacity", config.storage.energy_capacity, "MWhth")
+   89:         charge_power = _parameter("max_charge_power", config.storage.max_charge_power, "MWth")
+   90:         discharge_power = _parameter("max_discharge_power", config.storage.max_discharge_power, "MWth")
+   91:         loss_rate = _parameter("standing_loss_rate", config.storage.standing_loss_rate, "1/h")
+   92: 
+   93:     network_limit = (
+   94:         math.inf if config.network_acceptance_limit is None
+   95:         else _parameter("network_acceptance_limit", config.network_acceptance_limit, "MWth")
+   96:     )
+   97: 
+   98:     if not isinstance(config.storage_charge_priority, tuple):
+   99:         raise ValueError("storage_charge_priority must be a tuple")
+  100:     if any(not isinstance(name, str) or not name.strip()
+  101:            for name in config.storage_charge_priority):
+  102:         raise ValueError("storage charge priority names must be non-empty strings")
+  103:     if len(set(config.storage_charge_priority)) != len(config.storage_charge_priority):
+  104:         raise ValueError("duplicate storage charge priority")
+  105:     return capacity, charge_power, discharge_power, loss_rate, network_limit
+  106: 
+  107: 
+  108: def step_heat_balance(
+  109:     heat_demand_mwth: float,
+  110:     offers: Sequence[HeatOffer],
+  111:     priority: Sequence[str],
+  112:     duration_h: float = 1.0,
+  113:     *,
+  114:     config: HeatBalanceConfig,
+  115:     opening_storage_mwhth: float,
+  116: ) -> HeatBalanceResult:
+  117:     """Calculate one interval without mutating inputs or retaining state."""
+  118:     demand = _finite_number("heat_demand_mwth", heat_demand_mwth)
+  119:     duration = _finite_number("duration_h", duration_h, minimum=0.0)
+  120:     if duration == 0.0:
+  121:         raise ValueError("duration_h must be positive")
+  122:     opening = _finite_number("opening_storage_mwhth", opening_storage_mwhth)
+  123: 
+  124:     capacity, charge_power, discharge_power, loss_rate, network_limit = _validate_config(config)
+  125: 
+  126:     if not isinstance(offers, Sequence) or isinstance(offers, (str, bytes)):
+  127:         raise ValueError("offers must be a sequence")
+  128:     offer_list = [_validate_offer(offer) for offer in offers]
+  129:     names = [offer.source for offer in offer_list]
+  130:     if len(set(names)) != len(names):
+  131:         raise ValueError("duplicate heat offer source")
+  132: 
+  133:     if not isinstance(priority, Sequence) or isinstance(priority, (str, bytes)):
+  134:         raise ValueError("priority must be a sequence")
+  135:     priority_list = list(priority)
+  136:     if any(not isinstance(name, str) for name in priority_list):
+  137:         raise ValueError("priority names must be strings")
+  138:     if len(priority_list) != len(set(priority_list)) or set(priority_list) != set(names):
+  139:         raise ValueError("priority must contain every offered source exactly once")
+  140: 
+  141:     charge_priority = config.storage_charge_priority
+  142:     if not set(charge_priority) <= set(names):
+  143:         raise ValueError("storage charge priority contains an unknown source")
+  144: 
+  145:     if config.storage is None:
+  146:         if opening != 0.0:
+  147:             raise ValueError("opening storage must be zero when storage is disabled")
+  148:     else:
+  149:         if opening > capacity:
+  150:             raise ValueError("opening storage exceeds energy capacity")
+  151:         if loss_rate * duration > 1.0:
+  152:             raise ValueError("standing loss rate × duration must not exceed one")
+  153: 
+  154:     # The existing heat module remains the sole direct-dispatch implementation.
+  155:     direct_target = min(demand, network_limit)
+  156:     direct_dispatch = dispatch_heat(direct_target, offer_list, priority_list, duration)
+  157:     direct = dict(direct_dispatch.delivered_by_source_mwth)
+  158:     available = {offer.source: float(offer.available_mwth) for offer in offer_list}
+  159:     ratio = {offer.source: float(offer.electricity_mw_per_mwth) for offer in offer_list}
+  160:     offer_by_name = {offer.source: offer for offer in offer_list}
+  161:     direct_total = _finite_number("direct_total", sum(direct.values()))
+  162:     # dispatch_heat can exceed demand by one or two ULPs when decimal offers
+  163:     # are summed. Use the contract's absolute tolerance for a zero residual.
+  164:     unmet_before_storage = _zero_within_tolerance(
+  165:         "unmet_before_storage", demand - direct_total
+  166:     )
+  167: 
+  168:     residual_by_source = {
+  169:         name: _zero_within_tolerance(
+  170:             f"{name}.residual_offer_mwth", available[name] - direct[name]
+  171:         )
+  172:         for name in names
+  173:     }
+  174:     base_rejected = dict(residual_by_source)
+  175:     direct_electricity = {
+  176:         name: direct[name] * ratio[name]
+  177:         for name in names
+  178:     }
+  179:     base = HeatDispatch(
+  180:         delivered_by_source_mwth=direct,
+  181:         rejected_by_source_mwth=base_rejected,
+  182:         unmet_heat_mwth=unmet_before_storage,
+  183:         heat_pump_electricity_mw=sum(direct_electricity.values()),
+  184:     )
+  185: 
+  186:     standing_loss = 0.0
+  187:     charge_by_source = {name: 0.0 for name in names}
+  188:     discharge_mwth = 0.0
+  189:     storage_ledger = None
+  190: 
+  191:     if config.storage is not None:
+  192:         loss_fraction = _finite_number("standing_loss_fraction", loss_rate * duration)
+  193:         if loss_fraction > 1.0:
+  194:             raise ValueError("standing loss rate × duration must not exceed one")
+  195:         standing_loss = _finite_number("standing_loss_mwhth", opening * loss_fraction)
+  196:         pre_charge_state = _finite_number("pre_charge_state", opening - standing_loss)
+  197:         if pre_charge_state < 0.0:
+  198:             raise ValueError("standing loss would make storage state negative")
+  199: 
+  200:         remaining_network_power = (
+  201:             math.inf if math.isinf(network_limit)
+  202:             else _zero_within_tolerance(
+  203:                 "remaining_network_power",
+  204:                 max(0.0, network_limit - direct_total),
+  205:             )
+  206:         )
+  207:         headroom_power = (capacity - pre_charge_state) / duration
+  208:         charge_request = min(charge_power, headroom_power, remaining_network_power)
+  209: 
+  210:         if charge_request > 0.0 and charge_priority:
+  211:             residual_offers = []
+  212:             for name in charge_priority:
+  213:                 original = offer_by_name[name]
+  214:                 residual = residual_by_source[name]
+  215:                 fraction = residual / available[name] if available[name] > 0.0 else 0.0
+  216:                 residual_offers.append(HeatOffer(
+  217:                     source=name,
+  218:                     available_mwth=residual,
+  219:                     provenance=original.provenance,
+  220:                     electricity_mw_per_mwth=ratio[name],
+  221:                     coupled_electricity_mw=original.coupled_electricity_mw * fraction,
+  222:                     fuel_mw_lhv=original.fuel_mw_lhv * fraction,
+  223:                 ))
+  224:             charge_dispatch = dispatch_heat(
+  225:                 charge_request, residual_offers, list(charge_priority), duration
+  226:             )
+  227:             charge_by_source.update(charge_dispatch.delivered_by_source_mwth)
+  228: 
+  229:         charge_energy = _finite_number(
+  230:             "charge_energy_mwhth", sum(charge_by_source.values()) * duration
+  231:         )
+  232:         # Bound discharge in energy units first. Computing E_pre / h and
+  233:         # multiplying the resulting power by h can overshoot E_pre by an ULP
+  234:         # for durations such as 1/3 h, producing a negative closing state.
+  235:         discharge_energy = _finite_number(
+  236:             "discharge_energy_mwhth",
+  237:             min(
+  238:                 unmet_before_storage * duration,
+  239:                 discharge_power * duration,
+  240:                 pre_charge_state,
+  241:             ),
+  242:         )
+  243:         discharge_mwth = discharge_energy / duration
+  244:         if charge_energy > 0.0 and discharge_energy > 0.0:
+  245:             raise ValueError("storage cannot charge and discharge in the same interval")
+  246:         closing = _finite_number(
+  247:             "closing_storage_mwhth", pre_charge_state + charge_energy - discharge_energy
+  248:         )
+  249:         storage_ledger = HeatStorageLedger(
+  250:             opening_mwhth=opening,
+  251:             standing_loss_mwhth=standing_loss,
+  252:             charge_input_mwhth=charge_energy,
+  253:             discharge_output_mwhth=discharge_energy,
+  254:             closing_mwhth=closing,
+  255:         )
+  256:     else:
+  257:         charge_energy = 0.0
+  258:         discharge_energy = 0.0
+  259:         closing = 0.0
+  260: 
+  261:     rejected = {
+  262:         name: _zero_within_tolerance(
+  263:             f"{name}.rejected_mwth", residual_by_source[name] - charge_by_source[name]
+  264:         )
+  265:         for name in names
+  266:     }
+  267:     source_electricity = {
+  268:         name: _finite_number(
+  269:             f"{name}.source_electricity_mw",
+  270:             (direct[name] + charge_by_source[name]) * ratio[name],
+  271:         )
+  272:         for name in names
+  273:     }
+  274:     heat_pump_electricity = _finite_number(
+  275:         "heat_pump_electricity_mw", sum(source_electricity.values())
+  276:     )
+  277:     network_accepted = _finite_number(
+  278:         "network_accepted_mwth", direct_total + sum(charge_by_source.values())
+  279:     )
+  280:     unmet = _zero_within_tolerance(
+  281:         "unmet_heat_mwth", demand - direct_total - discharge_mwth
+  282:     )
+  283: 
+  284:     result = HeatBalanceResult(
+  285:         duration_h=duration,
+  286:         base=base,
+  287:         charge_by_source_mwth=charge_by_source,
+  288:         rejected_by_source_mwth=rejected,
+  289:         storage_discharge_mwth=discharge_mwth,
+  290:         unmet_heat_mwth=unmet,
+  291:         source_electricity_mw=source_electricity,
+  292:         heat_pump_electricity_mw=heat_pump_electricity,
+  293:         network_accepted_mwth=network_accepted,
+  294:         storage=storage_ledger,
+  295:     )
+  296: 
+  297:     # Validate the returned ledgers rather than silently clipping numerical errors.
+  298:     delivered = direct_total + discharge_mwth
+  299:     _assert_close("demand balance", demand, delivered + unmet)
+  300:     for name in names:
+  301:         _assert_close(
+  302:             f"source balance {name}",
+  303:             available[name],
+  304:             direct[name] + charge_by_source[name] + rejected[name],
+  305:         )
+  306:         if rejected[name] < -_TOL or charge_by_source[name] < -_TOL:
+  307:             raise ValueError("negative source flow")
+  308:     if network_accepted > network_limit + _TOL:
+  309:         raise ValueError("network acceptance limit exceeded")
+  310:     _assert_close(
+  311:         "source electricity",
+  312:         heat_pump_electricity,
+  313:         sum(source_electricity.values()),
+  314:     )
+  315:     if result.unmet_heat_mwth < -_TOL:
+  316:         raise ValueError("negative unmet heat")
+  317: 
+  318:     if storage_ledger is not None:
+  319:         if storage_ledger.closing_mwhth < -_TOL or storage_ledger.closing_mwhth > capacity + _TOL:
+  320:             raise ValueError("storage state outside capacity")
+  321:         if storage_ledger.charge_input_mwhth > charge_power * duration + _TOL:
+  322:             raise ValueError("storage charge power exceeded")
+  323:         if storage_ledger.discharge_output_mwhth > discharge_power * duration + _TOL:
+  324:             raise ValueError("storage discharge power exceeded")
+  325:         _assert_close(
+  326:             "storage balance",
+  327:             storage_ledger.closing_mwhth,
+  328:             opening - standing_loss + charge_energy - discharge_energy,
+  329:         )
+  330:         if charge_energy > 0.0 and discharge_energy > 0.0:
+  331:             raise ValueError("storage cannot charge and discharge in the same interval")
+  332: 
+  333:     total_offer_energy = _finite_number(
+  334:         "total_offer_energy_mwhth", sum(available.values()) * duration
+  335:     )
+  336:     total_rejected_energy = _finite_number(
+  337:         "total_rejected_energy_mwhth", sum(rejected.values()) * duration
+  338:     )
+  339:     closing_state = storage_ledger.closing_mwhth if storage_ledger else 0.0
+  340:     opening_state = opening if storage_ledger else 0.0
+  341:     _assert_close(
+  342:         "system energy balance",
+  343:         total_offer_energy,
+  344:         delivered * duration + (closing_state - opening_state)
+  345:         + standing_loss + total_rejected_energy,
+  346:     )
+  347:     return result
+
+
+TIEDOSTO malli/s1_tase.py (rivinumero: sisältö)
+    1: # s1_tase.py
+    2: import argparse, csv, json
+    3: from dataclasses import dataclass
+    4: from datetime import datetime, timedelta, timezone
+    5: 
+    6: LAHTEET = ("pitkalahti", "pienydinvoimala", "volaghy", "datakeskus",
+    7:            "sahkokattila", "chp", "varakattilat")
+    8: 
+    9: @dataclass
+   10: class Parametrit:
+   11:     """Kentät [luokka]:
+   12:     vuosi_gwh [O], huippu_mw [O kapasiteetti], q0_mw [A], tasapaino_c [A]
+   13:     vuositunnit [A], pitkalahti_mw [O], smr_mw [S/A], volaghy_gwh_v [S]
+   14:     dc_lampo_mw [A], dc_cop [A], sahkokattila_mw [O]
+   15:     sahkokattila_kynnys [A], chp_mw [A], chp_sahko_osuus [A]
+   16:     varakattilat_mw [O nimellinen; A käytettävyys], jarjestys [A]
+   17:     dc_sahko_mw [S], volaghy_kaytossa [S], volaghy_sahko_mw [S]
+   18:     volaghy_kynnys [A], ve2_kaytossa [S/A], ve2_sahko_mw [S/A]
+   19:     ve2_kynnys [A], lng_mwh [S/A varaston kapasiteetti ja alkutäyttö]
+   20:     lng_polttoaineteho_mw [S/A], lng_rekka_mwh [A johdettu]
+   21:     lng_rekat_h [A], kuopio_vuosi_gwh [O], kuopio_lampotila_osuus [A]
+   22:     jakelu_huippu_mw [O]
+   23:     """
+   24:     vuosi_gwh: float = 1015.6
+   25:     huippu_mw: float = 300.0
+   26:     q0_mw: float = 35.0
+   27:     tasapaino_c: float = 17.0
+   28:     vuositunnit: float = 8760.0
+   29:     pitkalahti_mw: float = 3.5
+   30:     smr_mw: float = 0.0
+   31:     volaghy_gwh_v: float = 640.0
+   32:     dc_lampo_mw: float = 0.0
+   33:     dc_cop: float = 3.0
+   34:     sahkokattila_mw: float = 60.0
+   35:     sahkokattila_kynnys: float = 20.0
+   36:     chp_mw: float = 250.0
+   37:     chp_sahko_osuus: float = 0.199
+   38:     varakattilat_mw: float = 362.1
+   39:     jarjestys: tuple[str, ...] = LAHTEET
+   40:     dc_sahko_mw: float = 0.0
+   41:     volaghy_kaytossa: bool = False
+   42:     volaghy_sahko_mw: float = 250.0
+   43:     volaghy_kynnys: float = 100.0
+   44:     ve2_kaytossa: bool = False
+   45:     ve2_sahko_mw: float = 200.0
+   46:     ve2_kynnys: float = 100.0
+   47:     lng_mwh: float = 25020.0
+   48:     lng_polttoaineteho_mw: float = 490.0
+   49:     lng_rekka_mwh: float = 245.0
+   50:     lng_rekat_h: float = 2.0
+   51:     kuopio_vuosi_gwh: float = 606.7
+   52:     kuopio_lampotila_osuus: float = 0.30
+   53:     jakelu_huippu_mw: float = 121.17
+   54: 
+   55: def _aika(arvo):
+   56:     if isinstance(arvo, str):
+   57:         arvo = datetime.fromisoformat(arvo.replace("Z", "+00:00"))
+   58:     if arvo.tzinfo is None:
+   59:         arvo = arvo.replace(tzinfo=timezone.utc)
+   60:     return arvo.astimezone(timezone.utc)
+   61: 
+   62: def tunneiksi(sarja):
+   63:     ryhmat = {}
+   64:     for r in sarja:
+   65:         a = _aika(r["aika_utc"]).replace(minute=0, second=0, microsecond=0)
+   66:         ryhmat.setdefault(a, []).append(r)
+   67:     if not ryhmat:
+   68:         raise ValueError("Tyhjä aikasarja")
+   69:     tulos = [{
+   70:         "aika_utc": a,
+   71:         "lampotila_c": sum(float(r["lampotila_c"]) for r in rs) / len(rs),
+   72:         "hinta_eur_mwh": sum(float(r["hinta_eur_mwh"]) for r in rs) / len(rs),
+   73:     } for a, rs in sorted(ryhmat.items())]
+   74:     if any(b["aika_utc"] - a["aika_utc"] != timedelta(hours=1)
+   75:            for a, b in zip(tulos, tulos[1:])):
+   76:         raise ValueError("Sarjan on oltava jatkuva tuntisarja")
+   77:     return tulos
+   78: 
+   79: def lue_csv(polku):
+   80:     with open(polku, encoding="utf-8-sig", newline="") as f:
+   81:         return list(csv.DictReader(f))
+   82: 
+   83: def _asteet(tunnit, p):
+   84:     return [max(0.0, p.tasapaino_c - r["lampotila_c"]) for r in tunnit]
+   85: 
+   86: def kalibroi(tunnit, p):
+   87:     n = len(tunnit)
+   88:     energia = p.vuosi_gwh * 1000.0
+   89:     if p.q0_mw * n >= energia:
+   90:         raise ValueError("q0 * tunnit on vähintään yhtä suuri kuin vuosienergia")
+   91:     astesumma = sum(_asteet(tunnit, p))
+   92:     if astesumma < 1e-12:
+   93:         raise ValueError("Kalibrointi on singulaarinen: lämpötilavaihtelua ei ole")
+   94:     return p.q0_mw, (energia - p.q0_mw * n) / astesumma
+   95: 
+   96: def kalibroi_peruskuorma(tunnit, p):
+   97:     n = len(tunnit)
+   98:     astesumma = sum(_asteet(tunnit, p))
+   99:     if astesumma < 1e-12:
+  100:         raise ValueError("Peruskuorman lämpötilaosuutta ei voida kalibroida")
+  101:     energia = p.kuopio_vuosi_gwh * 1000.0
+  102:     osuus = p.kuopio_lampotila_osuus
+  103:     return (1.0 - osuus) * energia / n, osuus * energia / astesumma
+  104: 
+  105: def aja_tunti(p, q0, k, tila, rivi):
+  106:     """Tila sisältää lng, loppui, kayntitunnit, perus_a ja perus_b."""
+  107:     aika = _aika(rivi["aika_utc"])
+  108:     lampotila = float(rivi["lampotila_c"])
+  109:     hinta = float(rivi["hinta_eur_mwh"])
+  110:     x = max(0.0, p.tasapaino_c - lampotila)
+  111:     q = q0 + k * x
+  112:     volaghy_on = p.volaghy_kaytossa and hinta <= p.volaghy_kynnys
+  113:     lampo = dict.fromkeys(LAHTEET, 0.0)
+  114: 
+  115:     for nimi in p.jarjestys:
+  116:         if nimi not in LAHTEET:
+  117:             raise ValueError(f"Tuntematon lämmönlähde: {nimi}")
+  118:         jaljella = max(0.0, q - sum(lampo.values()))
+  119:         if nimi == "pitkalahti":
+  120:             lampo[nimi] = p.pitkalahti_mw
+  121:         elif nimi == "pienydinvoimala":
+  122:             lampo[nimi] = min(p.smr_mw, q)
+  123:         elif nimi == "volaghy":
+  124:             lampo[nimi] = (p.volaghy_gwh_v * 1000.0 / p.vuositunnit
+  125:                            if volaghy_on else 0.0)
+  126:         elif nimi == "datakeskus":
+  127:             lampo[nimi] = p.dc_lampo_mw
+  128:         elif nimi == "sahkokattila":
+  129:             if hinta <= p.sahkokattila_kynnys:
+  130:                 lampo[nimi] = min(p.sahkokattila_mw, jaljella)
+  131:         elif nimi == "chp":
+  132:             lampo[nimi] = min(p.chp_mw, jaljella)
+  133:         elif nimi == "varakattilat":
+  134:             lampo[nimi] = min(p.varakattilat_mw, jaljella)
+  135: 
+  136:     tuotanto = sum(lampo.values())
+  137:     hylatty = max(0.0, tuotanto - q)
+  138:     vaje = max(0.0, q - tuotanto)
+  139: 
+  140:     tila["lng"] = min(
+  141:         p.lng_mwh, tila["lng"] + p.lng_rekat_h * p.lng_rekka_mwh)
+  142:     kaynti_h, ve2_s = 0.0, 0.0
+  143:     if p.ve2_kaytossa and hinta >= p.ve2_kynnys and tila["lng"] > 0.0:
+  144:         kaynti_h = min(1.0, tila["lng"] / p.lng_polttoaineteho_mw)
+  145:         ve2_s = p.ve2_sahko_mw * kaynti_h
+  146:         tila["lng"] = max(
+  147:             0.0, tila["lng"] - p.lng_polttoaineteho_mw * kaynti_h)
+  148:         tila["kayntitunnit"] += kaynti_h
+  149:         if tila["lng"] == 0.0 and tila["loppui"] is None:
+  150:             tila["loppui"] = (aika + timedelta(hours=kaynti_h)).isoformat()
+  151: 
+  152:     if p.dc_lampo_mw and p.dc_cop <= 0.0:
+  153:         raise ValueError("dc_cop täytyy olla positiivinen")
+  154:     dc_lp = p.dc_lampo_mw / p.dc_cop if p.dc_lampo_mw else 0.0
+  155:     chp_s = lampo["chp"] * p.chp_sahko_osuus
+  156:     mk = p.dc_sahko_mw
+  157:     vk = p.volaghy_sahko_mw if volaghy_on else 0.0
+  158:     sk = lampo["sahkokattila"]
+  159:     perus = tila["perus_a"] + tila["perus_b"] * x
+  160:     netto_uudet = chp_s + ve2_s - mk - vk - sk - dc_lp
+  161:     return {
+  162:         "aika_utc": aika.isoformat(),
+  163:         "lampotila_c": lampotila, "hinta_eur_mwh": hinta,
+  164:         "kysynta_mw": q, "tuotanto_mw": tuotanto,
+  165:         "hylatty_mw": hylatty, "vaje_mw": vaje, "lampo_mw": lampo,
+  166:         "chp_sahko_mwh": chp_s, "ve2_sahko_mwh": ve2_s,
+  167:         "mustakorpi_kuorma_mwh": mk, "volaghy_kuorma_mwh": vk,
+  168:         "sahkokattila_kuorma_mwh": sk,
+  169:         "dc_lampopumput_kuorma_mwh": dc_lp, "peruskuorma_mwh": perus,
+  170:         "nettosahko_uudet_mwh": netto_uudet,
+  171:         "nettosahko_mwh": netto_uudet - perus,
+  172:         "ve2_kaynti_h": kaynti_h, "lng_mwh": tila["lng"],
+  173:     }
+  174: 
+  175: def _pahin_168(t):
+  176:     if len(t) < 168:
+  177:         return None
+  178:     net = [r["nettosahko_mwh"] for r in t]
+  179:     summa = sum(net[:168])
+  180:     paras_i, paras_s = 0, summa
+  181:     for i in range(1, len(t) - 167):
+  182:         summa += net[i + 167] - net[i - 1]
+  183:         if summa < paras_s:
+  184:             paras_i, paras_s = i, summa
+  185:     return {
+  186:         "alku_utc": t[paras_i]["aika_utc"],
+  187:         "viimeinen_tunti_utc": t[paras_i + 167]["aika_utc"],
+  188:         "nettosahko_gwh": paras_s / 1000.0,
+  189:         "keskiteho_mw": paras_s / 168.0,
+  190:     }
+  191: 
+  192: def aja(p: Parametrit, sarja) -> tuple[list[dict], dict]:
+  193:     tunnit = tunneiksi(sarja)
+  194:     if len(tunnit) not in (8760, 8784):
+  195:         raise ValueError("Kalibrointi vaatii 8760 tai 8784 tuntia")
+  196:     q0, k = kalibroi(tunnit, p)
+  197:     perus_a, perus_b = kalibroi_peruskuorma(tunnit, p)
+  198:     tila = {"lng": p.lng_mwh, "loppui": None, "kayntitunnit": 0.0,
+  199:             "perus_a": perus_a, "perus_b": perus_b}
+  200:     tulokset = []
+  201:     lampo_summat = dict.fromkeys(LAHTEET, 0.0)
+  202:     for rivi in tunnit:
+  203:         tulos = aja_tunti(p, q0, k, tila, rivi)
+  204:         tulokset.append(tulos)
+  205:         for nimi in LAHTEET:
+  206:             lampo_summat[nimi] += tulos["lampo_mw"][nimi]
+  207: 
+  208:     kuormat = {
+  209:         "mustakorpi": sum(r["mustakorpi_kuorma_mwh"] for r in tulokset) / 1000.0,
+  210:         "volaghy": sum(r["volaghy_kuorma_mwh"] for r in tulokset) / 1000.0,
+  211:         "sahkokattila": sum(r["sahkokattila_kuorma_mwh"] for r in tulokset) / 1000.0,
+  212:         "dc_lampopumput": sum(
+  213:             r["dc_lampopumput_kuorma_mwh"] for r in tulokset) / 1000.0,
+  214:     }
+  215:     kuormat["yhteensa"] = sum(kuormat.values())
+  216:     perus_gwh = sum(r["peruskuorma_mwh"] for r in tulokset) / 1000.0
+  217:     perus_huippu = max(r["peruskuorma_mwh"] for r in tulokset)
+  218:     lampo_huippu = max(r["kysynta_mw"] for r in tulokset)
+  219:     yhteenveto = {
+  220:         "kalibrointi": {"q0_mw": q0, "k_mw_per_c": k},
+  221:         "lampo_huippu_mw": lampo_huippu,
+  222:         "huippu_ylittaa_kapasiteetin": lampo_huippu > p.huippu_mw,
+  223:         "lampo_gwh": {n: v / 1000.0 for n, v in lampo_summat.items()},
+  224:         "hylatty_lampo_gwh": sum(r["hylatty_mw"] for r in tulokset) / 1000.0,
+  225:         "vajetunnit": sum(r["vaje_mw"] > 1e-9 for r in tulokset),
+  226:         "vaje_gwh": sum(r["vaje_mw"] for r in tulokset) / 1000.0,
+  227:         "chp_sahko_gwh": sum(r["chp_sahko_mwh"] for r in tulokset) / 1000.0,
+  228:         "kuormat_gwh": kuormat,
+  229:         "kuopion_peruskuorma": {
+  230:             "vuosi_gwh": perus_gwh, "a_mw": perus_a,
+  231:             "b_mw_per_c": perus_b,
+  232:             "lampotilasta_riippuva_osuus": p.kuopio_lampotila_osuus,
+  233:             "huippu_mw": perus_huippu,
+  234:             "raportoitu_huippu_mw": p.jakelu_huippu_mw,
+  235:             "huippuero_mw": perus_huippu - p.jakelu_huippu_mw,
+  236:         },
+  237:         "nettosahko_uudet_gwh": sum(
+  238:             r["nettosahko_uudet_mwh"] for r in tulokset) / 1000.0,
+  239:         "nettosahko_gwh": sum(r["nettosahko_mwh"] for r in tulokset) / 1000.0,
+  240:         "nettosahko_tunneittain": [
+  241:             {"aika_utc": r["aika_utc"], "nettosahko_mwh": r["nettosahko_mwh"]}
+  242:             for r in tulokset
+  243:         ],
+  244:         "pahin_168h": _pahin_168(tulokset),
+  245:         "kaasumoottori": {
+  246:             "kayntitunnit": tila["kayntitunnit"],
+  247:             "sahko_gwh": sum(r["ve2_sahko_mwh"] for r in tulokset) / 1000.0,
+  248:             "lng_loppumishetki_utc": tila["loppui"],
+  249:             "lng_jaljella_mwh": tulokset[-1]["lng_mwh"],
+  250:         },
+  251:         "jakeluverkon_huippu_mw": p.jakelu_huippu_mw,
+  252:     }
+  253:     return tulokset, yhteenveto
+  254: 
+  255: def tee_skenaario(nimi):
+  256:     if nimi not in ("S0", "S1a", "S1b", "S1c"):
+  257:         raise ValueError(f"Tuntematon skenaario: {nimi}")
+  258:     p = Parametrit()
+  259:     if nimi != "S0":
+  260:         p.dc_sahko_mw, p.ve2_kaytossa = 500.0, True
+  261:     if nimi in ("S1b", "S1c"):
+  262:         p.volaghy_kaytossa = True
+  263:     if nimi == "S1c":
+  264:         p.smr_mw, p.dc_lampo_mw = 150.0, 100.0
+  265:     return p
+  266: 
+  267: def main():
+  268:     ap = argparse.ArgumentParser()
+  269:     ap.add_argument("sarja_csv")
+  270:     ap.add_argument("--skenaario", required=True,
+  271:                     choices=("S0", "S1a", "S1b", "S1c"))
+  272:     ap.add_argument("--saarto", action="store_true")
+  273:     args = ap.parse_args()
+  274:     p = tee_skenaario(args.skenaario)
+  275:     if args.saarto:
+  276:         p.lng_rekat_h = 0.0
+  277:     _, yhteenveto = aja(p, lue_csv(args.sarja_csv))
+  278:     print(json.dumps(yhteenveto, ensure_ascii=False, indent=2, allow_nan=False))
+  279: 
+  280: if __name__ == "__main__":
+  281:     main()
+
+
+TIEDOSTO malli/s1_hourly.py (rivinumero: sisältö)
+    1: """TN-025 S1 adapter: temperature demand + sourced Kuopio heat register.
+    2: 
+    3: The register scenario below is an explicit nominal upper-bound case, not an
+    4: hourly availability forecast. Unknown unit availability is not inferred.
+    5: """
+    6: from __future__ import annotations
+    7: 
+    8: from collections.abc import Sequence
+    9: from dataclasses import replace
+   10: 
+   11: from core.types import HeatOffer, Provenance
+   12: from demand.temperature_demand import DemandPoint
+   13: from heat_balance.balance import step_heat_balance
+   14: from heat_balance.types import (
+   15:     HeatBalanceConfig,
+   16:     HeatBalanceResult,
+   17:     HeatStorageConfig,
+   18: )
+   19: from core.types import ParameterValue
+   20: 
+   21: 
+   22: HAAPANIEMI_SOURCE = "haapaniemi_laitosalue"
+   23: HEAT_CENTRES_SOURCE = "lampokeskukset"
+   24: PITKALAHTI_BIOGAS_SOURCE = "pitkalahti_biokaasu"
+   25: ELECTRIC_BOILER_SOURCE = "haapaniemi_sahkokattila"
+   26: 
+   27: # Explicit scenario order, not a claim about Kuopion Energia's live dispatch.
+   28: KUOPIO_PRIORITY = (
+   29:     HAAPANIEMI_SOURCE,
+   30:     PITKALAHTI_BIOGAS_SOURCE,
+   31:     HEAT_CENTRES_SOURCE,
+   32:     ELECTRIC_BOILER_SOURCE,
+   33: )
+   34: 
+   35: 
+   36: def kuopio_upper_bound_offers() -> tuple[HeatOffer, ...]:
+   37:     """Return a transparent nameplate upper-bound scenario.
+   38: 
+   39:     300 MW is the operator-reported Haapaniemi site peak, not CHP unit
+   40:     availability. 362.1 MW is the arithmetic sum of listed heat-centre
+   41:     nameplates, not simultaneous available capacity. The new Pitkälahti
+   42:     biogas boiler and electric boiler are OFF in this baseline because their
+   43:     commissioned/hourly availability is not established by the register.
+   44:     """
+   45:     return (
+   46:         HeatOffer(
+   47:             source=HAAPANIEMI_SOURCE,
+   48:             available_mwth=300.0,
+   49:             provenance=Provenance(
+   50:                 "A",
+   51:                 "Scenario upper bound uses operator-reported 300 MW Haapaniemi "
+   52:                 "district-heat site peak as if available in this hour. "
+   53:                 "Not unit-level CHP capacity or verified hourly availability.",
+   54:                 source_url=(
+   55:                     "https://www.kuopionenergia.fi/ajankohtaista/"
+   56:                     "kaukolampoa-sahkolla-ensi-vuonna-joustavasti-"
+   57:                     "polttoaineita-saastaen/"
+   58:                 ),
+   59:                 uncertainty="Full 300 MW availability is an explicit scenario assumption.",
+   60:             ),
+   61:         ),
+   62:         HeatOffer(
+   63:             source=PITKALAHTI_BIOGAS_SOURCE,
+   64:             available_mwth=0.0,
+   65:             provenance=Provenance(
+   66:                 "A",
+   67:                 "Baseline OFF: the register records 3–4 MW planned/new boiler "
+   68:                 "capacity, but verified commissioning and hourly availability "
+   69:                 "are not established.",
+   70:                 source_url=(
+   71:                     "https://www.kuopionenergia.fi/ajankohtaista/"
+   72:                     "pitkalahden-sahkontuotanto-paattyy-biokaasun-"
+   73:                     "hyodyntaminen-jatkuu-kaukolammossa/"
+   74:                 ),
+   75:                 uncertainty="Excluded from baseline; zero is not a claim of physical unavailability.",
+   76:             ),
+   77:         ),
+   78:         HeatOffer(
+   79:             source=HEAT_CENTRES_SOURCE,
+   80:             available_mwth=362.1,
+   81:             provenance=Provenance(
+   82:                 "A",
+   83:                 "Scenario upper bound uses the 362.1 MW arithmetic sum of "
+   84:                 "listed heat-centre nameplates. It is not guaranteed "
+   85:                 "simultaneous or hourly available capacity.",
+   86:                 uncertainty="Nameplate sum only; outages, fuel and network limits unknown.",
+   87:             ),
+   88:         ),
+   89:         HeatOffer(
+   90:             source=ELECTRIC_BOILER_SOURCE,
+   91:             available_mwth=0.0,
+   92:             electricity_mw_per_mwth=1.0,
+   93:             provenance=Provenance(
+   94:                 "A",
+   95:                 "Baseline OFF: the register records 60 MW electric / 60 MW "
+   96:                 "thermal nominal rating, but verified commissioning and "
+   97:                 "hourly availability are not established here.",
+   98:                 source_url=(
+   99:                     "https://www.kuopionenergia.fi/ajankohtaista/"
+  100:                     "kaukolampoa-sahkolla-ensi-vuonna-joustavasti-"
+  101:                     "polttoaineita-saastaen/"
+  102:                 ),
+  103:                 uncertainty="Excluded from baseline; zero is not a claim of physical unavailability.",
+  104:             ),
+  105:         ),
+  106:     )
+  107: 
+  108: 
+  109: def kuopio_storage_config() -> HeatStorageConfig:
+  110:     """Return sourced nominal storage limits with an explicit zero-loss simplification.
+  111: 
+  112:     The 800 MWh and 85 MW figures are secondary-source values. A zero
+  113:     standing-loss rate is a one-hour demonstrator assumption, not measured
+  114:     storage performance.
+  115:     """
+  116:     return HeatStorageConfig(
+  117:         energy_capacity=ParameterValue(
+  118:             800.0, "MWhth",
+  119:             Provenance(
+  120:                 "S",
+  121:                 "Reported thermal-store energy capacity; secondary source.",
+  122:                 source_url="https://lampokiertoon.fi/kuopion-energia-varastoi-lampoa-veteen/",
+  123:                 uncertainty="Usable/net energy capacity not independently verified by operator.",
+  124:             ),
+  125:         ),
+  126:         max_charge_power=ParameterValue(
+  127:             85.0, "MWth",
+  128:             Provenance(
+  129:                 "S",
+  130:                 "Reported maximum thermal-store charging power; secondary source.",
+  131:                 source_url="https://lampokiertoon.fi/kuopion-energia-varastoi-lampoa-veteen/",
+  132:             ),
+  133:         ),
+  134:         max_discharge_power=ParameterValue(
+  135:             85.0, "MWth",
+  136:             Provenance(
+  137:                 "S",
+  138:                 "Reported maximum thermal-store discharging power; secondary source.",
+  139:                 source_url="https://lampokiertoon.fi/kuopion-energia-varastoi-lampoa-veteen/",
+  140:             ),
+  141:         ),
+  142:         standing_loss_rate=ParameterValue(
+  143:             0.0, "1/h",
+  144:             Provenance(
+  145:                 "A",
+  146:                 "Zero standing loss used only to isolate the one-hour balance; "
+  147:                 "not a measured or asserted physical loss rate.",
+  148:             ),
+  149:         ),
+  150:     )
+  151: 
+  152: 
+  153: def balance_s1_hour(
+  154:     demand_point: DemandPoint,
+  155:     offers: Sequence[HeatOffer] | None = None,
+  156:     priority: Sequence[str] = KUOPIO_PRIORITY,
+  157:     *,
+  158:     opening_storage_mwhth: float = 0.0,
+  159:     storage: HeatStorageConfig | None = None,
+  160:     storage_charge_priority: Sequence[str] = (),
+  161:     haapaniemi_offer_mwth: float | None = None,
+  162:     heat_centres_offer_mwth: float | None = None,
+  163: ) -> HeatBalanceResult:
+  164:     """Connect one demand-module point to the heat-balance module.
+  165: 
+  166:     Network transfer constraints are intentionally disabled at this stage;
+  167:     this is a single central-network balance, not a hydraulic model.
+  168:     Initial storage state must always be supplied explicitly.
+  169:     """
+  170:     selected_offers = tuple(offers) if offers is not None else kuopio_upper_bound_offers()
+  171:     if haapaniemi_offer_mwth is not None:
+  172:         if haapaniemi_offer_mwth < 0:
+  173:             raise ValueError("haapaniemi_offer_mwth must be non-negative")
+  174:         adjusted = []
+  175:         found = False
+  176:         for offer in selected_offers:
+  177:             if offer.source == HAAPANIEMI_SOURCE:
+  178:                 found = True
+  179:                 adjusted.append(replace(
+  180:                     offer,
+  181:                     available_mwth=haapaniemi_offer_mwth,
+  182:                     provenance=Provenance(
+  183:                         "A",
+  184:                         f"Scenario override sets Haapaniemi heat offer to {haapaniemi_offer_mwth:g} MWth for sensitivity analysis. This is not a measured or verified hourly availability.",
+  185:                         uncertainty="Hypothetical scenario value; unit availability and CHP operating envelope remain unknown.",
+  186:                     ),
+  187:                 ))
+  188:             else:
+  189:                 adjusted.append(offer)
+  190:         if not found:
+  191:             raise ValueError("Haapaniemi offer override requires the default Kuopio offer set")
+  192:         selected_offers = tuple(adjusted)
+  193:     if heat_centres_offer_mwth is not None:
+  194:         if heat_centres_offer_mwth < 0:
+  195:             raise ValueError("heat_centres_offer_mwth must be non-negative")
+  196:         adjusted = []
+  197:         found = False
+  198:         for offer in selected_offers:
+  199:             if offer.source == HEAT_CENTRES_SOURCE:
+  200:                 found = True
+  201:                 adjusted.append(replace(
+  202:                     offer,
+  203:                     available_mwth=heat_centres_offer_mwth,
+  204:                     provenance=Provenance(
+  205:                         "A",
+  206:                         f"Scenario override sets aggregate heat-centre offer to {heat_centres_offer_mwth:g} MWth. This is a hypothetical simultaneous-availability cap, not unit-level operating data.",
+  207:                         uncertainty="Hypothetical aggregate cap; individual unit availability, fuel, ramping and network limits remain unknown.",
+  208:                     ),
+  209:                 ))
+  210:             else:
+  211:                 adjusted.append(offer)
+  212:         if not found:
+  213:             raise ValueError("Heat-centre offer override requires the default Kuopio offer set")
+  214:         selected_offers = tuple(adjusted)
+  215:     config = HeatBalanceConfig(
+  216:         storage=storage,
+  217:         network_acceptance_limit=None,
+  218:         storage_charge_priority=tuple(storage_charge_priority),
+  219:     )
+  220:     return step_heat_balance(
+  221:         heat_demand_mwth=demand_point.heat_demand_mwth,
+  222:         offers=selected_offers,
+  223:         priority=tuple(priority),
+  224:         duration_h=demand_point.step.duration_h,
+  225:         config=config,
+  226:         opening_storage_mwhth=opening_storage_mwhth,
+  227:     )
+
+
+TIEDOSTO malli/s1_annual.py (rivinumero: sisältö)
+    1: """Sequential full-period S1 heat balance with carried thermal-store state."""
+    2: from __future__ import annotations
+    3: 
+    4: from dataclasses import asdict, dataclass, replace
+    5: import math
+    6: from typing import Sequence
+    7: from zoneinfo import ZoneInfo
+    8: 
+    9: from core.types import ParameterValue, Provenance
+   10: from demand.temperature_demand import DemandPoint
+   11: from s1_hourly import (
+   12:     HAAPANIEMI_SOURCE,
+   13:     HEAT_CENTRES_SOURCE,
+   14:     balance_s1_hour,
+   15:     kuopio_storage_config,
+   16: )
+   17: 
+   18: 
+   19: KUOPIO_TIMEZONE = ZoneInfo("Europe/Helsinki")
+   20: 
+   21: 
+   22: @dataclass(frozen=True)
+   23: class AnnualHeatBalanceSummary:
+   24:     interval_count: int
+   25:     annual_heat_demand_mwhth: float
+   26:     peak_demand_mwth: float
+   27:     peak_timestamp_utc: str
+   28:     haapaniemi_heat_mwhth: float
+   29:     heat_centres_heat_mwhth: float
+   30:     heat_centres_active_hours: int
+   31:     heat_centres_peak_mwth: float
+   32:     unmet_heat_mwhth: float
+   33:     unmet_heat_hours: int
+   34:     peak_unmet_mwth: float
+   35:     storage_charge_mwhth: float
+   36:     storage_discharge_mwhth: float
+   37:     storage_charge_hours: int
+   38:     storage_charge_peak_mwth: float
+   39:     storage_discharge_hours: int
+   40:     storage_max_soc_mwhth: float
+   41:     storage_final_soc_mwhth: float
+   42: 
+   43:     def to_dict(self) -> dict[str, object]:
+   44:         return asdict(self)
+   45: 
+   46: 
+   47: def _nonnegative_finite(name: str, value: float | None) -> float | None:
+   48:     if value is None:
+   49:         return None
+   50:     if isinstance(value, bool) or not isinstance(value, (int, float)):
+   51:         raise ValueError(f"{name} must be a finite non-negative number")
+   52:     number = float(value)
+   53:     if not math.isfinite(number) or number < 0:
+   54:         raise ValueError(f"{name} must be a finite non-negative number")
+   55:     return number
+   56: 
+   57: 
+   58: def _validate_local_charge_hours(
+   59:     hours: Sequence[int] | None,
+   60: ) -> frozenset[int] | None:
+   61:     if hours is None:
+   62:         return None
+   63:     selected = tuple(hours)
+   64:     if any(
+   65:         isinstance(hour, bool) or not isinstance(hour, int) or not 0 <= hour <= 23
+   66:         for hour in selected
+   67:     ):
+   68:         raise ValueError("storage_charge_allowed_hours_local must contain integers 0..23")
+   69:     return frozenset(selected)
+   70: 
+   71: 
+   72: def run_annual_s1(
+   73:     demand_points: Sequence[DemandPoint],
+   74:     *,
+   75:     charge_surplus_from_haapaniemi: bool = False,
+   76:     haapaniemi_offer_mwth: float | None = None,
+   77:     heat_centres_offer_mwth: float | None = None,
+   78:     storage_charge_power_mwth: float | None = None,
+   79:     storage_charge_energy_limit_mwhth: float | None = None,
+   80:     storage_charge_allowed_hours_local: Sequence[int] | None = None,
+   81:     haapaniemi_surplus_available_mwth: float | None = None,
+   82:     storage_energy_capacity_mwhth: float | None = None,
+   83:     storage_discharge_power_mwth: float | None = None,
+   84:     storage_standing_loss_per_h: float | None = None,
+   85: ) -> AnnualHeatBalanceSummary:
+   86:     """Run sequential intervals; carry each closing store state into the next.
+   87: 
+   88:     Surplus charging is an idealized opportunity. Optional charge-power,
+   89:     cumulative-charge-energy and local-clock charging-window limits are
+   90:     explicit hypothetical [A] constraints. The local-clock window uses
+   91:     Europe/Helsinki, including daylight-saving transitions.
+   92:     """
+   93:     if not demand_points:
+   94:         raise ValueError("demand_points must not be empty")
+   95:     haapaniemi_offer_mwth = _nonnegative_finite(
+   96:         "haapaniemi_offer_mwth", haapaniemi_offer_mwth
+   97:     )
+   98:     heat_centres_offer_mwth = _nonnegative_finite(
+   99:         "heat_centres_offer_mwth", heat_centres_offer_mwth
+  100:     )
+  101:     storage_charge_power_mwth = _nonnegative_finite(
+  102:         "storage_charge_power_mwth", storage_charge_power_mwth
+  103:     )
+  104:     storage_charge_energy_limit_mwhth = _nonnegative_finite(
+  105:         "storage_charge_energy_limit_mwhth", storage_charge_energy_limit_mwhth
+  106:     )
+  107:     haapaniemi_surplus_available_mwth = _nonnegative_finite(
+  108:         "haapaniemi_surplus_available_mwth", haapaniemi_surplus_available_mwth
+  109:     )
+  110:     storage_energy_capacity_mwhth = _nonnegative_finite(
+  111:         "storage_energy_capacity_mwhth", storage_energy_capacity_mwhth
+  112:     )
+  113:     storage_discharge_power_mwth = _nonnegative_finite(
+  114:         "storage_discharge_power_mwth", storage_discharge_power_mwth
+  115:     )
+  116:     storage_standing_loss_per_h = _nonnegative_finite(
+  117:         "storage_standing_loss_per_h", storage_standing_loss_per_h
+  118:     )
+  119:     allowed_charge_hours = _validate_local_charge_hours(
+  120:         storage_charge_allowed_hours_local
+  121:     )
+  122: 
+  123:     storage = kuopio_storage_config()
+  124:     if storage_energy_capacity_mwhth is not None:
+  125:         storage = replace(
+  126:             storage,
+  127:             energy_capacity=ParameterValue(
+  128:                 storage_energy_capacity_mwhth,
+  129:                 "MWhth",
+  130:                 Provenance(
+  131:                     "A",
+  132:                     f"Hypothetical annual scenario sets storage energy capacity to {storage_energy_capacity_mwhth:g} MWhth.",
+  133:                     uncertainty="Scenario value; usable physical capacity not independently verified.",
+  134:                 ),
+  135:             ),
+  136:         )
+  137:     if storage_discharge_power_mwth is not None:
+  138:         storage = replace(
+  139:             storage,
+  140:             max_discharge_power=ParameterValue(
+  141:                 storage_discharge_power_mwth,
+  142:                 "MWth",
+  143:                 Provenance(
+  144:                     "A",
+  145:                     f"Hypothetical annual scenario limits storage discharge power to {storage_discharge_power_mwth:g} MWth.",
+  146:                     uncertainty="Scenario cap only; no verified operational discharge profile.",
+  147:                 ),
+  148:             ),
+  149:         )
+  150:     if storage_standing_loss_per_h is not None:
+  151:         storage = replace(
+  152:             storage,
+  153:             standing_loss_rate=ParameterValue(
+  154:                 storage_standing_loss_per_h,
+  155:                 "1/h",
+  156:                 Provenance(
+  157:                     "A",
+  158:                     f"Hypothetical annual scenario sets storage standing loss to {storage_standing_loss_per_h:g} per hour.",
+  159:                     uncertainty="Scenario simplification; measured loss rate is not supplied.",
+  160:                 ),
+  161:             ),
+  162:         )
+  163:     if storage_charge_power_mwth is not None:
+  164:         storage = replace(
+  165:             storage,
+  166:             max_charge_power=ParameterValue(
+  167:                 storage_charge_power_mwth,
+  168:                 "MWth",
+  169:                 Provenance(
+  170:                     "A",
+  171:                     f"Hypothetical annual scenario limits storage charge power to {storage_charge_power_mwth:g} MWth.",
+  172:                     uncertainty="Scenario cap only; no verified operational charge-power profile.",
+  173:                 ),
+  174:             ),
+  175:         )
+  176:     charge_priority = (
+  177:         (HAAPANIEMI_SOURCE,) if charge_surplus_from_haapaniemi else ()
+  178:     )
+  179:     remaining_charge_budget = storage_charge_energy_limit_mwhth
+  180:     opening_soc = 0.0
+  181:     totals = {
+  182:         "demand": 0.0,
+  183:         "haapaniemi": 0.0,
+  184:         "heat_centres": 0.0,
+  185:         "unmet": 0.0,
+  186:         "charge": 0.0,
+  187:         "discharge": 0.0,
+  188:     }
+  189:     active_heat_centre_hours = 0
+  190:     unmet_hours = 0
+  191:     charge_hours = 0
+  192:     peak_charge_power = 0.0
+  193:     discharge_hours = 0
+  194:     peak_demand = -1.0
+  195:     peak_timestamp = ""
+  196:     peak_unmet = 0.0
+  197:     peak_heat_centres = 0.0
+  198:     max_soc = opening_soc
+  199: 
+  200:     for point in demand_points:
+  201:         duration = point.step.duration_h
+  202:         interval_storage = storage
+  203:         interval_charge_priority = charge_priority
+  204:         if allowed_charge_hours is not None:
+  205:             local_hour = point.step.start_utc.astimezone(
+  206:                 KUOPIO_TIMEZONE
+  207:             ).hour
+  208:             if local_hour not in allowed_charge_hours:
+  209:                 interval_charge_priority = ()
+  210:         if remaining_charge_budget is not None:
+  211:             if remaining_charge_budget <= 1e-12:
+  212:                 interval_charge_priority = ()
+  213:             else:
+  214:                 budget_power = remaining_charge_budget / duration
+  215:                 effective_power = min(
+  216:                     storage.max_charge_power.value, budget_power
+  217:                 )
+  218:                 interval_storage = replace(
+  219:                     storage,
+  220:                     max_charge_power=ParameterValue(
+  221:                         effective_power,
+  222:                         "MWth",
+  223:                         Provenance(
+  224:                             "A",
+  225:                             "Per-interval charge power is capped by the remaining cumulative annual charging-energy budget.",
+  226:                             uncertainty="Bookkeeping constraint for the hypothetical scenario.",
+  227:                         ),
+  228:                     ),
+  229:                 )
+  230:         # Source-side surplus availability is independent of storage-side
+  231:         # acceptance power. Cap the Haapaniemi offer at direct demand plus
+  232:         # the explicitly assumed surplus available for charging.
+  233:         interval_haapaniemi_offer = haapaniemi_offer_mwth
+  234:         if haapaniemi_surplus_available_mwth is not None:
+  235:             base_haapaniemi_offer = (
+  236:                 300.0 if haapaniemi_offer_mwth is None
+  237:                 else haapaniemi_offer_mwth
+  238:             )
+  239:             interval_haapaniemi_offer = min(
+  240:                 base_haapaniemi_offer,
+  241:                 point.heat_demand_mwth + haapaniemi_surplus_available_mwth,
+  242:             )
+  243:         result = balance_s1_hour(
+  244:             point,
+  245:             opening_storage_mwhth=opening_soc,
+  246:             storage=interval_storage,
+  247:             storage_charge_priority=interval_charge_priority,
+  248:             haapaniemi_offer_mwth=interval_haapaniemi_offer,
+  249:             heat_centres_offer_mwth=heat_centres_offer_mwth,
+  250:         )
+  251:         totals["demand"] += point.heat_demand_mwth * duration
+  252:         totals["haapaniemi"] += (
+  253:             result.base.delivered_by_source_mwth[HAAPANIEMI_SOURCE] * duration
+  254:         )
+  255:         centre_power = result.base.delivered_by_source_mwth[HEAT_CENTRES_SOURCE]
+  256:         totals["heat_centres"] += centre_power * duration
+  257:         if centre_power > 1e-9:
+  258:             active_heat_centre_hours += 1
+  259:         peak_heat_centres = max(peak_heat_centres, centre_power)
+  260: 
+  261:         totals["unmet"] += result.unmet_heat_mwth * duration
+  262:         if result.unmet_heat_mwth > 1e-9:
+  263:             unmet_hours += 1
+  264:         peak_unmet = max(peak_unmet, result.unmet_heat_mwth)
+  265: 
+  266:         charged_power = sum(result.charge_by_source_mwth.values())
+  267:         charged_energy = charged_power * duration
+  268:         totals["charge"] += charged_energy
+  269:         if charged_power > 1e-9:
+  270:             charge_hours += 1
+  271:         peak_charge_power = max(peak_charge_power, charged_power)
+  272:         if remaining_charge_budget is not None:
+  273:             remaining_charge_budget = max(
+  274:                 0.0, remaining_charge_budget - charged_energy
+  275:             )
+  276:         totals["discharge"] += result.storage_discharge_mwth * duration
+  277:         if result.storage_discharge_mwth > 1e-9:
+  278:             discharge_hours += 1
+  279: 
+  280:         if result.storage is None:
+  281:             raise AssertionError("S1 annual run requires an enabled storage ledger")
+  282:         opening_soc = result.storage.closing_mwhth
+  283:         max_soc = max(max_soc, opening_soc)
+  284: 
+  285:         if point.heat_demand_mwth > peak_demand:
+  286:             peak_demand = point.heat_demand_mwth
+  287:             peak_timestamp = point.step.start_utc.isoformat()
+  288: 
+  289:     return AnnualHeatBalanceSummary(
+  290:         interval_count=len(demand_points),
+  291:         annual_heat_demand_mwhth=totals["demand"],
+  292:         peak_demand_mwth=peak_demand,
+  293:         peak_timestamp_utc=peak_timestamp,
+  294:         haapaniemi_heat_mwhth=totals["haapaniemi"],
+  295:         heat_centres_heat_mwhth=totals["heat_centres"],
+  296:         heat_centres_active_hours=active_heat_centre_hours,
+  297:         heat_centres_peak_mwth=peak_heat_centres,
+  298:         unmet_heat_mwhth=totals["unmet"],
+  299:         unmet_heat_hours=unmet_hours,
+  300:         peak_unmet_mwth=peak_unmet,
+  301:         storage_charge_mwhth=totals["charge"],
+  302:         storage_discharge_mwhth=totals["discharge"],
+  303:         storage_charge_hours=charge_hours,
+  304:         storage_charge_peak_mwth=peak_charge_power,
+  305:         storage_discharge_hours=discharge_hours,
+  306:         storage_max_soc_mwhth=max_soc,
+  307:         storage_final_soc_mwhth=opening_soc,
+  308:     )
+
+
+TIEDOSTO malli/s1_control.py (rivinumero: sisältö)
+    1: """Transparent active storage policy; not an optimizer or actual operator policy."""
+    2: from dataclasses import replace
+    3: from core.types import HeatOffer, Provenance
+    4: from s1_market import finite
+    5: from s1_hourly import balance_s1_hour
+    6: 
+    7: def control_hour(point, offers, costs, *, storage, opening_mwh,
+    8:                  future_cost=None, spread=10., reserve_mwh=0., mode="B"):
+    9:     """A: input order; B: cost order; C: explicit forecast cost threshold.
+   10:     Forecast is a scenario input, not automatically known future spot prices.
+   11:     Returns existing heat balance plus separately accounted active discharge.
+   12:     """
+   13:     if mode not in ("A","B","C"):
+   14:         raise ValueError("unknown policy")
+   15:     offers=tuple(offers)
+   16:     names=[o.source for o in offers]
+   17:     if len(set(names))!=len(names) or set(costs)!=set(names):
+   18:         raise ValueError("one cost per unique source")
+   19:     for c in costs.values():
+   20:         finite("cost",c)
+   21:     h=point.step.duration_h
+   22:     opening=finite("opening",opening_mwh,True)
+   23:     reserve=finite("reserve",reserve_mwh,True)
+   24:     spread=finite("spread",spread,True)
+   25:     if opening>storage.energy_capacity.value or reserve>storage.energy_capacity.value:
+   26:         raise ValueError("storage bounds")
+   27:     priority=tuple(names if mode=="A" else sorted(names,key=lambda n:(costs[n],n)))
+   28:     active=0.
+   29:     charge=()
+   30:     if mode=="C":
+   31:         forecast=finite("forecast cost",future_cost)
+   32:         # Displace only production more expensive than forecast + spread.
+   33:         cheap=sum(o.available_mwth for o in offers if costs[o.source]<=forecast+spread)
+   34:         expensive_need=max(0.,point.heat_demand_mwth-cheap)
+   35:         pre=opening*(1-storage.standing_loss_rate.value*h)
+   36:         active=min(expensive_need,storage.max_discharge_power.value,
+   37:                    max(0.,pre-reserve)/h)
+   38:         if active==0:
+   39:             charge=tuple(n for n in priority if costs[n]<forecast-spread)
+   40:     # Represent active withdrawal by reducing demand and opening stock.
+   41:     # Compensate for standing loss so the existing ledger applies it once.
+   42:     factor=1-storage.standing_loss_rate.value*h
+   43:     if factor<0:
+   44:         raise ValueError("invalid standing loss")
+   45:     adjusted=opening-active*h/factor if active else opening
+   46:     reduced=replace(point,heat_demand_mwth=point.heat_demand_mwth-active)
+   47:     config=replace(storage,max_discharge_power=replace(storage.max_discharge_power,
+   48:                     value=max(0.,storage.max_discharge_power.value-active)))
+   49:     result=balance_s1_hour(reduced,offers=offers,priority=priority,storage=config,
+   50:                 opening_storage_mwhth=adjusted,storage_charge_priority=charge)
+   51:     produced=sum(result.base.delivered_by_source_mwth.values())
+   52:     discharge=active+result.storage_discharge_mwth
+   53:     loss=opening*storage.standing_loss_rate.value*h
+   54:     closing=result.storage.closing_mwhth
+   55:     charged=result.storage.charge_input_mwhth
+   56:     if abs(opening-loss+charged-discharge*h-closing)>1e-7:
+   57:         raise ValueError("combined storage residual")
+   58:     if abs(produced+discharge+result.unmet_heat_mwth-point.heat_demand_mwth)>1e-7:
+   59:         raise ValueError("combined demand residual")
+   60:     return dict(balance=result,active_discharge_mw=active,total_discharge_mw=discharge,
+   61:                 opening_mwh=opening,closing_mwh=closing,loss_mwh=loss,
+   62:                 charge_mwh=charged,unmet_heat_mw=result.unmet_heat_mwth)
+
+
+TIEDOSTO malli/chp_envelope.py (rivinumero: sisältö)
+    1: """Evidence-separated Haapaniemi CHP nominal-point scenario helpers.
+    2: 
+    3: This module deliberately does not claim to reconstruct the units' true
+    4: heat-power operating maps. It exposes dated rated points as proportional
+    5: scenario lines and keeps supplementary flue-gas heat recovery separate.
+    6: """
+    7: from __future__ import annotations
+    8: 
+    9: from dataclasses import dataclass
+   10: import math
+   11: 
+   12: 
+   13: @dataclass(frozen=True)
+   14: class ChpUnitRatedPoint:
+   15:     unit: str
+   16:     chp_heat_mwth: float
+   17:     electric_power_mw: float
+   18:     fuel_input_mw: float
+   19:     supplementary_heat_recovery_mwth: float = 0.0
+   20:     source_date: str = "unspecified"
+   21:     source_url: str = ""
+   22:     evidence_note: str = ""
+   23: 
+   24:     def __post_init__(self) -> None:
+   25:         if not self.unit.strip():
+   26:             raise ValueError("unit must be non-empty")
+   27:         for name, value in (
+   28:             ("chp_heat_mwth", self.chp_heat_mwth),
+   29:             ("electric_power_mw", self.electric_power_mw),
+   30:             ("fuel_input_mw", self.fuel_input_mw),
+   31:             ("supplementary_heat_recovery_mwth", self.supplementary_heat_recovery_mwth),
+   32:         ):
+   33:             if isinstance(value, bool) or not isinstance(value, (int, float)):
+   34:                 raise ValueError(f"{name} must be a finite non-negative number")
+   35:             if not math.isfinite(float(value)) or value < 0:
+   36:                 raise ValueError(f"{name} must be a finite non-negative number")
+   37:         if self.chp_heat_mwth <= 0:
+   38:             raise ValueError("chp_heat_mwth must be positive")
+   39: 
+   40: 
+   41: @dataclass(frozen=True)
+   42: class ChpScenarioPoint:
+   43:     unit: str
+   44:     load_fraction: float
+   45:     chp_heat_mwth: float
+   46:     recovered_heat_mwth: float
+   47:     total_heat_mwth: float
+   48:     electric_power_mw: float
+   49:     fuel_input_mw: float
+   50: 
+   51: 
+   52: def evaluate_nominal_line(
+   53:     unit: ChpUnitRatedPoint,
+   54:     load_fraction: float,
+   55:     *,
+   56:     recovered_heat_mwth: float = 0.0,
+   57: ) -> ChpScenarioPoint:
+   58:     """Scale a published nominal CHP point linearly; not a measured envelope."""
+   59:     if isinstance(load_fraction, bool) or not isinstance(load_fraction, (int, float)):
+   60:         raise ValueError("load_fraction must be a finite number in [0, 1]")
+   61:     fraction = float(load_fraction)
+   62:     if not math.isfinite(fraction) or not 0.0 <= fraction <= 1.0:
+   63:         raise ValueError("load_fraction must be a finite number in [0, 1]")
+   64:     if (
+   65:         isinstance(recovered_heat_mwth, bool)
+   66:         or not isinstance(recovered_heat_mwth, (int, float))
+   67:         or not math.isfinite(float(recovered_heat_mwth))
+   68:         or recovered_heat_mwth < 0
+   69:         or recovered_heat_mwth > unit.supplementary_heat_recovery_mwth
+   70:     ):
+   71:         raise ValueError("recovered_heat_mwth exceeds the separately rated recovery limit")
+   72: 
+   73:     chp_heat = unit.chp_heat_mwth * fraction
+   74:     electric = unit.electric_power_mw * fraction
+   75:     fuel = unit.fuel_input_mw * fraction
+   76:     recovered = float(recovered_heat_mwth)
+   77:     return ChpScenarioPoint(
+   78:         unit=unit.unit,
+   79:         load_fraction=fraction,
+   80:         chp_heat_mwth=chp_heat,
+   81:         recovered_heat_mwth=recovered,
+   82:         total_heat_mwth=chp_heat + recovered,
+   83:         electric_power_mw=electric,
+   84:         fuel_input_mw=fuel,
+   85:     )
+   86: 
+   87: 
+   88: def evaluate_heat_only_bypass(
+   89:     unit: str,
+   90:     heat_mwth: float,
+   91:     *,
+   92:     scenario_heat_cap_mwth: float,
+   93: ) -> dict[str, float | str | None]:
+   94:     """Represent turbine-bypass heat-only operation without inventing fuel data.
+   95: 
+   96:     The bypass mode is documented qualitatively for Haapaniemi, but a
+   97:     quantitative heat-only maximum and its fuel curve are not established
+   98:     by the sources used here. Both therefore remain explicit scenario input
+   99:     or unknown rather than being inferred from the CHP rated point.
+  100:     """
+  101:     if not unit.strip():
+  102:         raise ValueError("unit must be non-empty")
+  103:     for name, value in (
+  104:         ("heat_mwth", heat_mwth),
+  105:         ("scenario_heat_cap_mwth", scenario_heat_cap_mwth),
+  106:     ):
+  107:         if isinstance(value, bool) or not isinstance(value, (int, float)):
+  108:             raise ValueError(f"{name} must be a finite non-negative number")
+  109:         if not math.isfinite(float(value)) or value < 0:
+  110:             raise ValueError(f"{name} must be a finite non-negative number")
+  111:     if heat_mwth > scenario_heat_cap_mwth:
+  112:         raise ValueError("heat_mwth exceeds the explicit heat-only scenario cap")
+  113:     return {
+  114:         "unit": unit,
+  115:         "mode": "heat_only_turbine_bypass",
+  116:         "heat_mwth": float(heat_mwth),
+  117:         "electric_power_mw": 0.0,
+  118:         "fuel_input_mw": None,
+  119:         "scenario_heat_cap_mwth": float(scenario_heat_cap_mwth),
+  120:     }
+  121: 
+  122: 
+  123: # These are source variants, not a reconciled current operating map.
+  124: # The January and October 2016 cards disagree materially; 2019 permit data
+  125: # introduce another configuration and a turbine-rating inconsistency.
+  126: HAAPANIEMI_2_2016_OCTOBER = ChpUnitRatedPoint(
+  127:     unit="Haapaniemi 2 (2016-10 source-card variant)",
+  128:     chp_heat_mwth=200.0,
+  129:     electric_power_mw=70.0,
+  130:     fuel_input_mw=280.0,
+  131:     supplementary_heat_recovery_mwth=50.0,
+  132:     source_date="2016-10",
+  133:     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/10/Haapaniemi-2-tietokortti18102016.pdf",
+  134:     evidence_note="Published nominal point; not reconciled with the January 2016 card or 2019 permit.",
+  135: )
+  136: 
+  137: HAAPANIEMI_2_2016_JANUARY = ChpUnitRatedPoint(
+  138:     unit="Haapaniemi 2 (2016-01 source-card variant)",
+  139:     chp_heat_mwth=160.0,
+  140:     electric_power_mw=70.0,
+  141:     fuel_input_mw=245.0,
+  142:     source_date="2016-01",
+  143:     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-2.pdf",
+  144:     evidence_note="Published point differs from the October 2016 card: 160 MWth and 245 MW fuel input.",
+  145: )
+  146: 
+  147: # Backward-compatible name retained for existing tests/callers. It refers
+  148: # specifically to the October 2016 variant, not a validated canonical point.
+  149: HAAPANIEMI_2_2016 = HAAPANIEMI_2_2016_OCTOBER
+  150: 
+  151: HAAPANIEMI_3_2016_CARD = ChpUnitRatedPoint(
+  152:     unit="Haapaniemi 3 (2016 source-card variant)",
+  153:     chp_heat_mwth=100.0,
+  154:     electric_power_mw=50.0,
+  155:     fuel_input_mw=159.0,
+  156:     source_date="2016",
+  157:     source_url="https://www.kuopionenergia.fi/wp-content/uploads/2016/01/Haapaniemi-3-tietokortti-003.pdf",
+  158:     evidence_note="Published source-card values; 2019 permit also lists 159 MW fuel input.",
+  159: )
+  160: 
+  161: HAAPANIEMI_3_HISTORICAL = ChpUnitRatedPoint(
+  162:     unit="Haapaniemi 3 (SaVE historical report variant)",
+  163:     chp_heat_mwth=100.0,
+  164:     electric_power_mw=50.0,
+  165:     fuel_input_mw=180.0,
+  166:     source_date="2017 report",
+  167:     source_url="https://www.kuopio.fi/uploads/sites/2/2024/06/save_loppuraportti.pdf",
+  168:     evidence_note="SaVE report reports 180 MW fuel input; differs from 159 MW source card and 2019 permit.",
+  169: )
+  170: 
+  171: # Raw 2019 permit evidence is intentionally not promoted to a single
+  172: # simulation point: it lists HP2 245 MW fuel input, 70 MW electric,
+  173: # 200 MW district heat plus 50 MW flue-gas recovery, while its prose
+  174: # separately describes an HP1 turbine as 29 MW back-pressure / 34 MW
+  175: # condensing. This requires operator clarification before reconciliation.
+  176: HAAPANIEMI_2_2019_PERMIT_EVIDENCE = {
+  177:     "source_date": "2019-07-05",
+  178:     "fuel_input_mw": 245.0,
+  179:     "electric_power_table_mw": 70.0,
+  180:     "district_heat_table_mwth": 200.0,
+  181:     "flue_gas_recovery_table_mwth": 50.0,
+  182:     "turbine_prose_backpressure_mw": 29.0,
+  183:     "turbine_prose_condensing_mw": 34.0,
+  184:     "source_url": "https://ylupa.avi.fi/api/v1/documents/attachment/6178458",
+  185:     "evidence_note": "Conflicting turbine rating within the permit document; do not reconcile without operator clarification.",
+  186: }
+
+
+TIEDOSTO malli/s1_chp_units.py (rivinumero: sisältö)
+    1: """Separate CHP units using existing dated source variants, not actual operating curves."""
+    2: from core.types import HeatOffer, Provenance
+    3: from chp_envelope import HAAPANIEMI_2_2016_OCTOBER, HAAPANIEMI_3_HISTORICAL, HAAPANIEMI_3_2016_CARD
+    4: from s1_market import finite, chp_net_heat_cost
+    5: 
+    6: def unit_offers(*, hp2_availability=1., hp3_availability=1., hp3_variant="historical"):
+    7:     variants = {"historical": HAAPANIEMI_3_HISTORICAL, "card": HAAPANIEMI_3_2016_CARD}
+    8:     result = []
+    9:     for name, point, availability in (
+   10:         ("haapaniemi_2", HAAPANIEMI_2_2016_OCTOBER, hp2_availability),
+   11:         ("haapaniemi_3", variants[hp3_variant], hp3_availability)):
+   12:         a = finite("availability", availability, True)
+   13:         if a > 1:
+   14:             raise ValueError("availability exceeds nominal point")
+   15:         result.append(HeatOffer(source=name, available_mwth=point.chp_heat_mwth*a,
+   16:             coupled_electricity_mw=point.electric_power_mw*a,
+   17:             fuel_mw_lhv=point.fuel_input_mw*a,
+   18:             provenance=Provenance("A", "Proportional scenario from dated rated point; no supplementary recovery or bypass.",
+   19:                 source_url=point.source_url, uncertainty=point.evidence_note)))
+   20:     return tuple(result)
+   21: 
+   22: def unit_heat_cost(offer, *, fuel_eur_mwh, taxable_co2_t_per_mwh_fuel,
+   23:                    ets_eur_t, other_eur_mwhth, electricity_revenue_eur_mwh):
+   24:     if offer.available_mwth <= 0:
+   25:         raise ValueError("Inactive unit has no dispatch cost")
+   26:     return chp_net_heat_cost(fuel_eur_mwh=fuel_eur_mwh,
+   27:         fuel_mwh_per_mwhth=offer.fuel_mw_lhv/offer.available_mwth,
+   28:         taxable_co2_t_per_mwh_fuel=taxable_co2_t_per_mwh_fuel,
+   29:         ets_eur_t=ets_eur_t, other_eur_mwhth=other_eur_mwhth,
+   30:         electricity_mwh_per_mwhth=offer.coupled_electricity_mw/offer.available_mwth,
+   31:         electricity_revenue_eur_mwh=electricity_revenue_eur_mwh)
+
+
+TIEDOSTO malli/s1_smr.py (rivinumero: sisältö)
+    1: """Kuopio heat-only SMR scenario envelope, not a reactor operating model."""
+    2: from dataclasses import dataclass
+    3: from core.types import HeatOffer, Provenance
+    4: from s1_market import finite
+    5: 
+    6: @dataclass(frozen=True)
+    7: class SMRScenario:
+    8:     modules: int
+    9:     module_mwth: float
+   10:     commissioning_year: int
+   11:     network_fraction: float
+   12:     technology: str = "unspecified"
+   13: 
+   14:     def __post_init__(self):
+   15:         if type(self.modules) is not int or not 0 <= self.modules <= 4:
+   16:             raise ValueError("Kuopio scenario: zero to four modules")
+   17:         power = finite("module_mwth", self.module_mwth, True)
+   18:         if power <= 0 or self.modules * power > 150:
+   19:             raise ValueError("Kuopio scenario envelope: maximum 150 MWth")
+   20:         if type(self.commissioning_year) is not int or self.commissioning_year < 2026:
+   21:             raise ValueError("Invalid scenario commissioning year")
+   22:         if finite("network_fraction", self.network_fraction, True) > 1:
+   23:             raise ValueError("Network fraction exceeds one")
+   24:         if not self.technology.strip():
+   25:             raise ValueError("Technology label required")
+   26: 
+   27:     def offer(self, *, scenario_year, availability):
+   28:         if type(scenario_year) is not int:
+   29:             raise ValueError("Scenario year must be an integer")
+   30:         a = finite("availability", availability, True)
+   31:         if a > 1:
+   32:             raise ValueError("Availability exceeds one")
+   33:         capacity = self.modules * self.module_mwth * self.network_fraction * a
+   34:         if scenario_year < self.commissioning_year:
+   35:             capacity = 0.
+   36:         return HeatOffer("smr", capacity, Provenance("A",
+   37:             "Supplier-neutral heat delivery envelope; not an operating curve.",
+   38:             source_url="https://aethercontinuity.org/supplements/tn-025-hiilenkierron-oppimisalusta.html",
+   39:             uncertainty="Availability, network fraction and date are assumptions. Auxiliary electricity and nuclear fuel not modelled."),
+   40:             coupled_electricity_mw=0.)
+   41: 
+   42: def annual_capital_cost_eur(*, capex_eur, rate, years):
+   43:     c = finite("capex_eur", capex_eur, True)
+   44:     r = finite("rate", rate, True)
+   45:     if type(years) is not int or years <= 0:
+   46:         raise ValueError("Positive integer lifetime required")
+   47:     return c / years if r == 0 else c * r / (1 - (1+r)**(-years))
+
+
+OTE s2/run_integrated_annual.py (vain verkostopuskuria koskevat rivit; muu tiedosto ei kuulu katselmukseen)
+   66:     args=a.parse_args()
+   67:     if args.stress_hours and args.stress_import_mw is None:
+   68:         a.error("--stress-hours requires explicit --stress-import-mw")
+   69:     if args.import_limit is None: args.import_limit=1e9  # numerical nonbinding ceiling, not network capacity
+   70:     if args.stress_import_mw is None: args.stress_import_mw=args.import_limit
+   71:     if not 0<=args.network_buffer_mwh<=1000 or not 0<=args.network_buffer_mw<=100: raise ValueError("network buffer limits")
+   72:     down_market={}
+  ...
+  185:             x=hour(state,reserve_down_request_mw=down_request,reserve_request_mw=reserve_request,**kwargs)
+  186:             network_loss=network_stock*.002
+  187:             network_open=network_stock-network_loss
+  188:             network_flow=0.
+  189:             if args.network_buffer_mwh:
+  190:                 cap=args.network_buffer_mwh*(.5 if times[i].month in (12,1,2) else 1.)
+  191:                 flow=min(args.network_buffer_mw,max(0.,cap-network_open)) if spot<=20 and not stressed else -min(args.network_buffer_mw,network_open,r["heat_demand"]) if spot>=100 or stressed else 0.
+  192:                 if args.heat_control!="price":
+  193:                     surplus=x["heat"].rejected_by_source_mwth.get("satama_recovered",0.)
+  194:                     reserve_room=min(cap,sum(recovery_history[-6:])) if args.heat_control=="predictive" else 0.
+  195:                     if surplus>1e-8:
+  196:                         flow=min(args.network_buffer_mw,surplus,max(0.,cap-network_open))
+  197:                     elif flow>0:
+  198:                         flow=min(flow,max(0.,cap-network_open-reserve_room))
+  199:                     if flow<0 and x["heat"].rejected_by_source_mwth.get("satama_recovered",0.)>1e-8: flow=0.
+  200:                 if flow:
+  201:                     trial=hour(state,reserve_down_request_mw=down_request,reserve_request_mw=reserve_request,**dict(kwargs,heat_demand=r["heat_demand"]+flow))
+  202:                     if trial["heat"].unmet_heat_mwth<=1e-8 and trial["power"].unmet_mw<=x["power"].unmet_mw+1e-8:
+  203:                         x=trial
+  204:                         network_flow=flow
+  205:             recovery_history.append(x["heat"].rejected_by_source_mwth.get("satama_recovered",0.))
+  206:             network_stock=network_open+network_flow
+  207:             assert -1e-8<=network_stock<=args.network_buffer_mwh+1e-8
+  208:             up_response=down_response=net_response=0.
+  209:             if reserve_request or down_request:
+  210:                 counterfactual=hour(state,**dict(kwargs,heat_demand=r["heat_demand"]+network_flow))
+  ...
