@@ -82,14 +82,15 @@
   "eduskunta päättänyt",
   "äänestetty",
   "eduskunnassa",
-  "määrittämätön"
+  "määrittämätön",
+  "haku epäonnistui"
  ],
  "chains_outcome": {
   "säädös vahvistettu": 10,
   "eduskunta päättänyt": 353,
   "äänestetty": 8,
   "eduskunnassa": 107,
-  "määrittämätön": 1
+  "haku epäonnistui": 1
  },
  "chains_derived_here": false,
  "chains": [
@@ -7262,7 +7263,7 @@
    "saadokset": [],
    "vaikuttamisilmoituksia": 0,
    "vaikuttajat": [],
-   "outcome": "määrittämätön"
+   "outcome": "haku epäonnistui"
   }
  ],
  "vaikuttaminen": {

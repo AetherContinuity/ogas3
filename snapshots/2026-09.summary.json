@@ -51,7 +51,8 @@
   "eduskunta päättänyt",
   "äänestetty",
   "eduskunnassa",
-  "määrittämätön"
+  "määrittämätön",
+  "haku epäonnistui"
  ],
  "chains_outcome": {
   "eduskunta päättänyt": 23,

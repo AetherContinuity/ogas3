@@ -43,7 +43,7 @@ SUMMARY_SCHEMA = "aci/ogas3-summary/v0.1"
 # Järjestys vahvimmasta havainnosta heikoimpaan. Sama lista kulkee
 # tiivistelmässä (outcome_order), jotta käyttöliittymä ei kovakoodaa tiloja.
 OUTCOME_ORDER = ["säädös vahvistettu", "eduskunta päättänyt", "äänestetty",
-                 "eduskunnassa", "määrittämätön"]
+                 "eduskunnassa", "määrittämätön", "haku epäonnistui"]
 INDEX_SCHEMA = "aci/ogas3-index/v0.1"
 
 
@@ -148,6 +148,11 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
     derived = ch is None
     if ch is None:
         ch = build_chains(events)
+    # Snapshotin 'määrittämätön' sekoittaa kaksi asiaa: lähde ei tiennyt, ja
+    # lähdettä ei saatu kysyttyä. 2026-12 kaikki 72 olivat jälkimmäisiä.
+    not_fetched = {he_key(q.get("tunnus") or "") for q in snap.get("queries") or []
+                   if q.get("source") == "Eduskunta" and "error" in q
+                   and "not found" not in str(q["error"])}
     titles = _chain_titles(events)
     unlinked = unlinked_lobbying(events)
     chain_rows = [{
@@ -160,7 +165,8 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
         "saadokset": c["saadokset"],
         "vaikuttamisilmoituksia": len(c.get("vaikuttaminen") or []),
         "vaikuttajat": c.get("vaikuttajat") or [],
-        "outcome": c["outcome"],
+        "outcome": ("haku epäonnistui" if c["outcome"] == "määrittämätön" and he in not_fetched
+                    else c["outcome"]),
     } for he, c in ch.items()]
     order = {o: i for i, o in enumerate(OUTCOME_ORDER)}
     chain_rows.sort(key=lambda r: (order.get(r["outcome"], 9), r["he"]))

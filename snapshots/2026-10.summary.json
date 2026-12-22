@@ -89,7 +89,8 @@
   "eduskunta päättänyt",
   "äänestetty",
   "eduskunnassa",
-  "määrittämätön"
+  "määrittämätön",
+  "haku epäonnistui"
  ],
  "chains_outcome": {
   "säädös vahvistettu": 5,

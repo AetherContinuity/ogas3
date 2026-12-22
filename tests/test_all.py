@@ -2211,6 +2211,58 @@ def test_vahti_summary_absent_for_old_snapshots():
     assert s["vahti"] is None, "ennen vahtia kaapattu kuukausi: None, ei tyhjä lohko"
 
 
+def test_fetch_each_resumes_after_limit():
+    from snapshot import fetch_each
+    st = {"n": 0, "open": True}
+    def get(x):
+        st["n"] += 1
+        if st["open"] and st["n"] > 4:
+            raise RuntimeError("HTTP 502: Bad Gateway")
+        return x
+    waits = []
+    def sleep(s):
+        waits.append(s); st["open"] = False
+    items = [f"HE {i}/2026" for i in range(1, 11)]
+    r = fetch_each(items, get, [900, 2700], sleep)
+    assert list(r) == items and all(e is None for _, e in r.values())
+    assert waits == [900] and st["n"] == 4 + 3 + 6, "rajaa vasten ei haeta"
+
+
+def test_fetch_each_records_everything_not_fetched():
+    from snapshot import fetch_each
+    calls = []
+    def get(x):
+        calls.append(x); raise RuntimeError(f"äänestykset {x}: HTTP 429")
+    r = fetch_each(["HE 1/2026", "HE 2/2026", "HE 3/2026"], get, [1], lambda s: None)
+    assert all(e for _, e in r.values()) and len(r) == 3
+    assert len(calls) == 2, "429: yksi kutsu, yksi odotus, yksi kutsu"
+
+
+def test_transient_ignores_he_number_and_not_found():
+    from snapshot import is_transient
+    assert not is_transient(RuntimeError("Valtiopäiväasia not found: HE 429/2026"))
+    assert not is_transient(RuntimeError("HTTP 502: Valtiopäiväasia not found: HE 210/2017"))
+    assert not is_transient(RuntimeError("äänestykset HE 502/2026: outo"))
+    assert is_transient(RuntimeError("HTTP 502: Bad Gateway"))
+
+
+def test_votes_he_404_is_not_http_404():
+    from decision_chain import ChainError, fetch_votes
+    get = lambda url: (502, json.dumps({"error": "Äänestykset HE 404/2026 vp: 500."}).encode())
+    _raises_any(lambda: fetch_votes("HE 404/2026", get=get), ChainError)
+
+
+def test_summary_separates_failed_fetch_from_undetermined():
+    from summary import summarize_snapshot
+    from decision_chain import chains
+    evs = [{"event_id": f"HI:{n}", "source": "Hankeikkuna",
+            "parameters": {"tunnus": f"T{n}", "heNumerot": [f"HE {n}/2026"]}} for n in (1, 2)]
+    s = summarize_snapshot({"month": "2026-12", "events": evs, "chains": chains(evs),
+        "queries": [{"source": "Eduskunta", "tunnus": "HE 1/2026", "error": "HTTP Error 502: Bad Gateway"}]})
+    assert {r["he"]: r["outcome"] for r in s["chains"]} == {
+        "HE 1/2026": "haku epäonnistui", "HE 2/2026": "määrittämätön"}
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     ok = 0

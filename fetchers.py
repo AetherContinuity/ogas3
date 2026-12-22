@@ -44,6 +44,7 @@ Finlex       occurred_at = säädöksen vahvistuspäivä
 from __future__ import annotations
 
 import json
+import urllib.error
 import urllib.request
 import re
 from dataclasses import dataclass, field
@@ -66,8 +67,17 @@ def _post(url: str, body: dict) -> dict:
 
 def _get(url: str) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "OGAS3/0.1"})
-    with urllib.request.urlopen(req, timeout=90) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        # Proxy antaa 502:n sekä ylävirran katkosta että olemattomasta
+        # tunnuksesta; syy on vain rungossa. 2026-12 se jäi kirjaamatta.
+        try:
+            why = json.loads(e.read().decode()).get("error")
+        except Exception:
+            why = None
+        raise RuntimeError(f"HTTP {e.code}: {why or e.reason}") from e
 
 
 def _date_iso(v: Any) -> str | None:

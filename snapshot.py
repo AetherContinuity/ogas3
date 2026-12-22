@@ -29,8 +29,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -40,7 +42,7 @@ from fetchers import fetch_eduskunta, fetch_hankeikkuna, summarize  # noqa: E402
 from avoimuus import fetch_current as fetch_avoimuus  # noqa: E402
 from yva import capture as capture_yva, write_registry as write_yva_registry  # noqa: E402
 from vahti import capture as capture_vahti, write_registry as write_vahti_registry  # noqa: E402
-from decision_chain import (chains, fetch_votes, he_key, resolve_hanke,  # noqa: E402
+from decision_chain import (HE_RE, SPACING_S, chains, fetch_votes, he_key, resolve_hanke,  # noqa: E402
                             statutes_published_between)
 
 SNAPSHOT_DIR = Path(__file__).resolve().parent / "snapshots"
@@ -77,6 +79,62 @@ def git_sha() -> str | None:
         ).stdout.strip() or None
     except Exception:
         return None
+
+
+# ── Eduskunnan rajapinnan raja ──────────────────────────────────────
+# 2.12.2026: ajo 46793524483 haki kaiken mutta hävisi pushissa. Uusi ajo
+# 37 min myöhemmin sai 295 käsittelyä, sitten 75 perättäistä 502:ta ja
+# äänestyksiin heti 429:n. Kaikki 369 muuta äänestyshakua jäivät tekemättä
+# ilman merkintää. Siksi: kolme perättäistä ohimenevää virhettä = raja,
+# lopetetaan heti, odotetaan ja jatketaan samasta kohdasta. Rajaa vasten
+# ei haeta. Odotusten jälkeen tekemättömät kirjataan virheinä.
+LIMIT_WAITS_S = (900, 2700)
+LIMIT_STREAK = 3
+_TRANSIENT = re.compile(r"\b(429|500|502|503|504)\b|timed out|urlopen error|"
+                        r"Connection|Remote end closed|ei JSON", re.I)
+
+
+def is_transient(exc: Exception) -> bool:
+    text = HE_RE.sub("", str(exc))          # HE 429/2026 ei ole HTTP 429
+    return "not found" not in text and bool(_TRANSIENT.search(text))
+
+
+def fetch_each(items: list[str], fetch, budget: list[int], sleep=time.sleep) -> dict[str, tuple]:
+    """Hakee kohteet yksitellen. {kohde: (tulos | None, virhe | None)}, järjestys säilyy.
+
+    budget on jäljellä olevat odotukset; se on yhteinen käsittelyille ja
+    äänestyksille, koska raja on sama.
+    """
+    out: dict[str, tuple] = {}
+    pending = list(items)
+    while pending:
+        failed, streak, limited = [], 0, False
+        for i, x in enumerate(pending):
+            try:
+                out[x] = (fetch(x), None)
+                streak = 0
+            except Exception as exc:
+                out[x] = (None, str(exc))
+                if not is_transient(exc):
+                    streak = 0
+                    continue
+                failed.append(x)
+                streak += 1
+                if streak >= LIMIT_STREAK or re.search(r"\b429\b", HE_RE.sub("", str(exc))):
+                    limited = True
+                    rest = pending[i + 1:]
+                    for y in rest:
+                        out.setdefault(y, (None, "ei haettu: rajapinnan raja tuli vastaan"))
+                    failed += rest
+                    break
+        pending = failed
+        if not pending or not budget:
+            break
+        wait = budget.pop(0)
+        print(f"  {'raja' if limited else 'yksittäisiä virheitä'}: {len(pending)} hakematta, "
+              f"odotetaan {wait} s", flush=True)
+        sleep(wait)
+    return {x: out[x] for x in items}
 
 
 def _existing_events(month: str) -> int | None:
@@ -212,25 +270,25 @@ def run(month: str | None = None, dry_run: bool = False) -> tuple[Path | None, d
 
     # KORJATTU 2026-09-29: aiemmin he_numbers[:40] — 2026-09-kaappauksessa
     # HE-numeroita oli 81, joten puolet jäi hakematta ilman merkintää.
-    for he in he_numbers:
-        try:
-            evs = fetch_eduskunta(he)
-        except Exception as exc:
-            per_query.append({"source": "Eduskunta", "tunnus": he, "error": str(exc)})
+    def _eduskunta(he: str):
+        time.sleep(SPACING_S)
+        return fetch_eduskunta(he)
+
+    budget = list(LIMIT_WAITS_S)
+    for he, (evs, err) in fetch_each(he_numbers, _eduskunta, budget).items():
+        if err:
+            per_query.append({"source": "Eduskunta", "tunnus": he, "error": err})
             continue
         raw.extend(e.to_dict() for e in evs)
         per_query.append({"source": "Eduskunta", "tunnus": he, **summarize(evs)})
 
     # Äänestykset: jokainen HE jonka Hankeikkuna tai Finlex tuntee.
     # 'ei tietuetta' kirjataan omana tilanaan — se ei ole 'ei äänestetty'.
-    for he in he_numbers:
-        try:
-            evs, log = fetch_votes(he)
-        except Exception as exc:
-            per_query.append({"source": "Eduskunta äänestys", "tunnus": he, "error": str(exc)})
-            if "429" in str(exc):
-                break            # käyttöehdot: volyymiraja, lopetetaan
+    for he, (res, err) in fetch_each(he_numbers, fetch_votes, budget).items():
+        if err:
+            per_query.append({"source": "Eduskunta äänestys", "tunnus": he, "error": err})
             continue
+        evs, log = res
         raw.extend(e.to_dict() for e in evs)
         per_query.append(log)
 
