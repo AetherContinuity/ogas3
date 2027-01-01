@@ -2299,6 +2299,44 @@ def test_summary_separates_failed_fetch_from_undetermined():
         "HE 1/2026": "haku epäonnistui", "HE 2/2026": "määrittämätön"}
 
 
+def _fx_taydennys():
+    """Kaappaus, jonka Finlex epäonnistui, ja täydennys: HE 1 jo ketjussa, HE 2 vain täydennyksessä."""
+    fx = lambda n, he: {"event_id": f"FX:2026/{n}", "source": "Finlex", "retrieved_at": "2027-01-01T16:20:00+00:00",
+                        "parameters": {"saados": f"{n}/2026", "nimeke": f"Laki {n}", "heNumerot": [he]}}
+    w = ["2026-12-01", "2027-01-01"]
+    snap = {"month": "2027-01", "queries": [{"source": "Finlex", "window": w, "error": "max_calls"}],
+            "events": [{"event_id": "EDK:1", "source": "Eduskunta", "occurred_at": "2026-12-01T00:00:00+02:00",
+                        "parameters": {"eduskuntatunnus": "HE 1/2026", "vaihe": "Eduskunnan vastaus ja kirjelmä"}}]}
+    return snap, {"query": {"window": w}, "events": [fx(1, "HE 1/2026"), fx(2, "HE 2/2026")]}
+
+
+def test_finlex_taydennys_vain_ketjuihin():
+    from summary import summarize_snapshot
+    snap, t = _fx_taydennys()
+    s = summarize_snapshot(snap, taydennys={"file": "x", "sha256": "y", **t})
+    rows = {r["he"]: r for r in s["chains"]}
+    assert {h: r["outcome"] for h, r in rows.items()} == {"HE 1/2026": "säädös vahvistettu", "HE 2/2026": "säädös vahvistettu"}
+    assert all(r["saadokset_jalkikateen"] for r in rows.values())
+    assert s["totals"]["events"] == 1 and "Finlex" not in s["totals"]["by_source"] and len(s["errors"]) == 1
+    assert (s["finlex_taydennys"]["n"], s["finlex_taydennys"]["ketjuja_vain_taydennyksessa"]) == (2, 1)
+    s0 = summarize_snapshot(snap)
+    assert s0["finlex_taydennys"] is None and "saadokset_jalkikateen" not in s0["chains"][0]
+
+
+def test_finlex_taydennys_ei_korvaa_onnistunutta_hakua():
+    import tempfile
+    from summary import load_finlex_taydennys
+    snap, t = _fx_taydennys()
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "2026-12.json").write_text(json.dumps(t), encoding="utf-8")
+        assert load_finlex_taydennys(snap, Path(d))["events"] == t["events"]
+        ok = {"queries": [{k: v for k, v in snap["queries"][0].items() if k != "error"}]}
+        assert load_finlex_taydennys(ok, Path(d)) is None
+        t["query"]["window"] = ["2026-11-01", "2026-12-01"]
+        (Path(d) / "2026-12.json").write_text(json.dumps(t), encoding="utf-8")
+        _raises_any(lambda: load_finlex_taydennys(snap, Path(d)), ValueError)
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     ok = 0

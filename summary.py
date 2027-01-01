@@ -39,6 +39,7 @@ from decision_chain import he_key, unlinked_lobbying
 ROOT = Path(__file__).resolve().parent
 SNAPSHOT_DIR = ROOT / "snapshots"
 TRACE_DIR = ROOT / "traces"
+FINLEX_TAYDENNYS_DIR = ROOT / "data" / "finlex-taydennys"
 SUMMARY_SCHEMA = "aci/ogas3-summary/v0.1"
 # Järjestys vahvimmasta havainnosta heikoimpaan. Sama lista kulkee
 # tiivistelmässä (outcome_order), jotta käyttöliittymä ei kovakoodaa tiloja.
@@ -129,8 +130,28 @@ def _vahti_summary(block: dict | None) -> dict | None:
     return summarize(block)
 
 
+def load_finlex_taydennys(snap: dict, folder: Path | None = None) -> dict | None:
+    """Jälkikäteen haetut säädökset, jos kaappauksen oma Finlex-haku epäonnistui.
+
+    Onnistunutta hakua ei koskaan täydennetä, ja ikkunan on oltava sama.
+    """
+    q = next((q for q in snap.get("queries") or [] if q.get("source") == "Finlex"), None)
+    if not q or not q.get("error") or not q.get("window"):
+        return None
+    path = (folder or FINLEX_TAYDENNYS_DIR) / f"{q['window'][0][:7]}.json"
+    if not path.exists():
+        return None
+    d = json.loads(path.read_text(encoding="utf-8"))
+    if d["query"]["window"] != q["window"]:
+        raise ValueError(f"{path.name}: ikkuna {d['query']['window']} ≠ kaappauksen {q['window']}")
+    return {"file": path.name, "sha256": _sha256(path), "events": d["events"]}
+
+
 def summarize_snapshot(snap: dict, source_file: str | None = None,
-                       source_sha256: str | None = None) -> dict:
+                       source_sha256: str | None = None,
+                       taydennys: dict | None = None) -> dict:
+    """taydennys vaikuttaa VAIN ketjuihin. Tapahtumamäärät, viiveet ja virheet
+    kuvaavat kaappausta sellaisena kuin se tehtiin."""
     events: list[dict] = snap.get("events") or []
     by_source = Counter(e.get("source") for e in events)
     typed = sum(1 for e in events if e.get("type") is not None)
@@ -146,14 +167,19 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
     # samalla funktiolla. Kumpikin on sama laskenta, ei kaksi eri.
     ch = snap.get("chains")
     derived = ch is None
-    if ch is None:
+    fx = taydennys["events"] if taydennys else []
+    jalkikateen: set[str] = set()
+    if fx:
+        ch, derived = build_chains(events + fx), True
+        jalkikateen = {he_key(h) for e in fx for h in e["parameters"].get("heNumerot") or []}
+    elif ch is None:
         ch = build_chains(events)
     # Snapshotin 'määrittämätön' sekoittaa kaksi asiaa: lähde ei tiennyt, ja
     # lähdettä ei saatu kysyttyä. 2026-12 kaikki 72 olivat jälkimmäisiä.
     not_fetched = {he_key(q.get("tunnus") or "") for q in snap.get("queries") or []
                    if q.get("source") == "Eduskunta" and "error" in q
                    and "not found" not in str(q["error"])}
-    titles = _chain_titles(events)
+    titles = _chain_titles(events + fx)
     unlinked = unlinked_lobbying(events)
     chain_rows = [{
         "he": he,
@@ -163,6 +189,7 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
         "eduskunta_vastaus": c.get("eduskunta_vastaus"),
         "aanestykset": len(c["aanestykset"]),
         "saadokset": c["saadokset"],
+        **({"saadokset_jalkikateen": True} if he in jalkikateen else {}),
         "vaikuttamisilmoituksia": len(c.get("vaikuttaminen") or []),
         "vaikuttajat": c.get("vaikuttajat") or [],
         "outcome": ("haku epäonnistui" if c["outcome"] == "määrittämätön" and he in not_fetched
@@ -237,6 +264,17 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
                       for e in events if e.get("_anomaly")],
         "errors": errors,
         "finlex_window": next((q for q in queries if q.get("source") == "Finlex"), None),
+        "finlex_taydennys": {
+            "_note": "Kaappauksen Finlex-haku epäonnistui. Säädökset haettiin jälkikäteen ja "
+                     "näkyvät vain ketjuissa, eivät tapahtumamäärissä.",
+            "file": taydennys["file"], "sha256": taydennys["sha256"], "n": len(fx),
+            "haettu": max(e["retrieved_at"] for e in fx),
+            "ketjuja": len(jalkikateen),
+            "ketjuja_vain_taydennyksessa": len(jalkikateen - {
+                he_key(h) for e in events for h in (
+                    (e.get("parameters") or {}).get("heNumerot") or
+                    [(e.get("parameters") or {}).get("eduskuntatunnus") or ""]) if isinstance(h, str)}),
+        } if fx else None,
         "rri": None,
         "_rri_note": "Ei laskettu: tapahtumia ei ole luokiteltu. Tyhjä kenttä on "
                      "rehellisempi kuin nolla.",
@@ -246,7 +284,8 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
 def write_summary(snapshot_path: Path) -> Path:
     snap = json.loads(snapshot_path.read_text(encoding="utf-8"))
     s = summarize_snapshot(snap, source_file=snapshot_path.name,
-                           source_sha256=_sha256(snapshot_path))
+                           source_sha256=_sha256(snapshot_path),
+                           taydennys=load_finlex_taydennys(snap))
     out = snapshot_path.with_name(snapshot_path.stem + ".summary.json")
     out.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
