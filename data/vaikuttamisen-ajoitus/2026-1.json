@@ -1,0 +1,720 @@
+{
+ "_schema": "aci/vaikuttamisen-ajoitus/v0.1",
+ "_luonne": "kuvaileva, jälkikäteen määritelty; ei ennakkorekisteröity",
+ "lahteet": {
+  "merkinnat": {
+   "tiedosto": "snapshots/2026-12.json",
+   "sha256": "76d31524a937613b070e55c02ca0c9a781197a234efc3aa7da0b40120dc99b71"
+  },
+  "taydennykset": [
+   {
+    "tiedosto": "snapshots/2027-01.json",
+    "sha256": "fc099c5d763283f1a76aee346acb1710449f5aa0806bc9afd5d3d5df0970bdef"
+   },
+   {
+    "tiedosto": "data/vaikuttamisen-ajoitus/taydennys-2027-01-01.json",
+    "sha256": "cd283b61450cf0590e6a10457a1c6e2acecc24abe70bc5b1eb38ce5355745524"
+   }
+  ]
+ },
+ "ilman_taydennysta": {
+  "merkintoja": 635,
+  "toimintailmoituksia": 176,
+  "ilmoittajia": 176,
+  "julki_ensimmainen": "2026-07-02",
+  "julki_viimeinen": "2026-09-23",
+  "myohassa": 5,
+  "pois": {
+   "kasittely_puuttuu": 61,
+   "ei_esitysnumeroa": 281
+  },
+  "paatos_ennen_jaksoa": 24,
+  "taydennetty": 0,
+  "nimittaja": 269,
+  "luokat": {
+   "ennen_esitysta": {
+    "n": 160,
+    "pros": 59.5
+   },
+   "kasittelyn_aikana": {
+    "n": 31,
+    "pros": 11.5
+   },
+   "paatoksen_jalkeen": {
+    "n": 78,
+    "pros": 29.0
+   }
+  },
+  "esityksia": {
+   "ennen_esitysta": 64,
+   "kasittelyn_aikana": 13,
+   "paatoksen_jalkeen": 29
+  },
+  "raja_pros": [
+   23.6,
+   42.1
+  ],
+  "viive_paatoksesta_vrk": {
+   "mediaani": 81.0,
+   "min": 25,
+   "max": 199
+  },
+  "herkkyys_ilmoittaja_hanke_parit": {
+   "n": 243,
+   "pros": 28.0
+  },
+  "esitykset_paatoksen_jalkeen": [
+   {
+    "he": "HE 2/2026",
+    "hanke": "Hankintalain uudistamishanke",
+    "esitys": "2026-02-05",
+    "paatos": "2026-06-11",
+    "merkintoja": 15,
+    "paatoksen_jalkeen": 15,
+    "ilmoittajia": 12
+   },
+   {
+    "he": "HE 36/2026",
+    "hanke": "Elintarvikemarkkinalainsäädännön muutosten valmistelu (II vaihe)",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-12",
+    "merkintoja": 9,
+    "paatoksen_jalkeen": 9,
+    "ilmoittajia": 7
+   },
+   {
+    "he": "HE 199/2025",
+    "hanke": "Työsopimuksen määräaikaisuuden perustetta, lomautusilmoitusaikaa ja takaisinottovelvollisuutta koskevan sääntelyn muuttamista valmisteleva työryhmä",
+    "esitys": "2026-01-15",
+    "paatos": "2026-05-21",
+    "merkintoja": 8,
+    "paatoksen_jalkeen": 8,
+    "ilmoittajia": 8
+   },
+   {
+    "he": "HE 47/2026",
+    "hanke": "Kuluttajansuojalain uudistaminen vihreän siirtymän edistämiseksi",
+    "esitys": "2026-04-09",
+    "paatos": "2026-06-15",
+    "merkintoja": 5,
+    "paatoksen_jalkeen": 5,
+    "ilmoittajia": 5
+   },
+   {
+    "he": "HE 24/2026",
+    "hanke": "Ydinenergialain kokonaisuudistus",
+    "esitys": "2026-03-12",
+    "paatos": "2026-06-23",
+    "merkintoja": 4,
+    "paatoksen_jalkeen": 4,
+    "ilmoittajia": 4
+   },
+   {
+    "he": "HE 161/2025",
+    "hanke": "Porolaidunten hoidon ja käytön suunnittelua sekä eloporojen enimmäismäärän kontrollointia koskeva lainsäädäntöhanke",
+    "esitys": "2025-10-30",
+    "paatos": "2026-05-21",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 32/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi eläinten hyvinvoinnista annetun lain muuttamisesta ja laiksi eläinten lääkitsemisestä annetun lain 17 §:n muuttamisesta",
+    "esitys": "2026-03-19",
+    "paatos": "2026-06-11",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 3
+   },
+   {
+    "he": "HE 33/2026",
+    "hanke": "Asuinhuoneiston vuokrauksesta annetun lain uudistaminen",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-03",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 3
+   },
+   {
+    "he": "HE 38/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laeiksi kirjanpitolain ja tilintarkastuslain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-03",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 3
+   },
+   {
+    "he": "HE 108/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laeiksi metsästyslain sekä rauhoitettujen eläinten aiheuttamien vahinkojen ennalta ehkäisemisestä ja korvaamisesta annetun lain 4 §:n muuttamisesta",
+    "esitys": "2026-06-04",
+    "paatos": "2026-06-24",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 149/2025",
+    "hanke": "Hallituksen esitys lastensuojelulainsäädännön uudistamiseksi; 1. vaihe",
+    "esitys": "2025-10-09",
+    "paatos": "2026-05-21",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 204/2025",
+    "hanke": "Patenttilainsäädännön uudistaminen",
+    "esitys": "2026-01-29",
+    "paatos": "2026-05-28",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 29/2026",
+    "hanke": "Hallituksen esitys eduskunnalle merituulivoiman kiinteistö- ja tuloverotusta koskevaksi lainsäädännöksi",
+    "esitys": "2026-03-19",
+    "paatos": "2026-06-23",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 30/2026",
+    "hanke": "Hallituksen esitys pesintäaikaista metsänhakkuuta ja muuta metsänkäsittelyä koskeviksi säännöksiksi",
+    "esitys": "2026-03-19",
+    "paatos": "2026-05-26",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 13/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laeiksi yleistukilain 13 ja 19 §:n ja työttömyysturvalain 10 luvun 4 §:n muuttamisesta",
+    "esitys": "2026-02-19",
+    "paatos": "2026-04-20",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 131/2025",
+    "hanke": "Hallituksen esitys laiksi alkoholilain muuttamisesta (alkoholijuoman toimittaminen, etämyynti ja markkinointi)",
+    "esitys": "2025-09-25",
+    "paatos": "2026-06-24",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 15/2026",
+    "hanke": "Hallituksen esitys liikennepalvelulain muuttamisesta (taksit)",
+    "esitys": "2026-02-26",
+    "paatos": "2026-06-11",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 157/2025",
+    "hanke": "Hallituksen esitys eduskunnalle sähköistä tiedoksiantoa Verohallinnossa koskevaksi lainsäädännöksi",
+    "esitys": "2025-10-23",
+    "paatos": "2026-03-19",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 159/2025",
+    "hanke": "Hallituksen esitys terveydenhuoltolain ja asiakastietolain muuttamisesta",
+    "esitys": "2025-10-23",
+    "paatos": "2026-04-23",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 165/2025",
+    "hanke": "Hallituksen esitys kaivoslain muuttamisesta",
+    "esitys": "2025-11-06",
+    "paatos": "2026-02-13",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 175/2025",
+    "hanke": "E-evidence-asetuksen ja -direktiivin täytäntöönpano",
+    "esitys": "2025-11-27",
+    "paatos": "2026-05-13",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 193/2025",
+    "hanke": "Lainsäädäntöhanke poliisilain 5 luvun 34 §:n ja pakkokeinolain 10 luvun 33 §:n muuttamisesta",
+    "esitys": "2025-12-18",
+    "paatos": "2026-03-26",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 196/2025",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi suurten konsernien vähimmäisverosta annetun lain muuttamisesta",
+    "esitys": "2025-12-22",
+    "paatos": "2026-03-12",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 3/2026",
+    "hanke": "Hallituksen esitys laeiksi vaarallisten kemikaalien ja räjähteiden käsittelyn turvallisuudesta annetun lain ja rakentamislain muuttamisesta",
+    "esitys": "2026-02-05",
+    "paatos": "2026-04-15",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 34/2026",
+    "hanke": "Asunto-osakeyhtiölain tarkistaminen",
+    "esitys": "2026-03-26",
+    "paatos": "2026-05-29",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 35/2026",
+    "hanke": "Hallituksen esitys laiksi perusopetuslain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-16",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 37/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi Euroopan unionin hiilirajamekanismia koskevan asetuksen toimeenpanosta annetun lain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-05-11",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 39/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi naisten ja miesten välisestä tasa-arvosta annetun lain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-11",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 40/2026",
+    "hanke": "Työeläkejärjestelmän uudistamista valmisteleva työryhmä",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-02",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   }
+  ]
+ },
+ "taydennetty": {
+  "merkintoja": 635,
+  "toimintailmoituksia": 176,
+  "ilmoittajia": 176,
+  "julki_ensimmainen": "2026-07-02",
+  "julki_viimeinen": "2026-09-23",
+  "myohassa": 5,
+  "pois": {
+   "ei_esitysnumeroa": 281
+  },
+  "paatos_ennen_jaksoa": 33,
+  "taydennetty": 61,
+  "nimittaja": 321,
+  "luokat": {
+   "ennen_esitysta": {
+    "n": 160,
+    "pros": 49.8
+   },
+   "kasittelyn_aikana": {
+    "n": 67,
+    "pros": 20.9
+   },
+   "paatoksen_jalkeen": {
+    "n": 94,
+    "pros": 29.3
+   }
+  },
+  "esityksia": {
+   "ennen_esitysta": 64,
+   "kasittelyn_aikana": 21,
+   "paatoksen_jalkeen": 38
+  },
+  "raja_pros": [
+   29.3,
+   29.3
+  ],
+  "viive_paatoksesta_vrk": {
+   "mediaani": 81.0,
+   "min": 25,
+   "max": 199
+  },
+  "herkkyys_ilmoittaja_hanke_parit": {
+   "n": 286,
+   "pros": 29.0
+  },
+  "esitykset_paatoksen_jalkeen": [
+   {
+    "he": "HE 2/2026",
+    "hanke": "Hankintalain uudistamishanke",
+    "esitys": "2026-02-05",
+    "paatos": "2026-06-11",
+    "merkintoja": 15,
+    "paatoksen_jalkeen": 15,
+    "ilmoittajia": 12
+   },
+   {
+    "he": "HE 36/2026",
+    "hanke": "Elintarvikemarkkinalainsäädännön muutosten valmistelu (II vaihe)",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-12",
+    "merkintoja": 9,
+    "paatoksen_jalkeen": 9,
+    "ilmoittajia": 7
+   },
+   {
+    "he": "HE 199/2025",
+    "hanke": "Työsopimuksen määräaikaisuuden perustetta, lomautusilmoitusaikaa ja takaisinottovelvollisuutta koskevan sääntelyn muuttamista valmisteleva työryhmä",
+    "esitys": "2026-01-15",
+    "paatos": "2026-05-21",
+    "merkintoja": 8,
+    "paatoksen_jalkeen": 8,
+    "ilmoittajia": 8
+   },
+   {
+    "he": "HE 47/2026",
+    "hanke": "Kuluttajansuojalain uudistaminen vihreän siirtymän edistämiseksi",
+    "esitys": "2026-04-09",
+    "paatos": "2026-06-15",
+    "merkintoja": 5,
+    "paatoksen_jalkeen": 5,
+    "ilmoittajia": 5
+   },
+   {
+    "he": "HE 24/2026",
+    "hanke": "Ydinenergialain kokonaisuudistus",
+    "esitys": "2026-03-12",
+    "paatos": "2026-06-23",
+    "merkintoja": 4,
+    "paatoksen_jalkeen": 4,
+    "ilmoittajia": 4
+   },
+   {
+    "he": "HE 161/2025",
+    "hanke": "Porolaidunten hoidon ja käytön suunnittelua sekä eloporojen enimmäismäärän kontrollointia koskeva lainsäädäntöhanke",
+    "esitys": "2025-10-30",
+    "paatos": "2026-05-21",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 32/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi eläinten hyvinvoinnista annetun lain muuttamisesta ja laiksi eläinten lääkitsemisestä annetun lain 17 §:n muuttamisesta",
+    "esitys": "2026-03-19",
+    "paatos": "2026-06-11",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 3
+   },
+   {
+    "he": "HE 33/2026",
+    "hanke": "Asuinhuoneiston vuokrauksesta annetun lain uudistaminen",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-03",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 3
+   },
+   {
+    "he": "HE 38/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laeiksi kirjanpitolain ja tilintarkastuslain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-03",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 3
+   },
+   {
+    "he": "HE 91/2026",
+    "hanke": "Luonnonsuojelulain muutos kansallisen ennallistamissuunnitelman säännöksiksi ja luonnonarvomarkkinoiden edistämiseksi",
+    "esitys": "2026-05-13",
+    "paatos": "2026-06-24",
+    "merkintoja": 3,
+    "paatoksen_jalkeen": 3,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 108/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laeiksi metsästyslain sekä rauhoitettujen eläinten aiheuttamien vahinkojen ennalta ehkäisemisestä ja korvaamisesta annetun lain 4 §:n muuttamisesta",
+    "esitys": "2026-06-04",
+    "paatos": "2026-06-24",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 149/2025",
+    "hanke": "Hallituksen esitys lastensuojelulainsäädännön uudistamiseksi; 1. vaihe",
+    "esitys": "2025-10-09",
+    "paatos": "2026-05-21",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 204/2025",
+    "hanke": "Patenttilainsäädännön uudistaminen",
+    "esitys": "2026-01-29",
+    "paatos": "2026-05-28",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 29/2026",
+    "hanke": "Hallituksen esitys eduskunnalle merituulivoiman kiinteistö- ja tuloverotusta koskevaksi lainsäädännöksi",
+    "esitys": "2026-03-19",
+    "paatos": "2026-06-23",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 30/2026",
+    "hanke": "Hallituksen esitys pesintäaikaista metsänhakkuuta ja muuta metsänkäsittelyä koskeviksi säännöksiksi",
+    "esitys": "2026-03-19",
+    "paatos": "2026-05-26",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 52/2026",
+    "hanke": "EU:n muuttoliike- ja turvapaikkasopimuksen kansallista täytäntöönpanoa koskeva lainsäädäntöhanke",
+    "esitys": "2026-04-16",
+    "paatos": "2026-06-03",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 65/2026",
+    "hanke": "Hallituksen esitys laiksi urheilijan tapaturma- ja eläketurvasta annetun lain muuttamisesta",
+    "esitys": "2026-04-16",
+    "paatos": "2026-06-10",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 75/2026",
+    "hanke": "Hallituksen esitys teollisuuspäästödirektiivin muutoksen täytäntöönpanosta",
+    "esitys": "2026-04-23",
+    "paatos": "2026-06-16",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 82/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi jätelain muuttamisesta (EU:n pakkausjäteasetuksen täytäntöönpano)",
+    "esitys": "2026-04-30",
+    "paatos": "2026-06-15",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 93/2026",
+    "hanke": "Hallituksen esitys laeiksi yliopistolain ja ammattikorkeakoululain väliaikaisesta muuttamisesta (opintosetelikokeilu)",
+    "esitys": "2026-05-21",
+    "paatos": "2026-06-18",
+    "merkintoja": 2,
+    "paatoksen_jalkeen": 2,
+    "ilmoittajia": 2
+   },
+   {
+    "he": "HE 13/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laeiksi yleistukilain 13 ja 19 §:n ja työttömyysturvalain 10 luvun 4 §:n muuttamisesta",
+    "esitys": "2026-02-19",
+    "paatos": "2026-04-20",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 131/2025",
+    "hanke": "Hallituksen esitys laiksi alkoholilain muuttamisesta (alkoholijuoman toimittaminen, etämyynti ja markkinointi)",
+    "esitys": "2025-09-25",
+    "paatos": "2026-06-24",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 15/2026",
+    "hanke": "Hallituksen esitys liikennepalvelulain muuttamisesta (taksit)",
+    "esitys": "2026-02-26",
+    "paatos": "2026-06-11",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 157/2025",
+    "hanke": "Hallituksen esitys eduskunnalle sähköistä tiedoksiantoa Verohallinnossa koskevaksi lainsäädännöksi",
+    "esitys": "2025-10-23",
+    "paatos": "2026-03-19",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 159/2025",
+    "hanke": "Hallituksen esitys terveydenhuoltolain ja asiakastietolain muuttamisesta",
+    "esitys": "2025-10-23",
+    "paatos": "2026-04-23",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 165/2025",
+    "hanke": "Hallituksen esitys kaivoslain muuttamisesta",
+    "esitys": "2025-11-06",
+    "paatos": "2026-02-13",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 175/2025",
+    "hanke": "E-evidence-asetuksen ja -direktiivin täytäntöönpano",
+    "esitys": "2025-11-27",
+    "paatos": "2026-05-13",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 193/2025",
+    "hanke": "Lainsäädäntöhanke poliisilain 5 luvun 34 §:n ja pakkokeinolain 10 luvun 33 §:n muuttamisesta",
+    "esitys": "2025-12-18",
+    "paatos": "2026-03-26",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 196/2025",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi suurten konsernien vähimmäisverosta annetun lain muuttamisesta",
+    "esitys": "2025-12-22",
+    "paatos": "2026-03-12",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 3/2026",
+    "hanke": "Hallituksen esitys laeiksi vaarallisten kemikaalien ja räjähteiden käsittelyn turvallisuudesta annetun lain ja rakentamislain muuttamisesta",
+    "esitys": "2026-02-05",
+    "paatos": "2026-04-15",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 34/2026",
+    "hanke": "Asunto-osakeyhtiölain tarkistaminen",
+    "esitys": "2026-03-26",
+    "paatos": "2026-05-29",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 35/2026",
+    "hanke": "Hallituksen esitys laiksi perusopetuslain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-16",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 37/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi Euroopan unionin hiilirajamekanismia koskevan asetuksen toimeenpanosta annetun lain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-05-11",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 39/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi naisten ja miesten välisestä tasa-arvosta annetun lain muuttamisesta",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-11",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 40/2026",
+    "hanke": "Työeläkejärjestelmän uudistamista valmisteleva työryhmä",
+    "esitys": "2026-03-26",
+    "paatos": "2026-06-02",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 6/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi suurten konsernien vähimmäisverosta annetun lain muuttamisesta annetun hallituksen esityksen (HE 196/2025 vp) täydentämisestä",
+    "esitys": "2026-02-12",
+    "paatos": "2026-03-12",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 74/2026",
+    "hanke": "Hallituksen esitys eduskunnalle laiksi kotoutumisen edistämisestä annetun lain muuttamisesta ja siihen liittyviksi laeiksi",
+    "esitys": "2026-04-23",
+    "paatos": "2026-06-22",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   },
+   {
+    "he": "HE 89/2025",
+    "hanke": "Pienten riita-asioiden menettely",
+    "esitys": "2025-09-18",
+    "paatos": "2026-04-16",
+    "merkintoja": 1,
+    "paatoksen_jalkeen": 1,
+    "ilmoittajia": 1
+   }
+  ]
+ }
+}

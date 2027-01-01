@@ -180,12 +180,21 @@ def summarize_snapshot(snap: dict, source_file: str | None = None,
                    if q.get("source") == "Eduskunta" and "error" in q
                    and "not found" not in str(q["error"])}
     titles = _chain_titles(events + fx)
+    stages: dict[str, set] = {}
+    for e in events:
+        p = e.get("parameters") or {}
+        if e.get("source") == "Eduskunta" and p.get("vaihe"):
+            stages.setdefault(he_key(p.get("eduskuntatunnus") or ""), set()).add(p["vaihe"])
     unlinked = unlinked_lobbying(events)
     chain_rows = [{
         "he": he,
         "nimeke": titles.get(he),
         "hankkeet": c["hankkeet"],
+        # Nimi on vanha: luku on käsittelyMERKINTÖJÄ, sama vaihe voi toistua
+        # (vuosilomalaki: 33 merkintää, 11 eri vaihetta). Avain säilyy, koska
+        # käyttöliittymä ja snapshotit käyttävät sitä.
         "eduskunta_vaiheet": c["eduskunta_vaiheet"],
+        "eduskunta_eri_vaiheita": len(stages.get(he, ())),
         "eduskunta_vastaus": c.get("eduskunta_vastaus"),
         "aanestykset": len(c["aanestykset"]),
         "saadokset": c["saadokset"],
