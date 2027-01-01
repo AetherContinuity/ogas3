@@ -1,6 +1,6 @@
 {
  "_schema": "aci/ogas3-index/v0.1",
- "generated_at": "2027-01-01T15:44:02+00:00",
+ "generated_at": "2027-01-01T16:33:32+00:00",
  "months": [
   {
    "month": "2026-09",
@@ -96,7 +96,8 @@
     "YVA"
    ],
    "chains_outcome": {
-    "eduskunta päättänyt": 258,
+    "säädös vahvistettu": 109,
+    "eduskunta päättänyt": 197,
     "eduskunnassa": 45
    },
    "summary_matches_snapshot": true

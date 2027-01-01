@@ -68,6 +68,7 @@
     "SM057:00/2023"
    ],
    "eduskunta_vaiheet": 35,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-05-08",
    "aanestykset": 0,
    "saadokset": [],
@@ -82,6 +83,7 @@
     "YM078:00/2023"
    ],
    "eduskunta_vaiheet": 64,
+   "eduskunta_eri_vaiheita": 15,
    "eduskunta_vastaus": "2024-12-17",
    "aanestykset": 0,
    "saadokset": [],
@@ -96,6 +98,7 @@
     "YM048:00/2023"
    ],
    "eduskunta_vaiheet": 47,
+   "eduskunta_eri_vaiheita": 15,
    "eduskunta_vastaus": "2024-12-16",
    "aanestykset": 0,
    "saadokset": [],
@@ -110,6 +113,7 @@
     "LVM015:00/2024"
    ],
    "eduskunta_vaiheet": 28,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-10-22",
    "aanestykset": 0,
    "saadokset": [],
@@ -124,6 +128,7 @@
     "LVM031:00/2025"
    ],
    "eduskunta_vaiheet": 35,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-11-06",
    "aanestykset": 0,
    "saadokset": [],
@@ -138,6 +143,7 @@
     "STM081:00/2023"
    ],
    "eduskunta_vaiheet": 30,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2024-03-08",
    "aanestykset": 0,
    "saadokset": [],
@@ -152,6 +158,7 @@
     "STM040:00/2025"
    ],
    "eduskunta_vaiheet": 50,
+   "eduskunta_eri_vaiheita": 15,
    "eduskunta_vastaus": "2025-12-17",
    "aanestykset": 0,
    "saadokset": [],
@@ -166,6 +173,7 @@
     "VM133:00/2024"
    ],
    "eduskunta_vaiheet": 26,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-12-18",
    "aanestykset": 0,
    "saadokset": [],
@@ -180,6 +188,7 @@
     "OKM003:00/2025"
    ],
    "eduskunta_vaiheet": 46,
+   "eduskunta_eri_vaiheita": 15,
    "eduskunta_vastaus": "2025-12-11",
    "aanestykset": 0,
    "saadokset": [],
@@ -194,6 +203,7 @@
     "LVM047:00/2021"
    ],
    "eduskunta_vaiheet": 21,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-11-14",
    "aanestykset": 0,
    "saadokset": [],
@@ -208,6 +218,7 @@
     "VM056:00/2024"
    ],
    "eduskunta_vaiheet": 25,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2024-12-12",
    "aanestykset": 0,
    "saadokset": [],
@@ -222,6 +233,7 @@
     "MMM005:00/2024"
    ],
    "eduskunta_vaiheet": 28,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2024-12-16",
    "aanestykset": 0,
    "saadokset": [],
@@ -236,6 +248,7 @@
     "VM118:00/2024"
    ],
    "eduskunta_vaiheet": 40,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-12-19",
    "aanestykset": 0,
    "saadokset": [],
@@ -250,6 +263,7 @@
     "LVM056:00/2021"
    ],
    "eduskunta_vaiheet": 29,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2022-11-30",
    "aanestykset": 0,
    "saadokset": [],
@@ -264,6 +278,7 @@
     "LVM054:00/2023"
    ],
    "eduskunta_vaiheet": 34,
+   "eduskunta_eri_vaiheita": 15,
    "eduskunta_vastaus": "2025-03-24",
    "aanestykset": 0,
    "saadokset": [],
@@ -278,6 +293,7 @@
     "VM004:00/2025"
    ],
    "eduskunta_vaiheet": 48,
+   "eduskunta_eri_vaiheita": 16,
    "eduskunta_vastaus": "2026-05-13",
    "aanestykset": 0,
    "saadokset": [],
@@ -292,6 +308,7 @@
     "TEM042:00/2025"
    ],
    "eduskunta_vaiheet": 26,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2026-03-05",
    "aanestykset": 0,
    "saadokset": [],
@@ -306,6 +323,7 @@
     "TEM061:00/2024"
    ],
    "eduskunta_vaiheet": 57,
+   "eduskunta_eri_vaiheita": 16,
    "eduskunta_vastaus": "2026-05-21",
    "aanestykset": 0,
    "saadokset": [],
@@ -320,6 +338,7 @@
     "LVM037:00/2024"
    ],
    "eduskunta_vaiheet": 22,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-05-08",
    "aanestykset": 0,
    "saadokset": [],
@@ -334,6 +353,7 @@
     "MMM068:00/2024"
    ],
    "eduskunta_vaiheet": 31,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2026-04-29",
    "aanestykset": 0,
    "saadokset": [],
@@ -348,6 +368,7 @@
     "MMM007:00/2024"
    ],
    "eduskunta_vaiheet": 28,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2026-04-28",
    "aanestykset": 0,
    "saadokset": [],
@@ -362,6 +383,7 @@
     "VM119:00/2024"
    ],
    "eduskunta_vaiheet": 30,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-04-09",
    "aanestykset": 0,
    "saadokset": [],
@@ -376,6 +398,7 @@
     "TEM033:00/2025"
    ],
    "eduskunta_vaiheet": 28,
+   "eduskunta_eri_vaiheita": 11,
    "eduskunta_vastaus": "2025-05-14",
    "aanestykset": 0,
    "saadokset": [],
@@ -390,6 +413,7 @@
     "MMM023:00/2023"
    ],
    "eduskunta_vaiheet": 22,
+   "eduskunta_eri_vaiheita": 9,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -404,6 +428,7 @@
     "OM045:00/2023"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -418,6 +443,7 @@
     "VM053:00/2024"
    ],
    "eduskunta_vaiheet": 9,
+   "eduskunta_eri_vaiheita": 7,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -432,6 +458,7 @@
     "STM074:00/2024"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -446,6 +473,7 @@
     "TEM056:00/2025"
    ],
    "eduskunta_vaiheet": 7,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -460,6 +488,7 @@
     "OM108:00/2023"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -474,6 +503,7 @@
     "TEM107:00/2025"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -488,6 +518,7 @@
     "LVM022:00/2025"
    ],
    "eduskunta_vaiheet": 2,
+   "eduskunta_eri_vaiheita": 2,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -502,6 +533,7 @@
     "OM118:00/2023"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -516,6 +548,7 @@
     "OM002:00/2025"
    ],
    "eduskunta_vaiheet": 12,
+   "eduskunta_eri_vaiheita": 4,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -530,6 +563,7 @@
     "OM085:00/2023"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -544,6 +578,7 @@
     "OM062:00/2023"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -558,6 +593,7 @@
     "OM088:00/2024"
    ],
    "eduskunta_vaiheet": 4,
+   "eduskunta_eri_vaiheita": 3,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -572,6 +608,7 @@
     "OM077:00/2023"
    ],
    "eduskunta_vaiheet": 34,
+   "eduskunta_eri_vaiheita": 9,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -586,6 +623,7 @@
     "LVM049:00/2025"
    ],
    "eduskunta_vaiheet": 2,
+   "eduskunta_eri_vaiheita": 2,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -600,6 +638,7 @@
     "LVM028:00/2026"
    ],
    "eduskunta_vaiheet": 2,
+   "eduskunta_eri_vaiheita": 2,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -614,6 +653,7 @@
     "LVM027:00/2026"
    ],
    "eduskunta_vaiheet": 2,
+   "eduskunta_eri_vaiheita": 2,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -628,6 +668,7 @@
     "OM033:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -642,6 +683,7 @@
     "OM003:00/2022"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -656,6 +698,7 @@
     "SM037:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -670,6 +713,7 @@
     "VM039:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -684,6 +728,7 @@
     "TEM103:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -698,6 +743,7 @@
     "VM129:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -712,6 +758,7 @@
     "TEM029:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -726,6 +773,7 @@
     "VM088:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -740,6 +788,7 @@
     "VM033:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -754,6 +803,7 @@
     "STM101:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -768,6 +818,7 @@
     "VM094:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -782,6 +833,7 @@
     "TEM050:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -796,6 +848,7 @@
     "OM127:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -810,6 +863,7 @@
     "UM008:00/2019"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -824,6 +878,7 @@
     "OM163:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -838,6 +893,7 @@
     "MMM021:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -852,6 +908,7 @@
     "OM061:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -866,6 +923,7 @@
     "VM023:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -880,6 +938,7 @@
     "OM067:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -894,6 +953,7 @@
     "VM002:00/2026"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -908,6 +968,7 @@
     "LVM005:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -922,6 +983,7 @@
     "STM104:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -936,6 +998,7 @@
     "STM050:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -950,6 +1013,7 @@
     "YM057:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -964,6 +1028,7 @@
     "OM162:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -978,6 +1043,7 @@
     "PLM006:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -992,6 +1058,7 @@
     "VM121:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1006,6 +1073,7 @@
     "OM029:00/2022"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1020,6 +1088,7 @@
     "VM007:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1034,6 +1103,7 @@
     "STM069:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1048,6 +1118,7 @@
     "TEM073:00/2019"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1062,6 +1133,7 @@
     "OM039:00/2019"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1076,6 +1148,7 @@
     "VM167:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1090,6 +1163,7 @@
     "TEM061:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1104,6 +1178,7 @@
     "YM050:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1118,6 +1193,7 @@
     "STM113:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1132,6 +1208,7 @@
     "SM027:00/2021"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1146,6 +1223,7 @@
     "TEM100:00/2025"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1160,6 +1238,7 @@
     "PLM002:00/2024"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1174,6 +1253,7 @@
     "VM172:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1188,6 +1268,7 @@
     "OM055:00/2023"
    ],
    "eduskunta_vaiheet": 0,
+   "eduskunta_eri_vaiheita": 0,
    "eduskunta_vastaus": null,
    "aanestykset": 0,
    "saadokset": [],
@@ -1223,6 +1304,7 @@
  ],
  "errors": [],
  "finlex_window": null,
+ "finlex_taydennys": null,
  "rri": null,
  "_rri_note": "Ei laskettu: tapahtumia ei ole luokiteltu. Tyhjä kenttä on rehellisempi kuin nolla."
 }
