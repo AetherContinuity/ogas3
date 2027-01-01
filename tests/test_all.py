@@ -1632,6 +1632,16 @@ def test_chain_max_calls_raises_not_truncates():
                                                    get=get, max_calls=20), ChainError)
 
 
+def test_chain_busy_december_fits_default_cap():
+    from datetime import date
+    from decision_chain import statutes_published_between
+    pubs = {n: ("2026-11-01", "2026-11-10") for n in range(1, 1083)}
+    pubs.update({n: ("2026-12-20", "2026-12-30") for n in range(1083, 1600)})
+    get, _ = _fake_finlex(pubs)
+    evs, log = statutes_published_between(date(2026, 12, 1), date(2027, 1, 1), get=get)
+    assert log["n"] == 517 and log["last_number_in_window"] == 1599 and log["calls"] > 400
+
+
 def _raises_any(fn, exc):
     try:
         fn()
@@ -2289,6 +2299,43 @@ def test_summary_separates_failed_fetch_from_undetermined():
         "HE 1/2026": "haku epäonnistui", "HE 2/2026": "määrittämätön"}
 
 
+def _fx_taydennys():
+    """Kaappaus, jonka Finlex epäonnistui, ja täydennys: HE 1 jo ketjussa, HE 2 vain täydennyksessä."""
+    fx = lambda n, he: {"event_id": f"FX:2026/{n}", "source": "Finlex", "retrieved_at": "2027-01-01T16:20:00+00:00",
+                        "parameters": {"saados": f"{n}/2026", "nimeke": f"Laki {n}", "heNumerot": [he]}}
+    w = ["2026-12-01", "2027-01-01"]
+    snap = {"month": "2027-01", "queries": [{"source": "Finlex", "window": w, "error": "max_calls"}],
+            "events": [{"event_id": "EDK:1", "source": "Eduskunta", "occurred_at": "2026-12-01T00:00:00+02:00",
+                        "parameters": {"eduskuntatunnus": "HE 1/2026", "vaihe": "Eduskunnan vastaus ja kirjelmä"}}]}
+    return snap, {"query": {"window": w}, "events": [fx(1, "HE 1/2026"), fx(2, "HE 2/2026")]}
+
+
+def test_finlex_taydennys_vain_ketjuihin():
+    from summary import summarize_snapshot
+    snap, t = _fx_taydennys()
+    s = summarize_snapshot(snap, taydennys={"file": "x", "sha256": "y", **t})
+    rows = {r["he"]: r for r in s["chains"]}
+    assert {h: r["outcome"] for h, r in rows.items()} == {"HE 1/2026": "säädös vahvistettu", "HE 2/2026": "säädös vahvistettu"}
+    assert all(r["saadokset_jalkikateen"] for r in rows.values())
+    assert rows["HE 2/2026"]["nimeke"] == "Laki 2"
+    assert s["totals"]["events"] == 1 and "Finlex" not in s["totals"]["by_source"] and len(s["errors"]) == 1
+    assert (s["finlex_taydennys"]["n"], s["finlex_taydennys"]["ketjuja_vain_taydennyksessa"]) == (2, 1)
+    s0 = summarize_snapshot(snap)
+    assert s0["finlex_taydennys"] is None and "saadokset_jalkikateen" not in s0["chains"][0]
+
+
+def test_finlex_taydennys_ei_korvaa_onnistunutta_hakua():
+    import tempfile
+    from summary import load_finlex_taydennys
+    snap, t = _fx_taydennys()
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "2026-12.json").write_text(json.dumps(t), encoding="utf-8")
+        assert load_finlex_taydennys(snap, Path(d))["events"] == t["events"]
+        ok = {"queries": [{k: v for k, v in snap["queries"][0].items() if k != "error"}]}
+        assert load_finlex_taydennys(ok, Path(d)) is None
+        t["query"]["window"] = ["2026-11-01", "2026-12-01"]
+        (Path(d) / "2026-12.json").write_text(json.dumps(t), encoding="utf-8")
+        _raises_any(lambda: load_finlex_taydennys(snap, Path(d)), ValueError)
 def test_summary_separates_entries_from_distinct_stages():
     from summary import summarize_snapshot
     evs = [{"event_id": f"EDK:{i}", "source": "Eduskunta", "occurred_at": "2026-11-10T00:00:00+02:00",
