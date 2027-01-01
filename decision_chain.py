@@ -194,8 +194,14 @@ def fetch_statute(year: int, number: int, get: Getter = _http_get) -> tuple[Stat
     raise ChainError(f"Finlex {number}/{year}: HTTP {status} {text[:200]}")
 
 
+# Katto pysäyttää karanneen haun, ei rajaa kuukautta. 1.1.2027 katto 400 täyttyi
+# joulukuun säädöksistä numerossa 1455 (ajo 53154757057), ja koko kuukauden Finlex
+# jäi pois. Muina kuukausina kutsuja oli 111–191, joulukuussa 641 (599 säädöstä). 2000 riittää koko vuoteen.
+FINLEX_MAX_CALLS = 2000
+
+
 def statutes_published_between(start: date, end: date, get: Getter = _http_get,
-                               max_calls: int = 400) -> tuple[list[RawEvent], dict]:
+                               max_calls: int = FINLEX_MAX_CALLS) -> tuple[list[RawEvent], dict]:
     """Säädökset joiden datePublished on välillä [start, end).
 
     Numerointi on vuosikohtaisesti juokseva ja julkaisujärjestys lähes
@@ -203,8 +209,8 @@ def statutes_published_between(start: date, end: date, get: Getter = _http_get,
       1. binäärihaku ensimmäiseen numeroon jonka datePublished >= start
       2. taaksepäin 20 numeron marginaali
       3. eteenpäin kunnes 15 peräkkäistä on joko yli rajan tai puuttuu
-    Rajatapaukset kirjataan lokiin. max_calls katkaisee — ja katkaisu
-    kirjataan, sitä ei niellä.
+    Rajatapaukset kirjataan lokiin. max_calls keskeyttää virheeseen:
+    vajaata kuukautta ei palauteta täytenä.
     """
     if start.year != end.year and not (end.year == start.year + 1 and end.month == 1 and end.day == 1):
         raise ChainError("ikkunan on oltava saman vuoden sisällä")

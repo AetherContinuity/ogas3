@@ -1632,6 +1632,16 @@ def test_chain_max_calls_raises_not_truncates():
                                                    get=get, max_calls=20), ChainError)
 
 
+def test_chain_busy_december_fits_default_cap():
+    from datetime import date
+    from decision_chain import statutes_published_between
+    pubs = {n: ("2026-11-01", "2026-11-10") for n in range(1, 1083)}
+    pubs.update({n: ("2026-12-20", "2026-12-30") for n in range(1083, 1600)})
+    get, _ = _fake_finlex(pubs)
+    evs, log = statutes_published_between(date(2026, 12, 1), date(2027, 1, 1), get=get)
+    assert log["n"] == 517 and log["last_number_in_window"] == 1599 and log["calls"] > 400
+
+
 def _raises_any(fn, exc):
     try:
         fn()
