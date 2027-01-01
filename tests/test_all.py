@@ -2289,6 +2289,79 @@ def test_summary_separates_failed_fetch_from_undetermined():
         "HE 1/2026": "haku epäonnistui", "HE 2/2026": "määrittämätön"}
 
 
+def test_summary_separates_entries_from_distinct_stages():
+    from summary import summarize_snapshot
+    evs = [{"event_id": f"EDK:{i}", "source": "Eduskunta", "occurred_at": "2026-11-10T00:00:00+02:00",
+            "parameters": {"eduskuntatunnus": "HE 1/2026", "vaihe": v}}
+           for i, v in enumerate(("Lähetekeskustelu", "Lähetekeskustelu", "Ensimmäinen käsittely", None))]
+    r = summarize_snapshot({"month": "2026-12", "events": evs})["chains"][0]
+    assert (r["eduskunta_vaiheet"], r["eduskunta_eri_vaiheita"]) == (4, 2)
+
+
+def _ajoitus():
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    import vaikuttamisen_ajoitus
+    return vaikuttamisen_ajoitus
+
+
+def _ajoitus_snap(hes, merkinnat):
+    """hes: {he: (esitys, päätös|None) | None}; merkinnat: [(he | None, julki)]"""
+    evs = []
+    for he, k in hes.items():
+        evs.append({"event_id": "HI:" + he, "source": "Hankeikkuna",
+                    "parameters": {"tunnus": "T-" + he, "heNumerot": [he]}})
+        for vaihe, d in zip(("Eduskuntakäsittelyn vireilletulo", "Eduskunnan vastaus ja kirjelmä"), k or ()):
+            if d:
+                evs.append({"event_id": f"EDK:{he}:{vaihe}", "source": "Eduskunta", "occurred_at": d + "T00:00:00+02:00",
+                            "parameters": {"eduskuntatunnus": he, "vaihe": vaihe}})
+    for i, (he, julki) in enumerate(merkinnat):
+        evs.append({"event_id": f"AV:{i}", "source": "Avoimuusrekisteri", "known_at": julki + "T00:00:00+03:00",
+                    "parameters": {"tunnus": f"T-{he}", "ilmoittaja": f"I{i}", "diaarinumero": f"D{i}",
+                                   "kausi": {"alku": "2026-01-01", "loppu": "2026-06-30"}}})
+    return {"events": evs}
+
+
+def test_ajoitus_luokat_ja_paivarajat():
+    f = _ajoitus().luokka
+    assert f("2026-08-31", "2026-02-01", "2026-08-31", "2026-01-01") == "paatoksen_jalkeen"
+    assert f("2026-08-31", "2026-02-01", "2026-09-01", "2026-01-01") == "kasittelyn_aikana"
+    assert f("2026-08-31", "2026-08-31", None, "2026-01-01") == "kasittelyn_aikana"
+    assert f("2026-08-31", "2026-09-01", None, "2026-01-01") == "ennen_esitysta"
+    assert f("2026-08-31", "2025-02-01", "2025-12-31", "2026-01-01") == "paatos_ennen_jaksoa"
+
+
+def test_ajoitus_puuttuva_kasittely_ei_ole_ennen_esitysta():
+    m = _ajoitus()
+    s = _ajoitus_snap({"HE 1/2026": ("2026-02-01", "2026-06-11"), "HE 2/2026": None,
+                       "HE 3/2025": ("2025-02-01", "2025-11-01")},
+                      [("HE 1/2026", "2026-08-31"), ("HE 2/2026", "2026-08-31"),
+                       ("HE 3/2025", "2026-08-31"), ("X", "2026-08-31")])
+    r = m.laske(s)
+    assert r["pois"] == {"kasittely_puuttuu": 1, "ei_esitysnumeroa": 1}
+    assert (r["nimittaja"], r["paatos_ennen_jaksoa"], r["raja_pros"]) == (1, 1, [50.0, 100.0])
+    assert r["viive_paatoksesta_vrk"]["mediaani"] == 81
+
+
+def test_ajoitus_taydennys_vain_puuttuviin():
+    m = _ajoitus()
+    s = _ajoitus_snap({"HE 1/2026": ("2026-02-01", "2026-06-11"), "HE 2/2026": None},
+                      [("HE 1/2026", "2026-08-31"), ("HE 2/2026", "2026-08-31")])
+    t = _ajoitus_snap({"HE 1/2026": ("2026-10-01", None), "HE 2/2026": ("2026-03-01", None)}, [])
+    r = m.laske(s, [t])
+    assert r["taydennetty"] == 1 and r["pois"] == {}
+    assert [r["luokat"][k]["n"] for k in m.NIMITTAJA] == [0, 1, 1]
+
+
+def test_ajoitus_tallennettu_tulos_toistuu():
+    m = _ajoitus()
+    root = Path(__file__).resolve().parent.parent
+    d = json.loads((root / "data/vaikuttamisen-ajoitus/2026-1.json").read_text(encoding="utf-8"))
+    lue = lambda p: json.loads((root / p).read_text(encoding="utf-8"))
+    got = m.laske(lue(d["lahteet"]["merkinnat"]["tiedosto"]),
+                  [lue(x["tiedosto"]) for x in d["lahteet"]["taydennykset"]])
+    assert json.loads(json.dumps(got)) == d["taydennetty"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     ok = 0
