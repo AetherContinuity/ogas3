@@ -1,0 +1,4869 @@
+{
+ "_schema": "aci/ogas3-summary/v0.1",
+ "_note": "Johdannainen. Laskettu summary.py:llä snapshotista; käyttöliittymä ei laske mitään itse.",
+ "month": "2027-01",
+ "source_file": "2027-01.json",
+ "source_sha256": "fc099c5d763283f1a76aee346acb1710449f5aa0806bc9afd5d3d5df0970bdef",
+ "captured_at": "2027-01-01T14:54:01+00:00",
+ "captured_by": "monthly-snapshot",
+ "trigger": "schedule",
+ "run_url": "https://github.com/AetherContinuity/ogas3/actions/runs/53154757057",
+ "git_sha": "a92e6414eca0d1ce7fdbebaf253f8a3d5f274879",
+ "status": {
+  "classification": "DEFERRED — ROE/D-O-S-kartta ei ole lukittu",
+  "rri": "NOT SPECIFIED — ks. audit.compute_rri",
+  "note": "Tämä tiedosto on TODISTE, ei tulos. Luokitus tehdään erillisinä tietueina (classification.py), tätä tiedostoa ei muokata."
+ },
+ "totals": {
+  "events": 12340,
+  "anomalies": 32,
+  "by_source": {
+   "Eduskunta": 10616,
+   "Eduskunta äänestys": 374,
+   "Hankeikkuna": 486,
+   "YVA": 864
+  },
+  "typed": 0,
+  "untyped": 12340
+ },
+ "hankeikkuna_vaiheet": {
+  "EDUSKUNTAKASITTELY": 58,
+  "JATKOVALMISTELU": 4,
+  "KESKEYTETTY": 3,
+  "LAIN_VAHVISTAMINEN": 82,
+  "LAUSUNTOMENETTELY": 73,
+  "null": 175,
+  "PERUSVALMISTELU": 25,
+  "VALMISTUNUT": 18,
+  "VALTIONEUVOSTON_PAATOKSENTEKO": 48
+ },
+ "finlex_lajit": {},
+ "visibility_lag_days": {
+  "Eduskunta": {
+   "n": 10616,
+   "median": 0.0,
+   "max": 0.0
+  },
+  "Eduskunta äänestys": {
+   "n": 374,
+   "median": 0.0,
+   "max": 0.0
+  },
+  "Hankeikkuna": {
+   "n": 454,
+   "median": 7.5,
+   "max": 3176.3
+  },
+  "YVA": {
+   "n": 864,
+   "median": 0.0,
+   "max": 0.0
+  }
+ },
+ "_lag_note": "known_at − occurred_at, anomaliat pois. Eduskunta ja äänestykset ovat 0 rakenteellisesti: istunto on julkinen tapahtuma.",
+ "votes_lookup": {
+  "äänestyksiä": 85,
+  "ei tietuetta": 218
+ },
+ "_votes_note": "'ei tietuetta' ei tarkoita 'ei äänestetty' — hyväksyminen ilman äänestystä ja keskeneräinen käsittely näyttävät samalta.",
+ "outcome_order": [
+  "säädös vahvistettu",
+  "eduskunta päättänyt",
+  "äänestetty",
+  "eduskunnassa",
+  "määrittämätön",
+  "haku epäonnistui"
+ ],
+ "chains_outcome": {
+  "eduskunta päättänyt": 258,
+  "eduskunnassa": 45
+ },
+ "chains_derived_here": false,
+ "chains": [
+  {
+   "he": "HE 10/2025",
+   "nimeke": "Kansainvälistä suojelua koskevan hakemuksen rekisteröintiä, jättämistä ja turvapaikkatutkintaa koskevan ulkomaalaislain sääntelyn uudistaminen",
+   "hankkeet": [
+    "SM057:00/2023"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2025-05-08",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 101/2020",
+   "nimeke": "Korona-tiedonhallintaratkaisujen säädösvalmistelusta vastaava työryhmä",
+   "hankkeet": [
+    "STM056:00/2020"
+   ],
+   "eduskunta_vaiheet": 42,
+   "eduskunta_vastaus": "2020-06-26",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 101/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi rakentamislain muuttamisesta ja eräiksi siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "YM078:00/2023"
+   ],
+   "eduskunta_vaiheet": 64,
+   "eduskunta_vastaus": "2024-12-17",
+   "aanestykset": 13,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 101/2026",
+   "nimeke": "Sika-alan salmonellariskien hallintaa koskeva säädöshanke; hallituksen esitys laiksi sika-alan salmonellavahinkorahastosta",
+   "hankkeet": [
+    "MMM023:00/2023"
+   ],
+   "eduskunta_vaiheet": 60,
+   "eduskunta_vastaus": "2026-12-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 103/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle varhaiskasvatuslain sekä Harmaan talouden selvitysyksiköstä annetun lain 6 §:n muuttamisesta",
+   "hankkeet": [
+    "OKM027:00/2023"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2024-03-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 103/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi jätelain muuttamisesta (I vaihe)",
+   "hankkeet": [
+    "YM048:00/2023"
+   ],
+   "eduskunta_vaiheet": 47,
+   "eduskunta_vastaus": "2024-12-16",
+   "aanestykset": 4,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 104/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle rauhoitettujen eläinten aiheuttamien vahinkojen ennalta ehkäisemisestä ja korvaamisesta annetun lain muuttamisesta",
+   "hankkeet": [
+    "YM019:00/2024"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2024-11-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 105/2021",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tartuntatautilain väliaikaisesta muuttamisesta ja rikoslain 44 väliaikaisesta muuttamisesta",
+   "hankkeet": [
+    "STM067:00/2021"
+   ],
+   "eduskunta_vaiheet": 64,
+   "eduskunta_vastaus": "2021-07-02",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 105/2025",
+   "nimeke": "Hallituksen esityksen luonnos laiksi liikennejärjestelmän digitaalisista tietopalveluista ja siihen liittyviksi laeiksi (Liikenteen data-avaruus II)",
+   "hankkeet": [
+    "LVM015:00/2024"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2025-10-22",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 105/2026",
+   "nimeke": "Rahanpesulainsäädännön kokonaisuudistus -hanke",
+   "hankkeet": [
+    "VM053:00/2024"
+   ],
+   "eduskunta_vaiheet": 57,
+   "eduskunta_vastaus": "2026-12-21",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 106/2024",
+   "nimeke": "Hallituksen esitys laiksi alkoholi- ja alkoholijuomaverosta annetun lain liitteen muuttamisesta",
+   "hankkeet": [
+    "VM104:00/2024"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2024-11-27",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 106/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi määräaikaisesta henkilöautojen romutuspalkkiosta 2026–2027",
+   "hankkeet": [
+    "LVM031:00/2025"
+   ],
+   "eduskunta_vaiheet": 32,
+   "eduskunta_vastaus": "2025-11-06",
+   "aanestykset": 5,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 107/2020",
+   "nimeke": "Laki sosiaaliturvajärjestelmien yhteensovittamista koskevan Euroopan unionin lainsäädännön soveltamisesta annetun lain muuttamisesta",
+   "hankkeet": [
+    "STM092:00/2019"
+   ],
+   "eduskunta_vaiheet": 21,
+   "eduskunta_vastaus": "2020-10-22",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 107/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi rikostorjunnasta Tullissa annetun lain 3 luvun muuttamisesta",
+   "hankkeet": [
+    "VM109:00/2023"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2024-03-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 107/2024",
+   "nimeke": "Hallituksen esitys ajoneuvoverolain 11 §:n ja liitteen muuttamisesta",
+   "hankkeet": [
+    "VM105:00/2024"
+   ],
+   "eduskunta_vaiheet": 37,
+   "eduskunta_vastaus": "2024-12-09",
+   "aanestykset": 5,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 108/2022",
+   "nimeke": "Hallituksen esitys eduskunnalle kirkkolaiksi ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "OKM074:00/2020"
+   ],
+   "eduskunta_vaiheet": 37,
+   "eduskunta_vastaus": "2023-03-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 108/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle sotilasvammalain 6 ja 6 b §:n muuttamisesta",
+   "hankkeet": [
+    "STM081:00/2023"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2024-03-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 108/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi vuoden 2025 tuloveroasteikosta ja tuloverolain muuttamisesta ja väliaikaisesta muuttamisesta sekä eräiksi muiksi verolaeiksi",
+   "hankkeet": [
+    "VM008:00/2024"
+   ],
+   "eduskunta_vaiheet": 42,
+   "eduskunta_vastaus": "2024-11-21",
+   "aanestykset": 9,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 109/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi kuntouttavasta työtoiminnasta annetun lain muuttamisesta",
+   "hankkeet": [
+    "STM040:00/2025"
+   ],
+   "eduskunta_vaiheet": 47,
+   "eduskunta_vastaus": "2025-12-17",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 109/2026",
+   "nimeke": "Kotoutumistuen ja työmarkkinatuen kielilisän valmistelu",
+   "hankkeet": [
+    "STM074:00/2024"
+   ],
+   "eduskunta_vaiheet": 73,
+   "eduskunta_vastaus": "2026-12-09",
+   "aanestykset": 7,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 11/2026",
+   "nimeke": "Hallituksen esitys ajokorttilain muuttamisesta",
+   "hankkeet": [
+    "LVM024:00/2025"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-05-06",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 110/2026",
+   "nimeke": "Hallituksen esitys laeiksi lääketieteellisestä tutkimuksesta annetun lain, kliinisestä lääketutkimuksesta annetun lain ja biopankkilain muuttamisesta sekä eräiksi muiksi laeiksi",
+   "hankkeet": [
+    "STM111:00/2024"
+   ],
+   "eduskunta_vaiheet": 39,
+   "eduskunta_vastaus": "2026-12-15",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 111/2022",
+   "nimeke": "Edustajakannedirektiivin täytäntöönpano",
+   "hankkeet": [
+    "OM029:00/2021"
+   ],
+   "eduskunta_vaiheet": 38,
+   "eduskunta_vastaus": "2022-12-12",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 114/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi maataloudessa käytettyjen eräiden energiatuotteiden valmisteveron palautuksesta annetun lain 4 §:n muuttamisesta",
+   "hankkeet": [
+    "VM045:00/2026"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2026-06-23",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 116/2024",
+   "nimeke": "Väylämaksulain muuttaminen väylämaksun perimiseksi täysimääräisenä ja väliaikaisen väylämaksulainsäädännön kumoaminen",
+   "hankkeet": [
+    "LVM016:00/2024"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2024-11-28",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 116/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle Maailman postiliiton yleissopimuksen toisen lisäpöytäkirjan hyväksymiseksi ja voimaansaattamiseksi sekä laiksi postilain 77 §:n muuttamisesta.",
+   "hankkeet": [
+    "LVM048:00/2025"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-10-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 118/2022",
+   "nimeke": "Suojelupoliisin virkojen täyttömenettelyn tarkistaminen tietyissä tehtävissä",
+   "hankkeet": [
+    "SM033:00/2020"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2022-11-30",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 118/2025",
+   "nimeke": "Hallituksen esitys laiksi terveydenhuoltolain muuttamisesta ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "STM105:00/2023"
+   ],
+   "eduskunta_vaiheet": 58,
+   "eduskunta_vastaus": "2025-12-04",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 118/2026",
+   "nimeke": "Säästövapaan pitämisen ajankohdan muuttamista valmisteleva työryhmä",
+   "hankkeet": [
+    "TEM056:00/2025"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2026-10-13",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 12/2025",
+   "nimeke": "Hallituksen esitys mikroliikkumista ohjaavaksi lainsäädännöksi",
+   "hankkeet": [
+    "LVM044:00/2023"
+   ],
+   "eduskunta_vaiheet": 47,
+   "eduskunta_vastaus": "2025-05-28",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 12/2026",
+   "nimeke": "Hallituksen esitys laiksi sähköisen viestinnän palveluista annetun lain muuttamisesta",
+   "hankkeet": [
+    "LVM002:00/2025"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2026-04-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 120/2025",
+   "nimeke": "Kuluttajaluotto- ja rahoituspalvelujen etämyyntisääntelyn valmistelu",
+   "hankkeet": [
+    "OM134:00/2023"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2025-12-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 120/2026",
+   "nimeke": "Vankeuslain ja tutkintavankeuslain kehittäminen (2. vaihe)",
+   "hankkeet": [
+    "OM085:00/2024"
+   ],
+   "eduskunta_vaiheet": 47,
+   "eduskunta_vastaus": "2026-12-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 123/2021",
+   "nimeke": "Hallituksen esitys, naisiin kohdistuvan väkivallan raportoijan tehtävän perustaminen",
+   "hankkeet": [
+    "OM010:00/2020"
+   ],
+   "eduskunta_vaiheet": 32,
+   "eduskunta_vastaus": "2021-11-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 123/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle sosiaaliturvarahastojen säästöjen valtion ja kuntien talouden vahvistamiseen ohjaamista ja sairauspäivärahan muutoksia koskevaksi lainsäädännöksi",
+   "hankkeet": [
+    "STM062:00/2024"
+   ],
+   "eduskunta_vaiheet": 46,
+   "eduskunta_vastaus": "2024-11-27",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 123/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi yritys- ja yhteisötietolain eräiden säännösten, Finanssivalvonnasta annetun lain 3 §:n 3 momentin 11 kohdan ja 5 §:n 26 kohdan sekä Finanssivalvonnan valvontamak",
+   "hankkeet": [
+    "TEM107:00/2025"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-10-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 125/2026",
+   "nimeke": "Hallituksen esitys yksityistielain muuttamiseksi",
+   "hankkeet": [
+    "LVM022:00/2025"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2026-10-21",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 126/2021",
+   "nimeke": "Hallituksen esitys rahoitusmarkkinalainsäädännön muuttamiseksi Covid-19-kriisistä elpymiseksi",
+   "hankkeet": [
+    "VM012:00/2021"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2021-11-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 128/2025",
+   "nimeke": "Hallituksen esitys EU:n datasäädöksen toimeenpanosta",
+   "hankkeet": [
+    "LVM050:00/2023"
+   ],
+   "eduskunta_vaiheet": 39,
+   "eduskunta_vastaus": "2025-11-21",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 128/2026",
+   "nimeke": "Hyödyllisyysmallilaki",
+   "hankkeet": [
+    "TEM113:00/2025"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-10-21",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 130/2026",
+   "nimeke": "Eläinsuojelurikosten rangaistusten selvittäminen",
+   "hankkeet": [
+    "OM085:00/2023"
+   ],
+   "eduskunta_vaiheet": 41,
+   "eduskunta_vastaus": "2026-11-19",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 134/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi työsuojelun valvonnasta ja työpaikan työsuojeluyhteistoiminnasta annetun lain 46 a §:n, työterveyslaitoksen toiminnasta ja rahoituksesta annetun lain sekä sosia",
+   "hankkeet": [
+    "STM124:00/2025"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-11-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 138/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle Suomen ja Ukrainan välisen perhe- ja puolisosopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "UM017:00/2021"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2024-11-12",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 138/2026",
+   "nimeke": "Muut rikosprosessin sujuvoittamistoimet (vaihe 2)",
+   "hankkeet": [
+    "OM088:00/2024"
+   ],
+   "eduskunta_vaiheet": 57,
+   "eduskunta_vastaus": "2026-11-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 139/2025",
+   "nimeke": "Vaihtoehtoisten sijoitusrahastojen hoitajia koskevan direktiivin (AIFMD 2011/61/EU) ja siirtokelpoisiin arvopapereihin kohdistuvaa yhteistä sijoitustoimintaa harjoittavia yrityksiä koskevan direktiivi",
+   "hankkeet": [
+    "VM133:00/2024"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2025-12-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 14/2022",
+   "nimeke": "Kuluttajansuojan Omnibus-direktiivin kansallinen täytäntöönpano sekä puhelin- ja kotimyyntiä koskevan sääntelyn tarkistaminen",
+   "hankkeet": [
+    "OM082:00/2020"
+   ],
+   "eduskunta_vaiheet": 44,
+   "eduskunta_vastaus": "2022-06-29",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 14/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle tuloveroja koskevan kaksinkertaisen verotuksen poistamiseksi ja veron kiertämisen ja välttämisen estämiseksi Ranskan tasavallan kanssa tehdyn sopimuksen hyväksymiseksi ",
+   "hankkeet": [
+    "VM083:00/2023"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2024-04-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 14/2026",
+   "nimeke": "Varmuusvankeuden käyttöönotto",
+   "hankkeet": [
+    "OM077:00/2023"
+   ],
+   "eduskunta_vaiheet": 87,
+   "eduskunta_vastaus": "2026-12-17",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 141/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain ja Ahvenanmaan maakuntaa koskevista poikkeuksista arvonlisävero- ja valmisteverolainsäädäntöön annetun lain 18 b ja 22 a §:n muuttamisesta",
+   "hankkeet": [
+    "VM099:00/2023"
+   ],
+   "eduskunta_vaiheet": 42,
+   "eduskunta_vastaus": "2024-11-28",
+   "aanestykset": 5,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 141/2026",
+   "nimeke": "Hallituksen esitys laiksi ajoneuvolain muuttamisesta sekä siihen liittyviksi laeiksi (liikkuvat työkoneet ja Euro 7 -asetusten täytäntöönpano)",
+   "hankkeet": [
+    "LVM049:00/2025"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-11-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 143/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle ammatillisesta koulutuksesta annetun lain muuttamisesta ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "OKM003:00/2025"
+   ],
+   "eduskunta_vaiheet": 46,
+   "eduskunta_vastaus": "2025-12-11",
+   "aanestykset": 6,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 144/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi ajoneuvoverolain 11 §:n muuttamisesta (matkailuautot)",
+   "hankkeet": [
+    "VM106:00/2024"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2024-12-10",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 147/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle sosiaaliturvasta Uruguayn kanssa tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "STM161:00/2025"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-10-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 148/2025",
+   "nimeke": "Hallituksen esitys laiksi merituulivoimasta talousvyöhykkeellä annetun lain muuttamisesta",
+   "hankkeet": [
+    "TEM075:00/2025"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2025-12-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 149/2024",
+   "nimeke": "Sairaaloiden ja päivystyksen kokonaisuuden ja erikoissairaanhoidon työnjaon uudistaminen, hallituksen esitys",
+   "hankkeet": [
+    "STM093:00/2023"
+   ],
+   "eduskunta_vaiheet": 78,
+   "eduskunta_vastaus": "2024-12-17",
+   "aanestykset": 18,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 15/2026",
+   "nimeke": "Hallituksen esitys liikennepalvelulain muuttamisesta (taksit)",
+   "hankkeet": [
+    "LVM038:00/2024"
+   ],
+   "eduskunta_vaiheet": 53,
+   "eduskunta_vastaus": "2026-06-11",
+   "aanestykset": 7,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 150/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi kuntalain muuttamisesta",
+   "hankkeet": [
+    "VM155:00/2025"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2026-12-03",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 151/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi tuloverolain 119 ja 124 §:n muuttamisesta sekä rajoitetusti verovelvollisen tulon verottamisesta annetun lain 7 ja 15 §:n muuttamisesta",
+   "hankkeet": [
+    "VM083:00/2025"
+   ],
+   "eduskunta_vaiheet": 49,
+   "eduskunta_vastaus": "2026-11-09",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 153/2026",
+   "nimeke": "Hallituksen esitys lentoliikenteestä Brasilian liittotasavallan kanssa tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "LVM028:00/2026"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-11-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 154/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle lentoliikenteestä Ruandan tasavallan kanssa tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "LVM047:00/2021"
+   ],
+   "eduskunta_vaiheet": 21,
+   "eduskunta_vastaus": "2025-11-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 154/2026",
+   "nimeke": "Hallituksen esitys lentoliikenteestä Perun tasavallan kanssa tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "LVM027:00/2026"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-11-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 155/2024",
+   "nimeke": "Eurooppalaista keskitettyä yhteyspistettä koskevan asetuksen ja siihen liittyvien direktiivin ja asetuksen kansallinen toimeenpano",
+   "hankkeet": [
+    "VM056:00/2024"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2024-12-12",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 156/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi suurten konsernien vähimmäisverosta annetun lain muuttamisesta annetun hallituksen esityksen (HE 98/2024 vp) täydentämisestä",
+   "hankkeet": [
+    "VM150:00/2024"
+   ],
+   "eduskunta_vaiheet": 21,
+   "eduskunta_vastaus": "2024-12-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 156/2026",
+   "nimeke": "Hallituksen esitys laiksi asumisoikeusasunnoista annetun lain muuttamisesta",
+   "hankkeet": [
+    "YM042:00/2025"
+   ],
+   "eduskunta_vaiheet": 49,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 157/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle tietojenvaihdon tehostamista rahanpesun ja terrorismin rahoittamisen estämistoiminnassa sekä kansallisen turvallisuuden suojaamista koskeviksi laeiksi",
+   "hankkeet": [
+    "VM063:00/2023"
+   ],
+   "eduskunta_vaiheet": 49,
+   "eduskunta_vastaus": "2025-04-29",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 157/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle sähköistä tiedoksiantoa Verohallinnossa koskevaksi lainsäädännöksi",
+   "hankkeet": [
+    "VM002:00/2025"
+   ],
+   "eduskunta_vaiheet": 57,
+   "eduskunta_vastaus": "2026-03-19",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 157/2026",
+   "nimeke": "Ympäristörikosdirektiivin täytäntöönpano",
+   "hankkeet": [
+    "OM034:00/2024"
+   ],
+   "eduskunta_vaiheet": 79,
+   "eduskunta_vastaus": "2026-12-16",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 158/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain ja oma-aloitteisten verojen verotusmenettelystä annetun lain 36 ja 38 §:n muuttamisesta",
+   "hankkeet": [
+    "VM004:00/2024"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2024-12-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 159/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle tulo- ja varallisuusveroja koskevan kaksinkertaisen verotuksen välttämiseksi Sveitsin kanssa tehdyn sopimuksen ja pöytäkirjan muuttamisesta tehdyn pöytäkirjan hyväksymi",
+   "hankkeet": [
+    "VM076:00/2026"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2026-10-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 161/2026",
+   "nimeke": "Tutkija- ja opiskelijalain muuttaminen; hallituksen esityksen valmistelu",
+   "hankkeet": [
+    "TEM004:00/2026"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2026-12-01",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 162/2020",
+   "nimeke": "Hallituksen esitys potilasvakuutuslain ja eräiden siihen liittyvien lakien muuttamiseksi",
+   "hankkeet": [
+    "STM017:00/2020"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2020-12-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 162/2021",
+   "nimeke": "Lainsäädännön kehittäminen laajamittaiseen maahantuloon varautumiseksi",
+   "hankkeet": [
+    "SM025:00/2020"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2021-12-02",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 162/2025",
+   "nimeke": "Hallituksen esitys laeiksi kunnan kiinteistöinsinööristä annetun lain 2 §:n  ja kaupanvahvistajista annetun lain 2 §:n muuttamisesta",
+   "hankkeet": [
+    "MMM003:00/2025"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2025-12-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 164/2026",
+   "nimeke": "Hallituksen esitys laiksi rakennusten energiatehokkuudesta",
+   "hankkeet": [
+    "YM069:00/2024"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2026-11-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 165/2026",
+   "nimeke": "Poliisin toimivaltuudet miehittämättömien kulkuneuvojen kulkuun ja toimintaan puuttumisessa",
+   "hankkeet": [
+    "SM009:00/2025"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-12-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 166/2024",
+   "nimeke": "Hallituksen esitys vieraslajeista aiheutuvien riskien hallinnasta annetun lain muuttamisesta",
+   "hankkeet": [
+    "MMM005:00/2024"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2024-12-16",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 166/2026",
+   "nimeke": "Hallituksen esitys saaristolaiksi",
+   "hankkeet": [
+    "MMM025:00/2024"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-12-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 167/2025",
+   "nimeke": "Finanssipoliittisten sääntöjen uudistamista valmisteleva työryhmä",
+   "hankkeet": [
+    "VM118:00/2024"
+   ],
+   "eduskunta_vaiheet": 40,
+   "eduskunta_vastaus": "2025-12-19",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 169/2025",
+   "nimeke": "Arkistolainsäädännön uudistaminen",
+   "hankkeet": [
+    "OKM057:00/2021"
+   ],
+   "eduskunta_vaiheet": 40,
+   "eduskunta_vastaus": "2026-05-22",
+   "aanestykset": 5,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 17/2026",
+   "nimeke": "Uudistetun eIDAS-asetuksen kansallisen täytäntöönpanon lainsäädäntötyöryhmä",
+   "hankkeet": [
+    "VM059:00/2024"
+   ],
+   "eduskunta_vaiheet": 37,
+   "eduskunta_vastaus": "2026-06-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 170/2022",
+   "nimeke": "Eurooppalaisen Galileo-satelliittipaikannusjärjestelmän julkisesti säänneltyyn palveluun (PRS) liittyvän kansallisen lainsäädännön uudistaminen",
+   "hankkeet": [
+    "LVM056:00/2021"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2022-11-30",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 171/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tupakkaverosta annetun lain liitteen muuttamisesta",
+   "hankkeet": [
+    "VM073:00/2026"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2026-11-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 172/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi alkoholi- ja alkoholijuomaverosta annetun lain 4 §:n ja liitteen muuttamisesta",
+   "hankkeet": [
+    "VM072:00/2026"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2026-11-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 173/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi ajoneuvoverolain liitteen muuttamisesta",
+   "hankkeet": [
+    "VM074:00/2026"
+   ],
+   "eduskunta_vaiheet": 40,
+   "eduskunta_vastaus": "2026-12-10",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 174/2020",
+   "nimeke": "Hallituksen esitys eduskunnalle ammatillisesta koulutuksesta annetun lain ja eräiden siihen liittyvien lakien muuttamisesta",
+   "hankkeet": [
+    "OKM003:00/2020"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2020-12-09",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 174/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi vuoden 2027 tuloveroasteikosta ja tuloverolain muuttamisesta sekä eräiksi muiksi verolaeiksi",
+   "hankkeet": [
+    "VM065:00/2024"
+   ],
+   "eduskunta_vaiheet": 54,
+   "eduskunta_vastaus": "2026-11-26",
+   "aanestykset": 18,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 175/2025",
+   "nimeke": "E-evidence-asetuksen ja -direktiivin täytäntöönpano",
+   "hankkeet": [
+    "OM099:00/2023"
+   ],
+   "eduskunta_vaiheet": 70,
+   "eduskunta_vastaus": "2026-05-13",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 176/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi verotusmenettelystä annetun lain ja eräiden muiden lakien muuttamisesta",
+   "hankkeet": [
+    "VM006:00/2025"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2026-03-25",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 177/2026",
+   "nimeke": "Opintotuen kokonaisuudistus",
+   "hankkeet": [
+    "OKM010:00/2024"
+   ],
+   "eduskunta_vaiheet": 40,
+   "eduskunta_vastaus": "2026-12-10",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 178/2024",
+   "nimeke": "Hallituksen esitys merenkulun ympäristönsuojelulain ja eräiden muiden lakien muuttamisesta sekä Hongkongin yleissopimuksesta ja MARPOL-yleissopimuksen ja Lontoon pöytäkirjan muutoksista",
+   "hankkeet": [
+    "LVM056:00/2023"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2024-12-04",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 179/2025",
+   "nimeke": "Hallituksen esitys kyberkestävyyssäädöksen täytäntöönpanemiseksi",
+   "hankkeet": [
+    "LVM014:00/2024"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2026-05-13",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 180/2021",
+   "nimeke": "Digisopimus- ja tavarankauppadirektiivien kansallinen täytäntöönpano",
+   "hankkeet": [
+    "OM013:00/2020"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2021-12-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 181/2026",
+   "nimeke": "Hallituksen esitys laeiksi sosiaali- ja terveydenhuollon valvonnasta annetun lain muuttamisesta ja väliaikaisesta muuttamisesta sekä Harmaan talouden selvitysyksiköstä annetun lain 6 §:n muuttamisesta",
+   "hankkeet": [
+    "STM170:00/2025"
+   ],
+   "eduskunta_vaiheet": 39,
+   "eduskunta_vastaus": "2026-12-03",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 182/2024",
+   "nimeke": "Hallituksen esitys liikenteen ja logistiikan tietosääntelyn päivitys, data-avaruus osa 1",
+   "hankkeet": [
+    "LVM054:00/2023"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": "2025-03-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 183/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi Harmaan talouden selvitysyksiköstä annetun lain muuttamisesta ja eräiksi siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "VM004:00/2025"
+   ],
+   "eduskunta_vaiheet": 48,
+   "eduskunta_vastaus": "2026-05-13",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 184/2024",
+   "nimeke": "Hallituksen esitys valtion televisio- ja radiorahastolain 3 § muuttamisesta",
+   "hankkeet": [
+    "LVM040:00/2024"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2024-11-27",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 184/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi sosiaali- ja terveydenhuollon järjestämisestä annetun lain ja terveydenhuoltolain 54 ja 57 §:n muuttamisesta",
+   "hankkeet": [
+    "STM029:00/2025"
+   ],
+   "eduskunta_vaiheet": 54,
+   "eduskunta_vastaus": "2026-12-16",
+   "aanestykset": 10,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 185/2025",
+   "nimeke": "Hallituksen esitys laiksi jalometallituotteista annetun lain muuttamisesta",
+   "hankkeet": [
+    "TEM042:00/2025"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-03-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 187/2024",
+   "nimeke": "Hallituksen esitys laiksi sosiaali- ja terveydenhuollon valvonnasta annetun lain muuttamisesta",
+   "hankkeet": [
+    "STM117:00/2024"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2024-12-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 187/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi työttömyysetuuksien rahoituksesta annetun lain muuttamisesta",
+   "hankkeet": [
+    "STM053:00/2026"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2026-11-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 188/2020",
+   "nimeke": "Korkeakouluopiskelijoiden opiskeluterveydenhuollosta annetun lain muuttaminen",
+   "hankkeet": [
+    "STM121:00/2020"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2020-12-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 19/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle sähköisten tietullijärjestelmien yhteentoimivuudesta annetun lain muuttamisesta",
+   "hankkeet": [
+    "LVM036:00/2022"
+   ],
+   "eduskunta_vaiheet": 20,
+   "eduskunta_vastaus": "2023-11-30",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 19/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain 35 ja 36 §:n sekä Ahvenanmaan maakuntaa koskevista poikkeuksista arvonlisävero- ja valmisteverolainsäädäntöön annetun lain muuttamisesta",
+   "hankkeet": [
+    "VM003:00/2024"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2024-05-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 19/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi liikenteen palveluista annetun lain muuttamisesta ja eräiksi siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "LVM029:00/2025"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-04-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 190/2026",
+   "nimeke": "Tuotevastuudirektiivin kansallinen täytäntöönpano",
+   "hankkeet": [
+    "OM042:00/2024"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2026-11-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 191/2026",
+   "nimeke": "Asuntokauppalain uudistaminen",
+   "hankkeet": [
+    "OM101:00/2023"
+   ],
+   "eduskunta_vaiheet": 46,
+   "eduskunta_vastaus": "2026-12-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 194/2026",
+   "nimeke": "Hallituksen esitys audiovisuaalisen tilausohjelmapalvelun tarjoajan velvollisuudesta investoida audiovisuaaliseen sisältöön",
+   "hankkeet": [
+    "OKM052:00/2025"
+   ],
+   "eduskunta_vaiheet": 32,
+   "eduskunta_vastaus": "2026-11-27",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 195/2026",
+   "nimeke": "Hallituksen esitys energiaperuskirjaa koskevan sopimuksen tulkinnasta ja soveltamisesta tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "TEM031:00/2026"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-11-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 196/2026",
+   "nimeke": "Siviilipalveluksen kehittäminen",
+   "hankkeet": [
+    "TEM102:00/2024"
+   ],
+   "eduskunta_vaiheet": 39,
+   "eduskunta_vastaus": "2026-11-24",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 197/2025",
+   "nimeke": "Lainsäädäntöhanke ensihoitaja-, kätilö- ja terveydenhoitajakoulutuksen uudistamiseksi (kaksoistutkintouudistus)",
+   "hankkeet": [
+    "OKM011:00/2025"
+   ],
+   "eduskunta_vaiheet": 49,
+   "eduskunta_vastaus": "2026-05-21",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 197/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi eräitä yrityksiä koskevasta taloudellisen toiminnan avoimuus- ja tiedonantovelvollisuudesta annetun lain muuttamisesta",
+   "hankkeet": [
+    "TEM027:00/2026"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-11-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 2/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi arvonlisäverolain muuttamisesta",
+   "hankkeet": [
+    "VM001:00/2023"
+   ],
+   "eduskunta_vaiheet": 20,
+   "eduskunta_vastaus": "2023-05-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 20/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle SOLAS-yleissopimuksen liitteeseen, MARPOL-yleissopimuksen I pöytäkirjaan ja painolastivesiyleissopimuksen liitteeseen tehtyjen muutosten hyväksymiseksi ja voimaansaatta",
+   "hankkeet": [
+    "LVM037:00/2024"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2025-05-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 20/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle liikennemerkkejä ja -opasteita koskevan yleissopimuksen muutosten hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "LVM036:00/2025"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2026-04-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 200/2022",
+   "nimeke": "Yhteisöllinen kansalaistoiminta 2020-luvulla",
+   "hankkeet": [
+    "OM005:00/2019"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2023-01-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 200/2026",
+   "nimeke": "Hallituksen esitys sosiaalihuoltolain, vanhuspalvelulain ja asiakasmaksulain muuttamisesta annetun hallituksen esityksen (HE 113/2025 vp) täydentämisestä",
+   "hankkeet": [
+    "STM064:00/2026"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 201/2025",
+   "nimeke": "Hallituksen esitys laiksi Euroopan unionin yhteisen kalastuspolitiikan kansallisesta täytäntöönpanosta annetun lain muuttamisesta",
+   "hankkeet": [
+    "MMM068:00/2024"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2026-04-29",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 203/2025",
+   "nimeke": "Hallituksen esitys laeiksi Luonnonvarakeskuksesta annetun lain ja ruoka- ja luonnonvaratilastoista annetun lain 2 §:n muuttamisesta",
+   "hankkeet": [
+    "MMM007:00/2024"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-04-28",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 204/2025",
+   "nimeke": "Patenttilainsäädännön uudistaminen",
+   "hankkeet": [
+    "TEM051:00/2022"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": "2026-05-28",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 208/2024",
+   "nimeke": "NPL-direktiivin täytäntöönpano",
+   "hankkeet": [
+    "VM119:00/2024"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2025-04-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 209/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tuloverolain 10 ja 20 a §:n muuttamisesta ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "VM171:00/2023"
+   ],
+   "eduskunta_vaiheet": 32,
+   "eduskunta_vastaus": "2026-12-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 210/2026",
+   "nimeke": "Hallituksen esitys laeiksi sijoituspalvelulain ja eräiden muiden lakien muuttamisesta",
+   "hankkeet": [
+    "VM054:00/2026"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2026-12-18",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 211/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle verolainsäädännön yritysjärjestelysäännösten ja eräiden muiden lakien muuttamisesta",
+   "hankkeet": [
+    "VM049:00/2026"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2026-11-26",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 212/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle ammatillisesta koulutuksesta annetun lain muuttamisesta ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "OKM008:00/2026"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2026-12-03",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 216/2022",
+   "nimeke": "Hallituksen esitys laiksi ulosottokaaren väliaikaisesta muuttamisesta (suojaosuuden korotusta koskeva määräaikainen kokeilu)",
+   "hankkeet": [
+    "OM063:00/2022"
+   ],
+   "eduskunta_vaiheet": 41,
+   "eduskunta_vastaus": "2022-11-23",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 217/2022",
+   "nimeke": "Pakkokeinolain muutostarpeiden tarkastelu",
+   "hankkeet": [
+    "OM058:00/2020"
+   ],
+   "eduskunta_vaiheet": 62,
+   "eduskunta_vastaus": "2023-03-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 219/2026",
+   "nimeke": "Hallituksen esitys laiksi opioidiyliannostuksen vastalääkkeiden jakelutoiminnasta sekä lääkelain muuttamisesta",
+   "hankkeet": [
+    "STM009:00/2026"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2026-12-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 22/2019",
+   "nimeke": "Paras-puitelain sekä soten rajoituslain voimassaolon jatkaminen",
+   "hankkeet": [
+    "STM091:00/2019"
+   ],
+   "eduskunta_vaiheet": 36,
+   "eduskunta_vastaus": "2019-12-04",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 220/2026",
+   "nimeke": "EU:n koneasetuksesta (EU) 2023/1230 johtuvat kansalliset täytäntöönpanotoimet",
+   "hankkeet": [
+    "STM094:00/2024"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-11-19",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 222/2026",
+   "nimeke": "Edunvalvontaa ja edunvalvontavaltuutusta koskevan sääntelyn ajantasaistaminen – jatkohanke",
+   "hankkeet": [
+    "OM029:00/2025"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-11-20",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 224/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle vaalilain ja vaalirahoituslain muuttamisesta",
+   "hankkeet": [
+    "OM009:00/2026"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2026-12-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 225/2026",
+   "nimeke": "Lainsäädäntöhanke arpajaislain ja rahapelilain muuttamiseksi",
+   "hankkeet": [
+    "SM005:00/2026"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-11-20",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 227/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi elinkeinotulon verottamisesta annetun lain muuttamisesta",
+   "hankkeet": [
+    "VM026:00/2025"
+   ],
+   "eduskunta_vaiheet": 36,
+   "eduskunta_vastaus": "2026-12-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 228/2021",
+   "nimeke": "Hallituksen esitys eduskunnalle EU:n joukkorahoitusasetusta täydentäväksi lainsäädännöksi",
+   "hankkeet": [
+    "VM008:00/2021"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2022-03-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 23/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi valtion vientitakuista annetun lain 10 §:n muuttamisesta",
+   "hankkeet": [
+    "TEM033:00/2025"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2025-05-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 234/2020",
+   "nimeke": "Kuluttajaluottoja koskevat jatkotoimet koronavirustilanteen johdosta",
+   "hankkeet": [
+    "OM074:00/2020"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2020-12-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 238/2026",
+   "nimeke": "Työaikaliitännäisten saatavien kanneaikaa koskevan sääntelyn muuttamista valmisteleva työryhmä",
+   "hankkeet": [
+    "TEM004:00/2025"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-12-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 239/2026",
+   "nimeke": "Työllisyys-, kehittämis- ja hallintokeskuksen eräitä tehtäviä koskeva lainsäädäntöhanke",
+   "hankkeet": [
+    "TEM010:00/2026"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-11-23",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 240/2026",
+   "nimeke": "Hallituksen esitys laiksi fossiilisen polttoaineen jakelun päästökaupasta annetun lain 11 ja 23 §:n sekä kestävyyslain 2 §:n muuttamisesta",
+   "hankkeet": [
+    "TEM023:00/2026"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 241/2020",
+   "nimeke": "Hallituksen esitys eduskunnalle hyvinvointialueiden perustamista ja sosiaali- ja terveydenhuollon sekä pelastustoimen järjestämisen uudistusta koskevaksi lainsäädännöksi sekä Euroopan paikallisen itse",
+   "hankkeet": [
+    "STM055:00/2019"
+   ],
+   "eduskunta_vaiheet": 496,
+   "eduskunta_vastaus": "2021-06-23",
+   "aanestykset": 84,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 249/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi vuosina 2027–2028 myönnettävästä puhtaan teollisuuden investointien verohyvityksestä sekä laiksi Innovaatiorahoituskeskus Business Finlandista ja Business Finlan",
+   "hankkeet": [
+    "VM082:00/2025"
+   ],
+   "eduskunta_vaiheet": 43,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 4,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 251/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi verontilityslain muuttamisesta ja väliaikaisesta muuttamisesta sekä tuloverolain muuttamisesta ja väliaikaisesta muuttamisesta",
+   "hankkeet": [
+    "VM086:00/2026"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 253/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi energian alkuperätakuista annetun lain muuttamisesta",
+   "hankkeet": [
+    "TEM035:00/2023"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-12-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 254/2022",
+   "nimeke": "Hallituksen esitys laeiksi ehdokkaan vaalirahoituksesta annetun lain, vaalilain, puoluelain ja kansalaisaloitelain muuttamisesta",
+   "hankkeet": [
+    "OM003:00/2022"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2023-04-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 254/2026",
+   "nimeke": "Yhteistoimintalain muuttamista valmisteleva työryhmä (henkilöstön hallintoedustus)",
+   "hankkeet": [
+    "TEM050:00/2025"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-12-01",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 255/2020",
+   "nimeke": "Hallituksen esitys kestävän rahoituksen EU-asetuksiin liittyen",
+   "hankkeet": [
+    "VM046:00/2020"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2021-04-28",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 256/2020",
+   "nimeke": "Hallituksen esitys laiksi Euroopan unionin yhteisen kalastuspolitiikan kansallisesta täytäntöönpanosta annetun lain muuttamisesta",
+   "hankkeet": [
+    "MMM022:00/2019"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2021-03-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 26/2024",
+   "nimeke": "Ulkomaalaislainsäädännön oleskelulupasääntelyn kehittäminen",
+   "hankkeet": [
+    "SM041:00/2023"
+   ],
+   "eduskunta_vaiheet": 51,
+   "eduskunta_vastaus": "2024-07-01",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 260/2026",
+   "nimeke": "Laki autokiinnityslain muuttamisesta",
+   "hankkeet": [
+    "OM038:00/2026"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-12-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 262/2020",
+   "nimeke": "Maaseutuelinkeinohallinnon tietojärjestelmälain muuttamista valmisteleva työryhmä",
+   "hankkeet": [
+    "MMM018:00/2017"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2021-05-26",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 262/2026",
+   "nimeke": "Minimipäiväsakon rahamäärän tarkistaminen",
+   "hankkeet": [
+    "OM035:00/2025"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 263/2026",
+   "nimeke": "Rikosoikeudellisten menettelyjen siirtäminen (EU-asetusta täydentävä kansallinen lainsäädäntö)",
+   "hankkeet": [
+    "OM069:00/2024"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-12-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 27/2025",
+   "nimeke": "Hallituksen esitys kyberturvallisuuslain muuttamiseksi",
+   "hankkeet": [
+    "LVM004:00/2025"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2025-06-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 279/2022",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tuloverolain 10 §:n muuttamisesta sekä veropohjan rapautumisen ja voitonsiirron estämiseksi verosopimuksiin toteuttavista toimenpiteistä tehdyn monenvälisen ylei",
+   "hankkeet": [
+    "VM012:00/2022"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2023-02-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 28/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi kansainvälistä suojelua hakevan vastaanotosta sekä ihmiskaupan uhrin tunnistamisesta ja auttamisesta annetun lain 20 ja 21 §:n väliaikaisesta muuttamisesta",
+   "hankkeet": [
+    "SM036:00/2023"
+   ],
+   "eduskunta_vaiheet": 67,
+   "eduskunta_vastaus": "2024-06-28",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 28/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tullilain 9 luvun otsikon ja 61 §:n muuttamisesta (asiakirjojen tiedoksianto)",
+   "hankkeet": [
+    "VM124:00/2024"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2026-06-22",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 280/2022",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi virvoitusjuomaverosta annetun lain muuttamisesta",
+   "hankkeet": [
+    "VM006:00/2022"
+   ],
+   "eduskunta_vaiheet": 43,
+   "eduskunta_vastaus": "2023-03-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 280/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi kalastuslain muuttamisesta",
+   "hankkeet": [
+    "MMM033:00/2026"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2026-12-16",
+   "aanestykset": 4,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 285/2022",
+   "nimeke": "Hallituksen esitys laiksi kalastuslain muuttamisesta",
+   "hankkeet": [
+    "MMM005:00/2021"
+   ],
+   "eduskunta_vaiheet": 21,
+   "eduskunta_vastaus": "2023-02-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 29/2021",
+   "nimeke": "ESFS Review hallituksen esityksen valmistelu",
+   "hankkeet": [
+    "VM112:00/2019"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2021-06-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 29/2024",
+   "nimeke": "Hanke tiettyjen kansainvälistä suojelua koskevien ulkomaalaislain säännösten muuttamiseksi",
+   "hankkeet": [
+    "SM037:00/2023"
+   ],
+   "eduskunta_vaiheet": 47,
+   "eduskunta_vastaus": "2024-10-25",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 29/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle merituulivoiman kiinteistö- ja tuloverotusta koskevaksi lainsäädännöksi",
+   "hankkeet": [
+    "VM063:00/2024"
+   ],
+   "eduskunta_vaiheet": 56,
+   "eduskunta_vastaus": "2026-06-23",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 3/2023",
+   "nimeke": "Hallituksen esitys laiksi tuomioistuinmaksulain 2 §:n muuttamisesta",
+   "hankkeet": [
+    "OM027:00/2023"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2023-06-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 3/2024",
+   "nimeke": "Hallituksen esitys arvopaperimarkkinalain muuttamisesta",
+   "hankkeet": [
+    "VM039:00/2023"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2024-03-22",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 3/2025",
+   "nimeke": "Hallituksen esitys ajoneuvolain ja rikosrekisterilain muuttamisesta",
+   "hankkeet": [
+    "LVM004:00/2024"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2025-04-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 3/2026",
+   "nimeke": "Hallituksen esitys laeiksi vaarallisten kemikaalien ja räjähteiden käsittelyn turvallisuudesta annetun lain ja rakentamislain muuttamisesta",
+   "hankkeet": [
+    "TEM103:00/2025"
+   ],
+   "eduskunta_vaiheet": 60,
+   "eduskunta_vastaus": "2026-04-15",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 30/2025",
+   "nimeke": "MIFID II -direktiivin päivityksen kansallinen täytäntöönpano",
+   "hankkeet": [
+    "VM129:00/2024"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2025-06-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 304/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tuloverolain 93 §:n väliaikaisesta muuttamisesta",
+   "hankkeet": [
+    "VM131:00/2026"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2026-12-01",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 305/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi ajoneuvoverolain liitteen muuttamisesta  annetun hallituksen esityksen (HE 173/2026 vp) täydentämisestä",
+   "hankkeet": [
+    "VM128:00/2026"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-12-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 309/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tuloverolain 10 §:n muuttamisesta",
+   "hankkeet": [
+    "VM091:00/2026"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 31/2023",
+   "nimeke": "Hallituksen esitys laiksi Oikeushallinnon erityisviranomaiset -virastosta",
+   "hankkeet": [
+    "OM067:00/2023"
+   ],
+   "eduskunta_vaiheet": 47,
+   "eduskunta_vastaus": "2023-12-12",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 31/2024",
+   "nimeke": "Kryptovarojen markkinoista annetun asetuksen (2023/1114 , MiCA) sekä varainsiirtojen ja tiettyjen kryptovarojen siirtojen mukana toimitettavista tiedoista annetun asetuksen (2023/1113, TFR) toimeenpan",
+   "hankkeet": [
+    "VM103:00/2023"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": "2024-06-25",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 310/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle keskinäisestä avunannosta ja yhteistyöstä tulliasioissa Moldovan tasavallan kanssa tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "VM104:00/2023"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-12-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 32/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi arvonlisäverolain muuttamisesta (Verokantadirektiivi)",
+   "hankkeet": [
+    "VM098:00/2023"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2024-05-22",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 32/2025",
+   "nimeke": "Hallituksen esitys eurooppalaista medianvapausasetusta täydentäväksi lainsäädännöksi",
+   "hankkeet": [
+    "LVM033:00/2024"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2025-06-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 320/2026",
+   "nimeke": "Hallituksen esitys laiksi Etelä-Korean kanssa solmitun työlomasopimuksen voimaansaattamisesta",
+   "hankkeet": [
+    "TEM071:00/2019"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-12-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 321/2026",
+   "nimeke": "Hallituksen esitys laiksi Australian kanssa solmitun työlomasopimuksen voimaansaattamisesta",
+   "hankkeet": [
+    "TEM038:00/2026"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-12-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 324/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi taloudelliseen toimintaan myönnettävän tuen yleisistä edellytyksistä annetun lain muuttamisesta",
+   "hankkeet": [
+    "TEM048:00/2026"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-12-10",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 33/2023",
+   "nimeke": "Äitiyden selvittäminen ja oikeusgeneettiset tutkimukset",
+   "hankkeet": [
+    "OM024:00/2022"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2023-12-13",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 34/2025",
+   "nimeke": "Hallituksen esitys laiksi Yleisradio Oy:stä annetun lain muuttamisesta",
+   "hankkeet": [
+    "LVM032:00/2024"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2025-06-18",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 35/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi ajoneuvoverolain liitteen muuttamisesta",
+   "hankkeet": [
+    "VM087:00/2023"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": "2023-12-11",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 36/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi nestemäisten polttoaineiden valmisteverosta annetun lain liitteen muuttamisesta",
+   "hankkeet": [
+    "VM092:00/2023"
+   ],
+   "eduskunta_vaiheet": 36,
+   "eduskunta_vastaus": "2023-12-13",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 37/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi alkoholi- ja alkoholijuomaverosta annetun lain liitteen muuttamisesta",
+   "hankkeet": [
+    "VM089:00/2023"
+   ],
+   "eduskunta_vaiheet": 35,
+   "eduskunta_vastaus": "2023-12-13",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 37/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi biopolttoaineista, bionesteistä ja biomassapolttoaineista annetun lain muuttamisesta (RED III toimeenpano)",
+   "hankkeet": [
+    "TEM029:00/2023"
+   ],
+   "eduskunta_vaiheet": 50,
+   "eduskunta_vastaus": "2025-06-19",
+   "aanestykset": 4,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 38/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tupakkaverosta annetun lain muuttamisesta",
+   "hankkeet": [
+    "VM090:00/2023"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": "2023-11-30",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 41/2026",
+   "nimeke": "Hallituksen esitys tuotesektorisääntelyn uudistamisesta",
+   "hankkeet": [
+    "TEM090:00/2025"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2026-06-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 43/2025",
+   "nimeke": "Taloyhtiöiden osakaskohtaisia lainaosuuksia koskevien tietojen siirtäminen positiiviseen luottotietorekisteriin",
+   "hankkeet": [
+    "OM016:00/2024"
+   ],
+   "eduskunta_vaiheet": 52,
+   "eduskunta_vastaus": "2025-10-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 44/2023",
+   "nimeke": "Osakesäästötilin talletusrajan enimmäismäärän korottaminen 100 000 euroon",
+   "hankkeet": [
+    "VM088:00/2023"
+   ],
+   "eduskunta_vaiheet": 50,
+   "eduskunta_vastaus": "2023-12-12",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 44/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tuloverolain 46 ja 55 §:n muuttamisesta",
+   "hankkeet": [
+    "VM033:00/2024"
+   ],
+   "eduskunta_vaiheet": 38,
+   "eduskunta_vastaus": "2025-06-19",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 45/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi valmisteverotuslain muuttamisesta",
+   "hankkeet": [
+    "VM094:00/2023"
+   ],
+   "eduskunta_vaiheet": 32,
+   "eduskunta_vastaus": "2024-06-13",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 46/2025",
+   "nimeke": "Hallituksen esitys laiksi eräiden tekoälyjärjestelmien valvonnasta ja siihen liittyvien lakien muuttamisesta",
+   "hankkeet": [
+    "TEM050:00/2024"
+   ],
+   "eduskunta_vaiheet": 72,
+   "eduskunta_vastaus": "2025-12-15",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 46/2026",
+   "nimeke": "Hallinnollisten seuraamusmaksujen määrääminen tietosuojalainsäädännön rikkomuksista julkissektorilla",
+   "hankkeet": [
+    "OM127:00/2023"
+   ],
+   "eduskunta_vaiheet": 50,
+   "eduskunta_vastaus": "2026-11-19",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 47/2024",
+   "nimeke": "Kaksikäyttötuotteiden vientivalvontaa koskevan lain uudistaminen",
+   "hankkeet": [
+    "UM008:00/2019"
+   ],
+   "eduskunta_vaiheet": 48,
+   "eduskunta_vastaus": "2024-06-27",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 47/2025",
+   "nimeke": "Holokaustin kieltämisen kriminalisointi",
+   "hankkeet": [
+    "OM191:00/2023"
+   ],
+   "eduskunta_vaiheet": 45,
+   "eduskunta_vastaus": "2025-12-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 47/2026",
+   "nimeke": "Kuluttajansuojalain uudistaminen vihreän siirtymän edistämiseksi",
+   "hankkeet": [
+    "OM033:00/2024"
+   ],
+   "eduskunta_vaiheet": 39,
+   "eduskunta_vastaus": "2026-06-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 48/2026",
+   "nimeke": "Eläinten tunnistamisesta ja rekisteröinnistä annetun lain (1069/2021) muuttamista koskeva säädöshanke",
+   "hankkeet": [
+    "MMM021:00/2025"
+   ],
+   "eduskunta_vaiheet": 28,
+   "eduskunta_vastaus": "2026-06-04",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 5/2026",
+   "nimeke": "Sakkomenettelyn kokonaistarkastelu (rikosprosessin sujuvoittaminen) (I-vaihe)",
+   "hankkeet": [
+    "OM061:00/2023"
+   ],
+   "eduskunta_vaiheet": 59,
+   "eduskunta_vastaus": "2026-06-16",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 50/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle sähköisen viestinnän palveluista annetun lain muuttamiseksi (datanhallinta-asetuksen täytäntöönpano)",
+   "hankkeet": [
+    "LVM011:00/2023"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2023-12-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 50/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain ja oma-aloitteisten verojen verotusmenettelystä annetun lain 39 §:n muuttamisesta",
+   "hankkeet": [
+    "VM023:00/2023"
+   ],
+   "eduskunta_vaiheet": 38,
+   "eduskunta_vastaus": "2024-06-19",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 50/2025",
+   "nimeke": "Ilman oleskeluoikeutta maassa oleskelevien terveyspalveluja koskeva sääntelymuutos",
+   "hankkeet": [
+    "STM158:00/2024"
+   ],
+   "eduskunta_vaiheet": 49,
+   "eduskunta_vastaus": "2025-11-26",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 50/2026",
+   "nimeke": "Perustuslain 10 §:n tarkistaminen",
+   "hankkeet": [
+    "OM067:00/2024"
+   ],
+   "eduskunta_vaiheet": 74,
+   "eduskunta_vastaus": "2026-12-15",
+   "aanestykset": 3,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 51/2023",
+   "nimeke": "Väylämaksulain muuttamisesta ja väliaikaisesta muuttamisesta annetun lain voimaantulosäännöksen muutos",
+   "hankkeet": [
+    "LVM032:00/2023"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2023-11-28",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 53/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi uusiutuvien polttoaineiden käytön edistämisestä liikenteessä annetun lain 5 §:n muuttamisesta",
+   "hankkeet": [
+    "TEM048:00/2023"
+   ],
+   "eduskunta_vaiheet": 51,
+   "eduskunta_vastaus": "2023-12-12",
+   "aanestykset": 15,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 54/2019",
+   "nimeke": "Kuluttajansuojaviranomaisten toimivaltuuksien uudistaminen",
+   "hankkeet": [
+    "OM043:00/2018"
+   ],
+   "eduskunta_vaiheet": 60,
+   "eduskunta_vastaus": "2020-06-25",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 55/2019",
+   "nimeke": "Hallituksen esitys eräiden valtiovarainministeriön hallinnonalan erityislaeissa olevien viittausten poistamisesta tai muuttamisesta viittauksiksi lakiin oikeudenkäynnistä hallintoasioissa",
+   "hankkeet": [
+    "VM092:00/2019"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2019-12-13",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 57/2024",
+   "nimeke": "Hallituksen esitys Euroopan unionin kyberturvallisuusdirektiivin (NIS2-direktiivi) täytäntöönpanemiseksi",
+   "hankkeet": [
+    "LVM027:00/2023"
+   ],
+   "eduskunta_vaiheet": 64,
+   "eduskunta_vastaus": "2025-03-21",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 57/2025",
+   "nimeke": "Hallituksen esitys eduskunnalle EU:n poliittisen mainonnan asetusta täydentäväksi lainsäädännöksi",
+   "hankkeet": [
+    "OM055:00/2024"
+   ],
+   "eduskunta_vaiheet": 50,
+   "eduskunta_vastaus": "2025-11-19",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 57/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi tuloverolain muuttamisesta",
+   "hankkeet": [
+    "VM017:00/2026"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2026-06-05",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 58/2021",
+   "nimeke": "Euroopan unionin ja Yhdistyneen kuningaskunnan välillä tehdyn kauppa- ja yhteistyösopimuksen rikoksen johdosta tapahtuvaa luovuttamista koskevien määräysten ja rikosrekisteritietojen vaihtamista koske",
+   "hankkeet": [
+    "OM004:00/2021"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2021-05-26",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 58/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi hallinnon yhteisistä sähköisen asioinnin tukipalveluista annetun lain muuttamisesta (yksityiset digipostipalvelut)",
+   "hankkeet": [
+    "VM062:00/2025"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-06-24",
+   "aanestykset": 11,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 6/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi suurten konsernien vähimmäisverosta annetun lain muuttamisesta annetun hallituksen esityksen (HE 196/2025 vp) täydentämisestä",
+   "hankkeet": [
+    "VM002:00/2026"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-03-12",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 61/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain 84 ja 85 b §:n ja eräistä vakuutusmaksuista suoritettavasta verosta annetun lain 3 §:n muuttamisesta",
+   "hankkeet": [
+    "VM086:00/2024"
+   ],
+   "eduskunta_vaiheet": 40,
+   "eduskunta_vastaus": "2024-06-28",
+   "aanestykset": 11,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 61/2026",
+   "nimeke": "Hallituksen esitys laiksi sähkömarkkinalain 65 b §:n muuttamisesta",
+   "hankkeet": [
+    "TEM124:00/2025"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2026-05-28",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 62/2025",
+   "nimeke": "Pysyvien oleskelulupien myöntämistä koskevan lainsäädännön uudistaminen",
+   "hankkeet": [
+    "SM007:00/2024"
+   ],
+   "eduskunta_vaiheet": 46,
+   "eduskunta_vastaus": "2025-12-01",
+   "aanestykset": 7,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 62/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle eräiden polttoaineiden kestävyyskriteereistä annetun lain ja päästökauppalain 34 §:n muuttamisesta",
+   "hankkeet": [
+    "TEM049:00/2025"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2026-06-02",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 65/2025",
+   "nimeke": "Hallituksen esitys laiksi raideliikennelain ja liikenteen palveluista annetun lain muuttamisesta",
+   "hankkeet": [
+    "LVM027:00/2024"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2025-10-23",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 66/2025",
+   "nimeke": "Hallituksen esitys laiksi liikenteen palveluista annetun lain muuttamisesta",
+   "hankkeet": [
+    "LVM005:00/2024"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2025-10-23",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 67/2022",
+   "nimeke": "Hallituksen esitys eduskunnalle säästöpankkien ja hypoteekkiyhdistysten kokouksiin etäosallistumisesta",
+   "hankkeet": [
+    "VM031:00/2022"
+   ],
+   "eduskunta_vaiheet": 21,
+   "eduskunta_vastaus": "2022-06-22",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 69/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle kotihoidon tuen Norjan mallista",
+   "hankkeet": [
+    "STM050:00/2025"
+   ],
+   "eduskunta_vaiheet": 52,
+   "eduskunta_vastaus": "2026-10-23",
+   "aanestykset": 5,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 7/2020",
+   "nimeke": "Markkinarakennetoimija-asetuksen muutosasetusten kansallinen voimaan saattaminen",
+   "hankkeet": [
+    "VM098:00/2019"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2020-04-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 7/2021",
+   "nimeke": "Rikoslain 6 luvun 5 §:n täydentäminen säätämällä koventamisperusteeksi rikoksen tekeminen sukupuoleen perustuvasta vaikuttimesta",
+   "hankkeet": [
+    "OM024:00/2019"
+   ],
+   "eduskunta_vaiheet": 38,
+   "eduskunta_vastaus": "2022-12-02",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 7/2023",
+   "nimeke": "Rajavartiolaitoksen rikostorjuntalain tarkistaminen (salaiset tiedonhankintakeinot)",
+   "hankkeet": [
+    "SM046:00/2022"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2023-10-11",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 70/2026",
+   "nimeke": "Hallituksen esitys uudeksi alueidenkäyttölaiksi",
+   "hankkeet": [
+    "YM057:00/2023"
+   ],
+   "eduskunta_vaiheet": 96,
+   "eduskunta_vastaus": "2026-12-16",
+   "aanestykset": 6,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 71/2026",
+   "nimeke": "Turvallisuustutkintalain muuttaminen (kyberturvallisuus)",
+   "hankkeet": [
+    "OM162:00/2023"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-11-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 72/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi biopolttoaineista, bionesteistä ja biomassapolttoaineista annetun lain muuttamisesta (tekninen muutos)",
+   "hankkeet": [
+    "TEM024:00/2023"
+   ],
+   "eduskunta_vaiheet": 46,
+   "eduskunta_vastaus": "2023-12-14",
+   "aanestykset": 2,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 72/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi ydinenergialain sekä rikoslain 34 luvun 6 §:n muuttamisesta",
+   "hankkeet": [
+    "PLM002:00/2026"
+   ],
+   "eduskunta_vaiheet": 104,
+   "eduskunta_vastaus": "2026-06-22",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 73/2026",
+   "nimeke": "Pariisin pöytäkirjaa täydentävän sopimuksen kansallinen voimaansaattaminen",
+   "hankkeet": [
+    "PLM006:00/2025"
+   ],
+   "eduskunta_vaiheet": 46,
+   "eduskunta_vastaus": "2026-06-22",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 74/2021",
+   "nimeke": "Hallituksen esitys avoimen datan direktiivin täytäntöönpanoa koskevaksi lainsäädännöksi",
+   "hankkeet": [
+    "VM100:00/2020"
+   ],
+   "eduskunta_vaiheet": 31,
+   "eduskunta_vastaus": "2021-06-23",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 75/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi maatilatalouden tuloverolain ja tuloverolain muuttamisesta",
+   "hankkeet": [
+    "VM019:00/2024"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2024-10-23",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 77/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle suurten konsernien vähimmäisveroa koskevaksi lainsäädännöksi",
+   "hankkeet": [
+    "VM036:00/2023"
+   ],
+   "eduskunta_vaiheet": 43,
+   "eduskunta_vastaus": "2023-12-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 77/2024",
+   "nimeke": "Eurooppalaisia vihreitä joukkolainoja koskevan asetuksen kansallinen toimeenpano",
+   "hankkeet": [
+    "VM121:00/2023"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2024-11-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 78/2023",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi maatilatalouden tuloverolain ja tuloverolain muuttamisesta",
+   "hankkeet": [
+    "VM096:00/2023"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2023-11-24",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 78/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi hyvinvointialueesta annetun lain ja sosiaali- ja terveydenhuollon sekä pelastustoimen järjestämisestä Uudellamaalla annetun lain 2 ja 17 §:n muuttamisesta",
+   "hankkeet": [
+    "VM007:00/2024"
+   ],
+   "eduskunta_vaiheet": 64,
+   "eduskunta_vastaus": "2024-12-17",
+   "aanestykset": 5,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 79/2026",
+   "nimeke": "Hallituksen esitys, hallitusohjelmakirjaukset koskien kolmannen maan kansalaisia opiskelijoita",
+   "hankkeet": [
+    "TEM013:00/2024"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": "2026-11-09",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 81/2026",
+   "nimeke": "Hallituksen esitys terveydenhuoltolain muuttamisesta (saattohoito ja eräät muut terveydenhuoltoa koskevat muutokset)",
+   "hankkeet": [
+    "STM069:00/2025"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": "2026-10-07",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 82/2025",
+   "nimeke": "Hallituksen esitys laiksi kuurojen ja viittomakielisten totuus- ja sovintoprosessin toteuttamisesta",
+   "hankkeet": [
+    "OM019:00/2025"
+   ],
+   "eduskunta_vaiheet": 29,
+   "eduskunta_vastaus": "2025-12-04",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 83/2020",
+   "nimeke": "Hallituksen esitys eduskunnalle valtion lainanannosta sekä valtiontakauksesta ja valtiontakuusta annetun lain 3 ja 4 a §:n muuttamisesta",
+   "hankkeet": [
+    "VM080:00/2020"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2020-06-23",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 83/2023",
+   "nimeke": "Hallituksen esitys laiksi Kanadan kanssa solmitun nuorison liikkuvuussopimuksen voimaansaattamiseksi",
+   "hankkeet": [
+    "TEM073:00/2019"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2023-12-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 83/2026",
+   "nimeke": "Hallituksen esitys laiksi rakentamislain muuttamisesta",
+   "hankkeet": [
+    "YM002:00/2025"
+   ],
+   "eduskunta_vaiheet": 76,
+   "eduskunta_vastaus": "2026-11-19",
+   "aanestykset": 9,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 84/2026",
+   "nimeke": "Vesilain tarkistaminen - uuden kalatalousvelvoitetta tai -maksua koskevan lupamääräyksen antaminen vesivoimalaitokselle",
+   "hankkeet": [
+    "OM039:00/2019"
+   ],
+   "eduskunta_vaiheet": 66,
+   "eduskunta_vastaus": "2026-11-19",
+   "aanestykset": 4,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 85/2025",
+   "nimeke": "Hallituksen esitys laeiksi energiatehokkuuslain ja siihen liittyvien lakien muuttamisesta",
+   "hankkeet": [
+    "TEM062:00/2024"
+   ],
+   "eduskunta_vaiheet": 33,
+   "eduskunta_vastaus": "2025-12-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 85/2026",
+   "nimeke": "Julkisen hallinnon tietojärjestelmien vaatimustenmukaisuuden arvioinnin ajantasaistaminen ja tehostaminen",
+   "hankkeet": [
+    "VM167:00/2023"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2026-10-09",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 86/2024",
+   "nimeke": "Valtion pääomasijoitusyhtiön hallituksen esityksen valmistelu",
+   "hankkeet": [
+    "TEM061:00/2023"
+   ],
+   "eduskunta_vaiheet": 45,
+   "eduskunta_vastaus": "2024-12-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 87/2025",
+   "nimeke": "Hallituksen esitys sosiaali- ja terveystietojen toissijaisesta käytöstä annetun lain muuttamisesta ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "STM040:00/2024"
+   ],
+   "eduskunta_vaiheet": 39,
+   "eduskunta_vastaus": "2025-11-21",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 89/2024",
+   "nimeke": "Hallituksen esitys rakennetun ympäristön tietojärjestelmästä annetun lain 2 ja 10 §:n muuttamisesta",
+   "hankkeet": [
+    "YM050:00/2023"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2024-11-08",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 90/2023",
+   "nimeke": "Hallituksen esitys Suomen liittymiseksi Nato SOFAan ja Pariisin pöytäkirjaan",
+   "hankkeet": [
+    "UM003:00/2023"
+   ],
+   "eduskunta_vaiheet": 81,
+   "eduskunta_vastaus": "2024-03-19",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 90/2025",
+   "nimeke": "Hallituksen esitys laiksi kansainvälistä suojelua hakevan vastaanotosta sekä ihmiskaupan uhrin tunnistamisesta ja auttamisesta annetun lain väliaikaisesta muuttamisesta annetun lain voimaantulosäännök",
+   "hankkeet": [
+    "SM014:00/2025"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2025-11-20",
+   "aanestykset": 1,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 91/2023",
+   "nimeke": "Hallituksen esitys positiivisesta luottotietorekisteristä annetun lain muuttamisesta",
+   "hankkeet": [
+    "OM057:00/2023"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2024-03-14",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 92/2023",
+   "nimeke": "Lainsäädäntöhanke Suomen ja Ruotsin välisen raja-alueen poliisiyhteistyöstä tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "hankkeet": [
+    "SM027:00/2021"
+   ],
+   "eduskunta_vaiheet": 36,
+   "eduskunta_vastaus": "2024-05-02",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 92/2024",
+   "nimeke": "Daisy Chain 2 -direktiivin täytäntöönpano",
+   "hankkeet": [
+    "VM087:00/2024"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": "2024-11-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 94/2021",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi työsuojelun valvonnasta ja työpaikan työsuojeluyhteistoiminnasta annetun lain, eräiden teknisten laitteiden vaatimustenmukaisuudesta annetun lain sekä tulotieto",
+   "hankkeet": [
+    "STM033:00/2020"
+   ],
+   "eduskunta_vaiheet": 27,
+   "eduskunta_vastaus": "2021-10-20",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 94/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle työvoimapalveluiden järjestämisestä annetun lain ja tulotietojärjestelmästä annetun lain 13 §:n muuttamisesta",
+   "hankkeet": [
+    "TEM100:00/2025"
+   ],
+   "eduskunta_vaiheet": 38,
+   "eduskunta_vastaus": "2026-09-17",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 96/2021",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi sosiaali- ja terveystietojen toissijaisesta käytöstä annetun lain 60 §:n muuttamisesta",
+   "hankkeet": [
+    "STM047:00/2021"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": "2021-07-02",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 96/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi Maanpuolustuskorkeakoulusta annetun lain muuttamisesta",
+   "hankkeet": [
+    "PLM002:00/2024"
+   ],
+   "eduskunta_vaiheet": 22,
+   "eduskunta_vastaus": "2024-11-27",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 96/2026",
+   "nimeke": "Hallituksen esitys laeiksi kirjanpitolain, kaupparekisterilain ja tilintarkastuslain muuttamisesta",
+   "hankkeet": [
+    "TEM027:00/2025"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": "2026-10-15",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 98/2018",
+   "nimeke": "Hallituksen esitys työ- ja elinkeinoministeriön hallinnonalan henkilötietojen käsittelyä koskevan lainsäädännön muuttamiseksi",
+   "hankkeet": [
+    "TEM007:00/2018"
+   ],
+   "eduskunta_vaiheet": 23,
+   "eduskunta_vastaus": "2018-11-26",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 98/2022",
+   "nimeke": "Avoimuusrekisteri",
+   "hankkeet": [
+    "OM033:00/2019"
+   ],
+   "eduskunta_vaiheet": 82,
+   "eduskunta_vastaus": "2023-02-27",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 98/2024",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi suurten konsernien vähimmäisverosta annetun lain muuttamisesta",
+   "hankkeet": [
+    "VM172:00/2023"
+   ],
+   "eduskunta_vaiheet": 32,
+   "eduskunta_vastaus": "2024-12-05",
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunta päättänyt"
+  },
+  {
+   "he": "HE 103/2026",
+   "nimeke": "Hallintotuomioistuinten kokoonpanosääntelyn tarkistaminen",
+   "hankkeet": [
+    "OM045:00/2023"
+   ],
+   "eduskunta_vaiheet": 26,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 119/2026",
+   "nimeke": "Välimiesmenettelylain uudistaminen",
+   "hankkeet": [
+    "OM108:00/2023"
+   ],
+   "eduskunta_vaiheet": 21,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 121/2025",
+   "nimeke": "Lainsäädäntöhanke poliisin rekisteriin tallennettuja biometrisia tietoja koskevan sääntelyn muuttamiseksi",
+   "hankkeet": [
+    "SM048:00/2023"
+   ],
+   "eduskunta_vaiheet": 85,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 121/2026",
+   "nimeke": "Lainsäädäntöhanke poliisin rikostiedustelua koskevaksi lainsäädännöksi ja siihen liittyväksi lainsäädännöksi",
+   "hankkeet": [
+    "SM047:00/2023"
+   ],
+   "eduskunta_vaiheet": 42,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 126/2026",
+   "nimeke": "Osakeyhtiölain ja osuuskuntalain tarkistaminen",
+   "hankkeet": [
+    "OM118:00/2023"
+   ],
+   "eduskunta_vaiheet": 17,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 136/2026",
+   "nimeke": "Hallituksen esitys laiksi alusturvallisuuden valvonnasta ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "LVM003:00/2025"
+   ],
+   "eduskunta_vaiheet": 20,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 170/2026",
+   "nimeke": "Hallituksen esitys kaavojen toteuttamisen ja katujen kunnossapidon lainsäädännön uudistamisesta",
+   "hankkeet": [
+    "YM074:00/2023"
+   ],
+   "eduskunta_vaiheet": 30,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 19/2019",
+   "nimeke": "Hallituksen esitys kirkkolaiksi",
+   "hankkeet": [
+    "OKM030:00/2019"
+   ],
+   "eduskunta_vaiheet": 40,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 192/2026",
+   "nimeke": "Etäyhteydet oikeudenkäynneissä hallintoasioissa",
+   "hankkeet": [
+    "OM044:00/2023"
+   ],
+   "eduskunta_vaiheet": 14,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 199/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi terveydenhuoltolain ja sosiaali- ja terveydenhuollon asiakastietojen käsittelystä annetun lain muuttamisesta (ennakoiva sote 2)",
+   "hankkeet": [
+    "STM011:00/2026"
+   ],
+   "eduskunta_vaiheet": 24,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 223/2026",
+   "nimeke": "Rikoslain alueellista soveltamisalaa koskevien säännösten uudistaminen",
+   "hankkeet": [
+    "OM087:00/2023"
+   ],
+   "eduskunta_vaiheet": 11,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 244/2026",
+   "nimeke": "Hallituksen esitys maatalousyrittäjän eläkelain ja maatalousyrittäjän työtapaturma- ja ammattitautilain muuttamisesta",
+   "hankkeet": [
+    "STM050:00/2026"
+   ],
+   "eduskunta_vaiheet": 16,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 246/2026",
+   "nimeke": "Hallituksen esitys laiksi sosiaali- ja terveydenhuollon järjestämisestä annetun lain muuttamisesta (DigiFinland Oy)",
+   "hankkeet": [
+    "STM045:00/2026"
+   ],
+   "eduskunta_vaiheet": 5,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 247/2026",
+   "nimeke": "Yrityslähestymiskielto",
+   "hankkeet": [
+    "OM159:00/2023"
+   ],
+   "eduskunta_vaiheet": 15,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 250/2026",
+   "nimeke": "Luottolaitoslainsäädännön uudistaminen",
+   "hankkeet": [
+    "VM120:00/2024"
+   ],
+   "eduskunta_vaiheet": 15,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 256/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi ihmisessä käytettäväksi tarkoitettujen ihmisperäisten aineiden käytöstä sekä siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "STM105:00/2025"
+   ],
+   "eduskunta_vaiheet": 5,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 259/2026",
+   "nimeke": "Ylivelkaantuneiden velallisten aseman helpottaminen ulosotossa",
+   "hankkeet": [
+    "OM062:00/2025"
+   ],
+   "eduskunta_vaiheet": 9,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 261/2026",
+   "nimeke": "Väliaikainen poikkeaminen vesivoimalaitoksen lupamääräyksistä sähköjärjestelmän tasapainottamiseksi",
+   "hankkeet": [
+    "OM113:00/2023"
+   ],
+   "eduskunta_vaiheet": 10,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 265/2026",
+   "nimeke": "Lainsäädäntöhanke järjestäytyneen rikollisuuden torjuntaa koskevaksi lainsäädännöksi ja siihen liittyväksi lainsäädännöksi",
+   "hankkeet": [
+    "SM008:00/2025"
+   ],
+   "eduskunta_vaiheet": 12,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 271/2026",
+   "nimeke": "Hallituksen esitys laiksi ulkomaisten sijoitusten seurannasta ja lupamenettelyistä",
+   "hankkeet": [
+    "TEM045:00/2024"
+   ],
+   "eduskunta_vaiheet": 6,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 272/2026",
+   "nimeke": "Hallituksen esitys laeiksi mittauslaitelain ja eräiden muiden lakien muuttamisesta sekä kuluttaja-asiain neuvottelukunnasta annetun asetuksen kumoamisesta",
+   "hankkeet": [
+    "TEM115:00/2025"
+   ],
+   "eduskunta_vaiheet": 14,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 274/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi terveydenhuollon ammattihenkilöistä annetun lain, sosiaalihuollon ammattihenkilölain ja Lupa- ja valvontavirastosta annetun lain 15 ja 20 §:n muuttamisesta",
+   "hankkeet": [
+    "STM096:00/2023"
+   ],
+   "eduskunta_vaiheet": 5,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 277/2026",
+   "nimeke": "Lainsäädäntöhanke poliisin rikostiedustelua koskevaksi lainsäädännöksi ja siihen liittyväksi lainsäädännöksi, 2. vaihe",
+   "hankkeet": [
+    "SM033:00/2025"
+   ],
+   "eduskunta_vaiheet": 17,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 278/2026",
+   "nimeke": "Pelastuslain toisen vaiheen uudistamishanke",
+   "hankkeet": [
+    "SM025:00/2024"
+   ],
+   "eduskunta_vaiheet": 15,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 281/2026",
+   "nimeke": "Merenkulun ympäristönsuojelulain muutokset; aluspäästödirektiivin täytäntöönpano",
+   "hankkeet": [
+    "LVM052:00/2025"
+   ],
+   "eduskunta_vaiheet": 11,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 283/2026",
+   "nimeke": "Hallituksen esitys yhdyskuntarakentamislaiksi",
+   "hankkeet": [
+    "YM047:00/2025"
+   ],
+   "eduskunta_vaiheet": 16,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 294/2026",
+   "nimeke": "Valmiuslain kokonaisuudistus",
+   "hankkeet": [
+    "OM015:00/2022"
+   ],
+   "eduskunta_vaiheet": 101,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 295/2026",
+   "nimeke": "Vahingollisen tiedustelutoiminnan ja pakolaisvakoilun kriminalisointi",
+   "hankkeet": [
+    "OM089:00/2023"
+   ],
+   "eduskunta_vaiheet": 19,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 297/2026",
+   "nimeke": "Syyttömästi vangitulle tai tuomitulle maksettavaa korvausta koskevien säännösten uudistaminen",
+   "hankkeet": [
+    "OM038:00/2025"
+   ],
+   "eduskunta_vaiheet": 17,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 306/2026",
+   "nimeke": "Lainsäädäntöhanke Tullin rikostiedustelua koskevaksi lainsäädännöksi (2. vaihe)",
+   "hankkeet": [
+    "VM104:00/2026"
+   ],
+   "eduskunta_vaiheet": 9,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 315/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle elintarvikelain, rehulain ja eläintautilain muuttamisesta",
+   "hankkeet": [
+    "MMM002:00/2025"
+   ],
+   "eduskunta_vaiheet": 12,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 317/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laeiksi väylälakien muuttamisesta",
+   "hankkeet": [
+    "LVM057:00/2025"
+   ],
+   "eduskunta_vaiheet": 7,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 318/2026",
+   "nimeke": "Liikenneturvallisuuteen liittyvien liikennerikkomusten rajat ylittävää tietojenvaihtoa koskevan CBE-muutosdirektiivin ja eurooppalaisen vammaisten henkilöiden pysäköintilupasääntelyn täytäntöönpano",
+   "hankkeet": [
+    "LVM053:00/2025"
+   ],
+   "eduskunta_vaiheet": 6,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 319/2026",
+   "nimeke": "Säädöshanke merenkulun sääntelyn sujuvoittamiseksi",
+   "hankkeet": [
+    "LVM056:00/2025"
+   ],
+   "eduskunta_vaiheet": 6,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 325/2026",
+   "nimeke": "EU:n pakkotyöasetuksen kansallinen täytäntöönpano",
+   "hankkeet": [
+    "TEM084:00/2025"
+   ],
+   "eduskunta_vaiheet": 7,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 338/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi Suomen perustuslain 25 §:n muuttamisesta",
+   "hankkeet": [
+    "OM039:00/2026"
+   ],
+   "eduskunta_vaiheet": 6,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 341/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle kommandiittiyhtiömuotoisia rahastoja koskevan verolainsäädännön uudistamiseksi",
+   "hankkeet": [
+    "VM084:00/2025"
+   ],
+   "eduskunta_vaiheet": 10,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 342/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle ajoneuvoverolaiksi ja siihen liittyviksi laeiksi",
+   "hankkeet": [
+    "VM043:00/2026"
+   ],
+   "eduskunta_vaiheet": 8,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 343/2026",
+   "nimeke": "Ahvenanmaan itsehallintolain selvitys- ja muutoshanke –työryhmä (HE laiksi Ahvenanmaan itsehallintolain muuttamisesta)",
+   "hankkeet": [
+    "OM024:00/2023"
+   ],
+   "eduskunta_vaiheet": 6,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 344/2026",
+   "nimeke": "Naisiin kohdistuvan väkivallan ja perheväkivallan torjumisesta annetun direktiivin (NKV-direktiivi) täytäntöönpano",
+   "hankkeet": [
+    "OM070:00/2024"
+   ],
+   "eduskunta_vaiheet": 13,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 352/2026",
+   "nimeke": "Hallituksen esitys eduskunnalle laiksi yritysten määräaikaisesta polttoainetuesta",
+   "hankkeet": [
+    "TEM061:00/2026"
+   ],
+   "eduskunta_vaiheet": 4,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 44/2026",
+   "nimeke": "Hanke alkoholilain muuttamiseksi (panimoiden, tislaamoiden ja viinitilojen ulosmyyntioikeuden laajentaminen)",
+   "hankkeet": [
+    "STM101:00/2024"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 48/2025",
+   "nimeke": "Toisessa valtiossa annetun kuolemanrangaistuksen muuntaminen vapausrangaistukseksi",
+   "hankkeet": [
+    "OM163:00/2023"
+   ],
+   "eduskunta_vaiheet": 34,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 90/2026",
+   "nimeke": "Vaikuttavien palvelujen ja menetelmien kansallisen valinnan periaatteista säätäminen",
+   "hankkeet": [
+    "STM113:00/2023"
+   ],
+   "eduskunta_vaiheet": 25,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  },
+  {
+   "he": "HE 98/2026",
+   "nimeke": "Pakkokeinolain muutostarpeiden arviointi",
+   "hankkeet": [
+    "OM055:00/2023"
+   ],
+   "eduskunta_vaiheet": 64,
+   "eduskunta_vastaus": null,
+   "aanestykset": 0,
+   "saadokset": [],
+   "vaikuttamisilmoituksia": 0,
+   "vaikuttajat": [],
+   "outcome": "eduskunnassa"
+  }
+ ],
+ "vaikuttaminen": {
+  "_note": "Avoimuusrekisterin ilmoitukset, joiden aihe viittaa hankkeeseen tunnuksella. Päivä on ilmoituskauden tarkkuudella. Määrä kertoo ilmoitetusta toiminnasta, ei vaikutuksesta.",
+  "ketjut_eniten": [],
+  "ilman_ketjua": [],
+  "ilman_ketjua_yhteensa": 0
+ },
+ "yva": {
+  "_note": "YVA-menettelyn vaiheet ymparisto.fi-hankesivuilta. Uusi kuorma näkyy YVA:ssa ennen investointi- ja liittymäpäätöstä. Kaikki YVA-hankkeet eivät ole sähkökuormaa; aihealue kertoo.",
+  "ikkuna": "2026-12",
+  "vaiheet_ikkunassa": [
+   {
+    "paiva": "2026-12-01",
+    "vaihe": "perusteltu_paatelma",
+    "hanke": "Joutensuon tuuli- ja aurinkovoimahanke, Pudasjärvi",
+    "aihealue": "Tuulivoimalahankkeet, Energiantuotanto, Muu energiantuotanto",
+    "energia": true,
+    "tila": "Päättynyt / perusteltu päätelmä annettu",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/joutensuon-tuuli-ja-aurinkovoimahanke-pudasjarvi"
+   },
+   {
+    "paiva": "2026-12-01",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Tervamäen datakeskus, Iisalmi",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/tervamaen-datakeskus-iisalmi"
+   },
+   {
+    "paiva": "2026-12-02",
+    "vaihe": "perusteltu_paatelma",
+    "hanke": "SER-jätteen käsittely ja metallien talteenotto, Jyväskylä",
+    "aihealue": "Jätehuolto, Metalliteollisuus",
+    "energia": false,
+    "tila": "Päättynyt / perusteltu päätelmä annettu",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/ser-jatteen-kasittely-ja-metallien-talteenotto-jyvaskyla"
+   },
+   {
+    "paiva": "2026-12-02",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Vaalan datakeskus, Vaala",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/vaalan-datakeskus-vaala"
+   },
+   {
+    "paiva": "2026-12-02",
+    "vaihe": "selostus_nahtavilla",
+    "hanke": "Vaarallisen ja vaarattoman jätteen kaatopaikka, Kotka",
+    "aihealue": "Jätehuolto",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/vaarallisen-ja-vaarattoman-jatteen-kaatopaikka-kotka"
+   },
+   {
+    "paiva": "2026-12-03",
+    "vaihe": "perusteltu_paatelma",
+    "hanke": "Arctial MidstreamCo Oy, alumiinitehdas, Kokkola ja Kruunupyy",
+    "aihealue": "Muu metalliteollisuus",
+    "energia": false,
+    "tila": "Päättynyt / perusteltu päätelmä annettu",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/arctial-midstreamco-oy-alumiinitehdas-kokkola-ja-kruunupyy"
+   },
+   {
+    "paiva": "2026-12-03",
+    "vaihe": "selostus_nahtavilla",
+    "hanke": "Lypsykarjatilan ja biokaasulaitoksen laajennuksen YVA –menettely, Bull Team Oy ja WeKas Oy",
+    "aihealue": "Eläintenpito ja kalankasvatus, Muu eläintenpito ja kalankasvatus",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/lypsykarjatilan-ja-biokaasulaitoksen-laajennuksen-yva-menettely-bull-team-oy-ja-wekas-oy"
+   },
+   {
+    "paiva": "2026-12-03",
+    "vaihe": "ohjelma_nahtavilla",
+    "hanke": "Petäjäkankaan tuulivoimahanke, Alavieska, Kalajoki",
+    "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/petajakankaan-tuulivoimahanke-alavieska-kalajoki"
+   },
+   {
+    "paiva": "2026-12-04",
+    "vaihe": "perusteltu_paatelma",
+    "hanke": "Honkakankaan tuuli- ja aurinkovoimahanke, Siikalatva",
+    "aihealue": "Tuulivoimalahankkeet, Energiantuotanto, Muu energiantuotanto",
+    "energia": true,
+    "tila": "Päättynyt / perusteltu päätelmä annettu",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/honkakankaan-tuuli-ja-aurinkovoimahanke-siikalatva"
+   },
+   {
+    "paiva": "2026-12-07",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Mustanlahden datakeskushanke, Mänttä - Vilppula",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/mustanlahden-datakeskushanke-mantta-vilppula"
+   },
+   {
+    "paiva": "2026-12-09",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Merituulivoimahanke Ebban mantereen sähkönsiirto, Raahe, Pyhäjoki, Kalajoki",
+    "aihealue": "Energian ja aineiden siirto sekä varastointi, Voimajohdot",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/merituulivoimahanke-ebban-mantereen-sahkonsiirto-raahe-pyhajoki-kalajoki"
+   },
+   {
+    "paiva": "2026-12-09",
+    "vaihe": "ohjelma_nahtavilla",
+    "hanke": "Pukinselän datakeskus, Tervola",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/pukinselan-datakeskus-tervola"
+   },
+   {
+    "paiva": "2026-12-10",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Klaukkalan Sudentullin datakeskus, Nurmijärvi",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/klaukkalan-sudentullin-datakeskus-nurmijarvi"
+   },
+   {
+    "paiva": "2026-12-10",
+    "vaihe": "selostus_nahtavilla",
+    "hanke": "Valtatien 4 parantaminen välillä Hirvas-Apukka, Rovaniemi",
+    "aihealue": "Liikenne, Tiet",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/valtatien-4-parantaminen-valilla-hirvas-apukka-rovaniemi"
+   },
+   {
+    "paiva": "2026-12-11",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Tornion Laivakankaan aurinkovoimahanke, Tornio",
+    "aihealue": "Energiantuotanto, Muu energiantuotanto",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/tornion-laivakankaan-aurinkovoimahanke-tornio"
+   },
+   {
+    "paiva": "2026-12-15",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Ihalaisen kaivoksen uusi rikastushiekan läjitysalue, Lappeenranta",
+    "aihealue": "Luonnonvarojen otto ja käsittely, Metallimalmien ja muiden kaivoskivennäisten louhinta, rikastaminen ja käsittely",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/ihalaisen-kaivoksen-uusi-rikastushiekan-lajitysalue-lappeenranta"
+   },
+   {
+    "paiva": "2026-12-15",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Karvosenkankaan tuuli- ja aurinkovoimahanke, Haapajärvi",
+    "aihealue": "Energiantuotanto, Tuulivoima, Tuulivoimalahankkeet",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/karvosenkankaan-tuuli-ja-aurinkovoimahanke-haapajarvi"
+   },
+   {
+    "paiva": "2026-12-15",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Metsä-Juntulan energiapuistohanke, Hyrynsalmi",
+    "aihealue": "Energiantuotanto, Muu energiantuotanto, Tuulivoimalahankkeet",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/metsa-juntulan-energiapuistohanke-hyrynsalmi"
+   },
+   {
+    "paiva": "2026-12-16",
+    "vaihe": "selostus_nahtavilla",
+    "hanke": "Kuusivuoman tuulivoimahanke ja 400 kilovoltin voimajohto, Ylitornio, Tornio, Tervola",
+    "aihealue": "Tuulivoima, Tuulivoimalahankkeet, Voimajohdot",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/kuusivuoman-tuulivoimahanke-ja-400-kilovoltin-voimajohto-ylitornio-tornio-tervola"
+   },
+   {
+    "paiva": "2026-12-16",
+    "vaihe": "perusteltu_paatelma",
+    "hanke": "Marinkorven jätteenkäsittelylaitoksen laajennus, Pori",
+    "aihealue": "Jätehuolto, Muu jätehuolto",
+    "energia": false,
+    "tila": "Päättynyt / perusteltu päätelmä annettu",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/marinkorven-jatteenkasittelylaitoksen-laajennus-pori"
+   },
+   {
+    "paiva": "2026-12-16",
+    "vaihe": "selostus_nahtavilla",
+    "hanke": "Peuranevan tuuli- ja aurinkovoimahanke, Raahe, Siikalatva",
+    "aihealue": "Tuulivoima, Tuulivoimalahankkeet",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/peuranevan-tuuli-ja-aurinkovoimahanke-raahe-siikalatva"
+   },
+   {
+    "paiva": "2026-12-17",
+    "vaihe": "selostus_nahtavilla",
+    "hanke": "Haukkasuon ja Kiikunsuon aurinkovoimahanke, Kouvola",
+    "aihealue": "Energiantuotanto",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/haukkasuon-ja-kiikunsuon-aurinkovoimahanke-kouvola"
+   },
+   {
+    "paiva": "2026-12-18",
+    "vaihe": "ohjelma_nahtavilla",
+    "hanke": "Kovametallin kierrätyslaitoksen kapasiteetin nosto,  Jyväskylä",
+    "aihealue": "Metalliteollisuus, Muita kuin rautametalleja tuottavat metallitehtaat",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/kovametallin-kierratyslaitoksen-kapasiteetin-nosto-jyvaskyla"
+   },
+   {
+    "paiva": "2026-12-22",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Mustakorven datakeskus, Kuopio",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/mustakorven-datakeskus-kuopio"
+   },
+   {
+    "paiva": "2026-12-22",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Pääkaupunkiseudun Junakalusto Oy, lähijunaliikenteen Kehäradan varikko, Vantaa",
+    "aihealue": "Muut hankkeet, Muu liikenne",
+    "energia": false,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/paakaupunkiseudun-junakalusto-oy-lahijunaliikenteen-keharadan-varikko-vantaa"
+   },
+   {
+    "paiva": "2026-12-23",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Pispantallin datakeskushanke, Valkeakoski",
+    "aihealue": "Voimalaitokset, Muu energian ja aineiden siirto sekä varastointi",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/pispantallin-datakeskushanke-valkeakoski"
+   },
+   {
+    "paiva": "2026-12-29",
+    "vaihe": "ohjelma_lausunto",
+    "hanke": "Uus-Olkkolan datakeskus, Pyhäjärvi, Haapajärvi",
+    "aihealue": "Energiantuotanto, Voimalaitokset",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/uus-olkkolan-datakeskus-pyhajarvi-haapajarvi"
+   },
+   {
+    "paiva": "2026-12-30",
+    "vaihe": "ohjelma_nahtavilla",
+    "hanke": "Seppälänkankaan datakeskus (Jyväskylä) ja voimajohto (Laukaa)",
+    "aihealue": "Energiantuotanto",
+    "energia": true,
+    "tila": "Vireillä",
+    "url": "https://www.ymparisto.fi/fi/osallistu-ja-vaikuta/ymparistovaikutusten-arviointi/seppalankankaan-datakeskus-jyvaskyla-ja-voimajohto-laukaa"
+   }
+  ],
+  "vaiheet_yhteensa": 864,
+  "hankkeita": 286
+ },
+ "vahti": {
+  "_note": "Vahti kertoo, mitä ilmestyi edellisen ajon jälkeen. Hiljaisuus ei ole havainto.",
+  "captured_at": "2027-01-01T14:54:01+00:00",
+  "watches": [
+   {
+    "id": "lansireitti-tavoite",
+    "kuvaus": "Asetetaanko länsireitin (Haaparanta/Tornio) kuljetuskapasiteetille määrällinen tavoite. VNp 568/2024 velvoittaa laadullisesti, ei lukuna.",
+    "lahtotila": false,
+    "uudet_hankkeet": [],
+    "uudet_asiakirjat": [],
+    "virheet": []
+   },
+   {
+    "id": "raideleveys-siirtyma",
+    "kuvaus": "Raideleveyden kansallinen siirtymäsuunnitelma komissiolle (määräaika 6/2027) ja sen välivaiheen toimet. LVM:n kirje 29.7.2026 on Liikenne 12 -hankkeessa.",
+    "lahtotila": false,
+    "uudet_hankkeet": [],
+    "uudet_asiakirjat": [
+     {
+      "hanke": "LVM029:00/2023",
+      "uuid": "3d29cebb-d42e-47a0-8f79-b634fdc32d22",
+      "tyyppi": "LAUSUNTOPYYNTO",
+      "pvm": "2024-12-23",
+      "laatija": "Liikenne- ja viestintäministeriö",
+      "nimi": "Lausuntopyyntö"
+     },
+     {
+      "hanke": "LVM029:00/2023",
+      "uuid": "76743d80-73e4-4a0e-9624-5a47178af5c1",
+      "tyyppi": "LAUSUNTOPYYNTO",
+      "pvm": "2024-12-23",
+      "laatija": "Liikenne- ja viestintäministeriö",
+      "nimi": "Lausuntokierros Liikenne 12-suunnitelmaluonnos"
+     },
+     {
+      "hanke": "LVM029:00/2023",
+      "uuid": "95ab55ec-d9e8-43b9-a04d-5a6a9c62138f",
+      "tyyppi": "LAUSUNTOPYYNTO",
+      "pvm": "2024-12-23",
+      "laatija": "Liikenne- ja viestintäministeriö",
+      "nimi": "Valtakunnallinen_liikennejarjestelmasuunnitelma_ymparistoselostusluonnos"
+     },
+     {
+      "hanke": "LVM029:00/2023",
+      "uuid": "d57d525d-eced-418e-91f5-852816522d82",
+      "tyyppi": "LAUSUNTOPYYNTO",
+      "pvm": "2024-12-23",
+      "laatija": "Liikenne- ja viestintäministeriö",
+      "nimi": "Lausuntokierros Trafik 12-utkast_"
+     },
+     {
+      "hanke": "LVM029:00/2023",
+      "uuid": "e4751c29-9d74-412c-aa47-f17972e13182",
+      "tyyppi": "LAUSUNTOPYYNTO",
+      "pvm": "2024-12-23",
+      "laatija": "Liikenne- ja viestintäministeriö",
+      "nimi": "Rahoitusohjelma"
+     },
+     {
+      "hanke": "LVM029:00/2023",
+      "uuid": "8fb6b0ee-105c-4e0c-b06c-d763ce1b1fbf",
+      "tyyppi": "RAPORTTI",
+      "pvm": "2026-12-09",
+      "laatija": "Liikenne- ja viestintäministeriö",
+      "nimi": "Liikenne12 toimeenpanoraportti 2026 "
+     }
+    ],
+    "virheet": []
+   },
+   {
+    "id": "raidekalusto-selvitys",
+    "kuvaus": "Liikenne 12 -selonteon kirjaus: valtio selvittää raideliikennekaluston kehittämisen sotilaallisiin vaatimuksiin kaksikäyttöisyys huomioiden. Julkaistaanko selvitys.",
+    "lahtotila": false,
+    "uudet_hankkeet": [],
+    "uudet_asiakirjat": [],
+    "virheet": []
+   },
+   {
+    "id": "pohjoinen-solmu",
+    "kuvaus": "SM-024 § 08–09: ilmestyykö sotilaallisen liikkuvuuden rahoitus julkisen talouden suunnitelmaan (Liikenne 12 -selonteko 12/2025: ei kehyksissä 2026–2029), nouseeko Haaparannan yhteys tai yhdistetyt kuljetukset omaksi hankkeekseen, ja miten ratalain muutos (LVM057:00/2025) etenee.",
+    "lahtotila": false,
+    "uudet_hankkeet": [
+     {
+      "tunnus": "STM109:00/2026",
+      "nimi": "Valtioneuvoston asetus sosiaali- ja terveydenhuollon asiakasmaksuista annetun asetuksen muuttamisesta",
+      "tyyppi": "LAINSAADANTO",
+      "tila": "KAYNNISSA",
+      "valmisteluvaihe": null
+     }
+    ],
+    "uudet_asiakirjat": [],
+    "virheet": []
+   }
+  ]
+ },
+ "anomalies": [
+  {
+   "event_id": "HI:TEM045:00/2024",
+   "source": "Hankeikkuna",
+   "note": "known_at 276 vrk ENNEN occurred_at (lähde aloitusPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:OM101:00/2023",
+   "source": "Hankeikkuna",
+   "note": "known_at 304 vrk ENNEN occurred_at (lähde aloitusPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:TEM062:00/2020",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:STM170:00/2025",
+   "source": "Hankeikkuna",
+   "note": "known_at 59 vrk ENNEN occurred_at (lähde aloitusPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:LVM050:00/2023",
+   "source": "Hankeikkuna",
+   "note": "known_at 172 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:OM162:00/2023",
+   "source": "Hankeikkuna",
+   "note": "known_at 396 vrk ENNEN occurred_at (lähde aloitusPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:SM041:00/2023",
+   "source": "Hankeikkuna",
+   "note": "known_at 13 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:OM024:00/2019",
+   "source": "Hankeikkuna",
+   "note": "known_at 348 vrk ENNEN occurred_at (lähde aloitusPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:LVM043:00/2026",
+   "source": "Hankeikkuna",
+   "note": "known_at 6 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:TEM004:00/2025",
+   "source": "Hankeikkuna",
+   "note": "known_at 78 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:TEM102:00/2024",
+   "source": "Hankeikkuna",
+   "note": "known_at 167 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:VM005:00/2021",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:OKM074:00/2020",
+   "source": "Hankeikkuna",
+   "note": "known_at 65 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:VM108:00/2019",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:STM055:00/2021",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:STM059:00/2021",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:VM008:00/2021",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:SM025:00/2020",
+   "source": "Hankeikkuna",
+   "note": "known_at 5 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:VM100:00/2020",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:STM056:00/2020",
+   "source": "Hankeikkuna",
+   "note": "known_at 1 vrk ENNEN occurred_at (lähde aloitusPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:OM010:00/2020",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:OKM030:00/2019",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:YM030:00/2018",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:TEM063:00/2018",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:TEM007:00/2018",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:MMM018:00/2017",
+   "source": "Hankeikkuna",
+   "note": "known_at 21 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  },
+  {
+   "event_id": "HI:TEM073:00/2016",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:TEM068:00/2016",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:TEM058:00/2016",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:TEM053:00/2016",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:TEM051:00/2016",
+   "source": "Hankeikkuna",
+   "note": "aikaleimaa ei voi johtaa: julkaisuaika tai molemmat alkupäivät puuttuvat"
+  },
+  {
+   "event_id": "HI:LVM003:00/2015",
+   "source": "Hankeikkuna",
+   "note": "known_at 308 vrk ENNEN occurred_at (lähde asettamisPaiva) — päivämäärä on todennäköisesti eteenpäin päivätty hallinnollinen merkintä. Ei korjattu automaattisesti."
+  }
+ ],
+ "errors": [
+  {
+   "source": "Finlex",
+   "kohde": [
+    "2026-12-01",
+    "2027-01-01"
+   ],
+   "error": "max_calls 400 täyttyi numerossa 1455"
+  }
+ ],
+ "finlex_window": {
+  "source": "Finlex",
+  "window": [
+   "2026-12-01",
+   "2027-01-01"
+  ],
+  "error": "max_calls 400 täyttyi numerossa 1455"
+ },
+ "rri": null,
+ "_rri_note": "Ei laskettu: tapahtumia ei ole luokiteltu. Tyhjä kenttä on rehellisempi kuin nolla."
+}
