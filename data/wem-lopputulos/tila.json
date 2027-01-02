@@ -1,48 +1,48 @@
 {
  "id": "WEM-L1",
- "arvioitu": "2026-12-03",
+ "arvioitu": "2027-01-02",
  "tila": "HAVAINTO_PUUTTUU",
  "syyt": [
   "ikkuna kesken (päättyy 2027-04-01); välihavainto ei ole tulos"
  ],
- "aineisto_haettu": "2026-12-03T04:17:01+00:00",
- "raaka_sha256": "928241158284a596f77c29f4723caf668267824cfc5bca401c20fde7e178dd3f",
+ "aineisto_haettu": "2027-01-02T11:44:54+00:00",
+ "raaka_sha256": "aaa1bf4e7d397438cc241937e04256f125ca9e67c81e121d47d55796a98533bc",
  "keruuvirheet": [],
  "valihavainto": {
   "odotetut_vartit": 17472,
   "kelpaavat": {
-   "margin": 6063,
-   "hinta": 6062
+   "margin": 8974,
+   "hinta": 8972
   },
   "puuttuvat": {
    "margin": {
-    "lkm": 11409,
+    "lkm": 8498,
     "valit": [
      [
-      "2026-12-03T03:45:00.000Z",
+      "2027-01-02T11:30:00.000Z",
       "2027-03-31T23:45:00.000Z"
      ]
     ]
    },
    "hinta": {
-    "lkm": 11410,
+    "lkm": 8500,
     "valit": [
      [
       "2026-11-17T20:15:00.000Z",
       "2026-11-17T20:15:00.000Z"
      ],
      [
-      "2026-12-03T03:45:00.000Z",
+      "2027-01-02T11:15:00.000Z",
       "2027-03-31T23:45:00.000Z"
      ]
     ]
    }
   },
   "muuttujat": {
-   "margin_alle_20": 5,
-   "margin_alle_5": 2,
-   "margin_negatiivinen": 0,
-   "hinta_vahintaan_500": 37
+   "margin_alle_20": 8,
+   "margin_alle_5": 4,
+   "margin_negatiivinen": 1,
+   "hinta_vahintaan_500": 57
   }
  }
 }
