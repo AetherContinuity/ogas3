@@ -2409,6 +2409,37 @@ def test_ajoitus_tallennettu_tulos_toistuu():
     assert json.loads(json.dumps(got)) == d["taydennetty"]
 
 
+def test_talvimeri_pyytaa_ja_purkaa_gzipin():
+    """Palvelin, joka vastaa 406 ilman gzip-lupaa, kuten Digitraffic."""
+    import gzip
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    import talvimeri
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if "gzip" not in self.headers.get("Accept-Encoding", ""):
+                self.send_response(406)
+                self.end_headers()
+                return
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"[1]" if self.path == "/pakkaamaton" else gzip.compress(b"[1]"))
+
+        def log_message(self, *a):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        base = f"http://127.0.0.1:{srv.server_port}"
+        assert talvimeri.hae(base, "pakattu", tries=1) == b"[1]"
+        assert talvimeri.hae(base, "pakkaamaton", tries=1) == b"[1]"
+    finally:
+        srv.shutdown()
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     ok = 0

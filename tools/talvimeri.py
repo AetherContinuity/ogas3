@@ -33,6 +33,7 @@ Vain vakiokirjasto.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import math
@@ -44,7 +45,10 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
+# Digitraffic vastaa 406, jos pakkausta ei sallita. urllib lähettää oletuksena
+# "identity" eikä pura vastausta itse (ajo 47279006060, 4.12.2026).
 UA = {"Digitraffic-User": "ACI/ogas3-talvimeri", "Accept": "application/json",
+      "Accept-Encoding": "gzip",
       "User-Agent": "Mozilla/5.0 (ACI-ogas3-talvimeri/1.0)"}
 IKKUNA = timedelta(hours=72)
 
@@ -57,7 +61,8 @@ def hae(base: str, polku: str, tries: int = 4) -> bytes:
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-                return r.read()
+                raw = r.read()
+                return gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw
         except Exception as e:  # noqa: BLE001
             if i == tries - 1:
                 raise RuntimeError(f"{polku}: {e}") from e
