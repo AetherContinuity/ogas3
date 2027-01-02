@@ -1,12 +1,14 @@
 {
  "id": "T1",
- "arvioitu": "2026-12-04",
+ "arvioitu": "2027-01-02",
  "tarkistuspaiva": "2027-06-30",
- "tila": "HAVAINTO_PUUTTUU",
+ "tila": "AVOIN",
  "syyt": [
-  "tiedosto puuttuu: data/talvimeri/2026-2027.json"
+  "ennen tarkistuspäivää 2027-06-30; välihavainnot eivät ole tuomio"
  ],
  "kelpaavat_kuukaudet": [],
  "ylitykset": [],
- "ulkoiset": {}
+ "ulkoiset": {},
+ "aineisto_haettu": "2027-01-02",
+ "raaka_sha256": "e3fbae45a807f80397e8605063d0c3c091153a54581e1497e4c371a178af357b"
 }
